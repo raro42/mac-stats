@@ -29531,7 +29531,8 @@ pub fn format_pmcap_report() -> String {
 /// Slash + view/open NL (`/useractivity` · `/user-activity` · `view useractivity`).
 /// Bare `useractivity` / `user activity` / `activity level` stay with the agent;
 /// `/idle-time` · `/screensaver` stay Screensaver idle; `/username` · `/whoami` stay Username;
-/// `/pmcap` stays Power capabilities; `/pmstats` stays Power stats.
+/// `/pmcap` stays Power capabilities; `/pmstats` stays Power stats;
+/// `/useractivitylog` SoftDisabled stays the streaming chip (not this snapshot).
 pub fn looks_like_useractivity_request(content: &str) -> bool {
     let n = normalize_operator_command(content);
     if n.chars().count() > 72 {
@@ -29569,6 +29570,14 @@ pub fn looks_like_useractivity_request(content: &str) -> bool {
         || n.contains("debug.log")
         || n.contains("debug log")
         || n.contains("screensaver")
+        // SoftDisabled streaming chip — do not steal `/useractivitylog` into the snapshot.
+        || n.contains("useractivitylog")
+        || n.contains("useractivity-log")
+        || n.contains("useractivity log")
+        || n.contains("user-activity-log")
+        || n.contains("user activity log")
+        || n.contains("activity-level-log")
+        || n.contains("activity level log")
         || n.contains("userclients")
         || n.contains("user-clients")
         || n.contains("user clients")
@@ -29821,6 +29830,186 @@ pub fn format_useractivity_report() -> String {
         return "**User activity** — _no activity level on this Mac right now._".to_string();
     }
     format!("**User activity** · `{v}`")
+}
+
+/// SoftDisabled streaming `pmset -g useractivitylog` — Discord cannot hold an ongoing user-activity stream.
+/// Slash + view/open NL (`/useractivitylog` · `view useractivitylog`). Bare `useractivitylog` stays with the agent;
+/// `/useractivity` · `/activity-level` stay the User activity snapshot; `/idle-time` · `/screensaver` stay Screensaver idle;
+/// `/pslog` SoftDisabled stays Power source log.
+pub fn looks_like_useractivitylog_request(content: &str) -> bool {
+    let n = normalize_operator_command(content);
+    if n.chars().count() > 72 {
+        return false;
+    }
+    if n.contains("why")
+        || n.contains("how to")
+        || n.contains("explain")
+        || n.contains("path")
+        || contains_age_token(&n)
+        || n.contains("size")
+        || n.contains("json")
+        || n.starts_with("enable ")
+        || n.starts_with("disable ")
+        || n.contains("turn on")
+        || n.contains("turn off")
+        || n.contains("create")
+        || n.contains("delete")
+        || n.contains("remove")
+        || n.contains("generate")
+        // Snapshot chips — do not steal `/useractivity` / `/activity-level` into SoftDisabled.
+        // Do not use bare `contains("useractivity")` (steals `/useractivity`).
+        // Do not use bare `contains("pmset-useractivity")` (steals `/pmset-useractivitylog`).
+        || (n.contains("useractivity")
+            && !n.contains("useractivitylog")
+            && !n.contains("useractivity-log")
+            && !n.contains("useractivity log"))
+        || (n.contains("user-activity")
+            && !n.contains("user-activity-log")
+            && !n.contains("user activity log")
+            && !n.contains("useractivitylog")
+            && !n.contains("useractivity-log")
+            && !n.contains("useractivity log"))
+        || (n.contains("user activity")
+            && !n.contains("user activity log")
+            && !n.contains("useractivitylog")
+            && !n.contains("useractivity log"))
+        || (n.contains("activity-level") && !n.contains("activity-level-log"))
+        || (n.contains("activity level") && !n.contains("activity level log"))
+        || (n.contains("activitylevel") && !n.contains("log"))
+        || n.contains("screensaver")
+        || n.contains("idle-time")
+        || n.contains("idle time")
+        || n.contains("userclients")
+        || n.contains("pslog")
+        || n.contains("rawlog")
+        || n.contains("thermlog")
+        || n.contains("uuidlog")
+        || n.contains("sysloadlog")
+        || n.contains("assertionslog")
+        || n.contains("powerstatelog")
+        || n.contains("pmlog")
+        || n.contains("power log")
+        || n == "useractivitylog"
+        || n == "the useractivitylog"
+        || n == "useractivity-log"
+        || n == "the useractivity-log"
+        || n == "useractivity log"
+        || n == "the useractivity log"
+        || n == "user-activity-log"
+        || n == "the user-activity-log"
+        || n == "user activity log"
+        || n == "the user activity log"
+        || n == "activity-level-log"
+        || n == "the activity-level-log"
+        || n == "activity level log"
+        || n == "the activity level log"
+    {
+        return false;
+    }
+    matches!(
+        n.as_str(),
+        "/useractivitylog"
+            | "/useractivitylog-status"
+            | "/useractivitylog-state"
+            | "/useractivity-log"
+            | "/useractivity-log-status"
+            | "/useractivity-log-state"
+            | "/user-activity-log"
+            | "/user-activity-log-status"
+            | "/pmset-useractivitylog"
+            | "/pmset-useractivitylog-status"
+            | "/pmset-useractivity-log"
+            | "/pm-useractivitylog"
+            | "/pm-useractivitylog-status"
+            | "/pm-useractivity-log"
+            | "/activity-level-log"
+            | "/activity-level-log-status"
+            | "/activitylevel-log"
+            | "/mac-useractivitylog"
+            | "/mac-useractivity-log"
+            | "/mac-useractivitylog-status"
+            | "useractivitylog status"
+            | "the useractivitylog status"
+            | "useractivity-log status"
+            | "the useractivity-log status"
+            | "useractivity log status"
+            | "the useractivity log status"
+            | "user-activity-log status"
+            | "the user-activity-log status"
+            | "user activity log status"
+            | "the user activity log status"
+            | "activity-level-log status"
+            | "the activity-level-log status"
+            | "activity level log status"
+            | "the activity level log status"
+            | "is useractivitylog ok"
+            | "is the useractivitylog ok"
+            | "how's useractivitylog"
+            | "hows useractivitylog"
+            | "how's the useractivitylog"
+            | "hows the useractivitylog"
+            | "what's my useractivitylog"
+            | "whats my useractivitylog"
+            | "what is my useractivitylog"
+            | "what's the useractivitylog"
+            | "whats the useractivitylog"
+            | "what is the useractivitylog"
+            | "what's my useractivitylog status"
+            | "whats my useractivitylog status"
+            | "view useractivitylog"
+            | "view the useractivitylog"
+            | "view useractivitylog status"
+            | "view the useractivitylog status"
+            | "view useractivity-log"
+            | "view the useractivity-log"
+            | "view useractivity log"
+            | "view the useractivity log"
+            | "view user-activity-log"
+            | "view the user-activity-log"
+            | "view user activity log"
+            | "view the user activity log"
+            | "view activity-level-log"
+            | "view the activity-level-log"
+            | "view activity level log"
+            | "view the activity level log"
+            | "see useractivitylog"
+            | "see the useractivitylog"
+            | "see useractivity-log"
+            | "see useractivity log"
+            | "see user-activity-log"
+            | "see user activity log"
+            | "see activity-level-log"
+            | "see activity level log"
+            | "open useractivitylog"
+            | "open the useractivitylog"
+            | "open useractivitylog status"
+            | "open useractivity-log"
+            | "open useractivity log"
+            | "open user-activity-log"
+            | "open user activity log"
+            | "open activity-level-log"
+            | "open activity level log"
+            | "list useractivitylog"
+            | "list the useractivitylog"
+            | "list useractivitylog status"
+            | "list useractivity-log"
+            | "list useractivity log"
+            | "list user-activity-log"
+            | "list user activity log"
+            | "list activity-level-log"
+            | "list activity level log"
+    )
+}
+
+/// SoftDisabled streaming useractivitylog → User activity snapshot + `/idle-time` · `/screensaver` pointer.
+pub fn format_useractivitylog_softdisabled_report() -> String {
+    let snap = format_useractivity_report();
+    format!(
+        "**User activity log** — streaming `pmset -g useractivitylog` stays out of Discord (it never ends).\n\
+         User activity snapshot (same as `/useractivity` · `/activity-level`):\n\
+         {snap}\n\
+         For Screensaver idle or Username, try `/idle-time` · `/screensaver` · `/whoami`."
+    )
 }
 
 /// Slash + view/open NL (`/pmps` · `/power-source` · `view pmps`).

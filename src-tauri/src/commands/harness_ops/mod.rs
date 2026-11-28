@@ -7246,6 +7246,8 @@ mod tests {
         assert!(!looks_like_useractivity_request("view pmcap"));
         assert!(!looks_like_useractivity_request("/pmstats"));
         assert!(!looks_like_useractivity_request("/tasks"));
+        assert!(!looks_like_useractivity_request("/useractivitylog"));
+        assert!(!looks_like_useractivity_request("view useractivitylog"));
         assert!(!looks_like_useractivity_request("enable useractivity"));
         assert!(!looks_like_pmcap_request("/useractivity"));
         assert!(!looks_like_pmcap_request("view useractivity"));
@@ -8328,6 +8330,59 @@ mod tests {
         assert!(
             !assertions.contains("**User clients**"),
             "Sleep assertions /assertions must stay put, got: {assertions}"
+        );
+    }
+
+    #[test]
+    fn useractivitylog_softdisabled_slash_and_view_open_do_not_steal_useractivity_or_bare() {
+        assert!(looks_like_useractivitylog_request("/useractivitylog"));
+        assert!(looks_like_useractivitylog_request("/useractivitylog-status"));
+        assert!(looks_like_useractivitylog_request("/useractivity-log"));
+        assert!(looks_like_useractivitylog_request("/pmset-useractivitylog"));
+        assert!(looks_like_useractivitylog_request("/activity-level-log"));
+        assert!(looks_like_useractivitylog_request("/mac-useractivitylog"));
+        assert!(looks_like_useractivitylog_request("view useractivitylog"));
+        assert!(looks_like_useractivitylog_request("open useractivitylog"));
+        assert!(looks_like_useractivitylog_request("list user activity log"));
+        assert!(looks_like_useractivitylog_request("useractivitylog status"));
+        assert!(looks_like_useractivitylog_request("is useractivitylog ok"));
+        assert!(looks_like_useractivitylog_request("what's my useractivitylog"));
+        assert!(looks_like_useractivitylog_request("what's the useractivitylog"));
+        assert!(looks_like_useractivitylog_request("view useractivity log"));
+        assert!(!looks_like_useractivitylog_request("useractivitylog"));
+        assert!(!looks_like_useractivitylog_request("useractivity log"));
+        assert!(!looks_like_useractivitylog_request("/useractivity"));
+        assert!(!looks_like_useractivitylog_request("view useractivity"));
+        assert!(!looks_like_useractivitylog_request("/activity-level"));
+        assert!(!looks_like_useractivitylog_request("/idle-time"));
+        assert!(!looks_like_useractivitylog_request("/pslog"));
+        assert!(!looks_like_useractivity_request("/useractivitylog"));
+        assert!(!looks_like_useractivity_request("view useractivitylog"));
+        let s = try_operator_instant_reply("/useractivitylog").unwrap();
+        let lower = s.to_lowercase();
+        assert!(
+            s.contains("**User activity log**")
+                && lower.contains("streaming")
+                && s.contains("**User activity**")
+                && (lower.contains("/useractivity")
+                    || lower.contains("/activity-level")
+                    || lower.contains("/idle-time")
+                    || lower.contains("/screensaver")
+                    || lower.contains("/whoami"))
+                && !lower.contains("execution"),
+            "got: {s}"
+        );
+        let viewed = try_operator_instant_reply("view useractivitylog").unwrap();
+        assert!(
+            viewed.contains("**User activity log**") && !viewed.to_lowercase().contains("execution"),
+            "got: {viewed}"
+        );
+        assert!(try_operator_instant_reply("useractivitylog").is_none());
+        assert!(try_operator_instant_reply("useractivity log").is_none());
+        let snap = try_operator_instant_reply("/useractivity").unwrap();
+        assert!(
+            snap.contains("**User activity**") && !snap.contains("**User activity log**"),
+            "got: {snap}"
         );
     }
 

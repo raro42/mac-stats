@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3168] - 2026-11-29
+
+### Changed
+- Discord `/useractivitylog` SoftDisabled: streaming `pmset -g useractivitylog` stays out of Discord; Instant returns the User activity snapshot (same as `/useractivity` · `/activity-level`) plus an `/idle-time` · `/screensaver` · `/whoami` tip.
+
 ## [0.1.3167] - 2026-11-28
 
 ### Changed

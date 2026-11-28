@@ -1424,9 +1424,17 @@ pub fn try_operator_instant_reply(content: &str) -> Option<String> {
     if looks_like_pmcap_request(content) {
         return Some(format_pmcap_report());
     }
+    // SoftDisabled streaming `pmset -g useractivitylog` → User activity snapshot (`/useractivity`)
+    // + Screensaver idle / Username tip (bare `useractivitylog` stays with the agent; `/useractivity` ·
+    // `/activity-level` stay the snapshot; `/idle-time` · `/screensaver` stay Screensaver idle;
+    // `/pslog` SoftDisabled stays Power source log).
+    if looks_like_useractivitylog_request(content) {
+        return Some(format_useractivitylog_softdisabled_report());
+    }
     // User activity from `pmset -g useractivity` (bare `useractivity` / `user activity` stay with the agent;
     // `/idle-time` · `/screensaver` stay Screensaver idle; `/username` · `/whoami` stay Username;
-    // `/pmcap` stays Power capabilities; `/pmstats` stays Power stats).
+    // `/pmcap` stays Power capabilities; `/pmstats` stays Power stats;
+    // `/useractivitylog` SoftDisabled above).
     if looks_like_useractivity_request(content) {
         return Some(format_useractivity_report());
     }
