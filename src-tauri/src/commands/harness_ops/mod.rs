@@ -6967,6 +6967,9 @@ mod tests {
         assert!(!looks_like_therm_request("view pmstats"));
         assert!(!looks_like_therm_request("/tasks"));
         assert!(!looks_like_therm_request("enable therm"));
+        assert!(!looks_like_therm_request("/thermlog"));
+        assert!(!looks_like_therm_request("view thermlog"));
+        assert!(!looks_like_therm_request("view therm log"));
         assert!(!looks_like_pmlog_request("/therm"));
         assert!(!looks_like_pmlog_request("view therm"));
         assert!(!looks_like_sysload_request("/therm"));
@@ -7004,6 +7007,56 @@ mod tests {
                 "/pmlog must stay Power log, not Therm: {reply}"
             );
         }
+    }
+
+    #[test]
+    fn thermlog_softdisabled_slash_and_view_open_do_not_steal_therm_or_bare() {
+        assert!(looks_like_thermlog_request("/thermlog"));
+        assert!(looks_like_thermlog_request("/thermlog-status"));
+        assert!(looks_like_thermlog_request("/therm-log"));
+        assert!(looks_like_thermlog_request("/pmset-thermlog"));
+        assert!(looks_like_thermlog_request("/thermal-log"));
+        assert!(looks_like_thermlog_request("/mac-thermlog"));
+        assert!(looks_like_thermlog_request("view thermlog"));
+        assert!(looks_like_thermlog_request("open thermlog"));
+        assert!(looks_like_thermlog_request("list therm log"));
+        assert!(looks_like_thermlog_request("thermlog status"));
+        assert!(looks_like_thermlog_request("is thermlog ok"));
+        assert!(looks_like_thermlog_request("what's my thermlog"));
+        assert!(looks_like_thermlog_request("what's the thermlog"));
+        assert!(!looks_like_thermlog_request("thermlog"));
+        assert!(!looks_like_thermlog_request("therm log"));
+        assert!(!looks_like_thermlog_request("/therm"));
+        assert!(!looks_like_thermlog_request("view therm"));
+        assert!(!looks_like_thermlog_request("/thermal"));
+        assert!(!looks_like_thermlog_request("view heat"));
+        assert!(!looks_like_thermlog_request("/pmlog"));
+        assert!(!looks_like_therm_request("/thermlog"));
+        assert!(!looks_like_therm_request("view thermlog"));
+        let s = try_operator_instant_reply("/thermlog").unwrap();
+        let lower = s.to_lowercase();
+        assert!(
+            s.contains("**Therm log**")
+                && lower.contains("streaming")
+                && s.contains("**Therm**")
+                && (lower.contains("/therm") || lower.contains("/thermal"))
+                && !lower.contains("execution"),
+            "got: {s}"
+        );
+        let viewed = try_operator_instant_reply("view thermlog").unwrap();
+        assert!(
+            viewed.contains("**Therm log**")
+                && viewed.contains("**Therm**")
+                && !viewed.to_lowercase().contains("execution"),
+            "got: {viewed}"
+        );
+        assert!(try_operator_instant_reply("thermlog").is_none());
+        assert!(try_operator_instant_reply("therm log").is_none());
+        let snap = try_operator_instant_reply("/therm").unwrap();
+        assert!(
+            snap.contains("**Therm**") && !snap.contains("**Therm log**"),
+            "/therm must stay the snapshot, got: {snap}"
+        );
     }
 
     #[test]

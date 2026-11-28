@@ -28067,6 +28067,13 @@ pub fn looks_like_therm_request(content: &str) -> bool {
         || n.contains("pmlog")
         || n.contains("power log")
         || n.contains("power management log")
+        // SoftDisabled streaming chip — do not steal `/thermlog` into the snapshot.
+        || n.contains("thermlog")
+        || n.contains("therm-log")
+        || n.contains("therm log")
+        || n.contains("thermal-log")
+        || n.contains("thermal log")
+        || n.contains("thermal notifications")
         || n == "/thermal"
         || n == "/heat"
         || n == "view thermal"
@@ -28321,6 +28328,177 @@ pub fn format_therm_report() -> String {
         return "**Therm** — _no CPU speed limits on this Mac right now._".to_string();
     }
     format!("**Therm** · `{v}`")
+}
+
+/// SoftDisabled streaming `pmset -g thermlog` — Discord cannot hold an ongoing thermal stream.
+/// Slash + view/open NL (`/thermlog` · `view thermlog`). Bare `thermlog` stays with the agent;
+/// `/therm` stays the CPU speed-limit snapshot; `/thermal` · `/heat` stay Heat;
+/// `/pmlog` stays Power log; `/sysload` stays System load.
+pub fn looks_like_thermlog_request(content: &str) -> bool {
+    let n = normalize_operator_command(content);
+    if n.chars().count() > 72 {
+        return false;
+    }
+    if n.contains("why")
+        || n.contains("how to")
+        || n.contains("explain")
+        || n.contains("path")
+        || contains_age_token(&n)
+        || n.contains("size")
+        || n.contains("json")
+        || n.starts_with("enable ")
+        || n.starts_with("disable ")
+        || n.contains("turn on")
+        || n.contains("turn off")
+        || n.contains("create")
+        || n.contains("delete")
+        || n.contains("remove")
+        || n.contains("generate")
+        // Snapshot / Heat chips — do not use broad `contains("therm")` (steals `/therm`).
+        // Do not use bare `contains("pmset-therm")` (steals `/pmset-thermlog`).
+        || n == "/therm"
+        || n == "/therm-status"
+        || n == "/therm-state"
+        || n == "view therm"
+        || n == "view the therm"
+        || n == "open therm"
+        || n == "open the therm"
+        || n == "list therm"
+        || n == "see therm"
+        || n == "see the therm"
+        || n == "/pmset-therm"
+        || n.starts_with("/pmset-therm-")
+        || n == "/pmsettherm"
+        || n.starts_with("/pmsettherm-")
+        || n.contains("pmset therm")
+        || n.contains("cpu-speed-limit")
+        || n.contains("cpu speed limit")
+        || n.contains("speed-limit")
+        || n.contains("speed limit")
+        || n.contains("thermal-limits")
+        || n.contains("thermal limits")
+        || n.contains("thermal-limit")
+        || n.contains("thermal limit")
+        || n.contains("sched-limit")
+        || n.contains("sched limit")
+        || n.contains("scheduler-limit")
+        || n.contains("scheduler limit")
+        || n == "/thermal"
+        || n == "/heat"
+        || n == "view thermal"
+        || n == "view heat"
+        || n == "open thermal"
+        || n == "open heat"
+        || n.contains("pmlog")
+        || n.contains("power log")
+        || n.contains("sysload")
+        || n.contains("sys load")
+        || n.contains("load level")
+        || n.contains("uuidlog")
+        || n == "thermlog"
+        || n == "the thermlog"
+        || n == "therm-log"
+        || n == "the therm-log"
+        || n == "therm log"
+        || n == "the therm log"
+        || n == "thermal-log"
+        || n == "the thermal-log"
+        || n == "thermal log"
+        || n == "the thermal log"
+    {
+        return false;
+    }
+    matches!(
+        n.as_str(),
+        "/thermlog"
+            | "/thermlog-status"
+            | "/thermlog-state"
+            | "/therm-log"
+            | "/therm-log-status"
+            | "/therm-log-state"
+            | "/pmset-thermlog"
+            | "/pmset-thermlog-status"
+            | "/pm-thermlog"
+            | "/pm-thermlog-status"
+            | "/thermal-log"
+            | "/thermal-log-status"
+            | "/thermal-log-state"
+            | "/thermallog"
+            | "/thermallog-status"
+            | "/thermal-notifications"
+            | "/thermal-notifications-status"
+            | "/mac-thermlog"
+            | "/mac-therm-log"
+            | "/mac-thermlog-status"
+            | "/mac-thermal-log"
+            | "thermlog status"
+            | "the thermlog status"
+            | "therm-log status"
+            | "the therm-log status"
+            | "therm log status"
+            | "the therm log status"
+            | "thermal-log status"
+            | "the thermal-log status"
+            | "thermal log status"
+            | "the thermal log status"
+            | "is thermlog ok"
+            | "is the thermlog ok"
+            | "how's thermlog"
+            | "hows thermlog"
+            | "how's the thermlog"
+            | "hows the thermlog"
+            | "what's my thermlog"
+            | "whats my thermlog"
+            | "what is my thermlog"
+            | "what's the thermlog"
+            | "whats the thermlog"
+            | "what is the thermlog"
+            | "what's my thermlog status"
+            | "whats my thermlog status"
+            | "view thermlog"
+            | "view the thermlog"
+            | "view thermlog status"
+            | "view the thermlog status"
+            | "view therm-log"
+            | "view the therm-log"
+            | "view therm log"
+            | "view the therm log"
+            | "view thermal-log"
+            | "view the thermal-log"
+            | "view thermal log"
+            | "view the thermal log"
+            | "see thermlog"
+            | "see the thermlog"
+            | "see therm-log"
+            | "see therm log"
+            | "see thermal-log"
+            | "see thermal log"
+            | "open thermlog"
+            | "open the thermlog"
+            | "open thermlog status"
+            | "open therm-log"
+            | "open therm log"
+            | "open thermal-log"
+            | "open thermal log"
+            | "list thermlog"
+            | "list the thermlog"
+            | "list thermlog status"
+            | "list therm-log"
+            | "list therm log"
+            | "list thermal-log"
+            | "list thermal log"
+    )
+}
+
+/// SoftDisabled streaming thermlog → Therm snapshot + `/therm` pointer.
+pub fn format_thermlog_softdisabled_report() -> String {
+    let snap = format_therm_report();
+    format!(
+        "**Therm log** — streaming `pmset -g thermlog` stays out of Discord (it never ends).\n\
+         Therm snapshot (same as `/therm`):\n\
+         {snap}\n\
+         For live Heat, try `/thermal` · `/heat`."
+    )
 }
 
 /// Power stats — Sleep / Dark Wake / User Wake counts from `pmset -g stats`.

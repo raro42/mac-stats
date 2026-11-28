@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3161] - 2026-11-28
+
+### Changed
+- Discord `/thermlog` SoftDisabled: streaming `pmset -g thermlog` stays out of Discord; Instant returns the Therm snapshot (same as `/therm`) plus a `/thermal` · `/heat` tip.
+
 ## [0.1.3160] - 2026-11-28
 
 ### Changed

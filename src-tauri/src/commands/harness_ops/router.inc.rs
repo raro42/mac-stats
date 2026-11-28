@@ -1384,8 +1384,15 @@ pub fn try_operator_instant_reply(content: &str) -> Option<String> {
     if looks_like_pmlog_request(content) {
         return Some(format_pmlog_report());
     }
+    // SoftDisabled streaming `pmset -g thermlog` → Therm snapshot (`/therm`) + Heat tip
+    // (bare `thermlog` stays with the agent; `/therm` stays the snapshot; `/thermal` · `/heat`
+    // stay Heat; `/pmlog` stays Power log).
+    if looks_like_thermlog_request(content) {
+        return Some(format_thermlog_softdisabled_report());
+    }
     // Thermal / CPU speed limits from `pmset -g therm` (bare `therm` / `cpu speed limit` stay with the agent;
-    // `/thermal` · `/heat` stay Heat; `/pmlog` stays Power log; `/sysload` stays System load).
+    // `/thermal` · `/heat` stay Heat; `/pmlog` stays Power log; `/sysload` stays System load;
+    // `/thermlog` SoftDisabled above).
     if looks_like_therm_request(content) {
         return Some(format_therm_report());
     }
