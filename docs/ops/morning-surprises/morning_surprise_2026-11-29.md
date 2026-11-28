@@ -1,9 +1,19 @@
 # Morning surprise — 2026-11-29
 
-Overnight Track B (into early Sunday) shipped **v0.1.3167**: SoftDisabled `/powerstatelog`.
+Overnight Track B (mac-stats product ratchet). Digester open was empty; design-review stayed in grace. Layout-daily Data Poster remaps were already complete — marked checked for 2026-11-29.
 
-Streaming `pmset -g powerstatelog` stays out of Discord. Instant returns the Power state snapshot (same as `/powerstate` · `/iokit-drivers`) plus a `/systemstate` · `/sysload` tip.
+## Shipped
 
-Also this overnight window: Instant day/date (v0.1.3158), prior-answer recall (v0.1.3159), SoftDisabled `/uuidlog`…`/sysloadlog` (v0.1.3160–3165), Instant tool-use nudge (v0.1.3166).
+- **v0.1.3168** — Discord `/useractivitylog` SoftDisabled: streaming `pmset -g useractivitylog` stays out of Discord. Instant returns the User activity snapshot (same as `/useractivity` · `/activity-level`) plus `/idle-time` · `/screensaver` · `/whoami` tip.
+- Ratchet **keep** @ `e6b3f9035`. Installed + kickstarted. Pushed to `origin/main`.
 
-Next fuel: Dark layout-daily / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — SoftDisabled *log (incl. powerstatelog) + Instant tool-nudge closed; not another Quiet-*/Empty-*/powerstatelog clone.
+## Tried / context
+
+- SoftDisabled chain after `/powerstatelog` (v0.1.3167): next live stream was `useractivitylog`.
+- Debug.log: session-compactor prompt noise only; no ERROR/WARN/panic clusters.
+
+## Next fuel
+
+- Dark layout-daily (due after Data Poster mark).
+- Agent Ops recapture when TCC allows.
+- Avoid Quiet-*/Empty-*/SoftDisabled clones already closed.
