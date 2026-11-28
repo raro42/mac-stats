@@ -1,9 +1,10 @@
 # Morning surprise — 2026-11-28
 
-Overnight autoresearch kept product moves (digester open Instant day/date; design-review grace; layout-daily data-poster already marked).
+Overnight autoresearch kept product moves (digester Slowest leftovers; design-review grace; layout-daily data-poster already marked).
 
 ## Shipped tonight
 
+- **v0.1.3159** — Instant prior-answer recall: **Do you remember what you answered before?** (and short “what did you say / last answer” asks) with a thread-context nudge; digester skips create-tool date as Instant clock fuel.
 - **v0.1.3158** — Instant time/date lane: **What day is today?** / today’s date from the clock (no LLM); create-tool date asks stay on direct.
 - **v0.1.3157** — Discord `/instant` · `/direct` · `/lite` · `/insights` empty: **Empty ledger** (Agent Ops Runs empty parity; drop cold “No …-lane turns yet” / “No turns in … yet”).
 - **v0.1.3156** — Discord `/skills` · skills size/age empty: **Nothing installed yet** (drop cold “None yet” / bare “empty”).
@@ -17,11 +18,11 @@ Overnight autoresearch kept product moves (digester open Instant day/date; desig
 
 ## Tried / context
 
-- Digester Slowest open: Instant time/date (`What day is today?` ~10–15s direct/lite).
+- Digester Slowest open after day/date: prior-answer recall (~12.7s) + create-tool date mis-hint (stays direct).
 - Design review: due=false (grace).
 - Layout daily: Dark still [DUE] next calendar day (one layout/day already used).
 - uuidlog remains block.
 
 ## Next fuel
 
-Dark layout-daily next calendar day / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — not another Quiet-*/Empty-*/instant-day-date clone.
+Dark layout-daily next calendar day / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — not another Quiet-*/Empty-*/instant-day-date/prior-answer-recall clone.
