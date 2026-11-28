@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3159] - 2026-11-28
+
+### Changed
+- Instant prior-answer recall: **Do you remember what you answered before?** (and short “what did you say / last answer” asks) stay on Instant with a thread-context nudge; digester skips create-tool date as Instant clock fuel.
+
 ## [0.1.3158] - 2026-11-28
 
 ### Changed

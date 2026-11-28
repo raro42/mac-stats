@@ -125,6 +125,12 @@ fn try_instant_reply(q: &str) -> Option<String> {
             "Got it — staying with this thread's context.".to_string()
         });
     }
+    if is_prior_answer_recall(&n) {
+        return Some(
+            "Yes — I keep this thread's context. Ask me to repeat a specific answer, or say what you want pulled up."
+                .to_string(),
+        );
+    }
     if is_vague_followup_clarifier(&n) {
         return Some(format_vague_followup_clarifier_reply(&n));
     }
@@ -995,6 +1001,36 @@ fn is_dump_saved_notes_ask(n: &str) -> bool {
         || n.contains("what did you save")
         || n.contains("what have you saved");
     asks && (n.contains("saved") || n.contains("memory") || n.contains("note"))
+}
+
+/// Short “do you remember what you answered?” recalls — not a full memory dump.
+fn is_prior_answer_recall(n: &str) -> bool {
+    if n.chars().count() > 120 {
+        return false;
+    }
+    if n.contains("http")
+        || n.contains("skill:")
+        || n.contains("cursor_agent:")
+        || n.contains("redmine")
+        || n.contains("search")
+        || n.contains("weather")
+        || n.contains("remember that")
+        || n.contains("remember to")
+        || n.contains("take note")
+    {
+        return false;
+    }
+    let about_prior = n.contains("what you answered")
+        || n.contains("what you said")
+        || n.contains("your last answer")
+        || n.contains("your previous answer")
+        || n.contains("what did you answer")
+        || n.contains("what did you say before")
+        || n.contains("what was your answer")
+        || n.contains("what was your last answer")
+        || n.contains("repeat your last answer")
+        || n.contains("repeat what you said");
+    about_prior
 }
 
 /// Short “I mean this Discord thread / last task” clarifiers.
@@ -2196,6 +2232,34 @@ commit+push, then reply briefly.";
                 TurnLane::Instant { .. }
             ),
             "create-tool date asks must stay off instant clock lane"
+        );
+    }
+
+    #[test]
+    fn prior_answer_recall_is_instant() {
+        for q in [
+            "Do you remember what you answered before?",
+            "What did you say before?",
+            "What was your last answer?",
+            "Can you repeat what you said?",
+        ] {
+            match classify_turn_lane(q, None) {
+                TurnLane::Instant { reply } => {
+                    let lower = reply.to_lowercase();
+                    assert!(
+                        lower.contains("thread") || lower.contains("context"),
+                        "expected prior-answer recall for {q:?}: {reply}"
+                    );
+                }
+                other => panic!("expected Instant for {q:?}, got {:?}", other),
+            }
+        }
+        assert!(
+            !matches!(
+                classify_turn_lane("Remember that you need to book flights tomorrow", None),
+                TurnLane::Instant { .. }
+            ),
+            "taskful remember-that must not be prior-answer instant"
         );
     }
 

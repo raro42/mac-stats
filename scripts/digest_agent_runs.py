@@ -28,7 +28,10 @@ import time
 
 # Instant lanes / Open-Meteo weather landed ~2026-07-20 afternoon–evening UTC.
 SHIPPED_INSTANT_VERSION = datetime(2026, 7, 25, 21, 15, tzinfo=timezone.utc)
-SHIPPED_INSTANT_TIME = datetime(2026, 7, 20, 14, 0, tzinfo=timezone.utc)
+# Instant time/date + day/date starts (v0.1.3158); create-tool date stays direct.
+SHIPPED_INSTANT_TIME = datetime(2026, 11, 28, 19, 5, tzinfo=timezone.utc)
+# Instant prior-answer recall ("do you remember what you answered before?") — v0.1.3159.
+SHIPPED_INSTANT_PRIOR_RECALL = datetime(2026, 11, 28, 19, 30, tzinfo=timezone.utc)
 SHIPPED_INSTANT_WEATHER = datetime(2026, 7, 20, 21, 0, tzinfo=timezone.utc)
 # v0.1.319–320 — climate/clima/klima voice asks → Open-Meteo (was Brave link-farm).
 SHIPPED_CLIMATE_WEATHER = datetime(2026, 7, 30, 8, 0, tzinfo=timezone.utc)
@@ -1420,6 +1423,14 @@ def is_stale_shipped_candidate(hint: str, q: str, ts: datetime | None) -> bool:
         return True
     if "instant time" in hl and ts < SHIPPED_INSTANT_TIME:
         return True
+    if ts < SHIPPED_INSTANT_PRIOR_RECALL and (
+        "what you answered" in ql
+        or "what you said" in ql
+        or "your last answer" in ql
+        or "what did you say before" in ql
+        or "what did you answer" in ql
+    ):
+        return True
     if "greeting" in hl and ts < SHIPPED_GREETING:
         return True
     # Pre-Open-Meteo-instant weather that burned Brave (~28s).
@@ -1661,8 +1672,29 @@ def main() -> int:
                 hint = "Promote to INSTANT Redmine user-chat capability lane"
             elif "version" in q:
                 hint = "Promote to INSTANT version lane"
-            elif "time" in q or "uhr" in q or "hora" in q or "date" in q:
-                hint = "Promote to INSTANT time/date lane"
+            elif (
+                "time" in q
+                or "uhr" in q
+                or "hora" in q
+                or "date" in q
+                or "what day" in q
+                or "which day" in q
+            ):
+                # Build-a-tool asks are not clock fuel (stay direct; see fast_lane).
+                toolish = (
+                    ("create" in q or "build" in q or "write" in q)
+                    and ("tool" in q or "function" in q or "script" in q)
+                )
+                if not toolish:
+                    hint = "Promote to INSTANT time/date lane"
+            elif (
+                "what you answered" in q
+                or "what you said" in q
+                or "your last answer" in q
+                or "what did you say before" in q
+                or "what did you answer" in q
+            ):
+                hint = "Promote to INSTANT prior-answer recall lane"
             elif q.strip() in ("ping", "hi", "hello", "hey", "thanks", "thank you"):
                 hint = "Promote to INSTANT greeting/thanks lane"
             elif wall >= 15_000 and looks_like_tool_starved_task(q):
@@ -1680,8 +1712,13 @@ def main() -> int:
             elif wall >= 15_000:
                 hint = "Zero-tool slow turn — consider instant/pre-route or smaller model"
         elif lane == "full" and wall >= 15_000:
-            if "time" in q or "uhr" in q or "hora" in q:
-                hint = "Promote to INSTANT time/date lane"
+            if "time" in q or "uhr" in q or "hora" in q or "date" in q:
+                toolish = (
+                    ("create" in q or "build" in q or "write" in q)
+                    and ("tool" in q or "function" in q or "script" in q)
+                )
+                if not toolish:
+                    hint = "Promote to INSTANT time/date lane"
             elif q.startswith("search ") or "search for" in q or "look up" in q:
                 hint = "Ensure BRAVE/PERPLEXITY pre-route + LITE (skip criteria/verify)"
             elif q.startswith("ping") or q in ("hi", "hello", "hey"):
