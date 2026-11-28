@@ -26744,7 +26744,8 @@ pub fn format_sleepdisabled_report() -> String {
 /// Bare `assertions` / `sleep preventers` / `preventers` stay with the agent;
 /// `/systemsleep` · `/sleep` stay System Sleep; `/sleepdisabled` stays Sleep Disabled;
 /// `/displaysleep` stays Display Sleep; `/disksleep` stays Disk Sleep;
-/// `/norestoresleep` stays No Restore Sleep.
+/// `/norestoresleep` stays No Restore Sleep;
+/// `/assertionslog` SoftDisabled stays the streaming chip (not this snapshot).
 pub fn looks_like_assertions_request(content: &str) -> bool {
     let n = normalize_operator_command(content);
     if n.chars().count() > 72 {
@@ -26839,6 +26840,13 @@ pub fn looks_like_assertions_request(content: &str) -> bool {
         || n == "/uptime"
         || n == "/restart"
         || n == "restart"
+        // SoftDisabled streaming chip — do not steal `/assertionslog` into the snapshot.
+        || n.contains("assertionslog")
+        || n.contains("assertions-log")
+        || n.contains("assertions log")
+        || n.contains("assertionlog")
+        || n.contains("assertion-log")
+        || n.contains("assertion log")
         // Bare phrases stay with the agent.
         || n == "assertions"
         || n == "the assertions"
@@ -27012,6 +27020,184 @@ pub fn format_assertions_report() -> String {
             .to_string();
     }
     format!("**Sleep assertions** · `{v}`")
+}
+
+/// SoftDisabled streaming `pmset -g assertionslog` — Discord cannot hold an ongoing assertions stream.
+/// Slash + view/open NL (`/assertionslog` · `view assertionslog`). Bare `assertionslog` stays with the agent;
+/// `/assertions` · `/sleep-preventers` stay the Sleep assertions snapshot; `/systemsleep` · `/sleep` stay System Sleep;
+/// `/rawlog` SoftDisabled stays Raw battery log; `/sysloadlog` stays for a later SoftDisabled chip.
+pub fn looks_like_assertionslog_request(content: &str) -> bool {
+    let n = normalize_operator_command(content);
+    if n.chars().count() > 72 {
+        return false;
+    }
+    if n.contains("why")
+        || n.contains("how to")
+        || n.contains("explain")
+        || n.contains("path")
+        || contains_age_token(&n)
+        || n.contains("size")
+        || n.contains("json")
+        || n.starts_with("enable ")
+        || n.starts_with("disable ")
+        || n.contains("turn on")
+        || n.contains("turn off")
+        || n.contains("create")
+        || n.contains("delete")
+        || n.contains("remove")
+        || n.contains("generate")
+        // Snapshot chips — do not steal `/assertions` / `/sleep-preventers` into SoftDisabled.
+        // Do not use bare `contains("assertions")` (steals `/assertions`).
+        // Do not use bare `contains("pmset-assertions")` (steals `/pmset-assertionslog`).
+        || (n.contains("assertions")
+            && !n.contains("assertionslog")
+            && !n.contains("assertions-log")
+            && !n.contains("assertions log"))
+        || (n.contains("assertion")
+            && !n.contains("assertionlog")
+            && !n.contains("assertion-log")
+            && !n.contains("assertion log")
+            && !n.contains("assertionslog")
+            && !n.contains("assertions-log")
+            && !n.contains("assertions log"))
+        || n.contains("sleep-preventers")
+        || n.contains("sleep preventers")
+        || n.contains("sleeppreventers")
+        || n.contains("who-keeps-awake")
+        || n.contains("who keeps awake")
+        || n.contains("keeps-awake")
+        || n.contains("keeps awake")
+        || n.contains("preventers")
+        || n.contains("preventer")
+        || n == "/systemsleep"
+        || n == "/system-sleep"
+        || n == "/sleep"
+        || n == "/sleepdisabled"
+        || n == "/sleep-disabled"
+        || n.contains("rawlog")
+        || n.contains("pslog")
+        || n.contains("thermlog")
+        || n.contains("uuidlog")
+        || n.contains("pmlog")
+        || n.contains("power log")
+        || n.contains("sysloadlog")
+        || n.contains("sysload-log")
+        || n.contains("sysload log")
+        || n == "assertionslog"
+        || n == "the assertionslog"
+        || n == "assertions-log"
+        || n == "the assertions-log"
+        || n == "assertions log"
+        || n == "the assertions log"
+        || n == "assertionlog"
+        || n == "the assertionlog"
+        || n == "assertion-log"
+        || n == "the assertion-log"
+        || n == "assertion log"
+        || n == "the assertion log"
+    {
+        return false;
+    }
+    matches!(
+        n.as_str(),
+        "/assertionslog"
+            | "/assertionslog-status"
+            | "/assertionslog-state"
+            | "/assertions-log"
+            | "/assertions-log-status"
+            | "/assertions-log-state"
+            | "/assertionlog"
+            | "/assertionlog-status"
+            | "/assertion-log"
+            | "/assertion-log-status"
+            | "/pmset-assertionslog"
+            | "/pmset-assertionslog-status"
+            | "/pmset-assertions-log"
+            | "/pm-assertionslog"
+            | "/pm-assertionslog-status"
+            | "/pm-assertions-log"
+            | "/sleep-assertionslog"
+            | "/sleep-assertionslog-status"
+            | "/sleep-assertions-log"
+            | "/mac-assertionslog"
+            | "/mac-assertions-log"
+            | "/mac-assertionslog-status"
+            | "/mac-assertionlog"
+            | "assertionslog status"
+            | "the assertionslog status"
+            | "assertions-log status"
+            | "the assertions-log status"
+            | "assertions log status"
+            | "the assertions log status"
+            | "assertionlog status"
+            | "the assertionlog status"
+            | "assertion-log status"
+            | "the assertion-log status"
+            | "assertion log status"
+            | "the assertion log status"
+            | "is assertionslog ok"
+            | "is the assertionslog ok"
+            | "how's assertionslog"
+            | "hows assertionslog"
+            | "how's the assertionslog"
+            | "hows the assertionslog"
+            | "what's my assertionslog"
+            | "whats my assertionslog"
+            | "what is my assertionslog"
+            | "what's the assertionslog"
+            | "whats the assertionslog"
+            | "what is the assertionslog"
+            | "what's my assertionslog status"
+            | "whats my assertionslog status"
+            | "view assertionslog"
+            | "view the assertionslog"
+            | "view assertionslog status"
+            | "view the assertionslog status"
+            | "view assertions-log"
+            | "view the assertions-log"
+            | "view assertions log"
+            | "view the assertions log"
+            | "view assertionlog"
+            | "view the assertionlog"
+            | "view assertion-log"
+            | "view the assertion-log"
+            | "view assertion log"
+            | "view the assertion log"
+            | "see assertionslog"
+            | "see the assertionslog"
+            | "see assertions-log"
+            | "see assertions log"
+            | "see assertionlog"
+            | "see assertion-log"
+            | "see assertion log"
+            | "open assertionslog"
+            | "open the assertionslog"
+            | "open assertionslog status"
+            | "open assertions-log"
+            | "open assertions log"
+            | "open assertionlog"
+            | "open assertion-log"
+            | "open assertion log"
+            | "list assertionslog"
+            | "list the assertionslog"
+            | "list assertionslog status"
+            | "list assertions-log"
+            | "list assertions log"
+            | "list assertionlog"
+            | "list assertion-log"
+            | "list assertion log"
+    )
+}
+
+/// SoftDisabled streaming assertionslog → Sleep assertions snapshot + `/systemsleep` pointer.
+pub fn format_assertionslog_softdisabled_report() -> String {
+    let snap = format_assertions_report();
+    format!(
+        "**Assertions log** — streaming `pmset -g assertionslog` stays out of Discord (it never ends).\n\
+         Sleep assertions snapshot (same as `/assertions` · `/sleep-preventers`):\n\
+         {snap}\n\
+         For System Sleep, try `/systemsleep` · `/sleep`."
+    )
 }
 
 /// Power schedule — `pmset -g sched` (one-shot + repeating wake/sleep).
@@ -32393,7 +32579,7 @@ pub fn format_rawbatt_report() -> String {
 /// SoftDisabled streaming `pmset -g rawlog` — Discord cannot hold an ongoing raw-battery stream.
 /// Slash + view/open NL (`/rawlog` · `view rawlog`). Bare `rawlog` stays with the agent;
 /// `/rawbatt` · `/battery-raw` stay the Raw battery snapshot; `/battery` · `/bat` stay Bat %;
-/// `/pslog` SoftDisabled stays Power source log; `/assertionslog` stays for a later SoftDisabled chip.
+/// `/pslog` SoftDisabled stays Power source log; `/assertionslog` SoftDisabled stays Assertions log.
 pub fn looks_like_rawlog_request(content: &str) -> bool {
     let n = normalize_operator_command(content);
     if n.chars().count() > 72 {

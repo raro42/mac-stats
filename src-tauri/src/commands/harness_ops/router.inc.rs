@@ -1354,10 +1354,17 @@ pub fn try_operator_instant_reply(content: &str) -> Option<String> {
     if looks_like_sleepdisabled_request(content) {
         return Some(format_sleepdisabled_report());
     }
+    // SoftDisabled streaming `pmset -g assertionslog` → Sleep assertions snapshot (`/assertions`)
+    // + System Sleep tip (bare `assertionslog` stays with the agent; `/assertions` ·
+    // `/sleep-preventers` stay the snapshot; `/systemsleep` · `/sleep` stay System Sleep;
+    // `/rawlog` SoftDisabled stays Raw battery log).
+    if looks_like_assertionslog_request(content) {
+        return Some(format_assertionslog_softdisabled_report());
+    }
     // Sleep assertions / preventers (bare `assertions` / `sleep preventers` stay with the agent;
     // `/systemsleep` · `/sleep` stay System Sleep; `/sleepdisabled` stays Sleep Disabled;
     // `/displaysleep` stays Display Sleep; `/disksleep` stays Disk Sleep;
-    // `/norestoresleep` stays No Restore Sleep).
+    // `/norestoresleep` stays No Restore Sleep; `/assertionslog` SoftDisabled above).
     if looks_like_assertions_request(content) {
         return Some(format_assertions_report());
     }

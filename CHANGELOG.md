@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3164] - 2026-11-28
+
+### Changed
+- Discord `/assertionslog` SoftDisabled: streaming `pmset -g assertionslog` stays out of Discord; Instant returns the Sleep assertions snapshot (same as `/assertions` · `/sleep-preventers`) plus a `/systemsleep` · `/sleep` tip.
+
 ## [0.1.3163] - 2026-11-28
 
 ### Changed

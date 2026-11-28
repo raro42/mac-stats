@@ -6682,13 +6682,17 @@ mod tests {
         assert!(!looks_like_assertions_request("/norestoresleep"));
         assert!(!looks_like_assertions_request("/tasks"));
         assert!(!looks_like_assertions_request("enable assertions"));
+        assert!(!looks_like_assertions_request("/assertionslog"));
+        assert!(!looks_like_assertions_request("view assertionslog"));
         assert!(!looks_like_systemsleep_request("/assertions"));
         assert!(!looks_like_systemsleep_request("view sleep preventers"));
         assert!(!looks_like_sleepdisabled_request("/assertions"));
         assert!(!looks_like_sleepdisabled_request("view preventers"));
         let s = try_operator_instant_reply("/assertions").unwrap();
         assert!(
-            s.contains("**Sleep assertions**") && !s.to_lowercase().contains("execution"),
+            s.contains("**Sleep assertions**")
+                && !s.contains("**Assertions log**")
+                && !s.to_lowercase().contains("execution"),
             "got: {s}"
         );
         let viewed = try_operator_instant_reply("view assertions").unwrap();
@@ -8032,6 +8036,60 @@ mod tests {
         let snap = try_operator_instant_reply("/rawbatt").unwrap();
         assert!(
             snap.contains("**Raw battery**") && !snap.contains("**Raw battery log**"),
+            "got: {snap}"
+        );
+    }
+
+    #[test]
+    fn assertionslog_softdisabled_slash_and_view_open_do_not_steal_assertions_or_bare() {
+        assert!(looks_like_assertionslog_request("/assertionslog"));
+        assert!(looks_like_assertionslog_request("/assertionslog-status"));
+        assert!(looks_like_assertionslog_request("/assertions-log"));
+        assert!(looks_like_assertionslog_request("/pmset-assertionslog"));
+        assert!(looks_like_assertionslog_request("/sleep-assertionslog"));
+        assert!(looks_like_assertionslog_request("/mac-assertionslog"));
+        assert!(looks_like_assertionslog_request("view assertionslog"));
+        assert!(looks_like_assertionslog_request("open assertionslog"));
+        assert!(looks_like_assertionslog_request("list assertions log"));
+        assert!(looks_like_assertionslog_request("assertionslog status"));
+        assert!(looks_like_assertionslog_request("is assertionslog ok"));
+        assert!(looks_like_assertionslog_request("what's my assertionslog"));
+        assert!(looks_like_assertionslog_request("what's the assertionslog"));
+        assert!(looks_like_assertionslog_request("view assertions log"));
+        assert!(!looks_like_assertionslog_request("assertionslog"));
+        assert!(!looks_like_assertionslog_request("assertions log"));
+        assert!(!looks_like_assertionslog_request("/assertions"));
+        assert!(!looks_like_assertionslog_request("view assertions"));
+        assert!(!looks_like_assertionslog_request("/sleep-preventers"));
+        assert!(!looks_like_assertionslog_request("/systemsleep"));
+        assert!(!looks_like_assertionslog_request("/rawlog"));
+        assert!(!looks_like_assertions_request("/assertionslog"));
+        assert!(!looks_like_assertions_request("view assertionslog"));
+        let s = try_operator_instant_reply("/assertionslog").unwrap();
+        let lower = s.to_lowercase();
+        assert!(
+            s.contains("**Assertions log**")
+                && lower.contains("streaming")
+                && s.contains("**Sleep assertions**")
+                && (lower.contains("/assertions")
+                    || lower.contains("/sleep-preventers")
+                    || lower.contains("/systemsleep")
+                    || lower.contains("/sleep"))
+                && !lower.contains("execution"),
+            "got: {s}"
+        );
+        let viewed = try_operator_instant_reply("view assertionslog").unwrap();
+        assert!(
+            viewed.contains("**Assertions log**")
+                && viewed.contains("**Sleep assertions**")
+                && !viewed.to_lowercase().contains("execution"),
+            "got: {viewed}"
+        );
+        assert!(try_operator_instant_reply("assertionslog").is_none());
+        assert!(try_operator_instant_reply("assertions log").is_none());
+        let snap = try_operator_instant_reply("/assertions").unwrap();
+        assert!(
+            snap.contains("**Sleep assertions**") && !snap.contains("**Assertions log**"),
             "got: {snap}"
         );
     }
