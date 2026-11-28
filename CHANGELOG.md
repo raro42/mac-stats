@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.1.3169] - 2026-11-29
+
+### Changed
+- Dark theme: idle and status-good icon chips use opaque near-white / green on the Matrix field (no grey glass wash). AI Chat and Monitors icons stay readable when closed.
+
+
 ## [0.1.3168] - 2026-11-29
 
 ### Changed

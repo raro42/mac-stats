@@ -1969,6 +1969,21 @@ body.theme-data-poster #icon-agent-ops {
   color: color-mix(in srgb, #ffffff 95%, #0b0b10);
 }
 /*
+ * Dark layout-daily (AI Chat + Monitors): closed chips still used shared glass
+ * white over Matrix `#000000` / `#0a0a0a` — grey wash on idle. Opaque near-white
+ * on Dark field (Data Poster idle parity; standing backlog after SoftDisabled).
+ */
+body.theme-dark #icon-monitors,
+body.theme-dark #icon-ollama,
+body.theme-dark #icon-perplexity,
+body.theme-dark #icon-logs,
+body.theme-dark #icon-disk-cleanup,
+body.theme-dark #icon-agent-ops {
+  opacity: 1;
+  /* Opaque type — was rgba(255,255,255,0.95) glass over Dark field (#14). */
+  color: color-mix(in srgb, #ffffff 95%, #0a0a0a);
+}
+/*
  * Data Poster layout-daily (AI Chat + Monitors): shared `.section-open` still
  * mixed accent into `transparent` → muddy glass wash over opaque CRT chips
  * when Monitors / AI Chat (and kin) are expanded. Opaque poster `--accent`
@@ -2124,8 +2139,22 @@ body.theme-data-poster #icon-agent-ops.status-good {
   /* Opaque type — was rgba(52,199,89,0.95) glass over the poster field (#14). */
   color: color-mix(in srgb, #34c759 95%, #0b0b10);
 }
+body.theme-dark #icon-discord.status-good,
+body.theme-dark #icon-monitors.status-good,
+body.theme-dark #icon-ollama.status-good,
+body.theme-dark #icon-perplexity.status-good,
+body.theme-dark #icon-logs.status-good,
+body.theme-dark #icon-agent-ops.status-good {
+  /* Opaque type — was rgba(52,199,89,0.95) glass over Dark field (#14 / layout-daily). */
+  color: color-mix(in srgb, #34c759 95%, #0a0a0a);
+}
 body.theme-data-poster .icon-line-item:not(.status-good):not(.status-bad):not(.status-warning) img {
   /* Was brightness(0) saturate(100%) invert(1). The Ollama mark is .ollama-glyph. */
+  filter: none;
+  opacity: 1;
+}
+body.theme-dark .icon-line-item:not(.status-good):not(.status-bad):not(.status-warning) img {
+  /* Was brightness(0) saturate(100%) invert(1) on Matrix chips. The Ollama mark is .ollama-glyph. */
   filter: none;
   opacity: 1;
 }
