@@ -32,6 +32,8 @@ SHIPPED_INSTANT_VERSION = datetime(2026, 7, 25, 21, 15, tzinfo=timezone.utc)
 SHIPPED_INSTANT_TIME = datetime(2026, 11, 28, 19, 5, tzinfo=timezone.utc)
 # Instant prior-answer recall ("do you remember what you answered before?") — v0.1.3159.
 SHIPPED_INSTANT_PRIOR_RECALL = datetime(2026, 11, 28, 19, 30, tzinfo=timezone.utc)
+# Instant tool-use nudge ("Should use a tool to answer" / short are-you-sure+tool) — v0.1.3166.
+SHIPPED_INSTANT_TOOL_NUDGE = datetime(2026, 11, 28, 22, 35, tzinfo=timezone.utc)
 SHIPPED_INSTANT_WEATHER = datetime(2026, 7, 20, 21, 0, tzinfo=timezone.utc)
 # v0.1.319–320 — climate/clima/klima voice asks → Open-Meteo (was Brave link-farm).
 SHIPPED_CLIMATE_WEATHER = datetime(2026, 7, 30, 8, 0, tzinfo=timezone.utc)
@@ -1429,6 +1431,14 @@ def is_stale_shipped_candidate(hint: str, q: str, ts: datetime | None) -> bool:
         or "your last answer" in ql
         or "what did you say before" in ql
         or "what did you answer" in ql
+    ):
+        return True
+    if ts < SHIPPED_INSTANT_TOOL_NUDGE and (
+        "should use a tool" in ql
+        or "use a tool to answer" in ql
+        or "why didn't you use a tool" in ql
+        or "why didnt you use a tool" in ql
+        or ("are you sure" in ql and "tool" in ql)
     ):
         return True
     if "greeting" in hl and ts < SHIPPED_GREETING:

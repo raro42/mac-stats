@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3166] - 2026-11-28
+
+### Changed
+- Instant tool-use nudge: short **Should use a tool to answer** / **Are you sure? … tool** pushbacks stay on Instant with a look-up tip (slash `/load` · `/insights`); create-tool and delete confirms stay with the agent.
+
 ## [0.1.3165] - 2026-11-28
 
 ### Changed

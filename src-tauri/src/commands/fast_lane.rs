@@ -131,6 +131,12 @@ fn try_instant_reply(q: &str) -> Option<String> {
                 .to_string(),
         );
     }
+    if is_tool_use_nudge(&n) {
+        return Some(
+            "Fair — tell me what to look up and I'll use a tool, or pick a slash command (e.g. `/load`, `/insights`)."
+                .to_string(),
+        );
+    }
     if is_vague_followup_clarifier(&n) {
         return Some(format_vague_followup_clarifier_reply(&n));
     }
@@ -1031,6 +1037,46 @@ fn is_prior_answer_recall(n: &str) -> bool {
         || n.contains("repeat your last answer")
         || n.contains("repeat what you said");
     about_prior
+}
+
+/// Short “are you sure / should use a tool” pushbacks — digester Slowest leftover (~8s direct).
+fn is_tool_use_nudge(n: &str) -> bool {
+    if n.chars().count() > 120 {
+        return false;
+    }
+    if n.contains("http")
+        || n.contains("skill:")
+        || n.contains("cursor_agent:")
+        || n.contains("redmine")
+        || n.contains("brave_search")
+        || n.contains("perplexity")
+        || n.contains("fetch_url")
+        || n.contains("remember that")
+        || n.contains("take note")
+        // Action confirms stay with the agent ("are you sure you want to delete…").
+        || n.contains("are you sure you want")
+        || n.contains("are you sure to")
+        || n.contains("delete")
+        || n.contains("remove")
+        || n.contains("create a tool")
+        || n.contains("build a tool")
+        || n.contains("write a tool")
+    {
+        return false;
+    }
+    n.contains("should use a tool")
+        || n.contains("use a tool to answer")
+        || n.contains("use a tool please")
+        || n.contains("please use a tool")
+        || n.contains("you should use a tool")
+        || n.contains("why didn't you use a tool")
+        || n.contains("why didnt you use a tool")
+        || n.contains("why no tool")
+        || n.contains("try using a tool")
+        || n.contains("try a tool")
+        || (n.contains("use a tool") && (n.contains("sure") || n.contains("what?")))
+        || (n.contains("are you sure")
+            && (n.contains("tool") || n.contains("what?") || n.starts_with("what ")))
 }
 
 /// Short “I mean this Discord thread / last task” clarifiers.
@@ -2260,6 +2306,45 @@ commit+push, then reply briefly.";
                 TurnLane::Instant { .. }
             ),
             "taskful remember-that must not be prior-answer instant"
+        );
+    }
+
+    #[test]
+    fn tool_use_nudge_is_instant() {
+        for q in [
+            "What? Are you sure? Should use a tool to answer",
+            "Should use a tool to answer",
+            "Why didn't you use a tool?",
+            "Please use a tool",
+            "Are you sure? Use a tool",
+        ] {
+            match classify_turn_lane(q, None) {
+                TurnLane::Instant { reply } => {
+                    let lower = reply.to_lowercase();
+                    assert!(
+                        lower.contains("tool") || lower.contains("slash"),
+                        "expected tool-nudge for {q:?}: {reply}"
+                    );
+                }
+                other => panic!("expected Instant for {q:?}, got {:?}", other),
+            }
+        }
+        assert!(
+            !matches!(
+                classify_turn_lane("Are you sure you want to delete the monitor?", None),
+                TurnLane::Instant { .. }
+            ),
+            "action confirms must stay off tool-nudge instant"
+        );
+        assert!(
+            !matches!(
+                classify_turn_lane(
+                    "Can you create a tool that can extract today date?",
+                    None
+                ),
+                TurnLane::Instant { .. }
+            ),
+            "create-tool date asks must stay off tool-nudge instant"
         );
     }
 
