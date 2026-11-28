@@ -31413,6 +31413,12 @@ pub fn looks_like_pmuuid_request(content: &str) -> bool {
         || n == "/sleep-wake-history"
         || n == "view pmhistory"
         || n == "open pmhistory"
+        || n.contains("uuidlog")
+        || n.contains("uuid-log")
+        || n.contains("uuid log")
+        || n == "/uuidlog"
+        || n == "view uuidlog"
+        || n == "open uuidlog"
         || n.contains("assertions")
         || n.contains("pmlive")
         || n.contains("pmeverything")
@@ -31597,6 +31603,154 @@ pub fn format_pmuuid_report() -> String {
         return "**Sleep/Wake UUID** — _no active sleep/wake UUID on this Mac right now._".to_string();
     }
     format!("**Sleep/Wake UUID** · `{v}`")
+}
+
+/// SoftDisabled streaming `pmset -g uuidlog` — Discord cannot hold an ongoing UUID stream.
+/// Slash + view/open NL (`/uuidlog` · `view uuidlog`). Bare `uuidlog` stays with the agent;
+/// `/pmuuid` stays the active UUID snapshot; `/pmhistory` stays the UUID timeline;
+/// `/uuid` · `/hw-uuid` stay hardware UUID; `/pmlog` stays Power log.
+pub fn looks_like_uuidlog_request(content: &str) -> bool {
+    let n = normalize_operator_command(content);
+    if n.chars().count() > 72 {
+        return false;
+    }
+    if n.contains("why")
+        || n.contains("how to")
+        || n.contains("explain")
+        || n.contains("path")
+        || contains_age_token(&n)
+        || n.contains("size")
+        || n.contains("json")
+        || n.starts_with("enable ")
+        || n.starts_with("disable ")
+        || n.contains("turn on")
+        || n.contains("turn off")
+        || n.contains("create")
+        || n.contains("delete")
+        || n.contains("remove")
+        || n.contains("generate")
+        || n.contains("hardware uuid")
+        || n.contains("platform uuid")
+        || n.contains("device uuid")
+        || n.contains("hw-uuid")
+        || n.contains("hw uuid")
+        || n == "/uuid"
+        || n == "/hw-uuid"
+        || n == "/hwuuid"
+        || n == "/hardware-uuid"
+        || n == "/platform-uuid"
+        || n == "/device-uuid"
+        || n == "/mac-uuid"
+        || n == "view uuid"
+        || n == "open uuid"
+        || n == "list uuid"
+        || n == "see uuid"
+        // Snapshot / timeline chips — do not use `contains("pmset-uuid")` (steals `/pmset-uuidlog`).
+        || n.contains("pmuuid")
+        || n == "/pm-uuid"
+        || n.starts_with("/pm-uuid-")
+        || n.contains(" pm-uuid")
+        || n == "/pmset-uuid"
+        || n.starts_with("/pmset-uuid-")
+        || n.contains("pmset uuid")
+        || (n.contains("sleep-wake-uuid") && !n.contains("uuidlog"))
+        || (n.contains("sleep wake uuid") && !n.contains("uuid log"))
+        || n.contains("sleep/wake uuid")
+        || (n.contains("sleepwake-uuid") && !n.contains("uuidlog"))
+        || (n.contains("sw-uuid") && !n.contains("uuidlog"))
+        || n.contains("pmhistory")
+        || n.contains("pm-history")
+        || n.contains("power-history")
+        || n.contains("power history")
+        || n.contains("sleep-wake-history")
+        || n.contains("sleep wake history")
+        || n.contains("pmlog")
+        || n.contains("power log")
+        || n.contains("pmstats")
+        || n.contains("power stats")
+        || n.contains("assertions")
+        || n == "uuidlog"
+        || n == "the uuidlog"
+        || n == "uuid-log"
+        || n == "the uuid-log"
+        || n == "uuid log"
+        || n == "the uuid log"
+    {
+        return false;
+    }
+    matches!(
+        n.as_str(),
+        "/uuidlog"
+            | "/uuidlog-status"
+            | "/uuidlog-state"
+            | "/uuid-log"
+            | "/uuid-log-status"
+            | "/uuid-log-state"
+            | "/pmset-uuidlog"
+            | "/pmset-uuidlog-status"
+            | "/pm-uuidlog"
+            | "/pm-uuidlog-status"
+            | "/sleep-wake-uuidlog"
+            | "/sleep-wake-uuidlog-status"
+            | "/sleepwake-uuidlog"
+            | "/sw-uuidlog"
+            | "/mac-uuidlog"
+            | "/mac-uuid-log"
+            | "/mac-uuidlog-status"
+            | "uuidlog status"
+            | "the uuidlog status"
+            | "uuid-log status"
+            | "the uuid-log status"
+            | "uuid log status"
+            | "the uuid log status"
+            | "is uuidlog ok"
+            | "is the uuidlog ok"
+            | "how's uuidlog"
+            | "hows uuidlog"
+            | "how's the uuidlog"
+            | "hows the uuidlog"
+            | "what's my uuidlog"
+            | "whats my uuidlog"
+            | "what is my uuidlog"
+            | "what's the uuidlog"
+            | "whats the uuidlog"
+            | "what is the uuidlog"
+            | "what's my uuidlog status"
+            | "whats my uuidlog status"
+            | "view uuidlog"
+            | "view the uuidlog"
+            | "view uuidlog status"
+            | "view the uuidlog status"
+            | "view uuid-log"
+            | "view the uuid-log"
+            | "view uuid log"
+            | "view the uuid log"
+            | "see uuidlog"
+            | "see the uuidlog"
+            | "see uuid-log"
+            | "see uuid log"
+            | "open uuidlog"
+            | "open the uuidlog"
+            | "open uuidlog status"
+            | "open uuid-log"
+            | "open uuid log"
+            | "list uuidlog"
+            | "list the uuidlog"
+            | "list uuidlog status"
+            | "list uuid-log"
+            | "list uuid log"
+    )
+}
+
+/// SoftDisabled streaming uuidlog → active UUID snapshot + `/pmhistory` pointer.
+pub fn format_uuidlog_softdisabled_report() -> String {
+    let snap = format_pmuuid_report();
+    format!(
+        "**Sleep/Wake UUID log** — streaming `pmset -g uuidlog` stays out of Discord (it never ends).\n\
+         Active UUID snapshot (same as `/pmuuid`):\n\
+         {snap}\n\
+         For a UUID timeline when enabled, try `/pmhistory`."
+    )
 }
 
 

@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3160] - 2026-11-28
+
+### Changed
+- Discord `/uuidlog` SoftDisabled: streaming `pmset -g uuidlog` stays out of Discord; Instant returns the active Sleep/Wake UUID snapshot (same as `/pmuuid`) plus a `/pmhistory` tip.
+
 ## [0.1.3159] - 2026-11-28
 
 ### Changed

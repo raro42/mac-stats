@@ -7726,6 +7726,8 @@ mod tests {
         assert!(!looks_like_pmuuid_request("/assertions"));
         assert!(!looks_like_pmuuid_request("/accps"));
         assert!(!looks_like_pmuuid_request("/tasks"));
+        assert!(!looks_like_pmuuid_request("/uuidlog"));
+        assert!(!looks_like_pmuuid_request("view uuidlog"));
         assert!(!looks_like_pmuuid_request("enable pmuuid"));
         assert!(!looks_like_hardware_uuid_request("/pmuuid"));
         assert!(!looks_like_hardware_uuid_request("view pmuuid"));
@@ -7755,6 +7757,57 @@ mod tests {
             "hardware /uuid must stay put, got: {hw}"
         );
         assert!(!hw.contains("**Sleep/Wake UUID**"), "got: {hw}");
+    }
+
+    #[test]
+    fn uuidlog_softdisabled_slash_and_view_open_do_not_steal_pmuuid_or_bare() {
+        assert!(looks_like_uuidlog_request("/uuidlog"));
+        assert!(looks_like_uuidlog_request("/uuidlog-status"));
+        assert!(looks_like_uuidlog_request("/uuid-log"));
+        assert!(looks_like_uuidlog_request("/pmset-uuidlog"));
+        assert!(looks_like_uuidlog_request("/mac-uuidlog"));
+        assert!(looks_like_uuidlog_request("view uuidlog"));
+        assert!(looks_like_uuidlog_request("open uuidlog"));
+        assert!(looks_like_uuidlog_request("list uuid log"));
+        assert!(looks_like_uuidlog_request("uuidlog status"));
+        assert!(looks_like_uuidlog_request("is uuidlog ok"));
+        assert!(looks_like_uuidlog_request("what's my uuidlog"));
+        assert!(looks_like_uuidlog_request("what's the uuidlog"));
+        assert!(!looks_like_uuidlog_request("uuidlog"));
+        assert!(!looks_like_uuidlog_request("uuid log"));
+        assert!(!looks_like_uuidlog_request("/pmuuid"));
+        assert!(!looks_like_uuidlog_request("view pmuuid"));
+        assert!(!looks_like_uuidlog_request("/pmhistory"));
+        assert!(!looks_like_uuidlog_request("/uuid"));
+        assert!(!looks_like_uuidlog_request("view uuid"));
+        assert!(!looks_like_uuidlog_request("/pmlog"));
+        assert!(!looks_like_pmuuid_request("/uuidlog"));
+        assert!(!looks_like_pmuuid_request("view uuidlog"));
+        assert!(!looks_like_hardware_uuid_request("/uuidlog"));
+        let s = try_operator_instant_reply("/uuidlog").unwrap();
+        let lower = s.to_lowercase();
+        assert!(
+            s.contains("**Sleep/Wake UUID log**")
+                && lower.contains("streaming")
+                && s.contains("**Sleep/Wake UUID**")
+                && lower.contains("/pmhistory")
+                && !lower.contains("execution"),
+            "got: {s}"
+        );
+        let viewed = try_operator_instant_reply("view uuidlog").unwrap();
+        assert!(
+            viewed.contains("**Sleep/Wake UUID log**")
+                && viewed.contains("**Sleep/Wake UUID**")
+                && !viewed.to_lowercase().contains("execution"),
+            "got: {viewed}"
+        );
+        assert!(try_operator_instant_reply("uuidlog").is_none());
+        assert!(try_operator_instant_reply("uuid log").is_none());
+        let snap = try_operator_instant_reply("/pmuuid").unwrap();
+        assert!(
+            snap.contains("**Sleep/Wake UUID**") && !snap.contains("**Sleep/Wake UUID log**"),
+            "/pmuuid must stay the snapshot, got: {snap}"
+        );
     }
 
     #[test]

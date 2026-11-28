@@ -1446,9 +1446,15 @@ pub fn try_operator_instant_reply(content: &str) -> Option<String> {
     if looks_like_accps_request(content) {
         return Some(format_accps_report());
     }
+    // SoftDisabled streaming `pmset -g uuidlog` → active UUID snapshot (`/pmuuid`) + `/pmhistory`
+    // pointer (bare `uuidlog` stays with the agent; `/pmuuid` stays the snapshot; `/pmhistory`
+    // stays the timeline; `/uuid` · `/hw-uuid` stay hardware UUID).
+    if looks_like_uuidlog_request(content) {
+        return Some(format_uuidlog_softdisabled_report());
+    }
     // Sleep/Wake UUID from `pmset -g uuid` (bare `pmuuid` / `sleep wake uuid` stay with the agent;
     // `/uuid` · `/hw-uuid` stay hardware UUID; `/pmlog` stays Power log; `/pmstats` stays Power stats;
-    // `/assertions` stays Sleep assertions).
+    // `/assertions` stays Sleep assertions; `/uuidlog` SoftDisabled above).
     if looks_like_pmuuid_request(content) {
         return Some(format_pmuuid_report());
     }
