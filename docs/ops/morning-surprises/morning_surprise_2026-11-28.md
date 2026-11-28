@@ -1,9 +1,9 @@
 # Morning surprise — 2026-11-28
 
-Overnight Track B shipped **v0.1.3161**: Discord `/thermlog` is SoftDisabled.
+Overnight Track B shipped **v0.1.3162**: Discord `/pslog` is SoftDisabled.
 
-Streaming `pmset -g thermlog` never ends, so Discord cannot hold it. Instant now returns the Therm snapshot (same as `/therm`) and points to `/thermal` · `/heat` for live Heat.
+Streaming `pmset -g pslog` never ends, so Discord cannot hold it. Instant now returns the Power source snapshot (same as `/pmps` · `/ps`) and points to `/battery` · `/bat` for charge %.
 
-Also tonight: Instant day/date (v0.1.3158), prior-answer recall (v0.1.3159), SoftDisabled `/uuidlog` (v0.1.3160).
+Also tonight: Instant day/date (v0.1.3158), prior-answer recall (v0.1.3159), SoftDisabled `/uuidlog` (v0.1.3160), SoftDisabled `/thermlog` (v0.1.3161).
 
-Next fuel: Dark layout-daily (next calendar day) / Mac Agent Ops recapture when TCC allows / SoftDisabled `pslog` · `rawlog` · `assertionslog` · `sysloadlog` / OpenClaw leftover if tiny — not another Quiet-*/Empty-*/uuidlog/thermlog clone.
+Next fuel: Dark layout-daily (next calendar day) / Mac Agent Ops recapture when TCC allows / SoftDisabled `rawlog` · `assertionslog` · `sysloadlog` / OpenClaw leftover if tiny — not another Quiet-*/Empty-*/uuidlog/thermlog/pslog clone.
