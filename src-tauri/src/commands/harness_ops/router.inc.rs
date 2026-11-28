@@ -1519,10 +1519,17 @@ pub fn try_operator_instant_reply(content: &str) -> Option<String> {
     if looks_like_userclients_request(content) {
         return Some(format_userclients_report());
     }
+    // SoftDisabled streaming `pmset -g powerstatelog` → Power state snapshot (`/powerstate`)
+    // + System state/load tip (bare `powerstatelog` stays with the agent; `/powerstate` ·
+    // `/iokit-drivers` stay the snapshot; `/systemstate` stays System state;
+    // `/sysloadlog` SoftDisabled stays System load log).
+    if looks_like_powerstatelog_request(content) {
+        return Some(format_powerstatelog_softdisabled_report());
+    }
     // IOKit driver power states from `pmset -g powerstate` (bare `powerstate` / `power state` /
     // `iokit drivers` stay with the agent; `/systemstate` stays System state;
     // `/userclients` stays Power user-clients; `/assertions` stays Sleep assertions;
-    // `/tasks` stays process list).
+    // `/tasks` stays process list; `/powerstatelog` SoftDisabled above).
     if looks_like_powerstate_request(content) {
         return Some(format_powerstate_report());
     }

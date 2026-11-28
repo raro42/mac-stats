@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3167] - 2026-11-28
+
+### Changed
+- Discord `/powerstatelog` SoftDisabled: streaming `pmset -g powerstatelog` stays out of Discord; Instant returns the Power state snapshot (same as `/powerstate` · `/iokit-drivers`) plus a `/systemstate` · `/sysload` tip.
+
 ## [0.1.3166] - 2026-11-28
 
 ### Changed

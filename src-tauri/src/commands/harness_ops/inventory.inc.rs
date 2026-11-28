@@ -33817,7 +33817,8 @@ pub fn format_userclients_report() -> String {
 /// Slash + view/open NL (`/powerstate` · `/iokit-drivers` · `view powerstate`).
 /// Bare `powerstate` / `power state` / `iokit drivers` stay with the agent;
 /// `/systemstate` stays System state; `/userclients` stays Power user-clients;
-/// `/assertions` stays Sleep assertions; `/tasks` stays process list.
+/// `/assertions` stays Sleep assertions; `/tasks` stays process list;
+/// `/powerstatelog` SoftDisabled stays the streaming chip (not this snapshot).
 pub fn looks_like_powerstate_request(content: &str) -> bool {
     let n = normalize_operator_command(content);
     if n.chars().count() > 72 {
@@ -33879,6 +33880,12 @@ pub fn looks_like_powerstate_request(content: &str) -> bool {
         || n.contains("pmhistory")
         || n.contains("power-history")
         || n.contains("power history")
+        // SoftDisabled streaming chip — do not steal `/powerstatelog` into the snapshot.
+        || n.contains("powerstatelog")
+        || n.contains("powerstate-log")
+        || n.contains("powerstate log")
+        || n.contains("power-state-log")
+        || n.contains("power state log")
         || n == "/systemstate"
         || n == "/sysstate"
         || n == "/userclients"
@@ -34073,6 +34080,172 @@ pub fn format_powerstate_report() -> String {
         return "**Power state** — _no IOKit driver power states on this Mac right now._".to_string();
     }
     format!("**Power state** · `{v}`")
+}
+
+/// SoftDisabled streaming `pmset -g powerstatelog` — Discord cannot hold an ongoing IOKit power-state stream.
+/// Slash + view/open NL (`/powerstatelog` · `view powerstatelog`). Bare `powerstatelog` stays with the agent;
+/// `/powerstate` · `/iokit-drivers` stay the IOKit driver snapshot; `/systemstate` stays System state;
+/// `/sysloadlog` SoftDisabled stays System load log.
+pub fn looks_like_powerstatelog_request(content: &str) -> bool {
+    let n = normalize_operator_command(content);
+    if n.chars().count() > 72 {
+        return false;
+    }
+    if n.contains("why")
+        || n.contains("how to")
+        || n.contains("explain")
+        || n.contains("path")
+        || contains_age_token(&n)
+        || n.contains("size")
+        || n.contains("json")
+        || n.starts_with("enable ")
+        || n.starts_with("disable ")
+        || n.contains("turn on")
+        || n.contains("turn off")
+        || n.contains("create")
+        || n.contains("delete")
+        || n.contains("remove")
+        || n.contains("generate")
+        // Snapshot chips — do not steal `/powerstate` / `/iokit-drivers` into SoftDisabled.
+        // Do not use bare `contains("powerstate")` (steals `/powerstate`).
+        // Do not use bare `contains("pmset-powerstate")` (steals `/pmset-powerstatelog`).
+        || (n.contains("powerstate")
+            && !n.contains("powerstatelog")
+            && !n.contains("powerstate-log")
+            && !n.contains("powerstate log"))
+        || (n.contains("power-state")
+            && !n.contains("power-state-log")
+            && !n.contains("power state log")
+            && !n.contains("powerstatelog")
+            && !n.contains("powerstate-log")
+            && !n.contains("powerstate log"))
+        || (n.contains("power state")
+            && !n.contains("power state log")
+            && !n.contains("powerstatelog")
+            && !n.contains("powerstate log"))
+        || (n.contains("iokit-drivers") && !n.contains("log"))
+        || (n.contains("iokit drivers") && !n.contains("log"))
+        || (n.contains("iokitdrivers") && !n.contains("log"))
+        || (n.contains("driver-power-state") && !n.contains("driver-power-state-log"))
+        || (n.contains("driver power state") && !n.contains("driver power state log"))
+        || n.contains("systemstate")
+        || n.contains("system-state")
+        || n.contains("system state")
+        || n.contains("sysstate")
+        || n.contains("userclients")
+        || n.contains("sysloadlog")
+        || n.contains("assertionslog")
+        || n.contains("rawlog")
+        || n.contains("pslog")
+        || n.contains("thermlog")
+        || n.contains("uuidlog")
+        || n.contains("pmlog")
+        || n.contains("power log")
+        || n == "powerstatelog"
+        || n == "the powerstatelog"
+        || n == "powerstate-log"
+        || n == "the powerstate-log"
+        || n == "powerstate log"
+        || n == "the powerstate log"
+        || n == "power-state-log"
+        || n == "the power-state-log"
+        || n == "power state log"
+        || n == "the power state log"
+    {
+        return false;
+    }
+    matches!(
+        n.as_str(),
+        "/powerstatelog"
+            | "/powerstatelog-status"
+            | "/powerstatelog-state"
+            | "/powerstate-log"
+            | "/powerstate-log-status"
+            | "/powerstate-log-state"
+            | "/power-state-log"
+            | "/power-state-log-status"
+            | "/pmset-powerstatelog"
+            | "/pmset-powerstatelog-status"
+            | "/pmset-powerstate-log"
+            | "/pm-powerstatelog"
+            | "/pm-powerstatelog-status"
+            | "/pm-powerstate-log"
+            | "/iokit-powerstatelog"
+            | "/iokit-powerstatelog-status"
+            | "/iokit-powerstate-log"
+            | "/driver-powerstate-log"
+            | "/driver-power-state-log"
+            | "/mac-powerstatelog"
+            | "/mac-powerstate-log"
+            | "/mac-powerstatelog-status"
+            | "powerstatelog status"
+            | "the powerstatelog status"
+            | "powerstate-log status"
+            | "the powerstate-log status"
+            | "powerstate log status"
+            | "the powerstate log status"
+            | "power-state-log status"
+            | "the power-state-log status"
+            | "power state log status"
+            | "the power state log status"
+            | "is powerstatelog ok"
+            | "is the powerstatelog ok"
+            | "how's powerstatelog"
+            | "hows powerstatelog"
+            | "how's the powerstatelog"
+            | "hows the powerstatelog"
+            | "what's my powerstatelog"
+            | "whats my powerstatelog"
+            | "what is my powerstatelog"
+            | "what's the powerstatelog"
+            | "whats the powerstatelog"
+            | "what is the powerstatelog"
+            | "what's my powerstatelog status"
+            | "whats my powerstatelog status"
+            | "view powerstatelog"
+            | "view the powerstatelog"
+            | "view powerstatelog status"
+            | "view the powerstatelog status"
+            | "view powerstate-log"
+            | "view the powerstate-log"
+            | "view powerstate log"
+            | "view the powerstate log"
+            | "view power-state-log"
+            | "view the power-state-log"
+            | "view power state log"
+            | "view the power state log"
+            | "see powerstatelog"
+            | "see the powerstatelog"
+            | "see powerstate-log"
+            | "see powerstate log"
+            | "see power-state-log"
+            | "see power state log"
+            | "open powerstatelog"
+            | "open the powerstatelog"
+            | "open powerstatelog status"
+            | "open powerstate-log"
+            | "open powerstate log"
+            | "open power-state-log"
+            | "open power state log"
+            | "list powerstatelog"
+            | "list the powerstatelog"
+            | "list powerstatelog status"
+            | "list powerstate-log"
+            | "list powerstate log"
+            | "list power-state-log"
+            | "list power state log"
+    )
+}
+
+/// SoftDisabled streaming powerstatelog → Power state snapshot + `/powerstate` · `/iokit-drivers` pointer.
+pub fn format_powerstatelog_softdisabled_report() -> String {
+    let snap = format_powerstate_report();
+    format!(
+        "**Power state log** — streaming `pmset -g powerstatelog` stays out of Discord (it never ends).\n\
+         Power state snapshot (same as `/powerstate` · `/iokit-drivers`):\n\
+         {snap}\n\
+         For System state or System load, try `/systemstate` · `/sysload`."
+    )
 }
 
 /// Power history — sleep/wake UUID timeline from `pmset -g history`.

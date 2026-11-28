@@ -8332,6 +8332,58 @@ mod tests {
     }
 
     #[test]
+    fn powerstatelog_softdisabled_slash_and_view_open_do_not_steal_powerstate_or_bare() {
+        assert!(looks_like_powerstatelog_request("/powerstatelog"));
+        assert!(looks_like_powerstatelog_request("/powerstatelog-status"));
+        assert!(looks_like_powerstatelog_request("/powerstate-log"));
+        assert!(looks_like_powerstatelog_request("/pmset-powerstatelog"));
+        assert!(looks_like_powerstatelog_request("/iokit-powerstatelog"));
+        assert!(looks_like_powerstatelog_request("/mac-powerstatelog"));
+        assert!(looks_like_powerstatelog_request("view powerstatelog"));
+        assert!(looks_like_powerstatelog_request("open powerstatelog"));
+        assert!(looks_like_powerstatelog_request("list powerstate log"));
+        assert!(looks_like_powerstatelog_request("powerstatelog status"));
+        assert!(looks_like_powerstatelog_request("is powerstatelog ok"));
+        assert!(looks_like_powerstatelog_request("what's my powerstatelog"));
+        assert!(looks_like_powerstatelog_request("what's the powerstatelog"));
+        assert!(looks_like_powerstatelog_request("view powerstate log"));
+        assert!(!looks_like_powerstatelog_request("powerstatelog"));
+        assert!(!looks_like_powerstatelog_request("powerstate log"));
+        assert!(!looks_like_powerstatelog_request("/powerstate"));
+        assert!(!looks_like_powerstatelog_request("view powerstate"));
+        assert!(!looks_like_powerstatelog_request("/iokit-drivers"));
+        assert!(!looks_like_powerstatelog_request("/systemstate"));
+        assert!(!looks_like_powerstatelog_request("/sysloadlog"));
+        assert!(!looks_like_powerstate_request("/powerstatelog"));
+        assert!(!looks_like_powerstate_request("view powerstatelog"));
+        let s = try_operator_instant_reply("/powerstatelog").unwrap();
+        let lower = s.to_lowercase();
+        assert!(
+            s.contains("**Power state log**")
+                && lower.contains("streaming")
+                && s.contains("**Power state**")
+                && (lower.contains("/powerstate")
+                    || lower.contains("/iokit-drivers")
+                    || lower.contains("/systemstate")
+                    || lower.contains("/sysload"))
+                && !lower.contains("execution"),
+            "got: {s}"
+        );
+        let viewed = try_operator_instant_reply("view powerstatelog").unwrap();
+        assert!(
+            viewed.contains("**Power state log**") && !viewed.to_lowercase().contains("execution"),
+            "got: {viewed}"
+        );
+        assert!(try_operator_instant_reply("powerstatelog").is_none());
+        assert!(try_operator_instant_reply("powerstate log").is_none());
+        let snap = try_operator_instant_reply("/powerstate").unwrap();
+        assert!(
+            snap.contains("**Power state**") && !snap.contains("**Power state log**"),
+            "got: {snap}"
+        );
+    }
+
+    #[test]
     fn powerstate_slash_and_view_open_do_not_steal_systemstate_userclients_or_bare() {
         assert!(looks_like_powerstate_request("/powerstate"));
         assert!(looks_like_powerstate_request("/powerstate-status"));
@@ -8357,6 +8409,7 @@ mod tests {
         assert!(!looks_like_powerstate_request("/userclients"));
         assert!(!looks_like_powerstate_request("/assertions"));
         assert!(!looks_like_powerstate_request("/tasks"));
+        assert!(!looks_like_powerstate_request("/powerstatelog"));
         assert!(!looks_like_powerstate_request("enable powerstate"));
         assert!(!looks_like_systemstate_request("/powerstate"));
         assert!(!looks_like_systemstate_request("view powerstate"));
