@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3162] - 2026-11-28
+
+### Changed
+- Discord `/pslog` SoftDisabled: streaming `pmset -g pslog` stays out of Discord; Instant returns the Power source snapshot (same as `/pmps` · `/ps`) plus a `/battery` · `/bat` tip.
+
 ## [0.1.3161] - 2026-11-28
 
 ### Changed

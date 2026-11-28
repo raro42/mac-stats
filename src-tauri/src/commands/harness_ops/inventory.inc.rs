@@ -29460,7 +29460,8 @@ pub fn format_useractivity_report() -> String {
 /// Slash + view/open NL (`/pmps` · `/power-source` · `view pmps`).
 /// Bare `pmps` / `power source` / `now drawing` stay with the agent;
 /// `/battery` · `/bat` stay Bat %; `/adapter` · `/charger` stay AC charger; `/ups` stays UPS;
-/// `/useractivity` stays User activity; `/processes` · `/top` stay Top Processes.
+/// `/useractivity` stays User activity; `/processes` · `/top` stay Top Processes;
+/// `/pslog` SoftDisabled stays the streaming chip (not this snapshot).
 pub fn looks_like_pmps_request(content: &str) -> bool {
     let n = normalize_operator_command(content);
     if n.chars().count() > 72 {
@@ -29541,6 +29542,12 @@ pub fn looks_like_pmps_request(content: &str) -> bool {
         || n == "/restart"
         || n == "restart"
         || n == "/stats"
+        // SoftDisabled streaming chip — do not steal `/pslog` into the snapshot.
+        || n.contains("pslog")
+        || n.contains("ps-log")
+        || n.contains("ps log")
+        || n.contains("power-source-log")
+        || n.contains("power source log")
         // Bare phrases stay with the agent.
         || n == "pmps"
         || n == "the pmps"
@@ -29740,6 +29747,182 @@ pub fn format_pmps_report() -> String {
         return "**Power source** — _no power source listed on this Mac right now._".to_string();
     }
     format!("**Power source** · `{v}`")
+}
+
+/// SoftDisabled streaming `pmset -g pslog` — Discord cannot hold an ongoing power-source stream.
+/// Slash + view/open NL (`/pslog` · `view pslog`). Bare `pslog` stays with the agent;
+/// `/pmps` · `/ps` stay the Power source snapshot; `/battery` · `/bat` stay Bat %;
+/// `/adapter` · `/charger` stay AC charger; `/rawlog` stays for a later SoftDisabled chip.
+pub fn looks_like_pslog_request(content: &str) -> bool {
+    let n = normalize_operator_command(content);
+    if n.chars().count() > 72 {
+        return false;
+    }
+    if n.contains("why")
+        || n.contains("how to")
+        || n.contains("explain")
+        || n.contains("path")
+        || contains_age_token(&n)
+        || n.contains("size")
+        || n.contains("json")
+        || n.starts_with("enable ")
+        || n.starts_with("disable ")
+        || n.contains("turn on")
+        || n.contains("turn off")
+        || n.contains("create")
+        || n.contains("delete")
+        || n.contains("remove")
+        || n.contains("generate")
+        // Snapshot / Bat chips — do not use broad `contains("ps")` (steals `/ps`).
+        // Do not use bare `contains("pmset-ps")` (steals `/pmset-pslog`).
+        || n == "/ps"
+        || n == "/ps-status"
+        || n == "/ps-state"
+        || n == "view ps"
+        || n == "open ps"
+        || n == "list ps"
+        || n == "see ps"
+        || n == "/pmps"
+        || n == "/pmps-status"
+        || n == "/pmps-state"
+        || n == "view pmps"
+        || n == "view the pmps"
+        || n == "open pmps"
+        || n == "open the pmps"
+        || n == "list pmps"
+        || n == "see pmps"
+        || n == "/pm-ps"
+        || n.starts_with("/pm-ps-")
+        || n == "/pmset-ps"
+        || n.starts_with("/pmset-ps-")
+        || n == "/pmsetps"
+        || n.starts_with("/pmsetps-")
+        || n.contains("pmset ps")
+        // Snapshot chips — do not use bare `contains("power-source")` (steals `/power-source-log`).
+        || (n.contains("power-source") && !n.contains("power-source-log"))
+        || (n.contains("power source") && !n.contains("power source log"))
+        || (n.contains("powersource") && !n.contains("powersource-log"))
+        || n.contains("now-drawing")
+        || n.contains("now drawing")
+        || n.contains("drawing-from")
+        || n.contains("drawing from")
+        || n == "/battery"
+        || n == "/bat"
+        || n == "view battery"
+        || n == "open battery"
+        || n == "/adapter"
+        || n == "/charger"
+        || n == "view adapter"
+        || n == "open charger"
+        || n.contains("rawlog")
+        || n.contains("raw-log")
+        || n.contains("raw log")
+        || n.contains("thermlog")
+        || n.contains("uuidlog")
+        || n.contains("pmlog")
+        || n.contains("power log")
+        || n == "pslog"
+        || n == "the pslog"
+        || n == "ps-log"
+        || n == "the ps-log"
+        || n == "ps log"
+        || n == "the ps log"
+        || n == "power-source-log"
+        || n == "the power-source-log"
+        || n == "power source log"
+        || n == "the power source log"
+    {
+        return false;
+    }
+    matches!(
+        n.as_str(),
+        "/pslog"
+            | "/pslog-status"
+            | "/pslog-state"
+            | "/ps-log"
+            | "/ps-log-status"
+            | "/ps-log-state"
+            | "/pmset-pslog"
+            | "/pmset-pslog-status"
+            | "/pm-pslog"
+            | "/pm-pslog-status"
+            | "/power-source-log"
+            | "/power-source-log-status"
+            | "/powersource-log"
+            | "/powersource-log-status"
+            | "/power-source-logging"
+            | "/mac-pslog"
+            | "/mac-ps-log"
+            | "/mac-pslog-status"
+            | "/mac-power-source-log"
+            | "pslog status"
+            | "the pslog status"
+            | "ps-log status"
+            | "the ps-log status"
+            | "ps log status"
+            | "the ps log status"
+            | "power-source-log status"
+            | "the power-source-log status"
+            | "power source log status"
+            | "the power source log status"
+            | "is pslog ok"
+            | "is the pslog ok"
+            | "how's pslog"
+            | "hows pslog"
+            | "how's the pslog"
+            | "hows the pslog"
+            | "what's my pslog"
+            | "whats my pslog"
+            | "what is my pslog"
+            | "what's the pslog"
+            | "whats the pslog"
+            | "what is the pslog"
+            | "what's my pslog status"
+            | "whats my pslog status"
+            | "view pslog"
+            | "view the pslog"
+            | "view pslog status"
+            | "view the pslog status"
+            | "view ps-log"
+            | "view the ps-log"
+            | "view ps log"
+            | "view the ps log"
+            | "view power-source-log"
+            | "view the power-source-log"
+            | "view power source log"
+            | "view the power source log"
+            | "see pslog"
+            | "see the pslog"
+            | "see ps-log"
+            | "see ps log"
+            | "see power-source-log"
+            | "see power source log"
+            | "open pslog"
+            | "open the pslog"
+            | "open pslog status"
+            | "open ps-log"
+            | "open ps log"
+            | "open power-source-log"
+            | "open power source log"
+            | "list pslog"
+            | "list the pslog"
+            | "list pslog status"
+            | "list ps-log"
+            | "list ps log"
+            | "list power-source-log"
+            | "list power source log"
+    )
+}
+
+/// SoftDisabled streaming pslog → Power source snapshot + `/battery` pointer.
+pub fn format_pslog_softdisabled_report() -> String {
+    let snap = format_pmps_report();
+    format!(
+        "**Power source log** — streaming `pmset -g pslog` stays out of Discord (it never ends).\n\
+         Power source snapshot (same as `/pmps` · `/ps`):\n\
+         {snap}\n\
+         For Bat %, try `/battery` · `/bat`."
+    )
 }
 
 /// Power custom profiles — Battery vs AC diffs from `pmset -g custom`

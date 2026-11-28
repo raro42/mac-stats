@@ -1415,9 +1415,16 @@ pub fn try_operator_instant_reply(content: &str) -> Option<String> {
     if looks_like_useractivity_request(content) {
         return Some(format_useractivity_report());
     }
+    // SoftDisabled streaming `pmset -g pslog` → Power source snapshot (`/pmps` · `/ps`) + Bat tip
+    // (bare `pslog` stays with the agent; `/pmps` · `/ps` stay the snapshot; `/battery` · `/bat`
+    // stay Bat %; `/adapter` · `/charger` stay AC charger).
+    if looks_like_pslog_request(content) {
+        return Some(format_pslog_softdisabled_report());
+    }
     // Power source from `pmset -g ps` (bare `pmps` / `power source` / `now drawing` stay with the agent;
     // `/battery` · `/bat` stay Bat %; `/adapter` · `/charger` stay AC charger; `/ups` stays UPS;
-    // `/useractivity` stays User activity; `/processes` · `/top` stay Top Processes).
+    // `/useractivity` stays User activity; `/processes` · `/top` stay Top Processes;
+    // `/pslog` SoftDisabled above).
     if looks_like_pmps_request(content) {
         return Some(format_pmps_report());
     }

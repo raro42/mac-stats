@@ -7288,6 +7288,63 @@ mod tests {
     }
 
     #[test]
+    fn pslog_softdisabled_slash_and_view_open_do_not_steal_pmps_or_bare() {
+        assert!(looks_like_pslog_request("/pslog"));
+        assert!(looks_like_pslog_request("/pslog-status"));
+        assert!(looks_like_pslog_request("/ps-log"));
+        assert!(looks_like_pslog_request("/pmset-pslog"));
+        assert!(looks_like_pslog_request("/power-source-log"));
+        assert!(looks_like_pslog_request("/mac-pslog"));
+        assert!(looks_like_pslog_request("view pslog"));
+        assert!(looks_like_pslog_request("open pslog"));
+        assert!(looks_like_pslog_request("list ps log"));
+        assert!(looks_like_pslog_request("pslog status"));
+        assert!(looks_like_pslog_request("is pslog ok"));
+        assert!(looks_like_pslog_request("what's my pslog"));
+        assert!(looks_like_pslog_request("what's the pslog"));
+        assert!(looks_like_pslog_request("view power source log"));
+        assert!(!looks_like_pslog_request("pslog"));
+        assert!(!looks_like_pslog_request("ps log"));
+        assert!(!looks_like_pslog_request("/ps"));
+        assert!(!looks_like_pslog_request("view pmps"));
+        assert!(!looks_like_pslog_request("/pmps"));
+        assert!(!looks_like_pslog_request("/power-source"));
+        assert!(!looks_like_pslog_request("/battery"));
+        assert!(!looks_like_pslog_request("/pmset-ps"));
+        assert!(!looks_like_pmps_request("/pslog"));
+        assert!(!looks_like_pmps_request("view pslog"));
+        let s = try_operator_instant_reply("/pslog").unwrap();
+        let lower = s.to_lowercase();
+        assert!(
+            s.contains("**Power source log**")
+                && lower.contains("streaming")
+                && s.contains("**Power source**")
+                && (lower.contains("/pmps") || lower.contains("/ps") || lower.contains("/battery"))
+                && !lower.contains("execution"),
+            "got: {s}"
+        );
+        let viewed = try_operator_instant_reply("view pslog").unwrap();
+        assert!(
+            viewed.contains("**Power source log**")
+                && viewed.contains("**Power source**")
+                && !viewed.to_lowercase().contains("execution"),
+            "got: {viewed}"
+        );
+        assert!(try_operator_instant_reply("pslog").is_none());
+        assert!(try_operator_instant_reply("ps log").is_none());
+        let snap = try_operator_instant_reply("/pmps").unwrap();
+        assert!(
+            snap.contains("**Power source**") && !snap.contains("**Power source log**"),
+            "got: {snap}"
+        );
+        let ps = try_operator_instant_reply("/ps").unwrap();
+        assert!(
+            ps.contains("**Power source**") && !ps.contains("**Power source log**"),
+            "got: {ps}"
+        );
+    }
+
+    #[test]
     fn pmps_slash_and_view_open_do_not_steal_battery_adapter_or_bare() {
         // Slash + view/open NL → Power source (`/battery` · `/adapter` parity).
         assert!(looks_like_pmps_request("/pmps"));
@@ -7321,6 +7378,8 @@ mod tests {
         assert!(!looks_like_pmps_request("/processes"));
         assert!(!looks_like_pmps_request("/top"));
         assert!(!looks_like_pmps_request("/tasks"));
+        assert!(!looks_like_pmps_request("/pslog"));
+        assert!(!looks_like_pmps_request("view pslog"));
         assert!(!looks_like_pmps_request("enable pmps"));
         assert!(!looks_like_ac_charger_request("/pmps"));
         assert!(!looks_like_ac_charger_request("view pmps"));
