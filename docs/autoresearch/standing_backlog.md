@@ -1,3 +1,19 @@
+## Overnight note 2026-11-28 ~23:35 CET
+- Digester open: empty (create-tool date + prior-answer + day/date Slowest already shipped/stale; toolish skip). Slowest leftover: `What? Are you sure? Should use a tool to answer` (~8s direct).
+- Design review due=false (grace).
+- Layout daily: data-poster marked 2026-11-28 (due=false); Dark [DUE] next calendar day.
+- Sibling/standing: SoftDisabled *log closed; **Instant tool-use nudge shipped**.
+- Debug.log: 1 interesting line (session compactor prompt noise); no ERROR/WARN/panic clusters.
+- Fuel: digester Slowest tool-nudge pushback → Instant look-up tip.
+- Shipped **v0.1.3166** — Instant **Should use a tool** / short are-you-sure+tool (create-tool + delete confirms stay direct).
+- Ratchet keep @ 380b50b2b; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-28 + archive.
+- Next fuel: Dark layout-daily next calendar day / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — SoftDisabled uuidlog + thermlog + pslog + rawlog + assertionslog + sysloadlog + Instant tool-nudge + Longest + Tool calls + Quiet-* + Empty-* + tab Quiet + Monitors Nothing-watching UI+Discord + Disk Cleanup Nothing-to-tidy UI+Discord + Ops first-paint + Deliveries Empty tray + Monitors check-history Nothing checked + Discord schedules Quiet board·Empty tray + Discord agents Empty roster + Discord monitors Nothing watching + Discord sessions Quiet desk + Discord knowledge Quiet vault + Discord disk Nothing to tidy + Discord skills Nothing installed + Discord runs Empty ledger + tracked sessions + active owner + last-fail + focus-page host + focus title + Most reply + Ops open-scroll + Instant day/date + Instant prior-answer recall closed; not another insights/Warm/Quiet-*/Empty-*/tab-empty/Monitors-empty/Disk-Cleanup-scopes/Ops-first-paint/Deliveries-empty/check-history/Discord-schedules-empty/Discord-agents-empty/Discord-monitors-empty/Discord-sessions-empty/Discord-knowledge-empty/Discord-disk-cleanup-empty/Discord-skills-empty/Discord-runs-empty/tracked-sessions/owner/last-fail/focus-page/focus-title/Most-reply/open-scroll/instant-day-date/prior-answer-recall/uuidlog/thermlog/pslog/rawlog/assertionslog/sysloadlog/tool-nudge clone.
+
+## Overnight merge — v0.1.3166
+
+- Instant tool-use nudge after SoftDisabled `/sysloadlog` v0.1.3165 (closes digester Slowest tool pushback). Design-review grace; layout-daily data-poster marked 2026-11-28. Next: Dark layout-daily / Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/sysloadlog/tool-nudge clone.
+
 ## Overnight note 2026-11-28 ~23:10 CET
 - Digester open: empty (create-tool date + prior-answer + day/date Slowest already shipped/stale; toolish skip).
 - Design review due=false (grace).
