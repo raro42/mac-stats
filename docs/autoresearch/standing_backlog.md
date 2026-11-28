@@ -1,3 +1,19 @@
+## Overnight note 2026-11-28 ~20:05 CET
+- Digester open: Promote to INSTANT time/date lane — `What day is today?` / create-tool date Slowest leftovers.
+- Design review due=false (grace).
+- Layout daily: data-poster already marked 2026-11-28 (due=false); Dark [DUE] next calendar day.
+- Sibling/standing: SoftDisabled… + Longest + Tool calls + Quiet-* + Empty-* Discord leftover closed; uuidlog remains block.
+- Debug.log: 1 interesting line (session compactor prompt noise); no ERROR/WARN/panic clusters.
+- Fuel: digester Instant time/date — expand `is_time_question` for day/date asks; create-tool stays direct.
+- Shipped **v0.1.3158** — Instant **What day is today?** / today’s date clock lane.
+- Ratchet keep @ 21ec97e77; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-28 + archive.
+- Next fuel: Dark layout-daily next calendar day / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — SoftDisabled… + Longest + Tool calls + Quiet-* + Empty-* + tab Quiet + Monitors Nothing-watching UI+Discord + Disk Cleanup Nothing-to-tidy UI+Discord + Ops first-paint + Deliveries Empty tray + Monitors check-history Nothing checked + Discord schedules Quiet board·Empty tray + Discord agents Empty roster + Discord monitors Nothing watching + Discord sessions Quiet desk + Discord knowledge Quiet vault + Discord disk Nothing to tidy + Discord skills Nothing installed + Discord runs Empty ledger + tracked sessions + active owner + last-fail + focus-page host + focus title + Most reply + Ops open-scroll closed; uuidlog remains block; not another insights/Warm/Quiet-*/Empty-*/tab-empty/Monitors-empty/Disk-Cleanup-scopes/Ops-first-paint/Deliveries-empty/check-history/Discord-schedules-empty/Discord-agents-empty/Discord-monitors-empty/Discord-sessions-empty/Discord-knowledge-empty/Discord-disk-cleanup-empty/Discord-skills-empty/Discord-runs-empty/tracked-sessions/owner/last-fail/focus-page/focus-title/Most-reply/open-scroll/instant-day-date clone.
+
+## Overnight merge — v0.1.3158
+
+- Instant What day is today? / today’s date after Discord /runs Empty ledger v0.1.3157 (digester Slowest leftover). Design-review grace; layout-daily data-poster marked 2026-11-28. Next: Dark layout-daily / Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/instant-day-date clone.
+
 ## Overnight note 2026-11-28 ~05:46 CET
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace).

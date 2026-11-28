@@ -1,9 +1,10 @@
 # Morning surprise — 2026-11-28
 
-Overnight autoresearch kept product moves (digester open empty; design-review grace; layout-daily data-poster already marked).
+Overnight autoresearch kept product moves (digester open Instant day/date; design-review grace; layout-daily data-poster already marked).
 
 ## Shipped tonight
 
+- **v0.1.3158** — Instant time/date lane: **What day is today?** / today’s date from the clock (no LLM); create-tool date asks stay on direct.
 - **v0.1.3157** — Discord `/instant` · `/direct` · `/lite` · `/insights` empty: **Empty ledger** (Agent Ops Runs empty parity; drop cold “No …-lane turns yet” / “No turns in … yet”).
 - **v0.1.3156** — Discord `/skills` · skills size/age empty: **Nothing installed yet** (drop cold “None yet” / bare “empty”).
 - **v0.1.3155** — Discord `/disk` · `/cleanup` · Reclaim empty: **Nothing to tidy yet** / **Nothing to reclaim yet**.
@@ -16,11 +17,11 @@ Overnight autoresearch kept product moves (digester open empty; design-review gr
 
 ## Tried / context
 
-- Digester Slowest open: empty (0 / 7d).
+- Digester Slowest open: Instant time/date (`What day is today?` ~10–15s direct/lite).
 - Design review: due=false (grace).
 - Layout daily: Dark still [DUE] next calendar day (one layout/day already used).
 - uuidlog remains block.
 
 ## Next fuel
 
-Dark layout-daily next calendar day / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — not another Quiet-*/Empty-*/Discord-runs clone.
+Dark layout-daily next calendar day / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — not another Quiet-*/Empty-*/instant-day-date clone.
