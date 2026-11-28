@@ -8095,6 +8095,61 @@ mod tests {
     }
 
     #[test]
+    fn sysloadlog_softdisabled_slash_and_view_open_do_not_steal_sysload_or_bare() {
+        assert!(looks_like_sysloadlog_request("/sysloadlog"));
+        assert!(looks_like_sysloadlog_request("/sysloadlog-status"));
+        assert!(looks_like_sysloadlog_request("/sysload-log"));
+        assert!(looks_like_sysloadlog_request("/pmset-sysloadlog"));
+        assert!(looks_like_sysloadlog_request("/load-level-log"));
+        assert!(looks_like_sysloadlog_request("/mac-sysloadlog"));
+        assert!(looks_like_sysloadlog_request("view sysloadlog"));
+        assert!(looks_like_sysloadlog_request("open sysloadlog"));
+        assert!(looks_like_sysloadlog_request("list sysload log"));
+        assert!(looks_like_sysloadlog_request("sysloadlog status"));
+        assert!(looks_like_sysloadlog_request("is sysloadlog ok"));
+        assert!(looks_like_sysloadlog_request("what's my sysloadlog"));
+        assert!(looks_like_sysloadlog_request("what's the sysloadlog"));
+        assert!(looks_like_sysloadlog_request("view sysload log"));
+        assert!(!looks_like_sysloadlog_request("sysloadlog"));
+        assert!(!looks_like_sysloadlog_request("sysload log"));
+        assert!(!looks_like_sysloadlog_request("/sysload"));
+        assert!(!looks_like_sysloadlog_request("view sysload"));
+        assert!(!looks_like_sysloadlog_request("/load-level"));
+        assert!(!looks_like_sysloadlog_request("/load"));
+        assert!(!looks_like_sysloadlog_request("/thermal"));
+        assert!(!looks_like_sysloadlog_request("/assertionslog"));
+        assert!(!looks_like_sysload_request("/sysloadlog"));
+        assert!(!looks_like_sysload_request("view sysloadlog"));
+        let s = try_operator_instant_reply("/sysloadlog").unwrap();
+        let lower = s.to_lowercase();
+        assert!(
+            s.contains("**System load log**")
+                && lower.contains("streaming")
+                && s.contains("**System load**")
+                && (lower.contains("/sysload")
+                    || lower.contains("/load-level")
+                    || lower.contains("/load")
+                    || lower.contains("/thermal"))
+                && !lower.contains("execution"),
+            "got: {s}"
+        );
+        let viewed = try_operator_instant_reply("view sysloadlog").unwrap();
+        assert!(
+            viewed.contains("**System load log**")
+                && viewed.contains("**System load**")
+                && !viewed.to_lowercase().contains("execution"),
+            "got: {viewed}"
+        );
+        assert!(try_operator_instant_reply("sysloadlog").is_none());
+        assert!(try_operator_instant_reply("sysload log").is_none());
+        let snap = try_operator_instant_reply("/sysload").unwrap();
+        assert!(
+            snap.contains("**System load**") && !snap.contains("**System load log**"),
+            "got: {snap}"
+        );
+    }
+
+    #[test]
     fn systemstate_slash_and_view_open_do_not_steal_pmcap_sysload_or_bare() {
         assert!(looks_like_systemstate_request("/systemstate"));
         assert!(looks_like_systemstate_request("/systemstate-status"));
@@ -8428,13 +8483,17 @@ mod tests {
         assert!(!looks_like_sysload_request("/powersched"));
         assert!(!looks_like_sysload_request("/tasks"));
         assert!(!looks_like_sysload_request("enable sysload"));
+        assert!(!looks_like_sysload_request("/sysloadlog"));
+        assert!(!looks_like_sysload_request("view sysloadlog"));
         assert!(!looks_like_details_request("/sysload"));
         assert!(!looks_like_details_request("view sysload"));
         assert!(!looks_like_powersched_request("/sysload"));
         assert!(!looks_like_powersched_request("view sysload"));
         let s = try_operator_instant_reply("/sysload").unwrap();
         assert!(
-            s.contains("**System load**") && !s.to_lowercase().contains("execution"),
+            s.contains("**System load**")
+                && !s.contains("**System load log**")
+                && !s.to_lowercase().contains("execution"),
             "got: {s}"
         );
         let viewed = try_operator_instant_reply("view sysload").unwrap();

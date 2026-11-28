@@ -1374,9 +1374,17 @@ pub fn try_operator_instant_reply(content: &str) -> Option<String> {
     if looks_like_powersched_request(content) {
         return Some(format_powersched_report());
     }
+    // SoftDisabled streaming `pmset -g sysloadlog` → System load snapshot (`/sysload`)
+    // + Details/Heat tip (bare `sysloadlog` stays with the agent; `/sysload` ·
+    // `/load-level` stay the snapshot; `/load` · `/thermal` stay Details / Heat;
+    // `/assertionslog` SoftDisabled stays Sleep assertions log).
+    if looks_like_sysloadlog_request(content) {
+        return Some(format_sysloadlog_softdisabled_report());
+    }
     // System load levels from `pmset -g sysload` (bare `sysload` / `load level` stay with the agent;
     // `/load` · `/load-1m` stay Details load averages; `/thermal` · `/heat` stay Heat;
-    // `/battery` stays Bat %; `/powersched` stays Power schedule).
+    // `/battery` stays Bat %; `/powersched` stays Power schedule;
+    // `/sysloadlog` SoftDisabled above).
     if looks_like_sysload_request(content) {
         return Some(format_sysload_report());
     }

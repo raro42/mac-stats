@@ -27025,7 +27025,7 @@ pub fn format_assertions_report() -> String {
 /// SoftDisabled streaming `pmset -g assertionslog` — Discord cannot hold an ongoing assertions stream.
 /// Slash + view/open NL (`/assertionslog` · `view assertionslog`). Bare `assertionslog` stays with the agent;
 /// `/assertions` · `/sleep-preventers` stay the Sleep assertions snapshot; `/systemsleep` · `/sleep` stay System Sleep;
-/// `/rawlog` SoftDisabled stays Raw battery log; `/sysloadlog` stays for a later SoftDisabled chip.
+/// `/rawlog` SoftDisabled stays Raw battery log; `/sysloadlog` SoftDisabled stays System load log.
 pub fn looks_like_assertionslog_request(content: &str) -> bool {
     let n = normalize_operator_command(content);
     if n.chars().count() > 72 {
@@ -27562,6 +27562,16 @@ pub fn looks_like_sysload_request(content: &str) -> bool {
         || n == "/uptime"
         || n == "/restart"
         || n == "restart"
+        // SoftDisabled streaming chip — do not steal `/sysloadlog` into the snapshot.
+        || n.contains("sysloadlog")
+        || n.contains("sysload-log")
+        || n.contains("sysload log")
+        || n.contains("sys-load-log")
+        || n.contains("sys load log")
+        || n.contains("load-level-log")
+        || n.contains("load level log")
+        || n.contains("system-load-log")
+        || n.contains("system load log")
         // Bare phrases stay with the agent.
         || n == "sysload"
         || n == "the sysload"
@@ -27715,6 +27725,176 @@ pub fn format_sysload_report() -> String {
         return "**System load** — _no sysload reading on this Mac right now._".to_string();
     }
     format!("**System load** · `{v}`")
+}
+
+/// SoftDisabled streaming `pmset -g sysloadlog` — Discord cannot hold an ongoing sysload stream.
+/// Slash + view/open NL (`/sysloadlog` · `view sysloadlog`). Bare `sysloadlog` stays with the agent;
+/// `/sysload` · `/load-level` stay the System load snapshot; `/load` · `/thermal` stay Details / Heat;
+/// `/assertionslog` SoftDisabled stays Sleep assertions log.
+pub fn looks_like_sysloadlog_request(content: &str) -> bool {
+    let n = normalize_operator_command(content);
+    if n.chars().count() > 72 {
+        return false;
+    }
+    if n.contains("why")
+        || n.contains("how to")
+        || n.contains("explain")
+        || n.contains("path")
+        || contains_age_token(&n)
+        || n.contains("size")
+        || n.contains("json")
+        || n.starts_with("enable ")
+        || n.starts_with("disable ")
+        || n.contains("turn on")
+        || n.contains("turn off")
+        || n.contains("create")
+        || n.contains("delete")
+        || n.contains("remove")
+        || n.contains("generate")
+        // Snapshot chips — do not steal `/sysload` / `/load-level` into SoftDisabled.
+        // Do not use bare `contains("sysload")` (steals `/sysload`).
+        // Do not use bare `contains("pmset-sysload")` (steals `/pmset-sysloadlog`).
+        || (n.contains("sysload")
+            && !n.contains("sysloadlog")
+            && !n.contains("sysload-log")
+            && !n.contains("sysload log"))
+        || (n.contains("sys-load")
+            && !n.contains("sys-load-log")
+            && !n.contains("sys load log")
+            && !n.contains("sysloadlog")
+            && !n.contains("sysload-log")
+            && !n.contains("sysload log"))
+        || (n.contains("load-level")
+            && !n.contains("load-level-log")
+            && !n.contains("load level log"))
+        || (n.contains("load level")
+            && !n.contains("load level log")
+            && !n.contains("sysload log")
+            && !n.contains("sys load log"))
+        || n.contains("system-load-level")
+        || n.contains("system load level")
+        || n.contains("systemloadlevel")
+        || n == "/load"
+        || n == "/load-1m"
+        || n == "/load-5m"
+        || n == "/load-15m"
+        || n == "/thermal"
+        || n == "/heat"
+        || n == "view heat"
+        || n == "open thermal"
+        || n.contains("assertionslog")
+        || n.contains("assertions-log")
+        || n.contains("assertions log")
+        || n.contains("rawlog")
+        || n.contains("pslog")
+        || n.contains("thermlog")
+        || n.contains("uuidlog")
+        || n.contains("pmlog")
+        || n.contains("power log")
+        || n == "sysloadlog"
+        || n == "the sysloadlog"
+        || n == "sysload-log"
+        || n == "the sysload-log"
+        || n == "sysload log"
+        || n == "the sysload log"
+        || n == "sys-load-log"
+        || n == "the sys-load-log"
+        || n == "sys load log"
+        || n == "the sys load log"
+    {
+        return false;
+    }
+    matches!(
+        n.as_str(),
+        "/sysloadlog"
+            | "/sysloadlog-status"
+            | "/sysloadlog-state"
+            | "/sysload-log"
+            | "/sysload-log-status"
+            | "/sysload-log-state"
+            | "/sys-load-log"
+            | "/sys-load-log-status"
+            | "/pmset-sysloadlog"
+            | "/pmset-sysloadlog-status"
+            | "/pmset-sysload-log"
+            | "/pm-sysloadlog"
+            | "/pm-sysloadlog-status"
+            | "/pm-sysload-log"
+            | "/load-level-log"
+            | "/load-level-log-status"
+            | "/system-load-log"
+            | "/system-load-log-status"
+            | "/mac-sysloadlog"
+            | "/mac-sysload-log"
+            | "/mac-sysloadlog-status"
+            | "sysloadlog status"
+            | "the sysloadlog status"
+            | "sysload-log status"
+            | "the sysload-log status"
+            | "sysload log status"
+            | "the sysload log status"
+            | "sys-load-log status"
+            | "the sys-load-log status"
+            | "sys load log status"
+            | "the sys load log status"
+            | "is sysloadlog ok"
+            | "is the sysloadlog ok"
+            | "how's sysloadlog"
+            | "hows sysloadlog"
+            | "how's the sysloadlog"
+            | "hows the sysloadlog"
+            | "what's my sysloadlog"
+            | "whats my sysloadlog"
+            | "what is my sysloadlog"
+            | "what's the sysloadlog"
+            | "whats the sysloadlog"
+            | "what is the sysloadlog"
+            | "what's my sysloadlog status"
+            | "whats my sysloadlog status"
+            | "view sysloadlog"
+            | "view the sysloadlog"
+            | "view sysloadlog status"
+            | "view the sysloadlog status"
+            | "view sysload-log"
+            | "view the sysload-log"
+            | "view sysload log"
+            | "view the sysload log"
+            | "view sys-load-log"
+            | "view the sys-load-log"
+            | "view sys load log"
+            | "view the sys load log"
+            | "see sysloadlog"
+            | "see the sysloadlog"
+            | "see sysload-log"
+            | "see sysload log"
+            | "see sys-load-log"
+            | "see sys load log"
+            | "open sysloadlog"
+            | "open the sysloadlog"
+            | "open sysloadlog status"
+            | "open sysload-log"
+            | "open sysload log"
+            | "open sys-load-log"
+            | "open sys load log"
+            | "list sysloadlog"
+            | "list the sysloadlog"
+            | "list sysloadlog status"
+            | "list sysload-log"
+            | "list sysload log"
+            | "list sys-load-log"
+            | "list sys load log"
+    )
+}
+
+/// SoftDisabled streaming sysloadlog → System load snapshot + `/load` · `/thermal` pointer.
+pub fn format_sysloadlog_softdisabled_report() -> String {
+    let snap = format_sysload_report();
+    format!(
+        "**System load log** — streaming `pmset -g sysloadlog` stays out of Discord (it never ends).\n\
+         System load snapshot (same as `/sysload` · `/load-level`):\n\
+         {snap}\n\
+         For Details load averages or Heat, try `/load` · `/thermal`."
+    )
 }
 
 /// UPS settings — `pmset -g ups` (haltlevel / haltafter / haltremain).

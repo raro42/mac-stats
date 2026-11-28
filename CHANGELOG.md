@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3165] - 2026-11-28
+
+### Changed
+- Discord `/sysloadlog` SoftDisabled: streaming `pmset -g sysloadlog` stays out of Discord; Instant returns the System load snapshot (same as `/sysload` · `/load-level`) plus a `/load` · `/thermal` tip.
+
 ## [0.1.3164] - 2026-11-28
 
 ### Changed
