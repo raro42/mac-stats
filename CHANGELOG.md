@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3163] - 2026-11-28
+
+### Changed
+- Discord `/rawlog` SoftDisabled: streaming `pmset -g rawlog` stays out of Discord; Instant returns the Raw battery snapshot (same as `/rawbatt` · `/battery-raw`) plus a `/battery` · `/bat` tip.
+
 ## [0.1.3162] - 2026-11-28
 
 ### Changed

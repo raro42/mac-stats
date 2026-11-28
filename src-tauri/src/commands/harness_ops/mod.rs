@@ -7952,6 +7952,8 @@ mod tests {
         assert!(!looks_like_rawbatt_request("/pmps"));
         assert!(!looks_like_rawbatt_request("/pmuuid"));
         assert!(!looks_like_rawbatt_request("/tasks"));
+        assert!(!looks_like_rawbatt_request("/rawlog"));
+        assert!(!looks_like_rawbatt_request("view rawlog"));
         assert!(!looks_like_rawbatt_request("enable rawbatt"));
         assert!(!looks_like_battery_cycles_request("/rawbatt"));
         assert!(!looks_like_battery_cycles_request("view rawbatt"));
@@ -7978,6 +7980,59 @@ mod tests {
         assert!(
             !bat.contains("**Raw battery**"),
             "Bat % /battery must stay put, got: {bat}"
+        );
+    }
+
+    #[test]
+    fn rawlog_softdisabled_slash_and_view_open_do_not_steal_rawbatt_or_bare() {
+        assert!(looks_like_rawlog_request("/rawlog"));
+        assert!(looks_like_rawlog_request("/rawlog-status"));
+        assert!(looks_like_rawlog_request("/raw-log"));
+        assert!(looks_like_rawlog_request("/pmset-rawlog"));
+        assert!(looks_like_rawlog_request("/battery-rawlog"));
+        assert!(looks_like_rawlog_request("/mac-rawlog"));
+        assert!(looks_like_rawlog_request("view rawlog"));
+        assert!(looks_like_rawlog_request("open rawlog"));
+        assert!(looks_like_rawlog_request("list raw log"));
+        assert!(looks_like_rawlog_request("rawlog status"));
+        assert!(looks_like_rawlog_request("is rawlog ok"));
+        assert!(looks_like_rawlog_request("what's my rawlog"));
+        assert!(looks_like_rawlog_request("what's the rawlog"));
+        assert!(looks_like_rawlog_request("view raw log"));
+        assert!(!looks_like_rawlog_request("rawlog"));
+        assert!(!looks_like_rawlog_request("raw log"));
+        assert!(!looks_like_rawlog_request("/rawbatt"));
+        assert!(!looks_like_rawlog_request("view rawbatt"));
+        assert!(!looks_like_rawlog_request("/battery-raw"));
+        assert!(!looks_like_rawlog_request("/battery"));
+        assert!(!looks_like_rawlog_request("/pslog"));
+        assert!(!looks_like_rawbatt_request("/rawlog"));
+        assert!(!looks_like_rawbatt_request("view rawlog"));
+        let s = try_operator_instant_reply("/rawlog").unwrap();
+        let lower = s.to_lowercase();
+        assert!(
+            s.contains("**Raw battery log**")
+                && lower.contains("streaming")
+                && s.contains("**Raw battery**")
+                && (lower.contains("/rawbatt")
+                    || lower.contains("/battery-raw")
+                    || lower.contains("/battery"))
+                && !lower.contains("execution"),
+            "got: {s}"
+        );
+        let viewed = try_operator_instant_reply("view rawlog").unwrap();
+        assert!(
+            viewed.contains("**Raw battery log**")
+                && viewed.contains("**Raw battery**")
+                && !viewed.to_lowercase().contains("execution"),
+            "got: {viewed}"
+        );
+        assert!(try_operator_instant_reply("rawlog").is_none());
+        assert!(try_operator_instant_reply("raw log").is_none());
+        let snap = try_operator_instant_reply("/rawbatt").unwrap();
+        assert!(
+            snap.contains("**Raw battery**") && !snap.contains("**Raw battery log**"),
+            "got: {snap}"
         );
     }
 

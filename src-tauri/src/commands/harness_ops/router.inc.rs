@@ -1472,9 +1472,16 @@ pub fn try_operator_instant_reply(content: &str) -> Option<String> {
     if looks_like_pmuuid_request(content) {
         return Some(format_pmuuid_report());
     }
+    // SoftDisabled streaming `pmset -g rawlog` → Raw battery snapshot (`/rawbatt`) + Bat tip
+    // (bare `rawlog` stays with the agent; `/rawbatt` · `/battery-raw` stay the snapshot;
+    // `/battery` · `/bat` stay Bat %; `/pslog` SoftDisabled stays Power source log).
+    if looks_like_rawlog_request(content) {
+        return Some(format_rawlog_softdisabled_report());
+    }
     // Raw battery from `pmset -g rawbatt` (bare `rawbatt` / `raw battery` stay with the agent;
     // `/battery` · `/bat` stay Bat %; `/cycles` stays SPPower cycle health;
-    // `/battery-time` stays ETA; `/accps` stays Accessory power; `/pmps` stays Power source).
+    // `/battery-time` stays ETA; `/accps` stays Accessory power; `/pmps` stays Power source;
+    // `/rawlog` SoftDisabled above).
     if looks_like_rawbatt_request(content) {
         return Some(format_rawbatt_report());
     }

@@ -29752,7 +29752,7 @@ pub fn format_pmps_report() -> String {
 /// SoftDisabled streaming `pmset -g pslog` — Discord cannot hold an ongoing power-source stream.
 /// Slash + view/open NL (`/pslog` · `view pslog`). Bare `pslog` stays with the agent;
 /// `/pmps` · `/ps` stay the Power source snapshot; `/battery` · `/bat` stay Bat %;
-/// `/adapter` · `/charger` stay AC charger; `/rawlog` stays for a later SoftDisabled chip.
+/// `/adapter` · `/charger` stay AC charger; `/rawlog` SoftDisabled stays Raw battery log.
 pub fn looks_like_pslog_request(content: &str) -> bool {
     let n = normalize_operator_command(content);
     if n.chars().count() > 72 {
@@ -32121,7 +32121,8 @@ pub fn format_uuidlog_softdisabled_report() -> String {
 /// Slash + view/open NL (`/rawbatt` · `/raw-battery` · `view rawbatt`).
 /// Bare `rawbatt` / `raw battery` stay with the agent;
 /// `/battery` · `/bat` stay Bat %; `/cycles` stays SPPower cycle health;
-/// `/battery-time` stays ETA; `/accps` stays Accessory power; `/pmps` stays Power source.
+/// `/battery-time` stays ETA; `/accps` stays Accessory power; `/pmps` stays Power source;
+/// `/rawlog` SoftDisabled stays the streaming chip (not this snapshot).
 pub fn looks_like_rawbatt_request(content: &str) -> bool {
     let n = normalize_operator_command(content);
     if n.chars().count() > 72 {
@@ -32225,6 +32226,10 @@ pub fn looks_like_rawbatt_request(content: &str) -> bool {
         || n == "/battlimit"
         || n == "/charge-limit"
         || n == "/battery-limit"
+        // SoftDisabled streaming chip — do not steal `/rawlog` into the snapshot.
+        || n.contains("rawlog")
+        || n.contains("raw-log")
+        || n.contains("raw log")
         || n == "rawbatt"
         || n == "the rawbatt"
         || n == "raw-batt"
@@ -32383,6 +32388,174 @@ pub fn format_rawbatt_report() -> String {
         return "**Raw battery** — _no raw battery dump on this Mac right now._".to_string();
     }
     format!("**Raw battery** · `{v}`")
+}
+
+/// SoftDisabled streaming `pmset -g rawlog` — Discord cannot hold an ongoing raw-battery stream.
+/// Slash + view/open NL (`/rawlog` · `view rawlog`). Bare `rawlog` stays with the agent;
+/// `/rawbatt` · `/battery-raw` stay the Raw battery snapshot; `/battery` · `/bat` stay Bat %;
+/// `/pslog` SoftDisabled stays Power source log; `/assertionslog` stays for a later SoftDisabled chip.
+pub fn looks_like_rawlog_request(content: &str) -> bool {
+    let n = normalize_operator_command(content);
+    if n.chars().count() > 72 {
+        return false;
+    }
+    if n.contains("why")
+        || n.contains("how to")
+        || n.contains("explain")
+        || n.contains("path")
+        || contains_age_token(&n)
+        || n.contains("size")
+        || n.contains("json")
+        || n.starts_with("enable ")
+        || n.starts_with("disable ")
+        || n.contains("turn on")
+        || n.contains("turn off")
+        || n.contains("create")
+        || n.contains("delete")
+        || n.contains("remove")
+        || n.contains("generate")
+        // Snapshot chips — do not steal `/rawbatt` / `/battery-raw` into SoftDisabled.
+        // Do not use bare `contains("raw")` (steals `/rawbatt`).
+        // Do not use bare `contains("battery-raw")` (steals `/battery-rawlog`).
+        || n.contains("rawbatt")
+        || n.contains("raw-batt")
+        || (n.contains("raw batt") && !n.contains("raw log"))
+        || (n.contains("raw-battery") && !n.contains("raw-battery-log"))
+        || (n.contains("raw battery") && !n.contains("raw battery log"))
+        || (n.contains("battery-raw")
+            && !n.contains("battery-rawlog")
+            && !n.contains("battery-raw-log"))
+        || (n.contains("battery raw")
+            && !n.contains("battery rawlog")
+            && !n.contains("battery raw log"))
+        || (n.contains("rawbattery") && !n.contains("rawbatterylog"))
+        || n == "/battery"
+        || n == "/bat"
+        || n == "view battery"
+        || n == "open battery"
+        || n == "/battery-time"
+        || n == "/bat-time"
+        || n == "/cycles"
+        || n == "/battery-health"
+        || n == "/battery-cycles"
+        || n.contains("pslog")
+        || n.contains("ps-log")
+        || n.contains("ps log")
+        || n.contains("thermlog")
+        || n.contains("uuidlog")
+        || n.contains("pmlog")
+        || n.contains("power log")
+        || n.contains("assertionslog")
+        || n.contains("sysloadlog")
+        || n == "rawlog"
+        || n == "the rawlog"
+        || n == "raw-log"
+        || n == "the raw-log"
+        || n == "raw log"
+        || n == "the raw log"
+        || n == "battery-rawlog"
+        || n == "the battery-rawlog"
+        || n == "battery rawlog"
+        || n == "the battery rawlog"
+    {
+        return false;
+    }
+    matches!(
+        n.as_str(),
+        "/rawlog"
+            | "/rawlog-status"
+            | "/rawlog-state"
+            | "/raw-log"
+            | "/raw-log-status"
+            | "/raw-log-state"
+            | "/pmset-rawlog"
+            | "/pmset-rawlog-status"
+            | "/pm-rawlog"
+            | "/pm-rawlog-status"
+            | "/battery-rawlog"
+            | "/battery-rawlog-status"
+            | "/battery-raw-log"
+            | "/battery-raw-log-status"
+            | "/raw-battery-log"
+            | "/raw-battery-log-status"
+            | "/rawbatterylog"
+            | "/rawbatterylog-status"
+            | "/mac-rawlog"
+            | "/mac-raw-log"
+            | "/mac-rawlog-status"
+            | "/mac-battery-rawlog"
+            | "rawlog status"
+            | "the rawlog status"
+            | "raw-log status"
+            | "the raw-log status"
+            | "raw log status"
+            | "the raw log status"
+            | "battery-rawlog status"
+            | "the battery-rawlog status"
+            | "battery rawlog status"
+            | "the battery rawlog status"
+            | "raw-battery-log status"
+            | "the raw-battery-log status"
+            | "is rawlog ok"
+            | "is the rawlog ok"
+            | "how's rawlog"
+            | "hows rawlog"
+            | "how's the rawlog"
+            | "hows the rawlog"
+            | "what's my rawlog"
+            | "whats my rawlog"
+            | "what is my rawlog"
+            | "what's the rawlog"
+            | "whats the rawlog"
+            | "what is the rawlog"
+            | "what's my rawlog status"
+            | "whats my rawlog status"
+            | "view rawlog"
+            | "view the rawlog"
+            | "view rawlog status"
+            | "view the rawlog status"
+            | "view raw-log"
+            | "view the raw-log"
+            | "view raw log"
+            | "view the raw log"
+            | "view battery-rawlog"
+            | "view the battery-rawlog"
+            | "view battery rawlog"
+            | "view the battery rawlog"
+            | "view raw-battery-log"
+            | "view the raw-battery-log"
+            | "see rawlog"
+            | "see the rawlog"
+            | "see raw-log"
+            | "see raw log"
+            | "see battery-rawlog"
+            | "see battery rawlog"
+            | "open rawlog"
+            | "open the rawlog"
+            | "open rawlog status"
+            | "open raw-log"
+            | "open raw log"
+            | "open battery-rawlog"
+            | "open battery rawlog"
+            | "list rawlog"
+            | "list the rawlog"
+            | "list rawlog status"
+            | "list raw-log"
+            | "list raw log"
+            | "list battery-rawlog"
+            | "list battery rawlog"
+    )
+}
+
+/// SoftDisabled streaming rawlog → Raw battery snapshot + `/battery` pointer.
+pub fn format_rawlog_softdisabled_report() -> String {
+    let snap = format_rawbatt_report();
+    format!(
+        "**Raw battery log** — streaming `pmset -g rawlog` stays out of Discord (it never ends).\n\
+         Raw battery snapshot (same as `/rawbatt` · `/battery-raw`):\n\
+         {snap}\n\
+         For Bat %, try `/battery` · `/bat`."
+    )
 }
 
 
