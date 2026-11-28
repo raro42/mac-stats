@@ -1,3 +1,19 @@
+## Overnight note 2026-11-28 ~21:00 CET
+- Digester open: empty (create-tool date + prior-answer + day/date Slowest already shipped/stale; toolish skip).
+- Design review due=false (grace).
+- Layout daily: data-poster marked 2026-11-28 (due=false); Dark [DUE] next calendar day.
+- Sibling/standing: SoftDisabled… + Longest + Tool calls + Quiet-* + Empty-* Discord leftover closed; **uuidlog SoftDisabled shipped**.
+- Debug.log: 1 interesting line (session compactor prompt noise); no ERROR/WARN/panic clusters.
+- Fuel: standing SoftDisabled streaming `pmset -g uuidlog` → active UUID snapshot.
+- Shipped **v0.1.3160** — Discord `/uuidlog` SoftDisabled (snapshot + `/pmhistory` tip).
+- Ratchet keep @ 6bf320f0f; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-28 + archive.
+- Next fuel: Dark layout-daily next calendar day / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — SoftDisabled… + Longest + Tool calls + Quiet-* + Empty-* + tab Quiet + Monitors Nothing-watching UI+Discord + Disk Cleanup Nothing-to-tidy UI+Discord + Ops first-paint + Deliveries Empty tray + Monitors check-history Nothing checked + Discord schedules Quiet board·Empty tray + Discord agents Empty roster + Discord monitors Nothing watching + Discord sessions Quiet desk + Discord knowledge Quiet vault + Discord disk Nothing to tidy + Discord skills Nothing installed + Discord runs Empty ledger + tracked sessions + active owner + last-fail + focus-page host + focus title + Most reply + Ops open-scroll + Instant day/date + Instant prior-answer recall + uuidlog SoftDisabled closed; not another insights/Warm/Quiet-*/Empty-*/tab-empty/Monitors-empty/Disk-Cleanup-scopes/Ops-first-paint/Deliveries-empty/check-history/Discord-schedules-empty/Discord-agents-empty/Discord-monitors-empty/Discord-sessions-empty/Discord-knowledge-empty/Discord-disk-cleanup-empty/Discord-skills-empty/Discord-runs-empty/tracked-sessions/owner/last-fail/focus-page/focus-title/Most-reply/open-scroll/instant-day-date/prior-answer-recall/uuidlog clone.
+
+## Overnight merge — v0.1.3160
+
+- SoftDisabled `/uuidlog` after Instant prior-answer recall v0.1.3159 (closes uuidlog block). Design-review grace; layout-daily data-poster marked 2026-11-28. Next: Dark layout-daily / Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/uuidlog clone.
+
 ## Overnight note 2026-11-28 ~20:32 CET
 - Digester open: create-tool date mis-hint + Slowest `Do you remember what you answered before?` (~12.7s direct).
 - Design review due=false (grace).
