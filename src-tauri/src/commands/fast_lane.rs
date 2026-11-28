@@ -1460,6 +1460,12 @@ fn is_git_commit_push_request(n: &str) -> bool {
 
 fn is_time_question(n: &str) -> bool {
     let n = n.trim();
+    // Tool-build asks ("create a tool that extracts today's date") stay on direct/lite.
+    if (n.contains("create") || n.contains("build") || n.contains("write"))
+        && (n.contains("tool") || n.contains("function") || n.contains("script"))
+    {
+        return false;
+    }
     if matches!(
         n,
         "what time is it"
@@ -1472,19 +1478,35 @@ fn is_time_question(n: &str) -> bool {
             | "what date is it"
             | "current date"
             | "date today"
+            | "today's date"
+            | "todays date"
+            | "what day is today"
+            | "what's today"
+            | "whats today"
+            | "what is today"
+            | "what day is it"
+            | "which day is it"
+            | "what's the day"
+            | "whats the day"
+            | "day today"
             | "wie spaet ist es"
             | "wie spät ist es"
             | "welche uhrzeit"
             | "uhrzeit"
+            | "welcher tag ist heute"
+            | "welches datum"
+            | "welches datum ist heute"
             | "que hora es"
             | "qué hora es"
+            | "que dia es hoy"
+            | "qué día es hoy"
             | "time"
             | "date"
             | "clock"
     ) {
         return true;
     }
-    // "what time is it now?", "what's the time please", etc.
+    // "what time is it now?", "what day is today? we are in 2026!", etc.
     let starts = [
         "what time is it",
         "what's the time",
@@ -1495,8 +1517,29 @@ fn is_time_question(n: &str) -> bool {
         "what date is it",
         "what's the date",
         "whats the date",
+        "what is the date",
+        "what's today's date",
+        "whats todays date",
+        "what is today's date",
+        "what day is today",
+        "what's today",
+        "whats today",
+        "what is today",
+        "what day is it",
+        "which day is it",
+        "what's the day",
+        "welcher tag",
+        "welches datum",
+        "que dia es",
+        "qué día es",
     ];
-    if starts.iter().any(|p| n.starts_with(p)) && n.chars().count() < 64 {
+    if starts.iter().any(|p| n.starts_with(p)) && n.chars().count() < 120 {
+        return true;
+    }
+    if (n.contains("what day") || n.contains("which day") || n.contains("today's date")
+        || n.contains("todays date"))
+        && n.chars().count() < 96
+    {
         return true;
     }
     n.contains("what time") && n.len() < 48
@@ -2123,6 +2166,37 @@ commit+push, then reply briefly.";
             }
             other => panic!("expected Instant, got {:?}", other),
         }
+    }
+
+    #[test]
+    fn day_date_ask_is_instant() {
+        for q in [
+            "What day is today?",
+            "What day is today? We are in 2026! Your answer is hallucination pure",
+            "what's today's date",
+            "todays date",
+            "what day is it",
+        ] {
+            match classify_turn_lane(q, None) {
+                TurnLane::Instant { reply } => {
+                    assert!(
+                        reply.contains("UTC offset"),
+                        "expected clock reply for {q:?}: {reply}"
+                    );
+                }
+                other => panic!("expected Instant for {q:?}, got {:?}", other),
+            }
+        }
+        assert!(
+            !matches!(
+                classify_turn_lane(
+                    "Can you create a tool that can extract today date?",
+                    None
+                ),
+                TurnLane::Instant { .. }
+            ),
+            "create-tool date asks must stay off instant clock lane"
+        );
     }
 
     #[test]

@@ -1266,7 +1266,8 @@ pub(super) fn shipped_cutoffs() -> (
     use chrono::{TimeZone, Utc};
     (
         Utc.with_ymd_and_hms(2026, 7, 20, 15, 45, 0).unwrap(),
-        Utc.with_ymd_and_hms(2026, 7, 20, 14, 0, 0).unwrap(),
+        // Instant time/date lane: "what day is today?" + day/date starts (v0.1.3158).
+        Utc.with_ymd_and_hms(2026, 11, 28, 19, 5, 0).unwrap(),
         Utc.with_ymd_and_hms(2026, 7, 20, 21, 0, 0).unwrap(),
         Utc.with_ymd_and_hms(2026, 7, 20, 14, 0, 0).unwrap(),
         Utc.with_ymd_and_hms(2026, 7, 21, 4, 30, 0).unwrap(),
@@ -1336,8 +1337,16 @@ pub(super) fn hint_for_run(rec: &serde_json::Value) -> Option<String> {
         if q.contains("wake-up") || q.contains("wakeup") || q.contains("wake up") {
             return Some("Promote to INSTANT wake-up / morning greeting lane".into());
         }
-        if q.contains("time") || q.contains("uhr") || q.contains("hora") || q.contains("date") {
-            return Some("Promote to INSTANT time/date lane".into());
+        if q.contains("time") || q.contains("uhr") || q.contains("hora") || q.contains("date")
+            || q.contains("what day")
+            || q.contains("which day")
+        {
+            // Build-a-tool asks are not clock fuel.
+            let toolish = (q.contains("create") || q.contains("build") || q.contains("write"))
+                && (q.contains("tool") || q.contains("function") || q.contains("script"));
+            if !toolish {
+                return Some("Promote to INSTANT time/date lane".into());
+            }
         }
         if matches!(
             q.trim(),

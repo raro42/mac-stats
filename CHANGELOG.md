@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3158] - 2026-11-28
+
+### Changed
+- Instant time/date lane: **What day is today?** / today’s date (and long “we are in 2026” follow-ons) answer from the clock with no LLM; create-tool date asks stay on direct.
+
 ## [0.1.3157] - 2026-11-28
 
 ### Changed
