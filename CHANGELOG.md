@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3185] - 2026-11-29
+
+### Fixed
+- RUN_CMD rejects interactive `nslookup` (no host) and bare `python` / `python3` / `node` REPLs so Discord / Instant cannot hang on an open prompt. Tips point at one-shot forms (`nslookup example.com`, `python3 -c '…'`, `node -e '…'`). Piped stdin into python/node stays allowed.
+
 ## [0.1.3184] - 2026-11-29
 
 ### Changed

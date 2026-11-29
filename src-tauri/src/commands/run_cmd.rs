@@ -529,6 +529,128 @@ pub(crate) fn stage_requests_unbounded_curl(stage: &str) -> bool {
     true
 }
 
+/// True when `nslookup` has no host/name operand — bare `nslookup` opens an interactive prompt.
+/// Discord / Instant cannot hold that REPL (same hang class as `tail -f` / unbounded ping).
+pub(crate) fn stage_requests_interactive_nslookup(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("nslookup") {
+        return false;
+    }
+    // Any non-flag token is a query name / server — finite lookup.
+    for t in tokens.iter().skip(1) {
+        let t = t.as_str();
+        if t == "--" {
+            continue;
+        }
+        if t.starts_with('-') {
+            continue;
+        }
+        return false;
+    }
+    true
+}
+
+/// True when `python` / `python3` / `node` would open an interactive REPL (no script / -c / -e / -m).
+/// Discord / Instant cannot hold a REPL (same hang class as interactive `nslookup`).
+/// Piped stdin (`cmd | python3`) stays allowed — the interpreter reads the script and exits.
+pub(crate) fn stage_requests_interactive_repl(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    let cmd = first.as_str();
+    let is_python = cmd.eq_ignore_ascii_case("python") || cmd.eq_ignore_ascii_case("python3");
+    let is_node = cmd.eq_ignore_ascii_case("node");
+    if !is_python && !is_node {
+        return false;
+    }
+    let mut i = 1usize;
+    while i < tokens.len() {
+        let t = tokens[i].as_str();
+        if t == "--" {
+            // Positional script path may follow.
+            return i + 1 >= tokens.len();
+        }
+        if is_python {
+            // Finite one-shots: -c code, -m module, - (stdin script when piped — caller checks stdin).
+            if t == "-c" || t == "-m" {
+                return false;
+            }
+            if let Some(rest) = t.strip_prefix("-c") {
+                if !rest.is_empty() {
+                    return false;
+                }
+            }
+            if let Some(rest) = t.strip_prefix("-m") {
+                if !rest.is_empty() {
+                    return false;
+                }
+            }
+            // Explicit interactive flag → always a hang without a bound script.
+            if t == "-i" || t == "--interactive" {
+                // Keep scanning: `python3 -i -c 'print(1)'` still exits after -c.
+                i += 1;
+                continue;
+            }
+        }
+        if is_node {
+            if t == "-e"
+                || t == "--eval"
+                || t == "-p"
+                || t == "--print"
+                || t == "-c"
+                || t == "--check"
+            {
+                return false;
+            }
+            if let Some(rest) = t.strip_prefix("--eval=") {
+                if !rest.is_empty() {
+                    return false;
+                }
+            }
+            if let Some(rest) = t.strip_prefix("--print=") {
+                if !rest.is_empty() {
+                    return false;
+                }
+            }
+            if t == "-i" || t == "--interactive" {
+                i += 1;
+                continue;
+            }
+        }
+        // Combined short opts that are only flags (no script path yet).
+        if t.starts_with('-') && !t.starts_with("--") {
+            // `-cCODE` / `-mMOD` already handled for python; node rarely uses combined -eCODE.
+            if is_node {
+                if let Some(rest) = t.strip_prefix("-e") {
+                    if !rest.is_empty() {
+                        return false;
+                    }
+                }
+                if let Some(rest) = t.strip_prefix("-p") {
+                    if !rest.is_empty() {
+                        return false;
+                    }
+                }
+            }
+            i += 1;
+            continue;
+        }
+        if t.starts_with("--") {
+            // Long flag with optional `=value` already handled; bare `--flag` may take a value.
+            // Treat unknown long flags as non-script; only a non-flag token ends the REPL risk.
+            i += 1;
+            continue;
+        }
+        // Positional path / arg → not a bare REPL.
+        return false;
+    }
+    true
+}
+
 /// True when `vm_stat` asks for a repeating interval without `-c count` — never ends.
 /// One-shot `vm_stat` stays allowed; `vm_stat -c 5 1` stays allowed.
 pub(crate) fn stage_requests_unbounded_vm_stat(stage: &str) -> bool {
@@ -806,6 +928,24 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                     .to_string(),
             );
         }
+        if cmd == "nslookup" && stage_requests_interactive_nslookup(stage) {
+            return Err(
+                "RUN_CMD: interactive `nslookup` stays out of Discord (it never ends). \
+                 Try `nslookup example.com` for a one-shot lookup."
+                    .to_string(),
+            );
+        }
+        if matches!(cmd.as_str(), "python" | "python3" | "node")
+            && !has_stdin
+            && stage_requests_interactive_repl(stage)
+        {
+            return Err(
+                "RUN_CMD: interactive `python` / `python3` / `node` REPL stays out of Discord \
+                 (it never ends). Try `python3 -c 'print(1)'`, `python3 script.py`, \
+                 or `node -e 'console.log(1)'`."
+                    .to_string(),
+            );
+        }
 
         let stdin_data = prev_stdout.as_deref();
         prev_stdout = Some(run_single_command_shell(stage, &base, stdin_data)?);
@@ -1007,6 +1147,64 @@ mod run_cmd_stage_validate_tests {
         let err = super::run_local_command("curl https://example.com").expect_err("unbounded curl");
         assert!(
             err.contains("curl") && err.contains("max-time"),
+            "unexpected err: {err}"
+        );
+    }
+
+    #[test]
+    fn interactive_nslookup_detects_bare_prompt() {
+        assert!(super::stage_requests_interactive_nslookup("nslookup"));
+        assert!(super::stage_requests_interactive_nslookup("nslookup -type=MX"));
+        assert!(!super::stage_requests_interactive_nslookup(
+            "nslookup example.com"
+        ));
+        assert!(!super::stage_requests_interactive_nslookup(
+            "nslookup -type=MX example.com"
+        ));
+        assert!(!super::stage_requests_interactive_nslookup("date"));
+    }
+
+    #[test]
+    fn interactive_nslookup_rejected_by_run_local_command() {
+        let err = super::run_local_command("nslookup").expect_err("interactive nslookup");
+        assert!(
+            err.contains("nslookup") && err.contains("example.com"),
+            "unexpected err: {err}"
+        );
+    }
+
+    #[test]
+    fn interactive_repl_detects_bare_python_node() {
+        assert!(super::stage_requests_interactive_repl("python3"));
+        assert!(super::stage_requests_interactive_repl("python"));
+        assert!(super::stage_requests_interactive_repl("node"));
+        assert!(super::stage_requests_interactive_repl("python3 -i"));
+        assert!(!super::stage_requests_interactive_repl(
+            "python3 -c 'print(1)'"
+        ));
+        assert!(!super::stage_requests_interactive_repl(
+            "python3 -m json.tool"
+        ));
+        assert!(!super::stage_requests_interactive_repl(
+            "python3 script.py"
+        ));
+        assert!(!super::stage_requests_interactive_repl(
+            "node -e 'console.log(1)'"
+        ));
+        assert!(!super::stage_requests_interactive_repl("node app.js"));
+        assert!(!super::stage_requests_interactive_repl("date"));
+    }
+
+    #[test]
+    fn interactive_repl_rejected_by_run_local_command() {
+        let err = super::run_local_command("python3").expect_err("interactive python3");
+        assert!(
+            err.contains("python") && err.contains("-c"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("node").expect_err("interactive node");
+        assert!(
+            err.contains("node") && err.contains("-e"),
             "unexpected err: {err}"
         );
     }
