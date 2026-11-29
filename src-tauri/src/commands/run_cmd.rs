@@ -430,6 +430,36 @@ fn first_command_token(stage: &str) -> Option<String> {
         .map(|s| s.to_lowercase())
 }
 
+/// True when a `tail` stage asks for endless follow (`-f` / `-F` / `--follow`).
+/// Discord / Instant cannot hold a live stream — SoftDisabled tip points at `/logs`.
+pub(crate) fn stage_requests_tail_follow(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("tail") {
+        return false;
+    }
+    for t in tokens.iter().skip(1) {
+        let t = t.as_str();
+        if t == "-f" || t == "-F" || t == "--follow" || t.starts_with("--follow=") {
+            return true;
+        }
+        // Combined short opts: `-fn20`, `-fF`, `-F` already matched above.
+        if t.starts_with('-') && !t.starts_with("--") {
+            let letters: String = t
+                .chars()
+                .skip(1)
+                .take_while(|c| c.is_ascii_alphabetic())
+                .collect();
+            if letters.contains('f') || letters.contains('F') {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 /// Run a single pipeline stage via shell so redirects (e.g. `>`, `2>&1`) are interpreted. Returns stdout bytes.
 /// Validates: stage shape (no compound shell inside the stage); first token not a blocked interpreter; allowlist; paths.
 fn run_single_command_shell(
@@ -634,6 +664,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                 return Err("RUN_CMD: grep requires pattern and path, or pipe input (e.g. RUN_CMD: ps aux | grep tail).".to_string());
             }
         }
+        if cmd == "tail" && stage_requests_tail_follow(stage) {
+            return Err(
+                "RUN_CMD: live `tail -f` / `--follow` stays out of Discord (it never ends). \
+                 Try `/logs` for the latest debug.log tail, or `tail -n 80 ~/.mac-stats/debug.log`."
+                    .to_string(),
+            );
+        }
 
         let stdin_data = prev_stdout.as_deref();
         prev_stdout = Some(run_single_command_shell(stage, &base, stdin_data)?);
@@ -736,6 +773,36 @@ mod run_cmd_stage_validate_tests {
             err.contains(';') || err.contains("not allowed"),
             "unexpected err: {}",
             err
+        );
+    }
+
+    #[test]
+    fn tail_follow_detects_short_and_long_flags() {
+        assert!(super::stage_requests_tail_follow(
+            "tail -f ~/.mac-stats/debug.log"
+        ));
+        assert!(super::stage_requests_tail_follow(
+            "tail -F ~/.mac-stats/debug.log"
+        ));
+        assert!(super::stage_requests_tail_follow(
+            "tail --follow ~/.mac-stats/debug.log"
+        ));
+        assert!(super::stage_requests_tail_follow(
+            "tail -fn80 ~/.mac-stats/debug.log"
+        ));
+        assert!(!super::stage_requests_tail_follow(
+            "tail -n 80 ~/.mac-stats/debug.log"
+        ));
+        assert!(!super::stage_requests_tail_follow("date"));
+    }
+
+    #[test]
+    fn tail_follow_rejected_by_run_local_command() {
+        let err = super::run_local_command("tail -f ~/.mac-stats/debug.log")
+            .expect_err("follow must SoftDisable");
+        assert!(
+            err.contains("tail -f") && err.contains("/logs"),
+            "unexpected err: {err}"
         );
     }
 }

@@ -1959,6 +1959,11 @@ pub fn try_operator_instant_reply(content: &str) -> Option<String> {
         let filter = parse_disk_cleanup_list_filter(content);
         return Some(format_disk_cleanup_gateway(filter));
     }
+    // SoftDisabled live `tail -f` / stream / follow → Debug Log snapshot (`/logs`) tip
+    // (before `/logs` snapshot so stream asks do not look like a normal list).
+    if looks_like_debug_log_stream_request(content) {
+        return Some(format_debug_log_stream_softdisabled_report());
+    }
     if looks_like_debug_log_request(content) {
         let filter = parse_debug_log_list_filter(content);
         return Some(format_debug_log_gateway(filter));

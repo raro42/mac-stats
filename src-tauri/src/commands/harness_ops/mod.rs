@@ -8334,6 +8334,46 @@ mod tests {
     }
 
     #[test]
+    fn debug_log_stream_softdisabled_slash_and_nl_do_not_steal_logs_or_bare() {
+        assert!(looks_like_debug_log_stream_request("/logstream"));
+        assert!(looks_like_debug_log_stream_request("/streamlog"));
+        assert!(looks_like_debug_log_stream_request("/followlog"));
+        assert!(looks_like_debug_log_stream_request("view logstream"));
+        assert!(looks_like_debug_log_stream_request("stream the debug log"));
+        assert!(looks_like_debug_log_stream_request("follow the debug log"));
+        assert!(looks_like_debug_log_stream_request("tail -f ~/.mac-stats/debug.log"));
+        assert!(looks_like_debug_log_stream_request("tail -f debug.log"));
+        assert!(!looks_like_debug_log_stream_request("stream"));
+        assert!(!looks_like_debug_log_stream_request("follow"));
+        assert!(!looks_like_debug_log_stream_request("/logs"));
+        assert!(!looks_like_debug_log_stream_request("view logs"));
+        assert!(!looks_like_debug_log_stream_request("tail logs"));
+        assert!(!looks_like_debug_log_request("/logstream"));
+        assert!(!looks_like_debug_log_request("stream the debug log"));
+        let s = try_operator_instant_reply("/logstream").unwrap();
+        let lower = s.to_lowercase();
+        assert!(
+            s.contains("**Debug log stream**")
+                && lower.contains("tail -f")
+                && s.contains("**Debug Log**")
+                && (lower.contains("/logs") || lower.contains("/logs error"))
+                && !lower.contains("execution"),
+            "got: {s}"
+        );
+        let viewed = try_operator_instant_reply("stream the debug log").unwrap();
+        assert!(
+            viewed.contains("**Debug log stream**") && !viewed.to_lowercase().contains("execution"),
+            "got: {viewed}"
+        );
+        assert!(try_operator_instant_reply("stream").is_none());
+        let snap = try_operator_instant_reply("/logs").unwrap();
+        assert!(
+            snap.contains("**Debug Log**") && !snap.contains("**Debug log stream**"),
+            "got: {snap}"
+        );
+    }
+
+    #[test]
     fn useractivitylog_softdisabled_slash_and_view_open_do_not_steal_useractivity_or_bare() {
         assert!(looks_like_useractivitylog_request("/useractivitylog"));
         assert!(looks_like_useractivitylog_request("/useractivitylog-status"));

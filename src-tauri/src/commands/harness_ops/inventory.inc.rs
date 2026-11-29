@@ -1768,6 +1768,98 @@ pub fn looks_like_debug_log_request(content: &str) -> bool {
 }
 
 
+/// SoftDisabled live debug-log follow — Discord cannot hold `tail -f` / stream / follow.
+/// `/logs` · `view logs` · `tail logs` stay the normal Debug Log snapshot (not this chip).
+/// Bare `stream` / `follow` stay with the agent.
+pub fn looks_like_debug_log_stream_request(content: &str) -> bool {
+    let n = normalize_operator_command(content);
+    if n.chars().count() > 96 {
+        return false;
+    }
+    if n.contains("why")
+        || n.contains("fix")
+        || n.contains("explain")
+        || n.contains("how to")
+        || n.contains("ticket")
+        || n.contains("redmine")
+        || n.contains("create")
+        || n.contains("delete")
+        || n.contains("clear log")
+        || n.contains("rotate")
+        || n.contains("editor")
+    {
+        return false;
+    }
+    // Snapshot chips — do not steal `/logs` / `view logs` / `tail logs` into SoftDisabled.
+    if looks_like_debug_log_request(content)
+        || looks_like_debug_log_count_request(content)
+        || looks_like_debug_log_size_request(content)
+        || looks_like_debug_log_path_request(content)
+        || looks_like_debug_log_age_request(content)
+    {
+        return false;
+    }
+    matches!(
+        n.as_str(),
+        "/logstream"
+            | "/log-stream"
+            | "/streamlog"
+            | "/stream-log"
+            | "/streamlogs"
+            | "/followlog"
+            | "/follow-log"
+            | "/followlogs"
+            | "/taillive"
+            | "/tail-live"
+            | "/mac-logstream"
+            | "/mac-streamlog"
+            | "view logstream"
+            | "open logstream"
+            | "view streamlog"
+            | "open streamlog"
+            | "list logstream"
+            | "logstream status"
+            | "is logstream ok"
+            | "what's my logstream"
+            | "what's the logstream"
+    ) || {
+        let wants_live = n.contains("tail -f")
+            || n.contains("tail -F")
+            || n.contains("tail --follow")
+            || n.contains("stream the log")
+            || n.contains("stream the debug")
+            || n.contains("stream debug log")
+            || n.contains("stream logs")
+            || n.contains("stream log")
+            || n.contains("follow the log")
+            || n.contains("follow the debug")
+            || n.contains("follow debug log")
+            || n.contains("follow logs")
+            || n.contains("follow log")
+            || n.contains("live debug log")
+            || n.contains("live log follow")
+            || n.contains("watch the debug log")
+            || n.contains("watch debug log")
+            || n.contains("watch the log");
+        let about_debug = n.contains("log")
+            || n.contains("debug")
+            || n.contains("debug.log")
+            || n.contains("~/.mac-stats");
+        wants_live && about_debug
+    }
+}
+
+/// SoftDisabled live debug-log follow → Debug Log snapshot + `/logs` tip.
+pub fn format_debug_log_stream_softdisabled_report() -> String {
+    let snap = format_debug_log_gateway(DebugLogListFilter::All);
+    format!(
+        "**Debug log stream** — live `tail -f` / follow stays out of Discord (it never ends).\n\
+         Latest Debug Log snapshot (same as `/logs`):\n\
+         {snap}\n\
+         For Error / Warn slices, try `/logs error` · `/logs warn`."
+    )
+}
+
 /// Zero-LLM Debug Log report (All · Error · Warn; tail of ~/.mac-stats/debug.log).
 pub fn format_debug_log_gateway(filter: DebugLogListFilter) -> String {
     const MAX_ROWS: usize = 12;

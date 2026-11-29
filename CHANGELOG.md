@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3173] - 2026-11-29
+
+### Changed
+- Discord SoftDisabled live debug-log follow: `/logstream` · `stream the debug log` · `follow the debug log` · `tail -f debug.log` return the `/logs` snapshot plus a tip (no endless stream). RUN_CMD rejects `tail -f` / `--follow` the same way.
+
 ## [0.1.3172] - 2026-11-29
 
 ### Changed

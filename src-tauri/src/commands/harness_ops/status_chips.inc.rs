@@ -3445,6 +3445,7 @@ pub fn format_ops_help_gateway() -> String {
 • `/monitors` · `/monitors up` · `/monitors down` · `/monitors slow` · `view monitors` · `see monitors` · `show me the monitors` · `open monitors` · `list the monitors` — External / Monitors list (Nothing watching yet when empty)\n\
 • `/disk` · `/disk on` · `/disk off` · `/disk reclaim` · `/disk big` · `/disk clean` · `view disk` · `see disk` · `show me the disk cleanup` · `open disk` · `list the disk cleanup` — Disk Cleanup list (Nothing to tidy yet / Nothing to reclaim yet when empty)\n\
 • `/logs` · `/logs error` · `/logs warn` · `review logs` · `check logs` · `view logs` · `see logs` · `show me the logs` · `open logs` — Debug Log Error/Warn list\n\
+• `/logstream` · `/streamlog` · `/followlog` · `stream the debug log` · `follow the debug log` · `tail -f debug.log` — SoftDisabled live debug-log follow (no LLM; returns `/logs` snapshot + tip; bare `stream` / `follow` stay with the agent; `/logs` stays the snapshot; RUN_CMD `tail -f` is rejected the same way)\n\
 • `how many log errors` · `log warn count` · `count the errors` · `number of warnings` — Debug Log error/warn counts (tail; inventory count asks only — no line dump; `delete these errors` / `clear the log` / `export warnings` stay with the agent)\n\
 • `log file size` · `how big is the log` — Debug Log file size on disk (stat only)\n\
 • `where is the log` · `log file path` — Debug Log path on disk (config only)\n\
