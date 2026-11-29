@@ -1,3 +1,17 @@
+## Overnight note 2026-11-29 ~22:55 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace); Agent Ops recapture attempted — screencapture -l flaky (could not create image / Display Shield); layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: OpenClaw blockedOverrideKeys closed (HOME skipped); SoftDisabled pmset *log + Instant + hang guards + host-env + Power blur + Signal Not-wired + interactive REPL + bare npx closed.
+- Debug.log: 1 interesting line (single-instance lock on relaunch); no ERROR/WARN/panic clusters.
+- Fuel: RUN_CMD hang — `python3 -m http.server` / `-m code` / `-m asyncio` slip past finite `-m` allow and never end (wait_child has no timeout).
+- Shipped **v0.1.3187** — RUN_CMD rejects hanging python -m modules (http.server/code/asyncio/pdb/smtpd/…); tip finite -c / json.tool / script; finite -m stays allowed.
+- Ratchet keep @ 956a055f5; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops window-only recapture when Screen Recording TCC allows — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m clone.
+
+## Overnight merge — v0.1.3187
+
+- RUN_CMD hanging python -m reject after interactive npx v0.1.3186 (closes http.server/REPL leftover). Design-review grace (TCC flaky); layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m clone.
 ## Overnight note 2026-11-29 ~22:30 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace); layout daily: all themes marked 2026-11-29 (due=false).

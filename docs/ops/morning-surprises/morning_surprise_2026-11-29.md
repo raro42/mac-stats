@@ -4,6 +4,7 @@ Overnight Track B shipped user-facing fixes (not digester-empty alone).
 
 ## Shipped tonight (keep)
 
+- **v0.1.3187** — RUN_CMD rejects hanging `python` / `python3 -m` modules (`http.server`, `code`, `asyncio`, `pdb`, `smtpd`, …) so Discord / Instant cannot hang on a forever server or REPL. Finite `-m` helpers (`json.tool`, …) stay allowed.
 - **v0.1.3186** — RUN_CMD rejects bare / flag-only `npx` (and `npx -p <pkg>` without a command) so Discord / Instant cannot hang on the interactive npm script shell. Tips point at `npx -y cowsay hi`. `npx -c <script>` stays allowed.
 - **v0.1.3185** — RUN_CMD rejects interactive `nslookup` (no host) and bare `python` / `python3` / `node` REPLs so Discord / Instant cannot hang on an open prompt. Tips point at one-shot forms; piped stdin into python/node stays allowed.
 - **v0.1.3184** — Signal attention glances say **Not set yet · coming soon** (Agent Ops, Settings, `/signal` Instant chip, feature-health). Warmer Slack/Telegram tone; Screen Recording TCC blocked `feature-agent-ops.png` recapture (polish-without-capture grace).
@@ -15,11 +16,11 @@ Overnight Track B shipped user-facing fixes (not digester-empty alone).
 ## Tried / deferred
 
 - Digester open empty (stale Instant candidates).
-- Design review due=false (grace); Swiss Apple-blue spot-check — remaps already complete (no bare-blue gap without Swiss CRT override).
+- Design review due=false (grace); Agent Ops recapture attempted ~22:50 — `screencapture -l` flaky / could not create image (Display Shield / TCC).
 - Layout daily: all themes already marked 2026-11-29.
-- Agent Ops window-only recapture: still TCC-blocked when last tried.
+- OpenClaw host-env blockedOverrideKeys closed (HOME skipped intentionally).
 
 ## Next
 
 - Mac Agent Ops window-only recapture when Screen Recording TCC allows.
-- Not another host-env / SoftDisabled / idle-icon / Power-blur / Signal-Not-wired / interactive-REPL / interactive-npx clone.
+- Not another host-env / SoftDisabled / idle-icon / Power-blur / Signal-Not-wired / interactive-REPL / interactive-npx / hanging-python-m clone.
