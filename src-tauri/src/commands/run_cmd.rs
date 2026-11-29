@@ -492,6 +492,38 @@ pub(crate) fn stage_requests_unbounded_ping(stage: &str) -> bool {
     true
 }
 
+/// True when `host` asks to wait forever (`-w`).
+/// Discord / Instant cannot hold that DNS wait (same hang class as unbounded `ping`).
+/// Capital `-W <secs>` is a finite timeout and stays allowed.
+pub(crate) fn stage_requests_host_wait_forever(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("host") {
+        return false;
+    }
+    for t in tokens.iter().skip(1) {
+        let t = t.as_str();
+        if t == "-w" {
+            return true;
+        }
+        // Combined short opts: `-vw`, `-aw` — lowercase `w` means wait forever.
+        // Do not treat capital `-W` / `-W5` (finite timeout) as forever.
+        if t.starts_with('-') && !t.starts_with("--") {
+            let letters: String = t
+                .chars()
+                .skip(1)
+                .take_while(|c| c.is_ascii_alphabetic())
+                .collect();
+            if letters.contains('w') {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 /// True when `curl` has no total time bound (`-m` / `--max-time`) — network wait can hang forever.
 /// Discord / Instant cannot hold an unbounded fetch (same hang class as `tail -f` / unbounded ping).
 /// `--connect-timeout` alone does not count: transfer can still stall after connect.
@@ -1113,6 +1145,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                     .to_string(),
             );
         }
+        if cmd == "host" && stage_requests_host_wait_forever(stage) {
+            return Err(
+                "RUN_CMD: `host -w` (wait forever) stays out of Discord (it never ends). \
+                 Try `host -W 5 example.com` for a bounded lookup."
+                    .to_string(),
+            );
+        }
         if cmd == "nslookup" && stage_requests_interactive_nslookup(stage) {
             return Err(
                 "RUN_CMD: interactive `nslookup` stays out of Discord (it never ends). \
@@ -1342,6 +1381,42 @@ mod run_cmd_stage_validate_tests {
             "curl --max-time=15 https://example.com"
         ));
         assert!(!super::stage_requests_unbounded_curl("date"));
+    }
+
+    #[test]
+    fn host_wait_forever_detects_w_flag() {
+        assert!(super::stage_requests_host_wait_forever("host -w example.com"));
+        assert!(super::stage_requests_host_wait_forever("host -vw example.com"));
+        assert!(super::stage_requests_host_wait_forever(
+            "host -w example.com 8.8.8.8"
+        ));
+        assert!(!super::stage_requests_host_wait_forever(
+            "host example.com"
+        ));
+        assert!(!super::stage_requests_host_wait_forever(
+            "host -W 5 example.com"
+        ));
+        assert!(!super::stage_requests_host_wait_forever(
+            "host -W5 example.com"
+        ));
+        assert!(!super::stage_requests_host_wait_forever("date"));
+    }
+
+    #[test]
+    fn host_wait_forever_rejected_by_run_local_command() {
+        let err = super::run_local_command("host -w example.com").expect_err("host -w");
+        assert!(
+            err.contains("wait forever") || err.contains("never ends"),
+            "unexpected: {err}"
+        );
+        // Finite -W stays allowed (may fail DNS — must not be forever reject).
+        let ok_or_dns = super::run_local_command("host -W 2 example.com");
+        if let Err(e) = ok_or_dns {
+            assert!(
+                !e.contains("wait forever") && !e.contains("never ends"),
+                "host -W must not hit forever reject: {e}"
+            );
+        }
     }
 
     #[test]

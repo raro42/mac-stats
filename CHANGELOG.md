@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3189] - 2026-11-29
+
+### Fixed
+- RUN_CMD rejects `host -w` (wait forever) so Discord / Instant cannot hang on an unbounded DNS wait. Tip: `host -W 5 example.com`. Finite `-W <secs>` stays allowed.
+
 ## [0.1.3188] - 2026-11-29
 
 ### Fixed
