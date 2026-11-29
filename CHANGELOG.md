@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3176] - 2026-11-29
+
+### Changed
+- RUN_CMD rejects `curl` without `--max-time` / `-m` — same Discord hang class as unbounded `ping` / `tail -f`. Use `curl --max-time 20 <url>` (or `-m 20`).
+
 ## [0.1.3175] - 2026-11-29
 
 ### Changed

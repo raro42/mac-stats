@@ -492,6 +492,43 @@ pub(crate) fn stage_requests_unbounded_ping(stage: &str) -> bool {
     true
 }
 
+/// True when `curl` has no total time bound (`-m` / `--max-time`) — network wait can hang forever.
+/// Discord / Instant cannot hold an unbounded fetch (same hang class as `tail -f` / unbounded ping).
+/// `--connect-timeout` alone does not count: transfer can still stall after connect.
+pub(crate) fn stage_requests_unbounded_curl(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("curl") {
+        return false;
+    }
+    let mut i = 1usize;
+    while i < tokens.len() {
+        let t = tokens[i].as_str();
+        if t == "-m" || t == "--max-time" {
+            return false;
+        }
+        if let Some(rest) = t.strip_prefix("-m") {
+            // Combined short form: `-m30` (curl accepts this).
+            if !rest.is_empty()
+                && rest
+                    .chars()
+                    .all(|c| c.is_ascii_digit() || c == '.')
+            {
+                return false;
+            }
+        }
+        if let Some(rest) = t.strip_prefix("--max-time=") {
+            if !rest.is_empty() {
+                return false;
+            }
+        }
+        i += 1;
+    }
+    true
+}
+
 /// True when `vm_stat` asks for a repeating interval without `-c count` — never ends.
 /// One-shot `vm_stat` stays allowed; `vm_stat -c 5 1` stays allowed.
 pub(crate) fn stage_requests_unbounded_vm_stat(stage: &str) -> bool {
@@ -762,6 +799,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                     .to_string(),
             );
         }
+        if cmd == "curl" && stage_requests_unbounded_curl(stage) {
+            return Err(
+                "RUN_CMD: `curl` without `--max-time` / `-m` stays out of Discord (it can hang). \
+                 Try `curl --max-time 20 <url>` (or `-m 20`)."
+                    .to_string(),
+            );
+        }
 
         let stdin_data = prev_stdout.as_deref();
         prev_stdout = Some(run_single_command_shell(stage, &base, stdin_data)?);
@@ -931,6 +975,38 @@ mod run_cmd_stage_validate_tests {
         let err = super::run_local_command("vm_stat 1").expect_err("interval vm_stat");
         assert!(
             err.contains("vm_stat") && err.contains("-c"),
+            "unexpected err: {err}"
+        );
+    }
+
+    #[test]
+    fn unbounded_curl_detects_missing_max_time() {
+        assert!(super::stage_requests_unbounded_curl(
+            "curl https://example.com"
+        ));
+        assert!(super::stage_requests_unbounded_curl(
+            "curl --connect-timeout 5 https://example.com"
+        ));
+        assert!(!super::stage_requests_unbounded_curl(
+            "curl --max-time 20 https://example.com"
+        ));
+        assert!(!super::stage_requests_unbounded_curl(
+            "curl -m 20 https://example.com"
+        ));
+        assert!(!super::stage_requests_unbounded_curl(
+            "curl -m20 https://example.com"
+        ));
+        assert!(!super::stage_requests_unbounded_curl(
+            "curl --max-time=15 https://example.com"
+        ));
+        assert!(!super::stage_requests_unbounded_curl("date"));
+    }
+
+    #[test]
+    fn unbounded_curl_rejected_by_run_local_command() {
+        let err = super::run_local_command("curl https://example.com").expect_err("unbounded curl");
+        assert!(
+            err.contains("curl") && err.contains("max-time"),
             "unexpected err: {err}"
         );
     }
