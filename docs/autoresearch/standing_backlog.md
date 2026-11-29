@@ -1,3 +1,19 @@
+## Overnight note 2026-11-29 ~02:10 CET
+- Digester open: empty (create-tool marked stale as time/date promo; prior-answer + day/date + tool-nudge shipped; toolish skip). Slowest leftover was create-tool date (~15s direct).
+- Design review due=false (grace).
+- Layout daily: data-poster + dark + neon + futuristic marked 2026-11-29 (architect idle only).
+- Sibling/standing: SoftDisabled *log + Instant tool-nudge + Dark/Neon/Futuristic idle closed; not another idle-icon clone.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: Instant create-tool date tip (digester Slowest #1).
+- Shipped **v0.1.3172** — create-tool date asks Instant-tip toward what day is today? / `/date` / `/time` (clock slash aliases too).
+- Ratchet keep @ 190749021; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Architect spot-check (light, not idle-clone) / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — SoftDisabled *log + Instant tool-nudge + Dark + Neon + Futuristic idle + Instant create-tool date closed; not another Quiet-*/Empty-*/SoftDisabled/Dark-idle/Neon-idle/Futuristic-idle/create-tool-date clone.
+
+## Overnight merge — v0.1.3172
+
+- Instant create-tool date tip after Futuristic idle v0.1.3171 (closes digester Slowest create-tool ~15s). Design-review grace; layout-daily dark-ink marked 2026-11-29. Next: Architect spot-check / Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/SoftDisabled/idle-icon/create-tool-date clone.
+
 ## Overnight note 2026-11-29 ~01:45 CET
 - Digester open: empty (create-tool date + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
 - Design review due=false (grace).
