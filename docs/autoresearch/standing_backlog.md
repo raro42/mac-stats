@@ -1,3 +1,19 @@
+## Overnight note 2026-11-29 ~03:35 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace).
+- Layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: SoftDisabled pmset *log + Instant tool-nudge + Dark/Neon/Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang closed; OpenClaw leftover = pager hang.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: OpenClaw leftover — force cat pagers in host exec env (git log/diff less hang).
+- Shipped **v0.1.3175** — `PAGER`/`GIT_PAGER`/`MANPAGER=cat` + strip `LESSOPEN`/`LESSCLOSE` after host-env harden.
+- Ratchet keep @ 22b7c4bce; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops recapture when TCC allows / Swiss spot-check if Apple-blue gap / curl max-time hang if leftover — SoftDisabled pmset *log + Instant tool-nudge + Dark + Neon + Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang + host-env cat pagers closed; not another Quiet-*/Empty-*/SoftDisabled-pmset/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat clone.
+
+## Overnight merge — v0.1.3175
+
+- Host-env cat pagers after RUN_CMD ping/vm_stat v0.1.3174 (closes OpenClaw pager leftover). Design-review grace; layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows / Swiss spot-check if Apple-blue gap — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat clone.
+
 ## Overnight note 2026-11-29 ~03:10 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace).
