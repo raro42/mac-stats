@@ -1984,6 +1984,22 @@ body.theme-dark #icon-agent-ops {
   color: color-mix(in srgb, #ffffff 95%, #0a0a0a);
 }
 /*
+ * Neon (standing backlog after Dark layout-daily v0.1.3169): closed chips still
+ * used shared glass white over Neon `#08120c` — grey wash on idle. Opaque
+ * near-white on Neon field (Dark / Data Poster idle parity; not a second
+ * layout-daily mark — dark already checked 2026-11-29).
+ */
+body.theme-neon #icon-monitors,
+body.theme-neon #icon-ollama,
+body.theme-neon #icon-perplexity,
+body.theme-neon #icon-logs,
+body.theme-neon #icon-disk-cleanup,
+body.theme-neon #icon-agent-ops {
+  opacity: 1;
+  /* Opaque type — was rgba(255,255,255,0.95) glass over Neon field (#14). */
+  color: color-mix(in srgb, #ffffff 95%, #08120c);
+}
+/*
  * Data Poster layout-daily (AI Chat + Monitors): shared `.section-open` still
  * mixed accent into `transparent` → muddy glass wash over opaque CRT chips
  * when Monitors / AI Chat (and kin) are expanded. Opaque poster `--accent`
@@ -2147,6 +2163,15 @@ body.theme-dark #icon-logs.status-good,
 body.theme-dark #icon-agent-ops.status-good {
   /* Opaque type — was rgba(52,199,89,0.95) glass over Dark field (#14 / layout-daily). */
   color: color-mix(in srgb, #34c759 95%, #0a0a0a);
+}
+body.theme-neon #icon-discord.status-good,
+body.theme-neon #icon-monitors.status-good,
+body.theme-neon #icon-ollama.status-good,
+body.theme-neon #icon-perplexity.status-good,
+body.theme-neon #icon-logs.status-good,
+body.theme-neon #icon-agent-ops.status-good {
+  /* Opaque type — was rgba(52,199,89,0.95) glass over Neon field (#14 / standing backlog). */
+  color: color-mix(in srgb, #34c759 95%, #08120c);
 }
 body.theme-data-poster .icon-line-item:not(.status-good):not(.status-bad):not(.status-warning) img {
   /* Was brightness(0) saturate(100%) invert(1). The Ollama mark is .ollama-glyph. */
