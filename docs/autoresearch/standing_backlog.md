@@ -1,3 +1,19 @@
+## Overnight note 2026-11-29 ~22:05 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace); Swiss Apple-blue spot-check — remaps already complete.
+- Layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: OpenClaw blockedOverrideKeys closed (HOME skipped); SoftDisabled pmset *log + Instant + hang guards + host-env + Power blur + Signal Not-wired closed.
+- Debug.log: 1 interesting line (single-instance lock on relaunch); no ERROR/WARN/panic clusters.
+- Fuel: RUN_CMD interactive hangs — bare `nslookup` + bare `python`/`python3`/`node` REPL (Agent Ops TCC + Swiss remaps already done).
+- Shipped **v0.1.3185** — RUN_CMD rejects interactive nslookup + python/node REPL; tip one-shot forms; piped stdin stays allowed.
+- Ratchet keep @ ee496ef62; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops window-only recapture when Screen Recording TCC allows — SoftDisabled pmset *log + Instant + hang guards + host-env + Power blur + Signal Not-wired + interactive REPL closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL clone.
+
+## Overnight merge — v0.1.3185
+
+- RUN_CMD interactive nslookup + python/node REPL reject after Signal Not-wired v0.1.3184 (closes Discord hang leftover). Design-review grace; Swiss Apple-blue spot-check clean; layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur/Signal-Not-wired/interactive-REPL clone.
+
 ## Overnight note 2026-11-29 ~21:40 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review: Agent Ops recapture attempted — `screencapture -l` TCC "could not create image"; marked polish-without-capture grace for feature-agent-ops.
