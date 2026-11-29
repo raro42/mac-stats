@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3179] - 2026-11-29
+
+### Changed
+- Host exec env strips git/ssh and editor hijacks (`GIT_SSH_COMMAND` / `GIT_SSH` / `GIT_PROXY_COMMAND` / `GIT_ASKPASS` / `SSH_ASKPASS` / `EDITOR` / `VISUAL` / `FCEDIT` / `SUDO_EDITOR`) so RUN_CMD / agent subprocesses cannot smuggle helper execution through inherited env (OpenClaw `blockedOverrideKeys` parity).
+
 ## [0.1.3178] - 2026-11-29
 
 ### Changed

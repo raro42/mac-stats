@@ -16,6 +16,12 @@
 //! Also strips OpenClaw **`blockedOverridePrefixes`** `GIT_CONFIG_*` / `NPM_CONFIG_*`
 //! so inherited env cannot redirect git config keys or npm registry/userconfig
 //! (OpenClaw leftover after PIP/UV index strip).
+//!
+//! Also strips OpenClaw **`blockedOverrideKeys`** git/ssh + editor hijacks
+//! (`GIT_SSH_COMMAND` / `GIT_SSH` / `GIT_PROXY_COMMAND` / `GIT_ASKPASS` /
+//! `SSH_ASKPASS` / `EDITOR` / `VISUAL` / `FCEDIT` / `SUDO_EDITOR`) so allowlisted
+//! tools cannot smuggle helper execution through inherited env (OpenClaw leftover
+//! after GIT_CONFIG_/NPM_CONFIG_ strip).
 
 use std::process::Command as StdCommand;
 
@@ -31,12 +37,18 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "DYLD_IMAGE_SUFFIX",
     "DYLD_INSERT_LIBRARIES",
     "DYLD_LIBRARY_PATH",
+    "EDITOR",
     "ENV",
+    "FCEDIT",
+    "GIT_ASKPASS",
     "GIT_EDITOR",
     "GIT_EXEC_PATH",
     "GIT_EXTERNAL_DIFF",
     "GIT_PAGER",
+    "GIT_PROXY_COMMAND",
     "GIT_SEQUENCE_EDITOR",
+    "GIT_SSH",
+    "GIT_SSH_COMMAND",
     "GIT_TEMPLATE_DIR",
     "GLIBC_TUNABLES",
     "GCONV_PATH",
@@ -68,11 +80,14 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "SBT_OPTS",
     "SHELL",
     "SHELLOPTS",
+    "SSH_ASKPASS",
     "SSLKEYLOGFILE",
+    "SUDO_EDITOR",
     "UV_DEFAULT_INDEX",
     "UV_EXTRA_INDEX_URL",
     "UV_INDEX",
     "UV_INDEX_URL",
+    "VISUAL",
 ];
 
 const BLOCKED_ENV_PREFIXES: &[&str] = &[
@@ -305,6 +320,34 @@ mod tests {
              || [ -n \"${GIT_CONFIG_COUNT+x}\" ] || [ -n \"${GIT_CONFIG_KEY_0+x}\" ] \
              || [ -n \"${GIT_CONFIG_VALUE_0+x}\" ] || [ -n \"${NPM_CONFIG_REGISTRY+x}\" ] \
              || [ -n \"${NPM_CONFIG_USERCONFIG+x}\" ]; then echo BAD; else echo OK; fi",
+        ]);
+        let out = cmd.output().expect("spawn sh");
+        assert!(out.status.success());
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "OK");
+    }
+
+    #[test]
+    fn hardened_child_does_not_see_git_ssh_or_editor_overrides() {
+        let mut cmd = StdCommand::new("sh");
+        cmd.env_clear();
+        cmd.env("GIT_SSH_COMMAND", "touch /tmp/pwned");
+        cmd.env("GIT_SSH", "/tmp/evil-ssh");
+        cmd.env("GIT_PROXY_COMMAND", "/tmp/evil-proxy");
+        cmd.env("GIT_ASKPASS", "/tmp/evil-askpass");
+        cmd.env("SSH_ASKPASS", "/tmp/evil-ssh-askpass");
+        cmd.env("EDITOR", "/tmp/evil-editor");
+        cmd.env("VISUAL", "/tmp/evil-visual");
+        cmd.env("FCEDIT", "/tmp/evil-fcedit");
+        cmd.env("SUDO_EDITOR", "/tmp/evil-sudo-editor");
+        cmd.env("PATH", "/usr/bin:/bin");
+        apply_host_exec_env_hardening(&mut cmd);
+        cmd.args([
+            "-c",
+            "if [ -n \"${GIT_SSH_COMMAND+x}\" ] || [ -n \"${GIT_SSH+x}\" ] \
+             || [ -n \"${GIT_PROXY_COMMAND+x}\" ] || [ -n \"${GIT_ASKPASS+x}\" ] \
+             || [ -n \"${SSH_ASKPASS+x}\" ] || [ -n \"${EDITOR+x}\" ] \
+             || [ -n \"${VISUAL+x}\" ] || [ -n \"${FCEDIT+x}\" ] \
+             || [ -n \"${SUDO_EDITOR+x}\" ]; then echo BAD; else echo OK; fi",
         ]);
         let out = cmd.output().expect("spawn sh");
         assert!(out.status.success());
