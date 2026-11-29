@@ -644,9 +644,71 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
     true
 }
 
+/// Python `-m` modules that never exit under Discord / Instant (REPL or forever-server).
+/// Ordinary finite modules (`json.tool`, `venv`, `http.client` helpers, …) stay allowed.
+fn is_hanging_python_module(module: &str) -> bool {
+    let full = module.trim().to_ascii_lowercase();
+    if full.is_empty() {
+        return false;
+    }
+    // Top-level REPL / debugger entry points.
+    matches!(
+        full.as_str(),
+        "code"
+            | "asyncio"
+            | "idlelib"
+            | "pdb"
+            | "cmd"
+            | "ptpython"
+            | "ipython"
+            | "smtpd"
+            | "socketserver"
+    ) || // Forever servers (exact or submodules).
+        full == "http.server"
+        || full.starts_with("http.server.")
+        || full == "xmlrpc.server"
+        || full.starts_with("xmlrpc.server.")
+        || full == "wsgiref.simple_server"
+        || full.starts_with("wsgiref.simple_server.")
+        || full.starts_with("idlelib.")
+}
+
+/// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
+/// Checked even with piped stdin — `http.server` ignores stdin and never ends.
+pub(crate) fn stage_requests_hanging_python_module(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !(first.eq_ignore_ascii_case("python") || first.eq_ignore_ascii_case("python3")) {
+        return false;
+    }
+    let mut i = 1usize;
+    while i < tokens.len() {
+        let t = tokens[i].as_str();
+        if t == "--" {
+            break;
+        }
+        if t == "-m" {
+            if let Some(module) = tokens.get(i + 1) {
+                return is_hanging_python_module(module);
+            }
+            return false;
+        }
+        if let Some(rest) = t.strip_prefix("-m") {
+            if !rest.is_empty() {
+                return is_hanging_python_module(rest);
+            }
+        }
+        i += 1;
+    }
+    false
+}
+
 /// True when `python` / `python3` / `node` would open an interactive REPL (no script / -c / -e / -m).
 /// Discord / Instant cannot hold a REPL (same hang class as interactive `nslookup`).
 /// Piped stdin (`cmd | python3`) stays allowed — the interpreter reads the script and exits.
+/// Hanging `-m` modules (`http.server`, `code`, …) use [`stage_requests_hanging_python_module`].
 pub(crate) fn stage_requests_interactive_repl(stage: &str) -> bool {
     let tokens = parse_arg(stage);
     let Some(first) = tokens.first() else {
@@ -666,8 +728,17 @@ pub(crate) fn stage_requests_interactive_repl(stage: &str) -> bool {
             return i + 1 >= tokens.len();
         }
         if is_python {
-            // Finite one-shots: -c code, -m module, - (stdin script when piped — caller checks stdin).
-            if t == "-c" || t == "-m" {
+            // Finite one-shots: -c code, -m module (non-hanging), - (stdin when piped).
+            // Hanging modules are rejected separately via stage_requests_hanging_python_module.
+            if t == "-c" {
+                return false;
+            }
+            if t == "-m" {
+                if let Some(module) = tokens.get(i + 1) {
+                    if is_hanging_python_module(module) {
+                        return true;
+                    }
+                }
                 return false;
             }
             if let Some(rest) = t.strip_prefix("-c") {
@@ -677,7 +748,7 @@ pub(crate) fn stage_requests_interactive_repl(stage: &str) -> bool {
             }
             if let Some(rest) = t.strip_prefix("-m") {
                 if !rest.is_empty() {
-                    return false;
+                    return is_hanging_python_module(rest);
                 }
             }
             // Explicit interactive flag → always a hang without a bound script.
@@ -1026,6 +1097,16 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                     .to_string(),
             );
         }
+        if matches!(cmd.as_str(), "python" | "python3")
+            && stage_requests_hanging_python_module(stage)
+        {
+            return Err(
+                "RUN_CMD: hanging `python -m` modules (`http.server`, `code`, `asyncio`, `pdb`, …) \
+                 stay out of Discord (they never end). Try `python3 -c 'print(1)'`, \
+                 `python3 -m json.tool`, or a short script path."
+                    .to_string(),
+            );
+        }
         if matches!(cmd.as_str(), "python" | "python3" | "node")
             && !has_stdin
             && stage_requests_interactive_repl(stage)
@@ -1291,6 +1372,55 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(!super::stage_requests_interactive_repl("node app.js"));
         assert!(!super::stage_requests_interactive_repl("date"));
+    }
+
+    #[test]
+    fn hanging_python_module_detects_server_and_repl() {
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m http.server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m http.server 8000"
+        ));
+        assert!(super::stage_requests_hanging_python_module("python -m code"));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m asyncio"
+        ));
+        assert!(super::stage_requests_hanging_python_module("python3 -m pdb"));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mhttp.server"
+        ));
+        assert!(!super::stage_requests_hanging_python_module(
+            "python3 -m json.tool"
+        ));
+        assert!(!super::stage_requests_hanging_python_module(
+            "python3 -c 'print(1)'"
+        ));
+        assert!(!super::stage_requests_hanging_python_module("node"));
+        assert!(!super::stage_requests_hanging_python_module("date"));
+    }
+
+    #[test]
+    fn hanging_python_module_rejected_by_run_local_command() {
+        let err = super::run_local_command("python3 -m http.server")
+            .expect_err("hanging http.server");
+        assert!(
+            err.contains("http.server") || err.contains("never end"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m code").expect_err("hanging code");
+        assert!(
+            err.contains("code") || err.contains("never end"),
+            "unexpected err: {err}"
+        );
+        // Finite -m stays allowed (may fail on missing stdin JSON — must not be hang reject).
+        let finite = super::run_local_command("python3 -m json.tool");
+        if let Err(e) = finite {
+            assert!(
+                !e.contains("hanging") && !e.contains("never end"),
+                "json.tool must not hit hang reject: {e}"
+            );
+        }
     }
 
     #[test]

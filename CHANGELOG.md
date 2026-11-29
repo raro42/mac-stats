@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3187] - 2026-11-29
+
+### Fixed
+- RUN_CMD rejects hanging `python` / `python3 -m` modules (`http.server`, `code`, `asyncio`, `pdb`, `smtpd`, …) so Discord / Instant cannot hang on a forever server or REPL. Finite `-m` helpers (`json.tool`, …) stay allowed.
+
 ## [0.1.3186] - 2026-11-29
 
 ### Fixed
