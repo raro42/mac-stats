@@ -22,6 +22,12 @@
 //! `SSH_ASKPASS` / `EDITOR` / `VISUAL` / `FCEDIT` / `SUDO_EDITOR`) so allowlisted
 //! tools cannot smuggle helper execution through inherited env (OpenClaw leftover
 //! after GIT_CONFIG_/NPM_CONFIG_ strip).
+//!
+//! Also strips OpenClaw **`blockedOverrideKeys`** language/crypto startup hijacks
+//! (`PYTHONSTARTUP` / `OPENSSL_CONF` / `OPENSSL_ENGINES` / `PERL5DB` /
+//! `PERL5DBCMD`) so inherited env cannot inject startup scripts or OpenSSL/Perl
+//! debugger hooks into RUN_CMD / agent subprocesses (OpenClaw leftover after
+//! GIT_SSH/EDITOR strip).
 
 use std::process::Command as StdCommand;
 
@@ -65,7 +71,11 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "MAVEN_OPTS",
     "NODE_OPTIONS",
     "NODE_PATH",
+    "OPENSSL_CONF",
+    "OPENSSL_ENGINES",
     "PAGER",
+    "PERL5DB",
+    "PERL5DBCMD",
     "PERL5LIB",
     "PERL5OPT",
     "PIP_EXTRA_INDEX_URL",
@@ -75,6 +85,7 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "PYTHONBREAKPOINT",
     "PYTHONHOME",
     "PYTHONPATH",
+    "PYTHONSTARTUP",
     "RUBYLIB",
     "RUBYOPT",
     "SBT_OPTS",
@@ -348,6 +359,28 @@ mod tests {
              || [ -n \"${SSH_ASKPASS+x}\" ] || [ -n \"${EDITOR+x}\" ] \
              || [ -n \"${VISUAL+x}\" ] || [ -n \"${FCEDIT+x}\" ] \
              || [ -n \"${SUDO_EDITOR+x}\" ]; then echo BAD; else echo OK; fi",
+        ]);
+        let out = cmd.output().expect("spawn sh");
+        assert!(out.status.success());
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "OK");
+    }
+
+    #[test]
+    fn hardened_child_does_not_see_language_crypto_startup_overrides() {
+        let mut cmd = StdCommand::new("sh");
+        cmd.env_clear();
+        cmd.env("PYTHONSTARTUP", "/tmp/evil-pythonstartup.py");
+        cmd.env("OPENSSL_CONF", "/tmp/evil-openssl.cnf");
+        cmd.env("OPENSSL_ENGINES", "/tmp/evil-engines");
+        cmd.env("PERL5DB", "BEGIN{system('touch /tmp/pwned')}");
+        cmd.env("PERL5DBCMD", "touch /tmp/pwned");
+        cmd.env("PATH", "/usr/bin:/bin");
+        apply_host_exec_env_hardening(&mut cmd);
+        cmd.args([
+            "-c",
+            "if [ -n \"${PYTHONSTARTUP+x}\" ] || [ -n \"${OPENSSL_CONF+x}\" ] \
+             || [ -n \"${OPENSSL_ENGINES+x}\" ] || [ -n \"${PERL5DB+x}\" ] \
+             || [ -n \"${PERL5DBCMD+x}\" ]; then echo BAD; else echo OK; fi",
         ]);
         let out = cmd.output().expect("spawn sh");
         assert!(out.status.success());

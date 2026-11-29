@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3180] - 2026-11-29
+
+### Changed
+- Host exec env strips language/crypto startup hijacks (`PYTHONSTARTUP` / `OPENSSL_CONF` / `OPENSSL_ENGINES` / `PERL5DB` / `PERL5DBCMD`) so RUN_CMD / agent subprocesses cannot inject startup scripts or OpenSSL/Perl debugger hooks through inherited env (OpenClaw `blockedOverrideKeys` parity).
+
 ## [0.1.3179] - 2026-11-29
 
 ### Changed
