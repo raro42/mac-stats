@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3172] - 2026-11-29
+
+### Changed
+- Instant create-tool date tip: asks like **Can you create a tool that can extract today date?** stay on Instant with a tip toward **what day is today?** / `/date` / `/time` (no 15s direct Ollama pass; Instant clock reply stays for real date asks).
+
 ## [0.1.3171] - 2026-11-29
 
 ### Changed

@@ -72,6 +72,13 @@ fn alpha_words(n: &str) -> String {
 /// Zero-LLM answers for clock / ping style asks.
 fn try_instant_reply(q: &str) -> Option<String> {
     let n = normalize_q(q);
+    // Before Instant clock — digester Slowest create-tool date (~15s) must tip, not clock.
+    if is_create_tool_date_ask(&n) {
+        return Some(
+            "No need to build a tool — ask **what day is today?** or **what's today's date?**, or slash `/date` / `/time` (Instant clock)."
+                .to_string(),
+        );
+    }
     if is_time_question(&n) {
         let now = Local::now();
         return Some(format!(
@@ -1039,6 +1046,40 @@ fn is_prior_answer_recall(n: &str) -> bool {
     about_prior
 }
 
+/// “Create a tool that extracts today's date” — digester Slowest (~15s direct).
+/// Stays off Instant clock (no fabricated datetime) and off tool-nudge; tip Instant date instead.
+fn is_create_tool_date_ask(n: &str) -> bool {
+    if n.chars().count() > 160 {
+        return false;
+    }
+    if n.contains("http")
+        || n.contains("skill:")
+        || n.contains("cursor_agent:")
+        || n.contains("redmine")
+        || n.contains("brave_search")
+        || n.contains("perplexity")
+        || n.contains("fetch_url")
+        || n.contains("remember that")
+        || n.contains("take note")
+        || n.contains("delete")
+        || n.contains("remove")
+    {
+        return false;
+    }
+    let wants_tool = (n.contains("create") || n.contains("build") || n.contains("write") || n.contains("make"))
+        && (n.contains("tool") || n.contains("function") || n.contains("script"));
+    if !wants_tool {
+        return false;
+    }
+    let about_date = n.contains("today")
+        || n.contains("date")
+        || n.contains("time")
+        || n.contains("clock")
+        || n.contains("day is")
+        || n.contains("what day");
+    about_date
+}
+
 /// Short “are you sure / should use a tool” pushbacks — digester Slowest leftover (~8s direct).
 fn is_tool_use_nudge(n: &str) -> bool {
     if n.chars().count() > 120 {
@@ -1542,8 +1583,8 @@ fn is_git_commit_push_request(n: &str) -> bool {
 
 fn is_time_question(n: &str) -> bool {
     let n = n.trim();
-    // Tool-build asks ("create a tool that extracts today's date") stay on direct/lite.
-    if (n.contains("create") || n.contains("build") || n.contains("write"))
+    // Tool-build asks stay off Instant clock (create-tool tip handles date ones earlier).
+    if (n.contains("create") || n.contains("build") || n.contains("write") || n.contains("make"))
         && (n.contains("tool") || n.contains("function") || n.contains("script"))
     {
         return false;
@@ -1585,6 +1626,11 @@ fn is_time_question(n: &str) -> bool {
             | "time"
             | "date"
             | "clock"
+            | "/time"
+            | "/date"
+            | "/clock"
+            | "/today"
+            | "/day"
     ) {
         return true;
     }
@@ -2269,16 +2315,23 @@ commit+push, then reply briefly.";
                 other => panic!("expected Instant for {q:?}, got {:?}", other),
             }
         }
-        assert!(
-            !matches!(
-                classify_turn_lane(
-                    "Can you create a tool that can extract today date?",
-                    None
-                ),
-                TurnLane::Instant { .. }
-            ),
-            "create-tool date asks must stay off instant clock lane"
-        );
+        match classify_turn_lane(
+            "Can you create a tool that can extract today date?",
+            None,
+        ) {
+            TurnLane::Instant { reply } => {
+                let lower = reply.to_lowercase();
+                assert!(
+                    lower.contains("no need") || lower.contains("instant"),
+                    "expected create-tool tip, got: {reply}"
+                );
+                assert!(
+                    !reply.contains("UTC offset"),
+                    "create-tool date asks must stay off Instant clock reply: {reply}"
+                );
+            }
+            other => panic!("expected Instant create-tool tip, got {:?}", other),
+        }
     }
 
     #[test]
@@ -2336,15 +2389,56 @@ commit+push, then reply briefly.";
             ),
             "action confirms must stay off tool-nudge instant"
         );
+        match classify_turn_lane(
+            "Can you create a tool that can extract today date?",
+            None,
+        ) {
+            TurnLane::Instant { reply } => {
+                let lower = reply.to_lowercase();
+                assert!(
+                    lower.contains("no need") || lower.contains("date"),
+                    "expected create-tool tip, got: {reply}"
+                );
+                assert!(
+                    !lower.contains("fair —"),
+                    "create-tool date asks must stay off tool-nudge reply: {reply}"
+                );
+            }
+            other => panic!("expected Instant create-tool tip, got {:?}", other),
+        }
+    }
+
+    #[test]
+    fn create_tool_date_ask_is_instant() {
+        for q in [
+            "Can you create a tool that can extract today date?",
+            "Build a tool that extracts today's date",
+            "Write a function to get the current time",
+            "Make a script that shows what day is today",
+        ] {
+            match classify_turn_lane(q, None) {
+                TurnLane::Instant { reply } => {
+                    let lower = reply.to_lowercase();
+                    assert!(
+                        lower.contains("no need")
+                            || lower.contains("/date")
+                            || lower.contains("what day"),
+                        "expected create-tool tip for {q:?}: {reply}"
+                    );
+                    assert!(
+                        !reply.contains("UTC offset"),
+                        "must not be Instant clock for {q:?}: {reply}"
+                    );
+                }
+                other => panic!("expected Instant for {q:?}, got {:?}", other),
+            }
+        }
         assert!(
             !matches!(
-                classify_turn_lane(
-                    "Can you create a tool that can extract today date?",
-                    None
-                ),
+                classify_turn_lane("Create a tool that scrapes Redmine tickets", None),
                 TurnLane::Instant { .. }
             ),
-            "create-tool date asks must stay off tool-nudge instant"
+            "non-date create-tool asks must stay with the agent"
         );
     }
 
