@@ -524,6 +524,41 @@ pub(crate) fn stage_requests_host_wait_forever(stage: &str) -> bool {
     false
 }
 
+/// True when `open` asks to wait until the launched app exits (`-W` / `--wait-apps`).
+/// Discord / Instant cannot hold that wait (same hang class as `host -w` / unbounded `ping`).
+/// Ordinary `open <path>` / `open -a <App>` without `-W` stays allowed.
+pub(crate) fn stage_requests_open_wait_forever(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("open") {
+        return false;
+    }
+    for t in tokens.iter().skip(1) {
+        let t = t.as_str();
+        // Everything after `--` / `--args` is passed to the app — stop scanning flags.
+        if t == "--" || t == "--args" {
+            break;
+        }
+        if t == "-W" || t == "--wait-apps" {
+            return true;
+        }
+        // Combined short opts: `-Wn`, `-nW`, `-WFg` — capital `W` means wait-apps.
+        if t.starts_with('-') && !t.starts_with("--") {
+            let letters: String = t
+                .chars()
+                .skip(1)
+                .take_while(|c| c.is_ascii_alphabetic())
+                .collect();
+            if letters.contains('W') {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 /// True when `curl` has no total time bound (`-m` / `--max-time`) — network wait can hang forever.
 /// Discord / Instant cannot hold an unbounded fetch (same hang class as `tail -f` / unbounded ping).
 /// `--connect-timeout` alone does not count: transfer can still stall after connect.
@@ -1152,6 +1187,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                     .to_string(),
             );
         }
+        if cmd == "open" && stage_requests_open_wait_forever(stage) {
+            return Err(
+                "RUN_CMD: `open -W` / `--wait-apps` stays out of Discord (it waits until the app \
+                 quits). Try `open <path>` or `open -a TextEdit` without `-W`."
+                    .to_string(),
+            );
+        }
         if cmd == "nslookup" && stage_requests_interactive_nslookup(stage) {
             return Err(
                 "RUN_CMD: interactive `nslookup` stays out of Discord (it never ends). \
@@ -1415,6 +1457,43 @@ mod run_cmd_stage_validate_tests {
             assert!(
                 !e.contains("wait forever") && !e.contains("never ends"),
                 "host -W must not hit forever reject: {e}"
+            );
+        }
+    }
+
+    #[test]
+    fn open_wait_forever_detects_w_flag() {
+        assert!(super::stage_requests_open_wait_forever("open -W /tmp"));
+        assert!(super::stage_requests_open_wait_forever("open -Wn -a TextEdit"));
+        assert!(super::stage_requests_open_wait_forever(
+            "open --wait-apps -a TextEdit"
+        ));
+        assert!(super::stage_requests_open_wait_forever("open -nW /tmp/x.txt"));
+        assert!(!super::stage_requests_open_wait_forever("open /tmp"));
+        assert!(!super::stage_requests_open_wait_forever("open -a TextEdit"));
+        assert!(!super::stage_requests_open_wait_forever(
+            "open -n -a TextEdit"
+        ));
+        // `--args` payload must not fake a wait flag.
+        assert!(!super::stage_requests_open_wait_forever(
+            "open -a TextEdit --args -W"
+        ));
+        assert!(!super::stage_requests_open_wait_forever("date"));
+    }
+
+    #[test]
+    fn open_wait_forever_rejected_by_run_local_command() {
+        let err = super::run_local_command("open -W /tmp").expect_err("open -W");
+        assert!(
+            err.contains("wait-apps") || err.contains("never ends") || err.contains("-W"),
+            "unexpected: {err}"
+        );
+        // Non-wait open stays allowed (may fail path — must not be wait reject).
+        let ok_or_path = super::run_local_command("open /tmp");
+        if let Err(e) = ok_or_path {
+            assert!(
+                !e.contains("wait-apps") && !e.contains("quits"),
+                "open without -W must not hit wait reject: {e}"
             );
         }
     }

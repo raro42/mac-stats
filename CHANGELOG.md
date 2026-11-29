@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3190] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `open -W` / `--wait-apps` (and combined short opts like `-Wn`) so Discord / Instant cannot hang until the launched app quits. Tip: `open <path>` or `open -a TextEdit` without `-W`.
+
 ## [0.1.3189] - 2026-11-29
 
 ### Fixed
