@@ -1,30 +1,26 @@
 # Morning surprise — 2026-11-29
 
-Overnight Track B (mac-stats product ratchet). Digester open stayed empty most of the night; design-review stayed in grace; layout-daily marked all themes. The night still shipped hang / Instant / theme / host-env polish:
+Ralf: overnight Track B kept shipping OpenClaw host-env parity — not a quiet digester night.
 
-## Shipped tonight (keep)
+## Shipped this tick (~05:40 CET)
 
-| Version | What |
-|---------|------|
-| **v0.1.3179** | Host exec strips `GIT_SSH_COMMAND` / `GIT_SSH` / `GIT_PROXY_COMMAND` / `GIT_ASKPASS` / `SSH_ASKPASS` + `EDITOR` / `VISUAL` / `FCEDIT` / `SUDO_EDITOR` (OpenClaw `blockedOverrideKeys`) — agent git/ssh/editor cannot smuggle helpers via inherited env. |
-| **v0.1.3178** | Host exec strips `GIT_CONFIG_*` / `NPM_CONFIG_*` (OpenClaw `blockedOverridePrefixes`) — agent git/npm cannot redirect config or registry via inherited env. |
-| **v0.1.3177** | Host exec strips PIP/UV package-index redirect env vars (OpenClaw #58011) — agent `python`/`pip`/`uv` cannot fetch from a hijacked index. |
-| **v0.1.3176** | RUN_CMD rejects `curl` without `--max-time` / `-m` — Discord hang class after ping / vm_stat / pager. |
-| **v0.1.3175** | Host exec env forces `PAGER`/`GIT_PAGER`/`MANPAGER=cat` and strips `LESSOPEN`/`LESSCLOSE` — `git log` / `git diff` no longer hang Discord on `less` (OpenClaw pager parity). |
-| **v0.1.3174** | RUN_CMD rejects unbounded `ping` (needs `-c`) and interval `vm_stat` without `-c`. |
-| **v0.1.3173** | SoftDisabled `/logstream` + RUN_CMD `tail -f` reject → `/logs` snapshot tip. |
-| **v0.1.3172** | Instant create-tool date tip → `/date` / `/time` / what day is today? |
-| **v0.1.3171** | Futuristic idle + status-good icon chips (readable on Futuristic field). |
-| **v0.1.3170** | Neon idle + status-good icon chips. |
-| **v0.1.3169** | Dark layout-daily idle + status-good icon chips. |
-| **v0.1.3168** | SoftDisabled `/useractivitylog` → User activity snapshot tip. |
+**v0.1.3180** — host exec strips `PYTHONSTARTUP` / `OPENSSL_CONF` / `OPENSSL_ENGINES` / `PERL5DB` / `PERL5DBCMD` so RUN_CMD / agent children cannot take language or crypto startup hooks from inherited env.
 
-## Tried / context
+- Ratchet keep @ `d3ef0d190`
+- Digester open empty; design-review grace; layout-daily already marked for all themes
+- Fuel: OpenClaw `blockedOverrideKeys` leftover after GIT_SSH/EDITOR strip (v0.1.3179)
 
-- Digester Slowest (create-tool / prior-answer / day-date / tool-nudge) already Instant or stale — not open fuel.
-- Agent Ops recapture still needs Mac TCC screen capture.
-- Swiss Apple-blue remaps already closed (comments only; no bare `#007aff` values left).
+## Earlier same night (already on main)
+
+- **v0.1.3179** GIT_SSH_* / ASKPASS / EDITOR family
+- **v0.1.3178** GIT_CONFIG_* / NPM_CONFIG_*
+- **v0.1.3177** PIP/UV index URLs
+- **v0.1.3176** curl max-time
+- **v0.1.3175** cat pagers
+- **v0.1.3174** ping / vm_stat hang reject
+- …plus SoftDisabled pmset *log, Instant lanes, dark-theme idle remaps earlier in the window
 
 ## Next fuel
 
-Mac Agent Ops recapture when TCC allows · OpenClaw leftover if tiny (e.g. `PYTHONSTARTUP` / `OPENSSL_CONF` / other `blockedOverrideKeys`) — SoftDisabled pmset / idle / create-tool / logstream / ping-vmstat / pager-cat / curl-max-time / pip-uv-index / git-npm-config / git-ssh-editor closed; not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor clone.
+- Mac Agent Ops recapture when TCC allows
+- More OpenClaw `blockedOverrideKeys` if tiny (`PROMPT_COMMAND` / `WGETRC` / `CURL_HOME` / `CLASSPATH` / gem/php/go family) — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl clone
