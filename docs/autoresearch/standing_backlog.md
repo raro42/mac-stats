@@ -1,3 +1,19 @@
+## Overnight note 2026-11-29 ~21:40 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review: Agent Ops recapture attempted — `screencapture -l` TCC "could not create image"; marked polish-without-capture grace for feature-agent-ops.
+- Layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: OpenClaw blockedOverrideKeys closed (HOME skipped); SoftDisabled pmset *log + Instant + hang guards + Power blur warm closed.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: Agent Ops Signal glance cold **Not wired · REST API pending** (Slack/Telegram say Not set).
+- Shipped **v0.1.3184** — Signal **Not set yet · coming soon** (Agent Ops + Settings + `/signal` chip + feature-health + theme placeholders).
+- Ratchet keep @ d66c2ef0b; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops window-only recapture when Screen Recording TCC allows / Swiss spot-check if Apple-blue gap — SoftDisabled pmset *log + Instant + hang guards + host-env + Power blur + Signal Not-wired copy closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired clone.
+
+## Overnight merge — v0.1.3184
+
+- Signal Not set yet · coming soon after Power blur warm v0.1.3183 (Agent Ops design-review polish-without-capture; TCC blocked recapture). Layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur/Signal-Not-wired clone.
+
 ## Overnight note 2026-11-29 ~21:05 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace); TCC capture works (Agent Ops deferred — Power strip bug first).
