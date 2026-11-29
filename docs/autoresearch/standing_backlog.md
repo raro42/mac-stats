@@ -1,3 +1,19 @@
+## Overnight note 2026-11-29 ~04:25 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace).
+- Layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: SoftDisabled pmset *log + Instant tool-nudge + Dark/Neon/Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang + host-env cat pagers + curl max-time closed; OpenClaw leftover = PIP/UV index env.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: OpenClaw #58011 — strip PIP/UV package-index redirect env vars in host exec (Agent Ops TCC + Swiss Apple-blue deferred; remaps already closed).
+- Shipped **v0.1.3177** — host exec strips `PIP_INDEX_URL` / `PIP_PYPI_URL` / `PIP_EXTRA_INDEX_URL` / `UV_INDEX` / `UV_INDEX_URL` / `UV_DEFAULT_INDEX` / `UV_EXTRA_INDEX_URL`.
+- Ratchet keep @ 880b9dadd; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops recapture when TCC allows / Swiss spot-check if Apple-blue gap / OpenClaw leftover if tiny — SoftDisabled pmset *log + Instant tool-nudge + Dark + Neon + Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang + host-env cat pagers + curl max-time + PIP/UV index strip closed; not another Quiet-*/Empty-*/SoftDisabled-pmset/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index clone.
+
+## Overnight merge — v0.1.3177
+
+- Host-env PIP/UV index strip after RUN_CMD curl max-time v0.1.3176 (closes OpenClaw #58011 leftover). Design-review grace; layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows / Swiss spot-check if Apple-blue gap — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index clone.
+
 ## Overnight note 2026-11-29 ~03:55 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace).

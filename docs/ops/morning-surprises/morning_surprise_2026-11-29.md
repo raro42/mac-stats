@@ -1,11 +1,12 @@
 # Morning surprise — 2026-11-29
 
-Overnight Track B (mac-stats product ratchet). Digester open stayed empty most of the night; design-review stayed in grace; layout-daily marked all themes. The night still shipped hang / Instant / theme polish:
+Overnight Track B (mac-stats product ratchet). Digester open stayed empty most of the night; design-review stayed in grace; layout-daily marked all themes. The night still shipped hang / Instant / theme / host-env polish:
 
 ## Shipped tonight (keep)
 
 | Version | What |
 |---------|------|
+| **v0.1.3177** | Host exec strips PIP/UV package-index redirect env vars (OpenClaw #58011) — agent `python`/`pip`/`uv` cannot fetch from a hijacked index. |
 | **v0.1.3176** | RUN_CMD rejects `curl` without `--max-time` / `-m` — Discord hang class after ping / vm_stat / pager. |
 | **v0.1.3175** | Host exec env forces `PAGER`/`GIT_PAGER`/`MANPAGER=cat` and strips `LESSOPEN`/`LESSCLOSE` — `git log` / `git diff` no longer hang Discord on `less` (OpenClaw pager parity). |
 | **v0.1.3174** | RUN_CMD rejects unbounded `ping` (needs `-c`) and interval `vm_stat` without `-c`. |
@@ -20,8 +21,8 @@ Overnight Track B (mac-stats product ratchet). Digester open stayed empty most o
 
 - Digester Slowest (create-tool / prior-answer / day-date / tool-nudge) already Instant or stale — not open fuel.
 - Agent Ops recapture still needs Mac TCC screen capture.
-- Swiss Apple-blue remaps already heavy — deferred another clone.
+- Swiss Apple-blue remaps already closed (comments only; no bare `#007aff` values left).
 
 ## Next fuel
 
-Mac Agent Ops recapture when TCC allows · Swiss spot-check if a real Apple-blue gap remains · OpenClaw leftover if tiny — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time clone.
+Mac Agent Ops recapture when TCC allows · Swiss spot-check if a real Apple-blue gap remains · OpenClaw leftover if tiny — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index clone.
