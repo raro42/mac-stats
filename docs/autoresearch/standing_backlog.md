@@ -1,3 +1,18 @@
+## Overnight note 2026-11-29 ~03:10 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace).
+- Layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: SoftDisabled pmset *log + Instant tool-nudge + Dark/Neon/Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream closed; not another idle-icon / pmset SoftDisabled / logstream clone.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: RUN_CMD unbounded `ping` + interval `vm_stat` hang (allowlisted forever-runners after `tail -f`; Agent Ops TCC + Swiss Apple-blue deferred).
+- Shipped **v0.1.3174** — RUN_CMD rejects `ping` without `-c`/`--count` and `vm_stat <interval>` without `-c`; tip finite forms.
+- Ratchet keep @ dbd5c7cff; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny / Swiss spot-check if Apple-blue gap — SoftDisabled pmset *log + Instant tool-nudge + Dark + Neon + Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang closed; not another Quiet-*/Empty-*/SoftDisabled-pmset/idle-icon/create-tool-date/logstream/ping-vmstat clone.
+
+## Overnight merge — v0.1.3174
+
+- RUN_CMD unbounded ping + interval vm_stat reject after SoftDisabled debug-log stream v0.1.3173 (closes allowlisted forever-runners). Design-review grace; layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat clone.
 ## Overnight note 2026-11-29 ~02:45 CET
 - Digester open: empty (create-tool marked stale as time/date promo; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace).
