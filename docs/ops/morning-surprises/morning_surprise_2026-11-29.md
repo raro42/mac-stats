@@ -1,13 +1,23 @@
 # Morning surprise — 2026-11-29
 
-Overnight autoresearch (Track B) shipped:
+Overnight autoresearch kept shipping through ~02:45 CET.
 
-- **v0.1.3172** — Instant create-tool date tip: *Can you create a tool that can extract today date?* (~15s direct) now Instant-tips toward **what day is today?** / `/date` / `/time` (slash aliases on Instant clock too).
-- **v0.1.3171** — Futuristic layout-daily: idle + status-good icon chips use opaque near-white / green on `#0b0b10` (Neon / Dark / Data Poster parity). Closed AI Chat / Monitors stay readable.
-- **v0.1.3170** — Neon layout remaps: idle + status-good icon chips on `#08120c`.
-- **v0.1.3169** — Dark layout-daily: same idle + status-good remaps on Matrix field.
-- **v0.1.3168** — Discord `/useractivitylog` SoftDisabled → User activity snapshot + tip.
+## Shipped tonight (highlights)
 
-Digester open was empty (stale Instant day/date / prior-answer / tool-nudge); create-tool date was the real Slowest leftover. Design-review grace. Layout-daily dark-ink themes marked 2026-11-29.
+- **v0.1.3173** — SoftDisabled live debug-log follow: `/logstream` · `stream the debug log` · `follow the debug log` · `tail -f debug.log` return the `/logs` snapshot tip. RUN_CMD rejects `tail -f` / `--follow` so Discord cannot hang on an endless stream. Architect spot-check found cream remaps already complete; layout-daily architect marked 2026-11-29.
+- **v0.1.3172** — Instant create-tool date tip (digester Slowest ~15s).
+- **v0.1.3171** — Futuristic idle + status-good icon chips.
+- **v0.1.3170** — Neon idle + status-good icon chips.
+- **v0.1.3169** — Dark layout-daily idle + status-good icon chips.
+- Earlier in the window: SoftDisabled pmset `*log` streams, Instant tool-nudge, Instant day/date + prior-answer recall.
 
-Next: Architect light spot-check (not idle-clone) / Agent Ops recapture when TCC allows / OpenClaw leftover if tiny.
+## Tried / context
+
+- Digester open stayed empty after Instant create-tool tip (Slowest leftovers marked stale/shipped).
+- Design review still in grace (Agent Ops screenshot deferred while Mac TCC blocks capture).
+- SoftDisabled pmset streaming logs are closed; this tick closed the separate debug.log `tail -f` hang path.
+
+## Next
+
+- Mac Agent Ops recapture when Screen Recording TCC allows.
+- OpenClaw leftover only if tiny; avoid Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/logstream clones.
