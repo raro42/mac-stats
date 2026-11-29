@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3177] - 2026-11-29
+
+### Changed
+- Host exec env strips Python package-index redirects (`PIP_INDEX_URL` / `PIP_PYPI_URL` / `PIP_EXTRA_INDEX_URL` / `UV_INDEX` / `UV_INDEX_URL` / `UV_DEFAULT_INDEX` / `UV_EXTRA_INDEX_URL`) so RUN_CMD / agent subprocesses cannot fetch packages from a hijacked index (OpenClaw `#58011` parity).
+
 ## [0.1.3176] - 2026-11-29
 
 ### Changed

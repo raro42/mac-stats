@@ -8,6 +8,10 @@
 //! `MANPAGER` / `LESSOPEN` / `LESSCLOSE`), then forces **`cat`** so `git log` / `git diff`
 //! cannot hang Discord / Instant on an interactive `less` (OpenClaw leftover after
 //! RUN_CMD ping / vm_stat / `tail -f` hang rejects).
+//!
+//! Also strips Python package-index redirects (`PIP_*` / `UV_*` index URLs) so inherited
+//! env cannot steer `python` / `pip` / `uv` installs at a caller-supplied index
+//! (OpenClaw `#58011` leftover after cat-pager hardening).
 
 use std::process::Command as StdCommand;
 
@@ -48,6 +52,9 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "PAGER",
     "PERL5LIB",
     "PERL5OPT",
+    "PIP_EXTRA_INDEX_URL",
+    "PIP_INDEX_URL",
+    "PIP_PYPI_URL",
     "PS4",
     "PYTHONBREAKPOINT",
     "PYTHONHOME",
@@ -58,6 +65,10 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "SHELL",
     "SHELLOPTS",
     "SSLKEYLOGFILE",
+    "UV_DEFAULT_INDEX",
+    "UV_EXTRA_INDEX_URL",
+    "UV_INDEX",
+    "UV_INDEX_URL",
 ];
 
 const BLOCKED_ENV_PREFIXES: &[&str] = &["BASH_FUNC_", "DYLD_", "LD_"];
@@ -211,5 +222,30 @@ mod tests {
             text.contains("OK") && !text.contains("BAD"),
             "LESSOPEN/LESSCLOSE must be stripped: {text}"
         );
+    }
+
+    #[test]
+    fn hardened_child_does_not_see_pip_or_uv_index_overrides() {
+        let mut cmd = StdCommand::new("sh");
+        cmd.env_clear();
+        cmd.env("PIP_INDEX_URL", "https://example.invalid/simple");
+        cmd.env("PIP_PYPI_URL", "https://example.invalid/simple");
+        cmd.env("PIP_EXTRA_INDEX_URL", "https://example.invalid/simple");
+        cmd.env("UV_INDEX", "https://example.invalid/simple");
+        cmd.env("UV_INDEX_URL", "https://example.invalid/simple");
+        cmd.env("UV_DEFAULT_INDEX", "https://example.invalid/simple");
+        cmd.env("UV_EXTRA_INDEX_URL", "https://example.invalid/simple");
+        cmd.env("PATH", "/usr/bin:/bin");
+        apply_host_exec_env_hardening(&mut cmd);
+        cmd.args([
+            "-c",
+            "if [ -n \"${PIP_INDEX_URL+x}\" ] || [ -n \"${PIP_PYPI_URL+x}\" ] \
+             || [ -n \"${PIP_EXTRA_INDEX_URL+x}\" ] || [ -n \"${UV_INDEX+x}\" ] \
+             || [ -n \"${UV_INDEX_URL+x}\" ] || [ -n \"${UV_DEFAULT_INDEX+x}\" ] \
+             || [ -n \"${UV_EXTRA_INDEX_URL+x}\" ]; then echo BAD; else echo OK; fi",
+        ]);
+        let out = cmd.output().expect("spawn sh");
+        assert!(out.status.success());
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "OK");
     }
 }
