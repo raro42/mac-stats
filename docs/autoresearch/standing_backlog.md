@@ -1,3 +1,19 @@
+## Overnight note 2026-11-29 ~01:45 CET
+- Digester open: empty (create-tool date + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
+- Design review due=false (grace).
+- Layout daily: data-poster + dark + neon marked earlier; **Futuristic idle/status-good shipped** + mark futuristic 2026-11-29.
+- Sibling/standing: SoftDisabled *log + Instant tool-nudge + Dark + Neon idle closed; Futuristic idle/status-good icon remaps were the gap.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: Futuristic idle + status-good icon chips (Neon / Dark / Data Poster parity).
+- Shipped **v0.1.3171** — Futuristic theme closed AI Chat / Monitors / kin chips readable (near-white + green on Futuristic field).
+- Ratchet keep @ 0c8ab44b0; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Architect spot-check (light) / Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — SoftDisabled *log + Instant tool-nudge + Dark + Neon + Futuristic idle closed; not another Quiet-*/Empty-*/SoftDisabled/Dark-idle/Neon-idle/Futuristic-idle clone.
+
+## Overnight merge — v0.1.3171
+
+- Futuristic idle/status-good after Neon idle v0.1.3170 (closes Futuristic glass wash). Design-review grace; layout-daily futuristic marked 2026-11-29. Next: Architect spot-check / Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/SoftDisabled/Dark-idle/Neon-idle/Futuristic-idle clone.
+
 ## Overnight note 2026-11-29 ~01:20 CET
 - Digester open: empty (create-tool date + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
 - Design review due=false (grace).
