@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3182] - 2026-11-29
+
+### Changed
+- Host exec env strips toolchain / language-home / config-path hijacks (`CGO_*` / `GOFLAGS` / `PHPRC` / `GEM_*` / `LUA_*` / `DENO_DIR` / `BUN_CONFIG_REGISTRY` / `COMPOSER_HOME` / `AWS_CONFIG_FILE` / `XDG_CONFIG_HOME` / `GRADLE_USER_HOME` / `CORECLR_PROFILER_PATH` / `BUNDLE_GEMFILE` / `PHP_INI_SCAN_DIR`) plus compiler redirects (`CC` / `CXX` / `CARGO_BUILD_RUSTC` / `CMAKE_*_COMPILER`) so RUN_CMD / agent subprocesses cannot steer builds or language runtimes through inherited env (OpenClaw `blockedOverrideKeys` + `blockedKeys` parity; skips `HOME`).
+
 ## [0.1.3181] - 2026-11-29
 
 ### Changed

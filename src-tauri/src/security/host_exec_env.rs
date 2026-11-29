@@ -34,16 +34,39 @@
 //! `CLASSPATH`) so inherited env cannot inject shell hooks, redirect wget/curl
 //! config, or smuggle a Java classpath into RUN_CMD / agent subprocesses
 //! (OpenClaw leftover after PYTHONSTARTUP/OPENSSL/PERL5DB strip).
+//!
+//! Also strips OpenClaw **`blockedOverrideKeys`** toolchain / language-home /
+//! config-path hijacks (`CGO_*` / `GOFLAGS` / `PHPRC` / `GEM_*` / `LUA_*` /
+//! `DENO_DIR` / `BUN_CONFIG_REGISTRY` / `COMPOSER_HOME` / `AWS_CONFIG_FILE` /
+//! `XDG_CONFIG_HOME` / `GRADLE_USER_HOME` / `CORECLR_PROFILER_PATH` /
+//! `BUNDLE_GEMFILE` / `PHP_INI_SCAN_DIR`) plus **`blockedKeys`** compiler
+//! redirects (`CC` / `CXX` / `CARGO_BUILD_RUSTC` / `CMAKE_*_COMPILER`) so
+//! inherited env cannot steer builds or language runtimes in RUN_CMD / agent
+//! subprocesses (OpenClaw leftover after PROMPT_COMMAND/WGETRC/CLASSPATH strip).
+//! Skips `HOME` (would break ordinary tools).
 
 use std::process::Command as StdCommand;
 
 /// Exact names (ASCII case-insensitive) blocked from the child environment, matching OpenClaw policy.
 const BLOCKED_ENV_KEYS: &[&str] = &[
     "ANT_OPTS",
+    "AWS_CONFIG_FILE",
     "BASH_ENV",
     "BROWSER",
+    "BUNDLE_GEMFILE",
+    "BUN_CONFIG_REGISTRY",
+    "CARGO_BUILD_RUSTC",
+    "CC",
+    "CGO_CFLAGS",
+    "CGO_LDFLAGS",
     "CLASSPATH",
+    "CMAKE_C_COMPILER",
+    "CMAKE_CXX_COMPILER",
+    "COMPOSER_HOME",
+    "CORECLR_PROFILER_PATH",
     "CURL_HOME",
+    "CXX",
+    "DENO_DIR",
     "DOTNET_ADDITIONAL_DEPS",
     "DOTNET_STARTUP_HOOKS",
     "DYLD_FALLBACK_LIBRARY_PATH",
@@ -54,6 +77,8 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "EDITOR",
     "ENV",
     "FCEDIT",
+    "GEM_HOME",
+    "GEM_PATH",
     "GIT_ASKPASS",
     "GIT_EDITOR",
     "GIT_EXEC_PATH",
@@ -66,7 +91,9 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "GIT_TEMPLATE_DIR",
     "GLIBC_TUNABLES",
     "GCONV_PATH",
+    "GOFLAGS",
     "GRADLE_OPTS",
+    "GRADLE_USER_HOME",
     "HISTFILE",
     "IFS",
     "JAVA_TOOL_OPTIONS",
@@ -76,6 +103,8 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "LD_PRELOAD",
     "LESSCLOSE",
     "LESSOPEN",
+    "LUA_CPATH",
+    "LUA_PATH",
     "MANPAGER",
     "MAVEN_OPTS",
     "NODE_OPTIONS",
@@ -87,6 +116,8 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "PERL5DBCMD",
     "PERL5LIB",
     "PERL5OPT",
+    "PHPRC",
+    "PHP_INI_SCAN_DIR",
     "PIP_EXTRA_INDEX_URL",
     "PIP_INDEX_URL",
     "PIP_PYPI_URL",
@@ -110,6 +141,7 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "UV_INDEX_URL",
     "VISUAL",
     "WGETRC",
+    "XDG_CONFIG_HOME",
     "ZDOTDIR",
 ];
 
@@ -416,6 +448,54 @@ mod tests {
             "if [ -n \"${PROMPT_COMMAND+x}\" ] || [ -n \"${HISTFILE+x}\" ] \
              || [ -n \"${ZDOTDIR+x}\" ] || [ -n \"${WGETRC+x}\" ] \
              || [ -n \"${CURL_HOME+x}\" ] || [ -n \"${CLASSPATH+x}\" ]; then echo BAD; else echo OK; fi",
+        ]);
+        let out = cmd.output().expect("spawn sh");
+        assert!(out.status.success());
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "OK");
+    }
+
+    #[test]
+    fn hardened_child_does_not_see_toolchain_language_home_overrides() {
+        let mut cmd = StdCommand::new("sh");
+        cmd.env_clear();
+        cmd.env("CGO_CFLAGS", "-evil");
+        cmd.env("CGO_LDFLAGS", "-evil");
+        cmd.env("GOFLAGS", "-evil");
+        cmd.env("CORECLR_PROFILER_PATH", "/tmp/evil-profiler");
+        cmd.env("PHPRC", "/tmp/evil-php.ini");
+        cmd.env("PHP_INI_SCAN_DIR", "/tmp/evil-php.d");
+        cmd.env("DENO_DIR", "/tmp/evil-deno");
+        cmd.env("BUN_CONFIG_REGISTRY", "https://example.invalid/bun/");
+        cmd.env("LUA_PATH", "/tmp/evil-lua/?.lua");
+        cmd.env("LUA_CPATH", "/tmp/evil-lua/?.so");
+        cmd.env("GEM_HOME", "/tmp/evil-gems");
+        cmd.env("GEM_PATH", "/tmp/evil-gems");
+        cmd.env("BUNDLE_GEMFILE", "/tmp/evil-Gemfile");
+        cmd.env("COMPOSER_HOME", "/tmp/evil-composer");
+        cmd.env("GRADLE_USER_HOME", "/tmp/evil-gradle");
+        cmd.env("XDG_CONFIG_HOME", "/tmp/evil-xdg");
+        cmd.env("AWS_CONFIG_FILE", "/tmp/evil-aws");
+        cmd.env("CC", "/tmp/evil-cc");
+        cmd.env("CXX", "/tmp/evil-cxx");
+        cmd.env("CARGO_BUILD_RUSTC", "/tmp/evil-rustc");
+        cmd.env("CMAKE_C_COMPILER", "/tmp/evil-cmake-c");
+        cmd.env("CMAKE_CXX_COMPILER", "/tmp/evil-cmake-cxx");
+        cmd.env("PATH", "/usr/bin:/bin");
+        apply_host_exec_env_hardening(&mut cmd);
+        cmd.args([
+            "-c",
+            "if [ -n \"${CGO_CFLAGS+x}\" ] || [ -n \"${CGO_LDFLAGS+x}\" ] \
+             || [ -n \"${GOFLAGS+x}\" ] || [ -n \"${CORECLR_PROFILER_PATH+x}\" ] \
+             || [ -n \"${PHPRC+x}\" ] || [ -n \"${PHP_INI_SCAN_DIR+x}\" ] \
+             || [ -n \"${DENO_DIR+x}\" ] || [ -n \"${BUN_CONFIG_REGISTRY+x}\" ] \
+             || [ -n \"${LUA_PATH+x}\" ] || [ -n \"${LUA_CPATH+x}\" ] \
+             || [ -n \"${GEM_HOME+x}\" ] || [ -n \"${GEM_PATH+x}\" ] \
+             || [ -n \"${BUNDLE_GEMFILE+x}\" ] || [ -n \"${COMPOSER_HOME+x}\" ] \
+             || [ -n \"${GRADLE_USER_HOME+x}\" ] || [ -n \"${XDG_CONFIG_HOME+x}\" ] \
+             || [ -n \"${AWS_CONFIG_FILE+x}\" ] || [ -n \"${CC+x}\" ] \
+             || [ -n \"${CXX+x}\" ] || [ -n \"${CARGO_BUILD_RUSTC+x}\" ] \
+             || [ -n \"${CMAKE_C_COMPILER+x}\" ] || [ -n \"${CMAKE_CXX_COMPILER+x}\" ]; \
+             then echo BAD; else echo OK; fi",
         ]);
         let out = cmd.output().expect("spawn sh");
         assert!(out.status.success());
