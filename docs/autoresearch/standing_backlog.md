@@ -1,3 +1,17 @@
+## Overnight note 2026-11-29 ~22:30 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace); layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: OpenClaw blockedOverrideKeys closed (HOME skipped); SoftDisabled pmset *log + Instant + hang guards + host-env + Power blur + Signal Not-wired + interactive REPL closed.
+- Debug.log: 1 interesting line (single-instance lock on relaunch); no ERROR/WARN/panic clusters.
+- Fuel: RUN_CMD interactive hang — bare `npx` / `npx -y` opens npm script shell under TTY (Agent Ops TCC deferred).
+- Shipped **v0.1.3186** — RUN_CMD rejects bare/flag-only npx (+ `npx -p <pkg>` without command); tip `npx -y cowsay hi`; `npx -c` stays allowed.
+- Ratchet keep @ 0ef4681cc; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops window-only recapture when Screen Recording TCC allows — SoftDisabled/host-env/Power/Signal/REPL/npx closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx clone.
+
+## Overnight merge — v0.1.3186
+
+- RUN_CMD interactive bare npx reject after REPL hang v0.1.3185 (closes npm script-shell leftover). Design-review grace; layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx clone.
 ## Overnight note 2026-11-29 ~22:05 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace); Swiss Apple-blue spot-check — remaps already complete.
