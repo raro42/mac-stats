@@ -1,3 +1,18 @@
+## Overnight note 2026-11-30 ~00:50 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace); Agent Ops TCC still flaky; layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: OpenClaw blockedOverrideKeys closed (HOME skipped); SoftDisabled pmset *log + Instant + hang guards + host-env + Power blur + Signal Not-wired + interactive REPL + bare npx + hanging python -m + wall-timeout + host -w + open -W closed.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: allowlisted `dig` without `+time=` / `+timeout=` — slow DNS retries hang Discord before 90s wall (named leftover in wait_child comment).
+- Shipped **v0.1.3191** — RUN_CMD rejects `dig` without `+time=` / `+timeout=`; tip `dig +time=5 example.com`.
+- Ratchet keep @ e04f81a41; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac Agent Ops window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time clone.
+
+## Overnight merge — v0.1.3191
+
+- RUN_CMD dig +time=/+timeout= reject after open -W v0.1.3190 (closes unbounded dig leftover named in wall-timeout comment). Design-review grace (TCC flaky); layout-daily data-poster already marked 2026-11-30. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time clone.
+
 ## Overnight note 2026-11-30 ~00:20 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace); Agent Ops TCC still flaky; layout daily: **data-poster marked 2026-11-30** (remaps complete; spot-check).
