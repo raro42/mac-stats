@@ -596,6 +596,33 @@ pub(crate) fn stage_requests_unbounded_curl(stage: &str) -> bool {
     true
 }
 
+/// True when `dig` has no per-try time bound (`+time=` / `+timeout=`).
+/// Default dig still retries on dead DNS (~15s+) and `+tries=N` can push past Discord comfort
+/// before the 90s wall backstop — same hang class as `curl` without `--max-time`.
+pub(crate) fn stage_requests_unbounded_dig(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("dig") {
+        return false;
+    }
+    for t in tokens.iter().skip(1) {
+        let lower = t.to_ascii_lowercase();
+        if let Some(rest) = lower.strip_prefix("+time=") {
+            if !rest.is_empty() {
+                return false;
+            }
+        }
+        if let Some(rest) = lower.strip_prefix("+timeout=") {
+            if !rest.is_empty() {
+                return false;
+            }
+        }
+    }
+    true
+}
+
 /// True when `nslookup` has no host/name operand — bare `nslookup` opens an interactive prompt.
 /// Discord / Instant cannot hold that REPL (same hang class as `tail -f` / unbounded ping).
 pub(crate) fn stage_requests_interactive_nslookup(stage: &str) -> bool {
@@ -1057,7 +1084,8 @@ const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
 
 /// Poll `try_wait` so Discord `stop`/`cancel` can kill a stuck RUN_CMD (Hermes interrupt).
 /// When `wall` is `Some`, kill the child after that budget — backstop for hangers that
-/// slip past allowlist rejects (`http.server`, unbounded dig, …).
+/// slip past allowlist rejects (`http.server`, …). Unbounded `dig` is rejected early via
+/// [`stage_requests_unbounded_dig`].
 fn wait_child_interruptible(
     mut child: Child,
     wall: Option<Duration>,
@@ -1177,6 +1205,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
             return Err(
                 "RUN_CMD: `curl` without `--max-time` / `-m` stays out of Discord (it can hang). \
                  Try `curl --max-time 20 <url>` (or `-m 20`)."
+                    .to_string(),
+            );
+        }
+        if cmd == "dig" && stage_requests_unbounded_dig(stage) {
+            return Err(
+                "RUN_CMD: `dig` without `+time=` / `+timeout=` stays out of Discord (slow DNS \
+                 retries can hang). Try `dig +time=5 example.com`."
                     .to_string(),
             );
         }
@@ -1505,6 +1540,44 @@ mod run_cmd_stage_validate_tests {
             err.contains("curl") && err.contains("max-time"),
             "unexpected err: {err}"
         );
+    }
+
+    #[test]
+    fn unbounded_dig_detects_missing_time() {
+        assert!(super::stage_requests_unbounded_dig("dig example.com"));
+        assert!(super::stage_requests_unbounded_dig(
+            "dig @8.8.8.8 example.com +short"
+        ));
+        assert!(super::stage_requests_unbounded_dig(
+            "dig example.com +tries=3"
+        ));
+        assert!(!super::stage_requests_unbounded_dig(
+            "dig +time=5 example.com"
+        ));
+        assert!(!super::stage_requests_unbounded_dig(
+            "dig +timeout=3 @8.8.8.8 example.com"
+        ));
+        assert!(!super::stage_requests_unbounded_dig(
+            "dig EXAMPLE.COM +TIME=5"
+        ));
+        assert!(!super::stage_requests_unbounded_dig("date"));
+    }
+
+    #[test]
+    fn unbounded_dig_rejected_by_run_local_command() {
+        let err = super::run_local_command("dig example.com").expect_err("unbounded dig");
+        assert!(
+            err.contains("dig") && (err.contains("+time") || err.contains("timeout")),
+            "unexpected err: {err}"
+        );
+        // Bounded dig stays allowed (may fail DNS — must not be unbounded reject).
+        let ok_or_dns = super::run_local_command("dig +time=2 example.com");
+        if let Err(e) = ok_or_dns {
+            assert!(
+                !e.contains("+time=") && !e.contains("slow DNS"),
+                "dig +time= must not hit unbounded reject: {e}"
+            );
+        }
     }
 
     #[test]

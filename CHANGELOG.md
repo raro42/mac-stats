@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3191] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `dig` without `+time=` / `+timeout=` so Discord / Instant cannot hang on slow DNS retries. Tip: `dig +time=5 example.com`.
+
 ## [0.1.3190] - 2026-11-30
 
 ### Fixed
