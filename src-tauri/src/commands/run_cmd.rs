@@ -553,6 +553,97 @@ pub(crate) fn stage_requests_interactive_nslookup(stage: &str) -> bool {
     true
 }
 
+/// True when bare `npx` (or only install flags like `-y`) would open an interactive npm shell.
+/// With a TTY, `npx` / `npx -y` prints “Entering npm script environment” and waits for `exit`.
+/// Discord / Instant cannot hold that shell (same hang class as interactive `nslookup` / REPL).
+/// One-shot forms with a package / command stay allowed (`npx cowsay hi`, `npx -y cowsay hi`).
+pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("npx") {
+        return false;
+    }
+    // Flags that take a following value but do not themselves run a command
+    // (`-p cowsay` alone still opens the interactive npm shell).
+    const PACKAGE_VALUE_FLAGS: &[&str] = &["-p", "--package"];
+    const META_VALUE_FLAGS: &[&str] = &[
+        "--registry",
+        "--cache",
+        "--userconfig",
+        "--shell",
+        "--node-options",
+    ];
+    let mut i = 1usize;
+    while i < tokens.len() {
+        let t = tokens[i].as_str();
+        if t == "--" {
+            // Command must follow `--`.
+            return i + 1 >= tokens.len();
+        }
+        // `npx -c <script>` / `--call` runs an npm script and exits (finite).
+        if t.eq_ignore_ascii_case("-c") || t.eq_ignore_ascii_case("--call") {
+            if i + 1 < tokens.len() && !tokens[i + 1].starts_with('-') {
+                return false;
+            }
+            i += 1;
+            continue;
+        }
+        if let Some(rest) = t.strip_prefix("--call=") {
+            if !rest.is_empty() {
+                return false;
+            }
+        }
+        if PACKAGE_VALUE_FLAGS
+            .iter()
+            .any(|f| t.eq_ignore_ascii_case(f))
+        {
+            // Consume package name; still need a command / positional to stay finite.
+            if i + 1 < tokens.len() && !tokens[i + 1].starts_with('-') {
+                i += 2;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        if let Some(rest) = t.strip_prefix("--package=") {
+            if !rest.is_empty() {
+                i += 1;
+                continue;
+            }
+        }
+        if META_VALUE_FLAGS.iter().any(|f| t.eq_ignore_ascii_case(f)) {
+            if i + 1 < tokens.len() && !tokens[i + 1].starts_with('-') {
+                i += 2;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        if let Some(rest) = t.strip_prefix("--registry=") {
+            if !rest.is_empty() {
+                i += 1;
+                continue;
+            }
+        }
+        if let Some(rest) = t.strip_prefix("--node-options=") {
+            if !rest.is_empty() {
+                i += 1;
+                continue;
+            }
+        }
+        if t.starts_with('-') {
+            // Boolean / unknown flags (`-y`, `--yes`, `--no-install`, …) — keep scanning.
+            i += 1;
+            continue;
+        }
+        // Positional package or command → finite one-shot.
+        return false;
+    }
+    true
+}
+
 /// True when `python` / `python3` / `node` would open an interactive REPL (no script / -c / -e / -m).
 /// Discord / Instant cannot hold a REPL (same hang class as interactive `nslookup`).
 /// Piped stdin (`cmd | python3`) stays allowed — the interpreter reads the script and exits.
@@ -946,6 +1037,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                     .to_string(),
             );
         }
+        if cmd == "npx" && stage_requests_interactive_npx(stage) {
+            return Err(
+                "RUN_CMD: interactive `npx` (no package) stays out of Discord (it never ends). \
+                 Try `npx -y cowsay hi` or `npx --yes <pkg> <args>` for a one-shot run."
+                    .to_string(),
+            );
+        }
 
         let stdin_data = prev_stdout.as_deref();
         prev_stdout = Some(run_single_command_shell(stage, &base, stdin_data)?);
@@ -1205,6 +1303,44 @@ mod run_cmd_stage_validate_tests {
         let err = super::run_local_command("node").expect_err("interactive node");
         assert!(
             err.contains("node") && err.contains("-e"),
+            "unexpected err: {err}"
+        );
+    }
+
+    #[test]
+    fn interactive_npx_detects_bare_shell() {
+        assert!(super::stage_requests_interactive_npx("npx"));
+        assert!(super::stage_requests_interactive_npx("npx -y"));
+        assert!(super::stage_requests_interactive_npx("npx --yes"));
+        assert!(super::stage_requests_interactive_npx("npx -p cowsay"));
+        assert!(!super::stage_requests_interactive_npx("npx cowsay hi"));
+        assert!(!super::stage_requests_interactive_npx("npx -y cowsay hi"));
+        assert!(!super::stage_requests_interactive_npx(
+            "npx -p cowsay cowsay hi"
+        ));
+        assert!(!super::stage_requests_interactive_npx(
+            "npx --package=cowsay cowsay hi"
+        ));
+        assert!(!super::stage_requests_interactive_npx("npx -c test"));
+        assert!(!super::stage_requests_interactive_npx(
+            "npx --call=test"
+        ));
+        assert!(!super::stage_requests_interactive_npx(
+            "npx -y -- cowsay hi"
+        ));
+        assert!(!super::stage_requests_interactive_npx("date"));
+    }
+
+    #[test]
+    fn interactive_npx_rejected_by_run_local_command() {
+        let err = super::run_local_command("npx").expect_err("interactive npx");
+        assert!(
+            err.contains("npx") && err.contains("cowsay"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npx -y").expect_err("interactive npx -y");
+        assert!(
+            err.contains("npx") && err.contains("never ends"),
             "unexpected err: {err}"
         );
     }

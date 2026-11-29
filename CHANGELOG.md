@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3186] - 2026-11-29
+
+### Fixed
+- RUN_CMD rejects bare / flag-only `npx` (and `npx -p <pkg>` without a command) so Discord / Instant cannot hang on the interactive npm script shell. Tips point at one-shot forms (`npx -y cowsay hi`). `npx -c <script>` stays allowed.
+
 ## [0.1.3185] - 2026-11-29
 
 ### Fixed
