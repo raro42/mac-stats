@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3174] - 2026-11-29
+
+### Changed
+- RUN_CMD rejects unbounded `ping` (needs `-c` / `--count`) and interval `vm_stat` without `-c` — same Discord hang class as `tail -f`. Use `ping -c 4 <host>` or `vm_stat` / `vm_stat -c 5 1`.
+
 ## [0.1.3173] - 2026-11-29
 
 ### Changed

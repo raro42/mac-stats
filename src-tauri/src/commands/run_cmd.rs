@@ -460,6 +460,83 @@ pub(crate) fn stage_requests_tail_follow(stage: &str) -> bool {
     false
 }
 
+/// True when `ping` has no finite count (`-c` / `--count`) — ICMP would run forever.
+/// Discord / Instant cannot hold an unbounded ping (same hang class as `tail -f`).
+pub(crate) fn stage_requests_unbounded_ping(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("ping") {
+        return false;
+    }
+    let mut i = 1usize;
+    while i < tokens.len() {
+        let t = tokens[i].as_str();
+        if t == "-c" || t == "--count" {
+            // Next token should be the count; either way the stage asked for a bound.
+            return false;
+        }
+        if let Some(rest) = t.strip_prefix("-c") {
+            if !rest.is_empty() && rest.chars().all(|c| c.is_ascii_digit()) {
+                return false;
+            }
+        }
+        if let Some(rest) = t.strip_prefix("--count=") {
+            if !rest.is_empty() {
+                return false;
+            }
+        }
+        i += 1;
+    }
+    true
+}
+
+/// True when `vm_stat` asks for a repeating interval without `-c count` — never ends.
+/// One-shot `vm_stat` stays allowed; `vm_stat -c 5 1` stays allowed.
+pub(crate) fn stage_requests_unbounded_vm_stat(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("vm_stat") {
+        return false;
+    }
+    let mut has_count = false;
+    let mut has_interval = false;
+    let mut i = 1usize;
+    while i < tokens.len() {
+        let t = tokens[i].as_str();
+        if t == "-c" {
+            has_count = true;
+            // Skip optional count value.
+            if i + 1 < tokens.len() && tokens[i + 1].chars().all(|c| c.is_ascii_digit()) {
+                i += 2;
+                continue;
+            }
+            i += 1;
+            continue;
+        }
+        if let Some(rest) = t.strip_prefix("-c") {
+            if !rest.is_empty() && rest.chars().all(|c| c.is_ascii_digit()) {
+                has_count = true;
+                i += 1;
+                continue;
+            }
+        }
+        if t.starts_with('-') {
+            i += 1;
+            continue;
+        }
+        // Positional interval (seconds).
+        if t.chars().all(|c| c.is_ascii_digit()) {
+            has_interval = true;
+        }
+        i += 1;
+    }
+    has_interval && !has_count
+}
+
 /// Run a single pipeline stage via shell so redirects (e.g. `>`, `2>&1`) are interpreted. Returns stdout bytes.
 /// Validates: stage shape (no compound shell inside the stage); first token not a blocked interpreter; allowlist; paths.
 fn run_single_command_shell(
@@ -671,6 +748,20 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                     .to_string(),
             );
         }
+        if cmd == "ping" && stage_requests_unbounded_ping(stage) {
+            return Err(
+                "RUN_CMD: unbounded `ping` stays out of Discord (it never ends). \
+                 Try `ping -c 4 <host>` for a short sample."
+                    .to_string(),
+            );
+        }
+        if cmd == "vm_stat" && stage_requests_unbounded_vm_stat(stage) {
+            return Err(
+                "RUN_CMD: interval `vm_stat` without `-c` stays out of Discord (it never ends). \
+                 Try `vm_stat` once, or `vm_stat -c 5 1` for five samples."
+                    .to_string(),
+            );
+        }
 
         let stdin_data = prev_stdout.as_deref();
         prev_stdout = Some(run_single_command_shell(stage, &base, stdin_data)?);
@@ -802,6 +893,44 @@ mod run_cmd_stage_validate_tests {
             .expect_err("follow must SoftDisable");
         assert!(
             err.contains("tail -f") && err.contains("/logs"),
+            "unexpected err: {err}"
+        );
+    }
+
+    #[test]
+    fn unbounded_ping_detects_missing_count() {
+        assert!(super::stage_requests_unbounded_ping("ping 8.8.8.8"));
+        assert!(super::stage_requests_unbounded_ping("ping -n google.com"));
+        assert!(!super::stage_requests_unbounded_ping("ping -c 4 8.8.8.8"));
+        assert!(!super::stage_requests_unbounded_ping("ping -c4 127.0.0.1"));
+        assert!(!super::stage_requests_unbounded_ping("ping --count=3 example.com"));
+        assert!(!super::stage_requests_unbounded_ping("date"));
+    }
+
+    #[test]
+    fn unbounded_ping_rejected_by_run_local_command() {
+        let err = super::run_local_command("ping 127.0.0.1").expect_err("unbounded ping");
+        assert!(
+            err.contains("ping") && err.contains("-c"),
+            "unexpected err: {err}"
+        );
+    }
+
+    #[test]
+    fn unbounded_vm_stat_detects_interval_without_count() {
+        assert!(super::stage_requests_unbounded_vm_stat("vm_stat 1"));
+        assert!(super::stage_requests_unbounded_vm_stat("vm_stat 5"));
+        assert!(!super::stage_requests_unbounded_vm_stat("vm_stat"));
+        assert!(!super::stage_requests_unbounded_vm_stat("vm_stat -c 5 1"));
+        assert!(!super::stage_requests_unbounded_vm_stat("vm_stat -c5 1"));
+        assert!(!super::stage_requests_unbounded_vm_stat("date"));
+    }
+
+    #[test]
+    fn unbounded_vm_stat_rejected_by_run_local_command() {
+        let err = super::run_local_command("vm_stat 1").expect_err("interval vm_stat");
+        assert!(
+            err.contains("vm_stat") && err.contains("-c"),
             "unexpected err: {err}"
         );
     }
