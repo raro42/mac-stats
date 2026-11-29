@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3171] - 2026-11-29
+
+### Changed
+- Futuristic theme: idle and status-good icon chips use opaque near-white / green on the Futuristic field (no grey glass wash). AI Chat and Monitors icons stay readable when closed.
+
 ## [0.1.3170] - 2026-11-29
 
 ### Changed

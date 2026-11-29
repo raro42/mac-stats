@@ -2000,6 +2000,21 @@ body.theme-neon #icon-agent-ops {
   color: color-mix(in srgb, #ffffff 95%, #08120c);
 }
 /*
+ * Futuristic layout-daily (AI Chat + Monitors): closed chips still used shared
+ * glass white over Futuristic `#0b0b10` — grey wash on idle. Opaque near-white
+ * on Futuristic field (Neon / Dark / Data Poster idle parity).
+ */
+body.theme-futuristic #icon-monitors,
+body.theme-futuristic #icon-ollama,
+body.theme-futuristic #icon-perplexity,
+body.theme-futuristic #icon-logs,
+body.theme-futuristic #icon-disk-cleanup,
+body.theme-futuristic #icon-agent-ops {
+  opacity: 1;
+  /* Opaque type — was rgba(255,255,255,0.95) glass over Futuristic field (#14). */
+  color: color-mix(in srgb, #ffffff 95%, #0b0b10);
+}
+/*
  * Data Poster layout-daily (AI Chat + Monitors): shared `.section-open` still
  * mixed accent into `transparent` → muddy glass wash over opaque CRT chips
  * when Monitors / AI Chat (and kin) are expanded. Opaque poster `--accent`
@@ -2172,6 +2187,15 @@ body.theme-neon #icon-logs.status-good,
 body.theme-neon #icon-agent-ops.status-good {
   /* Opaque type — was rgba(52,199,89,0.95) glass over Neon field (#14 / standing backlog). */
   color: color-mix(in srgb, #34c759 95%, #08120c);
+}
+body.theme-futuristic #icon-discord.status-good,
+body.theme-futuristic #icon-monitors.status-good,
+body.theme-futuristic #icon-ollama.status-good,
+body.theme-futuristic #icon-perplexity.status-good,
+body.theme-futuristic #icon-logs.status-good,
+body.theme-futuristic #icon-agent-ops.status-good {
+  /* Opaque type — was rgba(52,199,89,0.95) glass over Futuristic field (#14 / layout-daily). */
+  color: color-mix(in srgb, #34c759 95%, #0b0b10);
 }
 body.theme-data-poster .icon-line-item:not(.status-good):not(.status-bad):not(.status-warning) img {
   /* Was brightness(0) saturate(100%) invert(1). The Ollama mark is .ollama-glyph. */
