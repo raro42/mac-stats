@@ -3,6 +3,11 @@
 //! Aligns with OpenClaw `host-env-security-policy.json` **`blockedKeys` + `blockedPrefixes`**
 //! (`isDangerousHostEnvVarName` in `host-env-security.ts`), plus **`BROWSER`**, **`GIT_EDITOR`**,
 //! **`GIT_SEQUENCE_EDITOR`** (OpenClaw infra parity for editor / browser hijack via inherited env).
+//!
+//! Also strips OpenClaw **`blockedOverrideKeys`** pager hijacks (`PAGER` / `GIT_PAGER` /
+//! `MANPAGER` / `LESSOPEN` / `LESSCLOSE`), then forces **`cat`** so `git log` / `git diff`
+//! cannot hang Discord / Instant on an interactive `less` (OpenClaw leftover after
+//! RUN_CMD ping / vm_stat / `tail -f` hang rejects).
 
 use std::process::Command as StdCommand;
 
@@ -22,6 +27,7 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "GIT_EDITOR",
     "GIT_EXEC_PATH",
     "GIT_EXTERNAL_DIFF",
+    "GIT_PAGER",
     "GIT_SEQUENCE_EDITOR",
     "GIT_TEMPLATE_DIR",
     "GLIBC_TUNABLES",
@@ -33,9 +39,13 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "_JAVA_OPTIONS",
     "LD_LIBRARY_PATH",
     "LD_PRELOAD",
+    "LESSCLOSE",
+    "LESSOPEN",
+    "MANPAGER",
     "MAVEN_OPTS",
     "NODE_OPTIONS",
     "NODE_PATH",
+    "PAGER",
     "PERL5LIB",
     "PERL5OPT",
     "PS4",
@@ -52,6 +62,9 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
 
 const BLOCKED_ENV_PREFIXES: &[&str] = &["BASH_FUNC_", "DYLD_", "LD_"];
 
+/// Non-interactive pagers — Discord / Instant cannot hold `less`.
+const SAFE_PAGER: &str = "cat";
+
 fn is_blocked_host_env_key(upper: &str) -> bool {
     if BLOCKED_ENV_KEYS.contains(&upper) {
         return true;
@@ -61,8 +74,7 @@ fn is_blocked_host_env_key(upper: &str) -> bool {
         .any(|prefix| upper.starts_with(prefix))
 }
 
-/// Remove dangerous host variables from the environment this [`StdCommand`] will pass to its child.
-pub fn apply_host_exec_env_hardening(cmd: &mut StdCommand) {
+fn strip_blocked_host_env_std(cmd: &mut StdCommand) {
     // Canonical spellings: strips vars added on this `Command` before hardening (e.g. tests, callers).
     for &key in BLOCKED_ENV_KEYS {
         cmd.env_remove(key);
@@ -79,8 +91,13 @@ pub fn apply_host_exec_env_hardening(cmd: &mut StdCommand) {
     }
 }
 
-/// Same as [`apply_host_exec_env_hardening`] for `tokio::process::Command`.
-pub fn apply_host_exec_env_hardening_tokio(cmd: &mut tokio::process::Command) {
+fn force_noninteractive_pagers_std(cmd: &mut StdCommand) {
+    cmd.env("PAGER", SAFE_PAGER);
+    cmd.env("GIT_PAGER", SAFE_PAGER);
+    cmd.env("MANPAGER", SAFE_PAGER);
+}
+
+fn strip_blocked_host_env_tokio(cmd: &mut tokio::process::Command) {
     for &key in BLOCKED_ENV_KEYS {
         cmd.env_remove(key);
     }
@@ -93,6 +110,24 @@ pub fn apply_host_exec_env_hardening_tokio(cmd: &mut tokio::process::Command) {
             cmd.env_remove(k);
         }
     }
+}
+
+fn force_noninteractive_pagers_tokio(cmd: &mut tokio::process::Command) {
+    cmd.env("PAGER", SAFE_PAGER);
+    cmd.env("GIT_PAGER", SAFE_PAGER);
+    cmd.env("MANPAGER", SAFE_PAGER);
+}
+
+/// Remove dangerous host variables from the environment this [`StdCommand`] will pass to its child.
+pub fn apply_host_exec_env_hardening(cmd: &mut StdCommand) {
+    strip_blocked_host_env_std(cmd);
+    force_noninteractive_pagers_std(cmd);
+}
+
+/// Same as [`apply_host_exec_env_hardening`] for `tokio::process::Command`.
+pub fn apply_host_exec_env_hardening_tokio(cmd: &mut tokio::process::Command) {
+    strip_blocked_host_env_tokio(cmd);
+    force_noninteractive_pagers_tokio(cmd);
 }
 
 #[cfg(test)]
@@ -145,5 +180,36 @@ mod tests {
         let out = cmd.output().expect("spawn sh");
         assert!(out.status.success());
         assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "OK");
+    }
+
+    #[test]
+    fn hardened_child_forces_cat_pagers_and_drops_less_hooks() {
+        let mut cmd = StdCommand::new("sh");
+        cmd.env_clear();
+        cmd.env("GIT_PAGER", "less");
+        cmd.env("PAGER", "less");
+        cmd.env("MANPAGER", "less");
+        cmd.env("LESSOPEN", "|evil %s");
+        cmd.env("LESSCLOSE", "evil %s %s");
+        cmd.env("PATH", "/usr/bin:/bin");
+        apply_host_exec_env_hardening(&mut cmd);
+        cmd.args([
+            "-c",
+            "echo \"PAGER=$PAGER GIT_PAGER=$GIT_PAGER MANPAGER=$MANPAGER\"; \
+             if [ -n \"${LESSOPEN+x}\" ] || [ -n \"${LESSCLOSE+x}\" ]; then echo BAD; else echo OK; fi",
+        ]);
+        let out = cmd.output().expect("spawn sh");
+        assert!(out.status.success());
+        let text = String::from_utf8_lossy(&out.stdout);
+        assert!(
+            text.contains("PAGER=cat")
+                && text.contains("GIT_PAGER=cat")
+                && text.contains("MANPAGER=cat"),
+            "expected cat pagers, got: {text}"
+        );
+        assert!(
+            text.contains("OK") && !text.contains("BAD"),
+            "LESSOPEN/LESSCLOSE must be stripped: {text}"
+        );
     }
 }

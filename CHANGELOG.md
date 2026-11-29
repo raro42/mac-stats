@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3175] - 2026-11-29
+
+### Changed
+- Host exec env forces non-interactive pagers (`PAGER` / `GIT_PAGER` / `MANPAGER` = `cat`) and strips `LESSOPEN` / `LESSCLOSE` — `git log` / `git diff` no longer hang Discord on `less` (OpenClaw pager parity).
+
 ## [0.1.3174] - 2026-11-29
 
 ### Changed
