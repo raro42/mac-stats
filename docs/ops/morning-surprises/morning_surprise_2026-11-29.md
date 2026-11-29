@@ -6,6 +6,7 @@ Overnight Track B (mac-stats product ratchet). Digester open stayed empty most o
 
 | Version | What |
 |---------|------|
+| **v0.1.3178** | Host exec strips `GIT_CONFIG_*` / `NPM_CONFIG_*` (OpenClaw `blockedOverridePrefixes`) — agent git/npm cannot redirect config or registry via inherited env. |
 | **v0.1.3177** | Host exec strips PIP/UV package-index redirect env vars (OpenClaw #58011) — agent `python`/`pip`/`uv` cannot fetch from a hijacked index. |
 | **v0.1.3176** | RUN_CMD rejects `curl` without `--max-time` / `-m` — Discord hang class after ping / vm_stat / pager. |
 | **v0.1.3175** | Host exec env forces `PAGER`/`GIT_PAGER`/`MANPAGER=cat` and strips `LESSOPEN`/`LESSCLOSE` — `git log` / `git diff` no longer hang Discord on `less` (OpenClaw pager parity). |
@@ -25,4 +26,4 @@ Overnight Track B (mac-stats product ratchet). Digester open stayed empty most o
 
 ## Next fuel
 
-Mac Agent Ops recapture when TCC allows · Swiss spot-check if a real Apple-blue gap remains · OpenClaw leftover if tiny — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index clone.
+Mac Agent Ops recapture when TCC allows · OpenClaw leftover if tiny (e.g. more `blockedOverrideKeys`) — SoftDisabled pmset / idle / create-tool / logstream / ping-vmstat / pager-cat / curl-max-time / pip-uv-index / git-npm-config closed; not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config clone.

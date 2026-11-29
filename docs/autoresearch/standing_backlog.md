@@ -1,3 +1,19 @@
+## Overnight note 2026-11-29 ~04:55 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace).
+- Layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: SoftDisabled pmset *log + Instant tool-nudge + Dark/Neon/Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang + host-env cat pagers + curl max-time + PIP/UV index strip closed; OpenClaw leftover = GIT_CONFIG_/NPM_CONFIG_ prefixes.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: OpenClaw blockedOverridePrefixes — strip GIT_CONFIG_* / NPM_CONFIG_* in host exec (Agent Ops TCC + Swiss Apple-blue deferred; remaps already closed).
+- Shipped **v0.1.3178** — host exec strips `GIT_CONFIG_*` / `NPM_CONFIG_*` (also fix prefix strip for Command-local envs via get_envs).
+- Ratchet keep @ 369816de3; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny — SoftDisabled pmset *log + Instant tool-nudge + Dark + Neon + Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang + host-env cat pagers + curl max-time + PIP/UV index strip + GIT_CONFIG_/NPM_CONFIG_ closed; not another Quiet-*/Empty-*/SoftDisabled-pmset/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config clone.
+
+## Overnight merge — v0.1.3178
+
+- Host-env GIT_CONFIG_/NPM_CONFIG_ strip after PIP/UV index strip v0.1.3177 (closes OpenClaw blockedOverridePrefixes leftover). Design-review grace; layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config clone.
+
 ## Overnight note 2026-11-29 ~04:25 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace).
