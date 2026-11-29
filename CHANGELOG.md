@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3178] - 2026-11-29
+
+### Changed
+- Host exec env strips `GIT_CONFIG_*` / `NPM_CONFIG_*` overrides so RUN_CMD / agent subprocesses cannot redirect git config or npm registry/userconfig via inherited env (OpenClaw `blockedOverridePrefixes` parity).
+
 ## [0.1.3177] - 2026-11-29
 
 ### Changed

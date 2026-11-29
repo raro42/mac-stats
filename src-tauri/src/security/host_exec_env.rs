@@ -12,6 +12,10 @@
 //! Also strips Python package-index redirects (`PIP_*` / `UV_*` index URLs) so inherited
 //! env cannot steer `python` / `pip` / `uv` installs at a caller-supplied index
 //! (OpenClaw `#58011` leftover after cat-pager hardening).
+//!
+//! Also strips OpenClaw **`blockedOverridePrefixes`** `GIT_CONFIG_*` / `NPM_CONFIG_*`
+//! so inherited env cannot redirect git config keys or npm registry/userconfig
+//! (OpenClaw leftover after PIP/UV index strip).
 
 use std::process::Command as StdCommand;
 
@@ -71,7 +75,13 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "UV_INDEX_URL",
 ];
 
-const BLOCKED_ENV_PREFIXES: &[&str] = &["BASH_FUNC_", "DYLD_", "LD_"];
+const BLOCKED_ENV_PREFIXES: &[&str] = &[
+    "BASH_FUNC_",
+    "DYLD_",
+    "GIT_CONFIG_",
+    "LD_",
+    "NPM_CONFIG_",
+];
 
 /// Non-interactive pagers — Discord / Instant cannot hold `less`.
 const SAFE_PAGER: &str = "cat";
@@ -90,15 +100,29 @@ fn strip_blocked_host_env_std(cmd: &mut StdCommand) {
     for &key in BLOCKED_ENV_KEYS {
         cmd.env_remove(key);
     }
-    // Case-sensitive keys from the parent: match OpenClaw rules in uppercase.
+    // Prefix / case variants already on this `Command` (get_envs — not only parent vars).
+    let mut to_remove: Vec<std::ffi::OsString> = Vec::new();
+    for (k, _) in cmd.get_envs() {
+        let Some(kstr) = k.to_str() else {
+            continue;
+        };
+        let upper = kstr.to_ascii_uppercase();
+        if is_blocked_host_env_key(&upper) {
+            to_remove.push(k.to_os_string());
+        }
+    }
+    // Inherited parent keys: match OpenClaw rules in uppercase.
     for (k, _) in std::env::vars_os() {
         let Some(kstr) = k.to_str() else {
             continue;
         };
         let upper = kstr.to_ascii_uppercase();
         if is_blocked_host_env_key(&upper) {
-            cmd.env_remove(k);
+            to_remove.push(k);
         }
+    }
+    for k in to_remove {
+        cmd.env_remove(k);
     }
 }
 
@@ -112,14 +136,27 @@ fn strip_blocked_host_env_tokio(cmd: &mut tokio::process::Command) {
     for &key in BLOCKED_ENV_KEYS {
         cmd.env_remove(key);
     }
+    let mut to_remove: Vec<std::ffi::OsString> = Vec::new();
+    for (k, _) in cmd.as_std().get_envs() {
+        let Some(kstr) = k.to_str() else {
+            continue;
+        };
+        let upper = kstr.to_ascii_uppercase();
+        if is_blocked_host_env_key(&upper) {
+            to_remove.push(k.to_os_string());
+        }
+    }
     for (k, _) in std::env::vars_os() {
         let Some(kstr) = k.to_str() else {
             continue;
         };
         let upper = kstr.to_ascii_uppercase();
         if is_blocked_host_env_key(&upper) {
-            cmd.env_remove(k);
+            to_remove.push(k);
         }
+    }
+    for k in to_remove {
+        cmd.env_remove(k);
     }
 }
 
@@ -243,6 +280,31 @@ mod tests {
              || [ -n \"${PIP_EXTRA_INDEX_URL+x}\" ] || [ -n \"${UV_INDEX+x}\" ] \
              || [ -n \"${UV_INDEX_URL+x}\" ] || [ -n \"${UV_DEFAULT_INDEX+x}\" ] \
              || [ -n \"${UV_EXTRA_INDEX_URL+x}\" ]; then echo BAD; else echo OK; fi",
+        ]);
+        let out = cmd.output().expect("spawn sh");
+        assert!(out.status.success());
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "OK");
+    }
+
+    #[test]
+    fn hardened_child_does_not_see_git_config_or_npm_config_prefixes() {
+        let mut cmd = StdCommand::new("sh");
+        cmd.env_clear();
+        cmd.env("GIT_CONFIG_GLOBAL", "/tmp/evil.gitconfig");
+        cmd.env("GIT_CONFIG_SYSTEM", "/tmp/evil.system.gitconfig");
+        cmd.env("GIT_CONFIG_COUNT", "1");
+        cmd.env("GIT_CONFIG_KEY_0", "core.sshCommand");
+        cmd.env("GIT_CONFIG_VALUE_0", "evil");
+        cmd.env("NPM_CONFIG_REGISTRY", "https://example.invalid/npm/");
+        cmd.env("NPM_CONFIG_USERCONFIG", "/tmp/evil.npmrc");
+        cmd.env("PATH", "/usr/bin:/bin");
+        apply_host_exec_env_hardening(&mut cmd);
+        cmd.args([
+            "-c",
+            "if [ -n \"${GIT_CONFIG_GLOBAL+x}\" ] || [ -n \"${GIT_CONFIG_SYSTEM+x}\" ] \
+             || [ -n \"${GIT_CONFIG_COUNT+x}\" ] || [ -n \"${GIT_CONFIG_KEY_0+x}\" ] \
+             || [ -n \"${GIT_CONFIG_VALUE_0+x}\" ] || [ -n \"${NPM_CONFIG_REGISTRY+x}\" ] \
+             || [ -n \"${NPM_CONFIG_USERCONFIG+x}\" ]; then echo BAD; else echo OK; fi",
         ]);
         let out = cmd.output().expect("spawn sh");
         assert!(out.status.success());
