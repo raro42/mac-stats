@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3188] - 2026-11-29
+
+### Fixed
+- RUN_CMD ordinary stages now die after a **90s** wall-clock budget (kill + clear tip). Backstop for hangers that slip past allowlist rejects. `cursor-agent` stays interrupt-only (no wall budget).
+
 ## [0.1.3187] - 2026-11-29
 
 ### Fixed

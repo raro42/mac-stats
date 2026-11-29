@@ -919,7 +919,8 @@ fn run_single_command_shell(
             }
             drop(child.stdin.take());
         }
-        let output = wait_child_interruptible(child)?;
+        // cursor-agent can run for minutes — interrupt-only, no wall budget.
+        let output = wait_child_interruptible(child, None)?;
         if !output.status.success() {
             let stderr = String::from_utf8_lossy(&output.stderr);
             if !stderr.trim().is_empty() {
@@ -973,7 +974,7 @@ fn run_single_command_shell(
         }
         drop(child.stdin.take());
     }
-    let output = wait_child_interruptible(child)?;
+    let output = wait_child_interruptible(child, Some(RUN_CMD_WALL_TIMEOUT))?;
     if !output.status.success() {
         let stderr = String::from_utf8_lossy(&output.stderr);
         if !stderr.trim().is_empty() {
@@ -983,9 +984,20 @@ fn run_single_command_shell(
     Ok(output.stdout)
 }
 
+/// Wall-clock budget for ordinary RUN_CMD stages (Discord / Instant cannot hold forever).
+/// `cursor-agent` uses interrupt-only wait (no wall budget) — see call site.
+const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
+
 /// Poll `try_wait` so Discord `stop`/`cancel` can kill a stuck RUN_CMD (Hermes interrupt).
-fn wait_child_interruptible(mut child: Child) -> Result<std::process::Output, String> {
+/// When `wall` is `Some`, kill the child after that budget — backstop for hangers that
+/// slip past allowlist rejects (`http.server`, unbounded dig, …).
+fn wait_child_interruptible(
+    mut child: Child,
+    wall: Option<Duration>,
+) -> Result<std::process::Output, String> {
     use std::io::Read;
+    use std::time::Instant;
+    let started = Instant::now();
     let mut stdout_pipe = child.stdout.take();
     let mut stderr_pipe = child.stderr.take();
     loop {
@@ -993,6 +1005,17 @@ fn wait_child_interruptible(mut child: Child) -> Result<std::process::Output, St
             let _ = child.kill();
             let _ = child.wait();
             return Err("[interrupted] RUN_CMD killed after user stop/cancel.".to_string());
+        }
+        if let Some(limit) = wall {
+            if started.elapsed() >= limit {
+                let _ = child.kill();
+                let _ = child.wait();
+                let secs = limit.as_secs().max(1);
+                return Err(format!(
+                    "RUN_CMD: timed out after {secs}s (Discord / Instant cannot hold a forever command). \
+                     Prefer a short one-shot, or stop/cancel sooner."
+                ));
+            }
         }
         match child.try_wait() {
             Ok(Some(status)) => {
@@ -1473,5 +1496,36 @@ mod run_cmd_stage_validate_tests {
             err.contains("npx") && err.contains("never ends"),
             "unexpected err: {err}"
         );
+    }
+
+    #[test]
+    fn wait_child_wall_timeout_kills_sleeper() {
+        use std::process::{Command, Stdio};
+        use std::time::Duration;
+        let child = Command::new("python3")
+            .args(["-c", "import time; time.sleep(30)"])
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("spawn sleeper");
+        let err = super::wait_child_interruptible(child, Some(Duration::from_millis(400)))
+            .expect_err("wall timeout");
+        assert!(err.contains("timed out"), "unexpected err: {err}");
+    }
+
+    #[test]
+    fn wait_child_no_wall_finishes_quick() {
+        use std::process::{Command, Stdio};
+        let child = Command::new("python3")
+            .args(["-c", "print('ok')"])
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("spawn quick");
+        let out = super::wait_child_interruptible(child, None).expect("no wall");
+        assert!(out.status.success());
+        assert!(String::from_utf8_lossy(&out.stdout).contains("ok"));
     }
 }
