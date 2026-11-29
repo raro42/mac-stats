@@ -4,6 +4,7 @@ Overnight Track B shipped user-facing fixes (not digester-empty alone).
 
 ## Shipped tonight (keep)
 
+- **v0.1.3188** — Ordinary RUN_CMD stages die after a **90s** wall-clock budget (kill + clear tip). Backstop for hangers that slip past allowlist rejects. `cursor-agent` stays interrupt-only (no wall budget).
 - **v0.1.3187** — RUN_CMD rejects hanging `python` / `python3 -m` modules (`http.server`, `code`, `asyncio`, `pdb`, `smtpd`, …) so Discord / Instant cannot hang on a forever server or REPL. Finite `-m` helpers (`json.tool`, …) stay allowed.
 - **v0.1.3186** — RUN_CMD rejects bare / flag-only `npx` (and `npx -p <pkg>` without a command) so Discord / Instant cannot hang on the interactive npm script shell. Tips point at `npx -y cowsay hi`. `npx -c <script>` stays allowed.
 - **v0.1.3185** — RUN_CMD rejects interactive `nslookup` (no host) and bare `python` / `python3` / `node` REPLs so Discord / Instant cannot hang on an open prompt. Tips point at one-shot forms; piped stdin into python/node stays allowed.
@@ -23,4 +24,4 @@ Overnight Track B shipped user-facing fixes (not digester-empty alone).
 ## Next
 
 - Mac Agent Ops window-only recapture when Screen Recording TCC allows.
-- Not another host-env / SoftDisabled / idle-icon / Power-blur / Signal-Not-wired / interactive-REPL / interactive-npx / hanging-python-m clone.
+- Not another host-env / SoftDisabled / idle-icon / Power-blur / Signal-Not-wired / interactive-REPL / interactive-npx / hanging-python-m / wall-timeout clone.
