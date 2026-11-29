@@ -1,3 +1,18 @@
+## Overnight note 2026-11-29 ~20:30 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace).
+- Layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: SoftDisabled pmset *log + Instant tool-nudge + Dark/Neon/Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang + host-env cat pagers + curl max-time + PIP/UV index strip + GIT_CONFIG_/NPM_CONFIG_ + GIT_SSH/EDITOR + PYTHONSTARTUP/OPENSSL/PERL5DB + PROMPT_COMMAND/WGETRC/CLASSPATH closed; OpenClaw leftover = toolchain/language-home/config-path blockedOverrideKeys (+ CC/CXX).
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: OpenClaw blockedOverrideKeys — strip CGO_*/GOFLAGS/PHPRC/GEM_*/LUA_*/DENO_DIR/BUN_CONFIG_REGISTRY/COMPOSER_HOME/AWS_CONFIG_FILE/XDG_CONFIG_HOME/GRADLE_USER_HOME/CORECLR_PROFILER_PATH/BUNDLE_GEMFILE/PHP_INI_SCAN_DIR + blockedKeys CC/CXX/CARGO_BUILD_RUSTC/CMAKE_*_COMPILER (HOME skipped; Agent Ops TCC deferred).
+- Shipped **v0.1.3182** — host exec strips toolchain / language-home / config-path + compiler redirects.
+- Ratchet keep @ 8582c213d; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny (`HOME` skipped intentionally) — SoftDisabled pmset *log + Instant tool-nudge + Dark + Neon + Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang + host-env cat pagers + curl max-time + PIP/UV index strip + GIT_CONFIG_/NPM_CONFIG_ + GIT_SSH/EDITOR + PYTHONSTARTUP/OPENSSL/PERL5DB + PROMPT_COMMAND/WGETRC/CLASSPATH + toolchain-home closed; not another Quiet-*/Empty-*/SoftDisabled-pmset/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home clone.
+
+## Overnight merge — v0.1.3182
+
+- Host-env toolchain/language-home/config-path + compiler strip after PROMPT_COMMAND/WGETRC/CLASSPATH strip v0.1.3181 (closes OpenClaw blockedOverrideKeys leftover; HOME skipped). Design-review grace; layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home clone.
 ## Overnight note 2026-11-29 ~20:05 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace).
