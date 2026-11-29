@@ -2402,7 +2402,7 @@
 
   /**
    * Signal alerts attention glance in Credentials (honest placeholder).
-   * Visible when Settings is open — Signal REST API is not wired yet.
+   * Visible when Settings is open — Signal REST API is coming soon.
    */
   function ensureSettingsSignalAttentionGlance() {
     const signalSetting = document.getElementById("signal-setting");
@@ -2439,13 +2439,13 @@
     );
     glance.hidden = false;
     glance.classList.add("is-not-wired");
-    const label = "Signal · Not wired · REST API pending";
+    const label = "Signal · Not set yet · coming soon";
     if (text) text.textContent = label;
     glance.title =
-      "Signal alerts are not wired yet — click to read the Settings note";
+      "Signal alerts are not set up yet — click to read the Settings note";
     glance.setAttribute(
       "aria-label",
-      "Signal not wired — click to scroll to the Settings note"
+      "Signal not set yet — click to scroll to the Settings note"
     );
   }
 

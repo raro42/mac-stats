@@ -797,7 +797,7 @@ fn probe_slack() -> FeatureHealth {
     }
 }
 
-/// Config-only Signal alerts probe (honest placeholder; REST API not wired; matches `/signal` instant lane).
+/// Config-only Signal alerts probe (honest placeholder; coming soon; matches `/signal` instant lane).
 fn probe_signal() -> FeatureHealth {
     let registered = crate::commands::alerts::count_registered_alert_channels("Signal");
     if registered > 0 {
@@ -805,14 +805,14 @@ fn probe_signal() -> FeatureHealth {
             "Signal",
             HealthStatus::Degraded,
             Some(format!(
-                "{registered} channel(s) registered · REST API pending"
+                "{registered} channel(s) registered · coming soon"
             )),
         )
     } else {
         entry(
             "Signal",
             HealthStatus::NotConfigured,
-            Some("REST API pending".into()),
+            Some("coming soon".into()),
         )
     }
 }

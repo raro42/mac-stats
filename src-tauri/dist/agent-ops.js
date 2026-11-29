@@ -4437,13 +4437,13 @@ function parseOpsSignalHealth(signal) {
 
     let glanceLine = '';
     if (wash === 'warn' && st === 'notconfigured') {
-        glanceLine = 'Signal · Not wired · REST API pending';
+        glanceLine = 'Signal · Not set yet · coming soon';
     } else if (wash === 'warn' && st === 'degraded' && msg.includes('channel')) {
         const m = String(signal?.message || '').match(/(\d+)\s+channel/);
         const n = m ? m[1] : '?';
-        glanceLine = `Signal · Partial · ${n} channel(s) · REST API pending`;
+        glanceLine = `Signal · Partial · ${n} channel(s) · coming soon`;
     } else if (wash === 'warn' && st === 'degraded') {
-        const bit = msg ? msg.slice(0, 28) : 'REST API pending';
+        const bit = msg ? msg.slice(0, 28) : 'coming soon';
         glanceLine = `Signal · Partial · ${bit}`;
     } else if (wash === 'bad') {
         const bit = msg ? msg.slice(0, 24) : 'check config';
@@ -4451,14 +4451,14 @@ function parseOpsSignalHealth(signal) {
     } else if (wash === 'warn' && msg) {
         glanceLine = `Signal · ${st} · ${msg.slice(0, 24)}`;
     } else if (wash === 'warn') {
-        glanceLine = 'Signal · Not wired · REST API pending';
+        glanceLine = 'Signal · Not set yet · coming soon';
     }
     return { st, msg, wash, glanceLine };
 }
 
 /**
- * Signal Not wired/Partial attention glance under Slack (feature_health parity).
- * Visible on every Agent Ops tab when Signal probe is not ok (REST API not wired yet).
+ * Signal Not set yet/Partial attention glance under Slack (feature_health parity).
+ * Visible on every Agent Ops tab when Signal probe is not ok (REST API coming soon).
  */
 function ensureOpsSignalAttentionGlance() {
     ensureOpsSlackAttentionGlance();
@@ -4527,24 +4527,30 @@ function applyOpsSignalAttentionGlanceState() {
         return;
     }
     const isPartial = parsed.glanceLine.includes('Partial');
-    const isNotWired = parsed.glanceLine.includes('Not wired');
+    const isNotSetYet =
+        parsed.glanceLine.includes('Not set yet') ||
+        parsed.glanceLine.includes('Not wired') ||
+        parsed.st === 'notconfigured';
     glance.hidden = false;
-    glance.classList.toggle('has-not-wired', isNotWired);
-    glance.classList.toggle('has-not-set', parsed.st === 'notconfigured' && !isNotWired);
+    glance.classList.toggle('has-not-wired', isNotSetYet && !isPartial);
+    glance.classList.toggle('has-not-set', isNotSetYet && !isPartial);
     glance.classList.toggle('has-partial', isPartial);
-    glance.classList.toggle('has-warn', parsed.wash === 'warn' && parsed.st !== 'notconfigured' && !isPartial && !isNotWired);
+    glance.classList.toggle(
+        'has-warn',
+        parsed.wash === 'warn' && !isNotSetYet && !isPartial
+    );
     glance.classList.toggle('has-bad', parsed.wash === 'bad');
     if (text) text.textContent = parsed.glanceLine;
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
-    if (isNotWired || parsed.st === 'notconfigured') {
-        glance.title = 'Signal alerts are not wired yet — click to open Settings';
+    if (isNotSetYet) {
+        glance.title = 'Signal alerts are not set up yet — click to open Settings';
         glance.setAttribute(
             'aria-label',
-            'Signal not wired — click to open Settings Credentials'
+            'Signal not set yet — click to open Settings Credentials'
         );
     } else if (isPartial) {
-        glance.title = 'Signal REST API is not wired yet — click to open Settings';
+        glance.title = 'Signal REST API is coming soon — click to open Settings';
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine} — click to open Settings Credentials`

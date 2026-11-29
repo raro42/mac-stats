@@ -17399,10 +17399,10 @@ function wireSlackSettingsToolbarKeyboard(wrap) {
   });
 }
 
-/** Settings: Signal alerts honest placeholder (REST API not wired; Slack/Telegram parity glance). */
+/** Settings: Signal alerts honest placeholder (coming soon; Slack/Telegram parity glance). */
 function refreshSignalStatus() {
   const el = document.getElementById('signal-settings-status');
-  if (el) el.textContent = 'Not wired';
+  if (el) el.textContent = 'Not set yet';
   if (typeof window.applySettingsSignalAttentionGlanceState === 'function') {
     window.applySettingsSignalAttentionGlanceState();
   }

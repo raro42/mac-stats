@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3184] - 2026-11-29
+
+### Changed
+- Signal attention glances use warmer **Not set yet · coming soon** copy (Agent Ops, Settings, `/signal` Instant chip, feature-health). Matches Slack/Telegram “Not set” tone; REST API still not wired.
+
 ## [0.1.3183] - 2026-11-29
 
 ### Fixed

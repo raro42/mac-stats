@@ -3241,10 +3241,10 @@ pub fn format_signal_ready_chip() -> String {
     let registered = crate::commands::alerts::count_registered_alert_channels("Signal");
     if registered > 0 {
         format!(
-            "**Signal** · Partial · {registered} channel(s) · REST API not wired yet (Settings)"
+            "**Signal** · Partial · {registered} channel(s) · coming soon (Settings)"
         )
     } else {
-        "**Signal** · Not wired · REST API not wired yet (Settings)".to_string()
+        "**Signal** · Not set yet · coming soon (Settings)".to_string()
     }
 }
 
