@@ -767,8 +767,19 @@ fn run_internal(open_cpu_window: bool) {
                     // Focused CPU window: ~2s. Menu-bar only: ~5s.
                     // A leftover #14 ratchet slept 600s here and starved both the
                     // menu bar and get_cpu_details (which reads SYSTEM without refresh).
+                    // Focused → full expensive metrics (~2s). On-screen unfocused →
+                    // keep Power warm only (do not tear IOReport on blur — that left
+                    // the strip on "None yet"). Closed → menu-bar cadence (~5s).
                     #[cfg(target_os = "macos")]
-                    let cpu_window_visible = crate::state::cpu_window_active_for_metrics();
+                    let cpu_window_focused = crate::state::cpu_window_active_for_metrics();
+                    #[cfg(target_os = "macos")]
+                    let cpu_window_on_screen = crate::state::cpu_window_is_visible();
+                    #[cfg(target_os = "macos")]
+                    let cpu_window_visible = cpu_window_focused;
+                    #[cfg(not(target_os = "macos"))]
+                    let cpu_window_focused = false;
+                    #[cfg(not(target_os = "macos"))]
+                    let cpu_window_on_screen = false;
                     #[cfg(not(target_os = "macos"))]
                     let cpu_window_visible = false;
 
@@ -842,15 +853,18 @@ fn run_internal(open_cpu_window: bool) {
                     // Store for later enhancement with CPU details
                     let mut final_history_point = history_point;
 
-                    // CRITICAL: Only read temperature when CPU window is visible (saves CPU)
+                    // Temp/freq: focused only (#14). Power/battery: any on-screen window
+                    // so blur does not leave the Power strip on "None yet".
                     #[cfg(target_os = "macos")]
-                    let should_read_temp = cpu_window_visible;
+                    let should_read_temp = cpu_window_focused;
+                    #[cfg(target_os = "macos")]
+                    let should_warm_power = cpu_window_on_screen;
 
                     #[cfg(target_os = "macos")]
-                    if should_read_temp {
-                        // CPU window is visible - read temperature and frequency
+                    if should_read_temp || should_warm_power {
+                        // Focused: full SMC / freq / power. On-screen unfocused: power only.
                         // Reuse SMC connection if available, otherwise create new one
-                        if smc_connection.is_none() {
+                        if should_read_temp && smc_connection.is_none() {
                             match Smc::connect() {
                                 Ok(smc) => {
                                     smc_connection = Some(smc);
@@ -863,9 +877,11 @@ fn run_internal(open_cpu_window: bool) {
                             }
                         }
 
-                        // CRITICAL: Create IOReport subscription for frequency reading (once, when window opens)
+                        // CRITICAL: Create IOReport subscription for frequency reading (once, when focused)
                         // This is expensive to create, so we keep it alive and reuse it
                         // Implementation follows exelban/stats approach: use IOReport API directly
+                        // Skip on unfocused warm-power ticks (#14).
+                        if should_read_temp {
                         if let Ok(mut sub) = IOREPORT_SUBSCRIPTION.try_lock() {
                             if sub.is_none() {
                                 // Create IOReport subscription for CPU frequency channels
@@ -981,9 +997,11 @@ fn run_internal(open_cpu_window: bool) {
                                 }
                             }
                         }
+                        } // end should_read_temp (freq subscription)
 
-                        // CRITICAL: Create IOReport subscription for power reading (once, when window opens)
-                        // This is expensive to create, so we keep it alive and reuse it
+                        // CRITICAL: Create IOReport subscription for power reading (once, when
+                        // window is on-screen — focused or not). Blur must not tear this down
+                        // or the Power strip stays on "None yet".
                         // Power channels are in groups like "CPU Stats" / "CPU Power" or "GPU Stats" / "GPU Power"
                         if let Ok(mut power_sub) = IOREPORT_POWER_SUBSCRIPTION.try_lock() {
                             if power_sub.is_none() {
@@ -1280,6 +1298,8 @@ fn run_internal(open_cpu_window: bool) {
                             }
                         }
 
+                        // Temp + freq samples: focused only (#14). Power warm continues below.
+                        if should_read_temp {
                         // CRITICAL: Only read temperature periodically to reduce CPU usage
                         // all_data() iteration is VERY expensive - limit it as much as possible
                         // STEP 3: Temperature reading every 20s to save CPU
@@ -1522,11 +1542,11 @@ fn run_internal(open_cpu_window: bool) {
                         } else {
                             debug3!("should_read_freq=false, skipping frequency update");
                         }
+                        } // end should_read_temp (temp + freq samples)
 
-                        // CRITICAL: Only read battery and power when CPU window is visible
-                        // This ensures menu bar (which only shows CPU/RAM/Disk) remains super lightweight
-                        // Battery reading via IOKit is lightweight, but we still only read when window is visible
-                        // Battery state can change (charging/discharging), so we read frequently when visible
+                        // Battery + power: on-screen window (focused or not). Blur keeps
+                        // the subscription and continues warm reads so Power is not "None yet".
+                        // Menu bar (window closed) stays lightweight — see else below.
                         let (battery_level, is_charging, has_battery) = metrics::get_battery_info();
                         let power_logging = state::POWER_USAGE_LOGGING_ENABLED.lock()
                             .map(|f| *f)
@@ -1535,13 +1555,14 @@ fn run_internal(open_cpu_window: bool) {
                             debug3!("Battery updated: {:.1}%, charging={}", battery_level, is_charging);
                         }
 
-                        // Read power consumption from IOReport
-                        // Power reading is expensive (IOReport), so we read it every 5 seconds
+                        // Read power consumption from IOReport.
+                        // Focused: every 5s. On-screen unfocused: every 15s (warm only).
                         // CRITICAL: Update LAST_POWER_READ_TIME AFTER we successfully read and store the sample
                         // This ensures we always have a last_sample for delta calculation
+                        let power_interval_secs: u64 = if should_read_temp { 5 } else { 15 };
                         let should_read_power = if let Ok(last) = LAST_POWER_READ_TIME.lock() {
                             last.as_ref()
-                                .map(|t| t.elapsed().as_secs() >= 5)
+                                .map(|t| t.elapsed().as_secs() >= power_interval_secs)
                                 .unwrap_or(true)
                         } else {
                             false
@@ -1690,11 +1711,10 @@ fn run_internal(open_cpu_window: bool) {
                         if power_logging && (cpu_power > 0.0 || gpu_power > 0.0) {
                             debug3!("Power: CPU={:.2}W, GPU={:.2}W", cpu_power, gpu_power);
                         }
-                    } else {
-                        // CPU window is not visible - DO NOT read battery or power to save CPU
-                        // Menu bar only needs CPU/RAM/Disk which are already lightweight
+                    } else if !cpu_window_on_screen {
+                        // Window closed (not merely unfocused) — tear down expensive subs.
+                        // Blur keeps power subscription so the strip can stay warm.
                         debug3!("CPU window closed - skipping battery and power reads to save CPU");
-                        // CPU window is not visible - clear SMC connection and IOReport subscription to save resources
                         if smc_connection.is_some() {
                             smc_connection = None;
                             debug3!("CPU window closed, SMC connection released");

@@ -47,11 +47,12 @@ pub(crate) static APP_HANDLE: OnceLock<AppHandle> = OnceLock::new();
 /// SMC / process work hot for Graphics and Media (#14).
 pub(crate) static CPU_WINDOW_FOCUSED: AtomicBool = AtomicBool::new(false);
 
-/// Expensive CPU-window metrics (temp/freq/processes) only when focused + visible.
-pub(crate) fn cpu_window_active_for_metrics() -> bool {
-    if !CPU_WINDOW_FOCUSED.load(Ordering::Relaxed) {
-        return false;
-    }
+/// CPU window exists and is on-screen (focused or not).
+///
+/// Use this to keep IOReport power subscriptions alive and warm the Power
+/// strip. Do **not** use it to gate temp/freq/process work — that stays
+/// [`cpu_window_active_for_metrics`] (focused) so unfocused glass stays cheap (#14).
+pub(crate) fn cpu_window_is_visible() -> bool {
     APP_HANDLE
         .get()
         .and_then(|app_handle| {
@@ -60,6 +61,14 @@ pub(crate) fn cpu_window_active_for_metrics() -> bool {
                 .and_then(|window| window.is_visible().ok().filter(|&visible| visible))
         })
         .is_some()
+}
+
+/// Expensive CPU-window metrics (temp/freq/processes) only when focused + visible.
+pub(crate) fn cpu_window_active_for_metrics() -> bool {
+    if !CPU_WINDOW_FOCUSED.load(Ordering::Relaxed) {
+        return false;
+    }
+    cpu_window_is_visible()
 }
 
 pub(crate) static MENU_BAR_TEXT: Mutex<Option<String>> = Mutex::new(None);

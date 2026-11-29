@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3183] - 2026-11-29
+
+### Fixed
+- Power strip no longer stays on **None yet** after the CPU window loses focus. Blur used to tear down the IOReport power subscription; the strip now keeps warming while the window stays on-screen (focused: ~5s; unfocused: ~15s). Temp/freq/process work stays focus-gated (#14).
+
 ## [0.1.3182] - 2026-11-29
 
 ### Changed

@@ -12283,8 +12283,9 @@ pub fn get_battery_info() -> (f32, bool, bool) {
 /// Returns cached values when window is closed.
 /// Power is read from IOReport every 5 seconds when window is visible.
 pub fn get_power_consumption() -> (f32, f32) {
-    // Focused + visible: visible-but-unfocused still woke IOReport (#14).
-    let window_visible = crate::state::cpu_window_active_for_metrics();
+    // On-screen (focused or not): return / keep cache so the Power strip is not
+    // "None yet" after blur. Temp/freq stay focus-gated elsewhere (#14).
+    let window_visible = crate::state::cpu_window_is_visible();
 
     // Check cache first
     // IOReport power reading is expensive, so we cache longer
