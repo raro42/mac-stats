@@ -1,3 +1,19 @@
+## Overnight note 2026-11-29 ~21:05 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace); TCC capture works (Agent Ops deferred — Power strip bug first).
+- Layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: OpenClaw blockedOverrideKeys closed (HOME skipped); SoftDisabled pmset *log + Instant + idle + hang guards closed.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: Power strip **None yet** after blur — IOReport power sub torn down on unfocus.
+- Shipped **v0.1.3183** — keep power warm while CPU window on-screen (focused 5s / unfocused 15s); temp/freq stay focus-gated.
+- Ratchet keep @ 7d36b6dd2; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops recapture (TCC ok) / Swiss spot-check if Apple-blue gap — SoftDisabled pmset *log + Instant tool-nudge + Dark/Neon/Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD hang guards + host-env OpenClaw parity + Power blur warm closed; not another Quiet-*/Empty-*/SoftDisabled-pmset/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur clone.
+
+## Overnight merge — v0.1.3183
+
+- Power strip on-screen warm after host-env toolchain strip v0.1.3182 (blur no longer tears IOReport power). Design-review grace; layout-daily marked 2026-11-29. Next: Agent Ops recapture (TCC ok) — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur clone.
+
 ## Overnight note 2026-11-29 ~20:30 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace).
