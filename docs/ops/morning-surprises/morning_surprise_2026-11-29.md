@@ -6,6 +6,7 @@ Overnight Track B (mac-stats product ratchet). Digester open stayed empty most o
 
 | Version | What |
 |---------|------|
+| **v0.1.3176** | RUN_CMD rejects `curl` without `--max-time` / `-m` — Discord hang class after ping / vm_stat / pager. |
 | **v0.1.3175** | Host exec env forces `PAGER`/`GIT_PAGER`/`MANPAGER=cat` and strips `LESSOPEN`/`LESSCLOSE` — `git log` / `git diff` no longer hang Discord on `less` (OpenClaw pager parity). |
 | **v0.1.3174** | RUN_CMD rejects unbounded `ping` (needs `-c`) and interval `vm_stat` without `-c`. |
 | **v0.1.3173** | SoftDisabled `/logstream` + RUN_CMD `tail -f` reject → `/logs` snapshot tip. |
@@ -23,4 +24,4 @@ Overnight Track B (mac-stats product ratchet). Digester open stayed empty most o
 
 ## Next fuel
 
-Mac Agent Ops recapture when TCC allows · Swiss spot-check if a real Apple-blue gap remains · curl `--max-time` hang if needed — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat clone.
+Mac Agent Ops recapture when TCC allows · Swiss spot-check if a real Apple-blue gap remains · OpenClaw leftover if tiny — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time clone.
