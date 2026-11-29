@@ -1,3 +1,17 @@
+## Overnight note 2026-11-30 ~00:20 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace); Agent Ops TCC still flaky; layout daily: **data-poster marked 2026-11-30** (remaps complete; spot-check).
+- Sibling/standing: OpenClaw blockedOverrideKeys closed (HOME skipped); SoftDisabled pmset *log + Instant + hang guards + host-env + Power blur + Signal Not-wired + interactive REPL + bare npx + hanging python -m + wall-timeout + host -w closed.
+- Debug.log: 1 interesting line (single-instance lock on relaunch); no ERROR/WARN/panic clusters.
+- Fuel: allowlisted `open -W` / `--wait-apps` waits until the launched app quits — early reject before 90s wall backstop.
+- Shipped **v0.1.3190** — RUN_CMD rejects `open -W` / `--wait-apps` (and `-Wn`); tip `open <path>` / `open -a TextEdit` without `-W`.
+- Ratchet keep @ 826989367; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac Agent Ops window-only recapture when Screen Recording TCC allows / layout Dark next — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps clone.
+
+## Overnight merge — v0.1.3190
+
+- RUN_CMD open -W / --wait-apps wait-forever reject after host -w v0.1.3189 (closes unbounded app-wait leftover). Design-review grace (TCC flaky); layout-daily data-poster marked 2026-11-30. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps clone.
 ## Overnight note 2026-11-29 ~23:50 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace); Agent Ops TCC still flaky; layout daily: all themes marked 2026-11-29 (due=false).
