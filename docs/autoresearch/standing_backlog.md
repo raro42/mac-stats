@@ -1,3 +1,19 @@
+## Overnight note 2026-11-29 ~20:05 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace).
+- Layout daily: all themes marked 2026-11-29 (due=false).
+- Sibling/standing: SoftDisabled pmset *log + Instant tool-nudge + Dark/Neon/Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang + host-env cat pagers + curl max-time + PIP/UV index strip + GIT_CONFIG_/NPM_CONFIG_ + GIT_SSH/EDITOR + PYTHONSTARTUP/OPENSSL/PERL5DB closed; OpenClaw leftover = PROMPT_COMMAND/WGETRC/CURL_HOME/CLASSPATH blockedOverrideKeys.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: OpenClaw blockedOverrideKeys — strip PROMPT_COMMAND / HISTFILE / ZDOTDIR / WGETRC / CURL_HOME / CLASSPATH in host exec (Agent Ops TCC deferred; remaps already closed).
+- Shipped **v0.1.3181** — host exec strips `PROMPT_COMMAND` / `HISTFILE` / `ZDOTDIR` / `WGETRC` / `CURL_HOME` / `CLASSPATH`.
+- Ratchet keep @ a5220e1cb; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-29 + archive.
+- Next fuel: Mac Agent Ops recapture when TCC allows / OpenClaw leftover if tiny (CGO_*/GOFLAGS/PHPRC/GEM_*/LUA_*/DENO_DIR/BUN_CONFIG_REGISTRY/COMPOSER_HOME/AWS_CONFIG_FILE/XDG_CONFIG_HOME/GRADLE_USER_HOME/CC/CXX/…) — SoftDisabled pmset *log + Instant tool-nudge + Dark + Neon + Futuristic idle + Instant create-tool date + SoftDisabled debug-log stream + RUN_CMD ping/vm_stat hang + host-env cat pagers + curl max-time + PIP/UV index strip + GIT_CONFIG_/NPM_CONFIG_ + GIT_SSH/EDITOR + PYTHONSTARTUP/OPENSSL/PERL5DB + PROMPT_COMMAND/WGETRC/CLASSPATH closed; not another Quiet-*/Empty-*/SoftDisabled-pmset/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath clone.
+
+## Overnight merge — v0.1.3181
+
+- Host-env PROMPT_COMMAND/WGETRC/CURL_HOME/CLASSPATH strip after PYTHONSTARTUP/OPENSSL/PERL5DB strip v0.1.3180 (closes OpenClaw blockedOverrideKeys shell/download/classpath leftover). Design-review grace; layout-daily marked 2026-11-29. Next: Agent Ops recapture when TCC allows / more blockedOverrideKeys if tiny (toolchain gem/php/go/…) — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath clone.
+
 ## Overnight note 2026-11-29 ~05:40 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace).
