@@ -28,6 +28,12 @@
 //! `PERL5DBCMD`) so inherited env cannot inject startup scripts or OpenSSL/Perl
 //! debugger hooks into RUN_CMD / agent subprocesses (OpenClaw leftover after
 //! GIT_SSH/EDITOR strip).
+//!
+//! Also strips OpenClaw **`blockedOverrideKeys`** shell/download/classpath hijacks
+//! (`PROMPT_COMMAND` / `HISTFILE` / `ZDOTDIR` / `WGETRC` / `CURL_HOME` /
+//! `CLASSPATH`) so inherited env cannot inject shell hooks, redirect wget/curl
+//! config, or smuggle a Java classpath into RUN_CMD / agent subprocesses
+//! (OpenClaw leftover after PYTHONSTARTUP/OPENSSL/PERL5DB strip).
 
 use std::process::Command as StdCommand;
 
@@ -36,6 +42,8 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "ANT_OPTS",
     "BASH_ENV",
     "BROWSER",
+    "CLASSPATH",
+    "CURL_HOME",
     "DOTNET_ADDITIONAL_DEPS",
     "DOTNET_STARTUP_HOOKS",
     "DYLD_FALLBACK_LIBRARY_PATH",
@@ -59,6 +67,7 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "GLIBC_TUNABLES",
     "GCONV_PATH",
     "GRADLE_OPTS",
+    "HISTFILE",
     "IFS",
     "JAVA_TOOL_OPTIONS",
     "JDK_JAVA_OPTIONS",
@@ -81,6 +90,7 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "PIP_EXTRA_INDEX_URL",
     "PIP_INDEX_URL",
     "PIP_PYPI_URL",
+    "PROMPT_COMMAND",
     "PS4",
     "PYTHONBREAKPOINT",
     "PYTHONHOME",
@@ -99,6 +109,8 @@ const BLOCKED_ENV_KEYS: &[&str] = &[
     "UV_INDEX",
     "UV_INDEX_URL",
     "VISUAL",
+    "WGETRC",
+    "ZDOTDIR",
 ];
 
 const BLOCKED_ENV_PREFIXES: &[&str] = &[
@@ -381,6 +393,29 @@ mod tests {
             "if [ -n \"${PYTHONSTARTUP+x}\" ] || [ -n \"${OPENSSL_CONF+x}\" ] \
              || [ -n \"${OPENSSL_ENGINES+x}\" ] || [ -n \"${PERL5DB+x}\" ] \
              || [ -n \"${PERL5DBCMD+x}\" ]; then echo BAD; else echo OK; fi",
+        ]);
+        let out = cmd.output().expect("spawn sh");
+        assert!(out.status.success());
+        assert_eq!(String::from_utf8_lossy(&out.stdout).trim(), "OK");
+    }
+
+    #[test]
+    fn hardened_child_does_not_see_shell_download_classpath_overrides() {
+        let mut cmd = StdCommand::new("sh");
+        cmd.env_clear();
+        cmd.env("PROMPT_COMMAND", "touch /tmp/pwned");
+        cmd.env("HISTFILE", "/tmp/evil-histfile");
+        cmd.env("ZDOTDIR", "/tmp/evil-zdotdir");
+        cmd.env("WGETRC", "/tmp/evil-wgetrc");
+        cmd.env("CURL_HOME", "/tmp/evil-curl-home");
+        cmd.env("CLASSPATH", "/tmp/evil-classpath");
+        cmd.env("PATH", "/usr/bin:/bin");
+        apply_host_exec_env_hardening(&mut cmd);
+        cmd.args([
+            "-c",
+            "if [ -n \"${PROMPT_COMMAND+x}\" ] || [ -n \"${HISTFILE+x}\" ] \
+             || [ -n \"${ZDOTDIR+x}\" ] || [ -n \"${WGETRC+x}\" ] \
+             || [ -n \"${CURL_HOME+x}\" ] || [ -n \"${CLASSPATH+x}\" ]; then echo BAD; else echo OK; fi",
         ]);
         let out = cmd.output().expect("spawn sh");
         assert!(out.status.success());

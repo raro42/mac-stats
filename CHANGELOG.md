@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3181] - 2026-11-29
+
+### Changed
+- Host exec env strips shell/download/classpath hijacks (`PROMPT_COMMAND` / `HISTFILE` / `ZDOTDIR` / `WGETRC` / `CURL_HOME` / `CLASSPATH`) so RUN_CMD / agent subprocesses cannot inject shell hooks, redirect wget/curl config, or smuggle a Java classpath through inherited env (OpenClaw `blockedOverrideKeys` parity).
+
 ## [0.1.3180] - 2026-11-29
 
 ### Changed
