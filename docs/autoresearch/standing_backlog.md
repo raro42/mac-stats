@@ -1,3 +1,18 @@
+## Overnight note 2026-11-30 ~20:06 CET
+- Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
+- Design review due=true → **feature-monitors** (108d) polish-without-capture (TCC / Display Shield); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: hang-guard / SoftDisabled / host-env / processes-empty / chip-unknown / interactive-git / git editors / ai-chat-circuit-pause / ops-health-unknown / disk-cleanup-collapsed-glance closed; OpenClaw host-env parity complete (HOME skipped).
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: Monitors collapsed keep-header stayed bare **None yet** — local warm + glance sync never ran while collapsed (Disk Cleanup miss).
+- Shipped **v0.1.3204** — collapsed local warm + first paint **None yet · monitors**; mark-polished feature-monitors.
+- Ratchet keep @ 5190838f7; install/kickstart + push (runtime UI).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit-pause/ops-health-unknown/disk-cleanup-collapsed-glance/monitors-collapsed-glance closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit/ops-health-unknown/disk-cleanup-glance/monitors-glance clone.
+
+## Overnight merge — v0.1.3204
+
+- Monitors collapsed local warm glance after Disk Cleanup collapsed shallow glance v0.1.3203 (design-review feature-monitors due; TCC polish-without-capture). Layout-daily data-poster already marked 2026-11-30. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/disk-cleanup-glance/monitors-glance clone.
+
 ## Overnight note 2026-11-30 ~05:55 CET
 - Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
 - Design review due=true → **feature-disk-cleanup** (108d) polish-without-capture (no on-screen CPU window / TCC); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
