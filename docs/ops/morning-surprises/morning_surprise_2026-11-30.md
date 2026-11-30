@@ -1,6 +1,7 @@
 # Morning surprise — 2026-11-30
 
 ## Shipped overnight
+- **v0.1.3199** — RUN_CMD rejects `git merge` / `cherry-pick` / `revert` / annotated `tag` without `-m` / `--no-edit` (and `--continue`) so Discord cannot hang on `$EDITOR`. Tip: `git merge --no-edit <branch>`, `git cherry-pick --no-edit <sha>`, or `git tag -a v1 -m "…"`.
 - **v0.1.3198** — RUN_CMD rejects `git commit` without `-m` / `-F` / `-C` (and `--amend` / `-a` alone) so Discord cannot hang on `$EDITOR`. Tip: `git commit -m "…"`.
 - **v0.1.3197** — RUN_CMD rejects interactive `git` (`add -p` / `-i`, `rebase -i`, patch modes) so Discord cannot hang on hunk menus.
 - Earlier tonight: v0.1.3195 Top Processes warm empty · v0.1.3196 metrics None yet · chip / Details None yet · details · hang-guard chain through interactive-npm.
