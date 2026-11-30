@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3194] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects interactive `npm login` / `npm adduser` / `npm init` (without `-y`) so Discord / Instant cannot hang on auth or package prompts. Tip: `npm view <pkg>`, `npm ls`, or `npm init -y`.
+
 ## [0.1.3193] - 2026-11-30
 
 ### Fixed

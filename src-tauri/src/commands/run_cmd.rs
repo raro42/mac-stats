@@ -738,6 +738,65 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
     true
 }
 
+/// True when `npm` would open an interactive auth / init flow that never ends under Discord.
+/// `npm login` / `npm adduser` wait for browser or credentials.
+/// `npm init` without `-y` / `--yes` prompts for package fields on stdin.
+/// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm ls`) stay allowed.
+/// Distinct from interactive `npx` (no package) — `npm` is its own allowlisted first token.
+pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("npm") {
+        return false;
+    }
+    // Find the npm subcommand (skip global flags like `--registry=…` before it).
+    let mut i = 1usize;
+    while i < tokens.len() {
+        let t = tokens[i].as_str();
+        if t == "--" {
+            return false;
+        }
+        if t.starts_with('-') {
+            // Flag before subcommand (`npm --registry=… login`) — keep scanning.
+            if matches!(
+                t,
+                "-C" | "--prefix" | "--userconfig" | "--cache" | "--shell" | "-w" | "--workspace"
+            ) && i + 1 < tokens.len()
+                && !tokens[i + 1].starts_with('-')
+            {
+                i += 2;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        let sub = t.to_ascii_lowercase();
+        if sub == "login" || sub == "adduser" || sub == "add-user" {
+            return true;
+        }
+        if sub == "init" {
+            // `npm init -y` / `npm init --yes` is finite; bare `npm init` prompts forever.
+            for rest in tokens.iter().skip(i + 1) {
+                let r = rest.as_str();
+                if r == "-y"
+                    || r == "--yes"
+                    || r.eq_ignore_ascii_case("--yes=true")
+                    || r.eq_ignore_ascii_case("-y=true")
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+        // Any other subcommand (`install`, `view`, `ls`, `test`, …) is treated as finite here.
+        return false;
+    }
+    // Bare `npm` prints help and exits — allow.
+    false
+}
+
 /// True when `node` asks for a forever hang that slips past the bare-REPL check.
 /// `--inspect-brk` / `--inspect-wait` pause until a debugger attaches (even with `-e` / a script).
 /// `--watch` / `--watch-path` keeps the process alive after the script finishes.
@@ -1118,7 +1177,8 @@ const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
 /// When `wall` is `Some`, kill the child after that budget — backstop for hangers that
 /// slip past allowlist rejects (`http.server`, …). Unbounded `dig` is rejected early via
 /// [`stage_requests_unbounded_dig`]. `node --inspect-brk` / `--inspect-wait` / `--watch` via
-/// [`stage_requests_hanging_node`].
+/// [`stage_requests_hanging_node`]. Interactive `npm login` / `adduser` / `init` via
+/// [`stage_requests_interactive_npm`].
 fn wait_child_interruptible(
     mut child: Child,
     wall: Option<Duration>,
@@ -1302,6 +1362,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
             return Err(
                 "RUN_CMD: interactive `npx` (no package) stays out of Discord (it never ends). \
                  Try `npx -y cowsay hi` or `npx --yes <pkg> <args>` for a one-shot run."
+                    .to_string(),
+            );
+        }
+        if cmd == "npm" && stage_requests_interactive_npm(stage) {
+            return Err(
+                "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` stays out of Discord \
+                 (auth or prompts never end). Try `npm view <pkg>`, `npm ls`, or `npm init -y`."
                     .to_string(),
             );
         }
@@ -1829,6 +1896,49 @@ mod run_cmd_stage_validate_tests {
             err.contains("npx") && err.contains("never ends"),
             "unexpected err: {err}"
         );
+    }
+
+    #[test]
+    fn interactive_npm_detects_login_adduser_init() {
+        assert!(super::stage_requests_interactive_npm("npm login"));
+        assert!(super::stage_requests_interactive_npm("npm adduser"));
+        assert!(super::stage_requests_interactive_npm("npm add-user"));
+        assert!(super::stage_requests_interactive_npm(
+            "npm --registry=https://registry.npmjs.org/ login"
+        ));
+        assert!(super::stage_requests_interactive_npm("npm init"));
+        assert!(super::stage_requests_interactive_npm("npm init @scope"));
+        assert!(!super::stage_requests_interactive_npm("npm init -y"));
+        assert!(!super::stage_requests_interactive_npm("npm init --yes"));
+        assert!(!super::stage_requests_interactive_npm("npm install lodash"));
+        assert!(!super::stage_requests_interactive_npm("npm view lodash version"));
+        assert!(!super::stage_requests_interactive_npm("npm ls"));
+        assert!(!super::stage_requests_interactive_npm("npm"));
+        assert!(!super::stage_requests_interactive_npm("npx"));
+        assert!(!super::stage_requests_interactive_npm("date"));
+    }
+
+    #[test]
+    fn interactive_npm_rejected_by_run_local_command() {
+        let err = super::run_local_command("npm login").expect_err("interactive npm login");
+        assert!(
+            err.contains("npm") && (err.contains("login") || err.contains("init")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm init").expect_err("interactive npm init");
+        assert!(
+            err.contains("npm") && err.contains("init"),
+            "unexpected err: {err}"
+        );
+        // Finite forms must not trip the interactive reject (may still fail for other reasons).
+        if let Err(e) = super::run_local_command("npm view lodash version") {
+            assert!(
+                !e.contains("login")
+                    && !e.contains("adduser")
+                    && !e.contains("interactive `npm"),
+                "finite npm view should not hit interactive reject: {e}"
+            );
+        }
     }
 
     #[test]
