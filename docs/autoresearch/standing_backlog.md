@@ -1,3 +1,18 @@
+## Overnight note 2026-11-30 ~02:05 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace); Agent Ops TCC still flaky; layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: OpenClaw blockedOverrideKeys closed (HOME skipped); SoftDisabled pmset *log + Instant + hang guards + host-env + Power blur + Signal Not-wired + interactive REPL + bare npx + hanging python -m + wall-timeout + host -w + open -W + dig-time + hanging-node + inspect-wait closed.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: allowlisted `npm login` / `npm adduser` / `npm init` (without `-y`) wait for auth or package prompts — distinct from closed interactive `npx`.
+- Shipped **v0.1.3194** — RUN_CMD rejects interactive npm login/adduser/init; tip `npm view` / `npm ls` / `npm init -y`.
+- Ratchet keep @ f95743c02; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac Agent Ops window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm clone.
+
+## Overnight merge — v0.1.3194
+
+- RUN_CMD interactive npm login/init reject after inspect-wait v0.1.3193 (closes npm auth/prompt leftover that npx miss left open). Design-review grace (TCC flaky); layout-daily data-poster already marked 2026-11-30. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm clone.
+
 ## Overnight note 2026-11-30 ~01:35 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace); Agent Ops TCC still flaky; layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
