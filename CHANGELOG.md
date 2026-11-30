@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3213] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `git send-pack` / `fetch-pack` / `http-backend` / `upload-archive` / `cvsserver` / `shell` so Discord / Instant cannot hang on leftover pack-protocol helpers or a restricted git shell (after upload-pack / receive-pack / instaweb). Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3212] - 2026-11-30
 
 ### Fixed

@@ -1051,8 +1051,10 @@ where
 /// `git notes add` / `append` without `-m`/`-F`, `git notes edit`, `git config --edit`, and
 /// `git branch --edit-description` also open `$EDITOR` (leftover after pull/rebase guards).
 /// `git daemon` is a forever TCP server (same hang class as `python -m http.server`).
-/// `git upload-pack` / `receive-pack` wait forever on the pack protocol stdin (daemon leftover).
+/// `git upload-pack` / `receive-pack` / `send-pack` / `fetch-pack` wait forever on pack-protocol stdin.
+/// `git http-backend` / `upload-archive` / `cvsserver` are forever protocol helpers (daemon leftover).
 /// `git instaweb` starts a local web server that never ends (same forever-server hang class).
+/// `git shell` opens a restricted interactive shell Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
@@ -1264,12 +1266,21 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         if sub == "daemon" {
             return true;
         }
-        // Pack-protocol helpers wait on stdin forever (same hang class as `git daemon`).
+        // Pack-protocol / CGI / archive helpers wait on stdin forever (same hang class as `git daemon`).
         // `git instaweb` starts a local HTTP viewer that never ends.
+        // `git shell` is a restricted interactive shell (Discord cannot type into it).
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
             sub.as_str(),
-            "upload-pack" | "receive-pack" | "instaweb"
+            "upload-pack"
+                | "receive-pack"
+                | "send-pack"
+                | "fetch-pack"
+                | "http-backend"
+                | "upload-archive"
+                | "cvsserver"
+                | "instaweb"
+                | "shell"
         ) {
             return true;
         }
@@ -1892,7 +1903,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                 "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`/`--continue`, patch modes, \
                  commit/merge/cherry-pick/revert/annotated-tag/notes without `-m`/`--no-edit`, \
                  `pull` without `--ff-only`/`--no-edit`, `config --edit`, `branch --edit-description`, \
-                 `daemon` / `upload-pack` / `receive-pack` / `instaweb`) stays out of Discord \
+                 `daemon` / `upload-pack` / `receive-pack` / `send-pack` / `fetch-pack` / \
+                 `http-backend` / `upload-archive` / `cvsserver` / `instaweb` / `shell`) stays out of Discord \
                  (hunk menus / editor / forever server never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
@@ -2694,6 +2706,22 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp instaweb --httpd=webrick"
         ));
+        // Pack/server/shell leftovers after upload-pack / receive-pack / instaweb.
+        assert!(super::stage_requests_interactive_git(
+            "git send-pack origin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git fetch-pack origin refs/heads/main"
+        ));
+        assert!(super::stage_requests_interactive_git("git http-backend"));
+        assert!(super::stage_requests_interactive_git(
+            "git upload-archive HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git("git cvsserver"));
+        assert!(super::stage_requests_interactive_git("git shell"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp shell -c id"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -2797,6 +2825,32 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("instaweb")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git send-pack origin")
+            .expect_err("hanging git send-pack");
+        assert!(
+            err.contains("git")
+                && (err.contains("send-pack")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git http-backend")
+            .expect_err("hanging git http-backend");
+        assert!(
+            err.contains("git")
+                && (err.contains("http-backend")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git shell").expect_err("hanging git shell");
+        assert!(
+            err.contains("git")
+                && (err.contains("shell")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"
