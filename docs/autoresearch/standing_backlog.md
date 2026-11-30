@@ -5,7 +5,7 @@
 - Debug.log: no ERROR/WARN/panic clusters.
 - Fuel: Top Processes cold empty copy vs Debug Log / Monitors warmth.
 - Shipped **v0.1.3195** — Top Processes first paint **Nothing here yet — loads with this window**; collapsed glance **None yet · processes**.
-- Ratchet keep (pending commit); install/kickstart + push (runtime UI).
+- Ratchet keep @ d1785d5c6; install/kickstart + push (runtime UI).
 - Morning surprise: refresh 2026-11-30 + archive.
 - Next fuel: Mac `feature-processes.png` / Agent Ops window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm/processes-empty-copy closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm/processes-empty clone.
 
