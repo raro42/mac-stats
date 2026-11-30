@@ -5271,7 +5271,7 @@ function syncOpsCollapsedGlance() {
         glance.title = `Show Agent Ops${chainHint}`;
         glance.setAttribute(
             'aria-label',
-            `Discord status unknown — click to expand Agent Ops${chainAria}`
+            `Discord · None yet — click to expand Agent Ops${chainAria}`
         );
     }
 }
@@ -5477,17 +5477,17 @@ async function refreshOpsDigest() {
 
 function fmtBytes(n) {
     const v = Number(n);
-    // Empty size: match run meta "Unknown" (bare NaN / undefined reads like missing data).
-    if (!Number.isFinite(v) || v < 0) return 'Unknown';
+    // Empty size: match health strip "None yet" (bare Unknown reads cold).
+    if (!Number.isFinite(v) || v < 0) return 'None yet';
     if (v < 1024) return `${Math.round(v)} B`;
     if (v < 1024 * 1024) return `${(v / 1024).toFixed(1)} KB`;
     return `${(v / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-/** Empty count label (msgs / lines): match size "Unknown". */
+/** Empty count label (msgs / lines): match size "None yet". */
 function fmtCountLabel(n, unit) {
     const v = Number(n);
-    if (!Number.isFinite(v) || v < 0) return `Unknown ${unit}`;
+    if (!Number.isFinite(v) || v < 0) return `None yet · ${unit}`;
     return `${Math.floor(v)} ${unit}`;
 }
 
@@ -5638,8 +5638,8 @@ function formatActiveTimeInsightsLine(insights) {
 }
 
 function fmtAge(ms) {
-    // Empty age: match run meta "Unknown" (bare blank / em dash reads like missing data).
-    if (!ms) return 'Unknown';
+    // Empty age: match health strip "None yet" (bare Unknown reads cold).
+    if (!ms) return 'None yet';
     const age = Date.now() - ms;
     if (age < 60_000) return 'just now';
     if (age < 3600_000) return `${Math.floor(age / 60_000)}m ago`;
@@ -5650,7 +5650,7 @@ function fmtAge(ms) {
 /** Live session `last_activity` (RFC3339) → relative age (saved files already use fmtAge(modified_ms)). */
 function fmtActivityIsoAge(iso) {
     const raw = String(iso || '').trim();
-    if (!raw) return 'Unknown';
+    if (!raw) return 'None yet';
     const t = Date.parse(raw);
     if (Number.isNaN(t)) return raw;
     return fmtAge(t);
@@ -6770,12 +6770,12 @@ function renderOverviewRuns(insights) {
         btn.className = 'ops-row';
         // Empty question: match run list "None yet" (bare (empty) reads like missing data).
         const q = String(r?.question_preview || '').trim() || 'None yet';
-        // Empty run meta: match schedule "None yet" / health "Unknown" (bare em dash reads like missing data).
+        // Empty run meta: match health strip "None yet" (bare Unknown / em dash reads cold).
         const toolsJoined = (r?.tools || []).slice(0, 3).join(', ') || 'None yet';
-        const wall = typeof r?.wall_ms === 'number' ? `${r.wall_ms} ms` : 'Unknown';
+        const wall = typeof r?.wall_ms === 'number' ? `${r.wall_ms} ms` : 'None yet';
         btn.innerHTML =
             `<div><div class="ops-row-title">${escapeHtml(q.slice(0, 72))}</div>` +
-            `<div class="ops-row-meta">${escapeHtml(r?.lane || 'Unknown')} · ${escapeHtml(wall)} · ${escapeHtml(toolsJoined)}` +
+            `<div class="ops-row-meta">${escapeHtml(r?.lane || 'None yet')} · ${escapeHtml(wall)} · ${escapeHtml(toolsJoined)}` +
             `${r?.ok === false ? ' · FAIL' : ''}</div></div>`;
         btn.addEventListener('click', () => {
             body.querySelectorAll('.ops-row.is-selected').forEach((el) => el.classList.remove('is-selected'));
@@ -8139,8 +8139,9 @@ async function refreshAgentOps(opts = {}) {
     } catch (err) {
         console.warn('[Agent Ops]', err);
         if (healthRow) {
-            setText('ops-health-version', 'Unavailable');
-            setText('ops-health-discord', String(err).slice(0, 40));
+            // Refresh fail: match health first paint "None yet" (bare Unavailable reads cold).
+            setText('ops-health-version', 'None yet');
+            setText('ops-health-discord', String(err).slice(0, 40) || 'None yet');
         }
     } finally {
         opsRefreshInFlight = false;
@@ -10302,16 +10303,16 @@ function wireOpsInsightRunLine(lineEl, summary) {
 function formatOpsCandidateAsSummary(c) {
     return {
         ts: '',
-        // Empty lane: match run preview "Unknown" (bare em dash reads like missing data).
-        lane: c?.lane || 'Unknown',
-        // Omit wall when missing so preview says Unknown (not 0 ms).
+        // Empty lane: match health strip "None yet" (bare Unknown reads cold).
+        lane: c?.lane || 'None yet',
+        // Omit wall when missing so preview says None yet (not 0 ms).
         ...(typeof c?.wall_ms === 'number' ? { wall_ms: c.wall_ms } : {}),
         tools: [],
         // Empty question: match Slowest / Runs list "None yet".
         question_preview: String(c?.question_preview || '').trim() || 'None yet',
         ok: true,
         request_id: c?.request_id || '',
-        // Empty kind / reason: match run meta "Unknown" / "None yet" (bare blank reads like missing data).
+        // Empty kind / reason: kind stays Unknown (identity); reason waits with None yet.
         _candidateKind: String(c?.kind || '').trim() || 'Unknown',
         _candidateReason: String(c?.reason || '').trim() || 'None yet',
     };
@@ -10359,7 +10360,7 @@ function formatOpsDiscordGatewayAsSummary(gateway) {
         tools: [],
         question_preview: text
             ? `Discord gateway status:\n${text}`
-            : 'Discord gateway status unknown',
+            : 'Discord · None yet',
         ok: true,
         request_id: '',
         _candidateKind: 'discord-gateway',
@@ -10419,12 +10420,12 @@ function showOpsRunPreview(text, requestId, question) {
 function formatOpsRunPreview(r) {
     // Empty question: match Overview / Runs list "None yet".
     const q = String(r?.question_preview || '').trim() || 'None yet';
-    // Empty run meta: match Overview / schedule calm (bare em dash reads like missing data).
-    const lane = r?.lane || 'Unknown';
-    const wall = typeof r?.wall_ms === 'number' ? `${r.wall_ms} ms` : 'Unknown';
+    // Empty run meta: match health strip "None yet" (bare Unknown reads cold).
+    const lane = r?.lane || 'None yet';
+    const wall = typeof r?.wall_ms === 'number' ? `${r.wall_ms} ms` : 'None yet';
     const tools = (r?.tools || []).length ? (r.tools || []).join(', ') : 'None yet';
     const ok = r?.ok ? 'ok' : 'FAIL';
-    const ts = r?.ts || 'Unknown';
+    const ts = r?.ts || 'None yet';
     const rid = String(r?.request_id || '').trim() || 'Unknown';
     // Candidate rows always carry _candidateKind (even when Unknown).
     const isCandidate = r && Object.prototype.hasOwnProperty.call(r, '_candidateKind');
@@ -11063,10 +11064,10 @@ function renderOpsRuns(insights) {
                 slowRows.slice(0, 3).forEach((s) => {
                     const line = document.createElement('div');
                     line.className = 'ops-insight-line';
-                    // Empty wall / lane / question: match Candidates / Runs calm (not blank / undefined ms).
+                    // Empty wall / lane / question: match health strip "None yet".
                     const wall =
-                        typeof s.wall_ms === 'number' ? `${s.wall_ms} ms` : 'Unknown';
-                    const lane = String(s.lane || '').trim() || 'Unknown';
+                        typeof s.wall_ms === 'number' ? `${s.wall_ms} ms` : 'None yet';
+                    const lane = String(s.lane || '').trim() || 'None yet';
                     const q = String(s.question_preview || '').trim() || 'None yet';
                     line.textContent = `${wall} · ${lane} · ${q}`;
                     wireOpsInsightRunLine(line, s);
@@ -11100,7 +11101,7 @@ function renderOpsRuns(insights) {
                     const reason = String(c.reason || '').trim() || 'None yet';
                     const q = String(c.question_preview || '').trim() || 'None yet';
                     const wall =
-                        typeof c.wall_ms === 'number' ? `${c.wall_ms} ms` : 'Unknown';
+                        typeof c.wall_ms === 'number' ? `${c.wall_ms} ms` : 'None yet';
                     line.innerHTML = `<span class="ops-badge">${escapeHtml(kind)}</span> ${escapeHtml(wall)} — ${escapeHtml(reason)} · <em>${escapeHtml(q)}</em>`;
                     wireOpsInsightRunLine(line, formatOpsCandidateAsSummary(c));
                     card.appendChild(line);
@@ -11188,9 +11189,9 @@ function renderOpsRuns(insights) {
         if (rid) btn.dataset.requestId = rid;
         btn.dataset.questionPreview = String(r?.question_preview || '');
         setOpsRowCopyValue(btn, rid);
-        const laneLabel = r.lane || 'Unknown';
+        const laneLabel = r.lane || 'None yet';
         const wallLabel =
-            typeof r.wall_ms === 'number' ? `${r.wall_ms} ms` : 'Unknown';
+            typeof r.wall_ms === 'number' ? `${r.wall_ms} ms` : 'None yet';
         btn.innerHTML = `<div><div class="ops-row-title">${escapeHtml(r.question_preview || 'None yet')}</div><div class="ops-row-meta">${escapeHtml(laneLabel)} · ${escapeHtml(wallLabel)} · ${escapeHtml(toolsJoined)}${r.ok ? '' : ' · FAIL'}</div></div>`;
         btn.title = 'Click to preview · c copies id · Enter / double-click to load question into AI Chat';
         const openPreview = () => {

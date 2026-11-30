@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3206] - 2026-11-30
+
+### Changed
+- **Agent Ops** empty run meta (lane / wall / age / size / count) and health refresh-fail Version use **None yet** instead of cold Unknown / Unavailable (health-strip parity; design-review `feature-agent-ops` polish-without-capture).
+
 ## [0.1.3205] - 2026-11-30
 
 ### Changed
