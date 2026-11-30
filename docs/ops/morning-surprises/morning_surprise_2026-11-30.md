@@ -4,17 +4,25 @@ Overnight (20:00–06:00) shipped product ratchet work for Ralf.
 
 ## Shipped
 
-- **v0.1.3207** — RUN_CMD rejects interactive `npm create` (no `-y`) and bare / flag-only `npm exec` so Discord cannot hang on create prompts or the npm script shell (leftover after login/init v0.1.3194). Tip: `npm create -y <pkg>`, `npm exec -y cowsay -- hi`.
+- **v0.1.3208** — RUN_CMD rejects `git notes add`/`append` without `-m`/`-F`, `git notes edit`, `git config --edit`, and `git branch --edit-description` so Discord cannot hang on leftover `$EDITOR` flows (after pull/rebase v0.1.3200). Tip: `git notes add -m "…"`, `git config --get user.name`.
+- **v0.1.3207** — RUN_CMD rejects interactive `npm create` (no `-y`) and bare / flag-only `npm exec`.
+- **v0.1.3206** — Agent Ops empty run meta + health refresh-fail Version **None yet**.
+- **v0.1.3205** — Settings credential + model first paint **None yet**.
+- **v0.1.3204** — Monitors collapsed local warm glance.
+- **v0.1.3203** — Disk Cleanup collapsed shallow glance.
+- **v0.1.3202** — Agent Ops health strip **None yet**.
+- **v0.1.3201** — AI Chat pause cues **Paused · retry soon**.
+- Earlier in the window: git editor/hang guards, Top Processes / chip None yet, interactive npm/node/dig/open/host, wall-timeout (see archive history).
 
 ## Context
 
 - Digester open was empty (create-tool / prior-answer / day-date / tool-nudge Slowest already shipped or stale).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
 - Layout daily: data-poster marked 2026-11-30.
-- Not another Quiet/Empty/ops-run-meta / interactive-npm-login clone.
+- Not another Quiet/Empty/npm-create-exec clone.
 
 ## Next fuel
 
 - Mac feature-* window-only recapture when Screen Recording TCC allows
 - Layout Dark next calendar day
-- SoftDisabled/host-env/hang-guards through npm-create-exec closed
+- SoftDisabled/host-env/hang-guards through git-notes-config-branch-editor closed
