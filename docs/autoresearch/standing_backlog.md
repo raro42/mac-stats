@@ -1,3 +1,18 @@
+## Overnight note 2026-11-30 ~23:57 CET
+- Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
+- Design review due=false (grace; Agent Ops TCC / Display Shield); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: hang-guard / SoftDisabled / host-env / processes-empty / chip-unknown / interactive-git / git editors / ai-chat-circuit-pause / ops-health-unknown / disk-cleanup-collapsed-glance / monitors-collapsed-glance / settings-unknown / ops-run-meta-unknown / npm-create-exec / git-notes-config-branch-editor / npm-publish-unpublish / npm-edit-explore / git-daemon / git-upload-receive-instaweb closed; OpenClaw host-env parity complete (HOME skipped).
+- Debug.log: 0 interesting ERROR/WARN/panic clusters in window.
+- Fuel: allowlisted `git send-pack` / `fetch-pack` / `http-backend` / `upload-archive` / `cvsserver` / `shell` still hang on pack-protocol or restricted shell (upload-pack leftover).
+- Shipped **v0.1.3213** — RUN_CMD rejects git send-pack / fetch-pack / http-backend / upload-archive / cvsserver / shell; tip `git help upload-pack` / `git status` / `git log -n 20`.
+- Ratchet keep @ 0b3ea0515; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit-pause/ops-health-unknown/disk-cleanup-collapsed-glance/monitors-collapsed-glance/settings-unknown/ops-run-meta-unknown/npm-create-exec/git-notes-config-branch-editor/npm-publish-unpublish/npm-edit-explore/git-daemon/git-upload-receive-instaweb/git-send-fetch-http-shell closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit/ops-health-unknown/disk-cleanup-glance/monitors-glance/settings-unknown/ops-run-meta/npm-create-exec/git-notes-config-branch-editor/npm-publish-unpublish/npm-edit-explore/git-daemon/git-upload-receive-instaweb/git-send-fetch-http-shell clone.
+
+## Overnight merge — v0.1.3213
+
+- RUN_CMD git send-pack/fetch-pack/http-backend/upload-archive/cvsserver/shell reject after upload-pack/receive-pack/instaweb v0.1.3212 (closes pack-protocol / restricted-shell leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-11-30. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/git-upload-receive-instaweb/git-send-fetch-http-shell clone.
+
 ## Overnight note 2026-11-30 ~23:32 CET
 - Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
 - Design review due=false (grace; Agent Ops TCC / Display Shield); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
