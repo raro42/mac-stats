@@ -4,6 +4,7 @@ Overnight (20:00–06:00) shipped product ratchet work for Ralf.
 
 ## Shipped
 
+- **v0.1.3212** — RUN_CMD rejects `git upload-pack` / `receive-pack` / `instaweb` so Discord cannot hang on pack-protocol stdin or a local git web server (after git daemon v0.1.3211). Tip: `git help upload-pack`, `git status`, `git log -n 20`.
 - **v0.1.3211** — RUN_CMD rejects `git daemon` so Discord cannot hang on a forever git protocol server (after npm edit/explore v0.1.3210). Tip: `git help daemon`, `git status`, `git log -n 20`.
 - **v0.1.3210** — RUN_CMD rejects `npm edit` and bare `npm explore` (no `-- <cmd>`) so Discord cannot hang on package editor or subshell (after publish/unpublish v0.1.3209). Tip: `npm explore <pkg> -- ls`, `npm view`, `npm ls`.
 - **v0.1.3209** — RUN_CMD rejects `npm publish` / `npm unpublish` so Discord cannot hang on OTP or registry confirm prompts (after create/exec v0.1.3207). Tip: `npm view`, `npm pack`, `npm ls`.
@@ -22,10 +23,10 @@ Overnight (20:00–06:00) shipped product ratchet work for Ralf.
 - Digester open was empty (create-tool / prior-answer / day-date / tool-nudge Slowest already shipped or stale).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
 - Layout daily: data-poster marked 2026-11-30.
-- Not another Quiet/Empty/npm-edit-explore/git-daemon clone.
+- Not another Quiet/Empty/git-daemon/git-upload-receive-instaweb clone.
 
 ## Next fuel
 
 - Mac feature-* window-only recapture when Screen Recording TCC allows
 - Layout Dark next calendar day
-- SoftDisabled/host-env/hang-guards through git-daemon closed
+- SoftDisabled/host-env/hang-guards through git-upload-receive-instaweb closed
