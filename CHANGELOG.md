@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3210] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `npm edit` and bare `npm explore` (no `-- <cmd>`) so Discord / Instant cannot hang on package editor or subshell (leftover after publish/unpublish). Tip: `npm explore <pkg> -- ls`, `npm view`, `npm ls`.
+
 ## [0.1.3209] - 2026-11-30
 
 ### Fixed

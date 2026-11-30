@@ -829,14 +829,16 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
     true
 }
 
-/// True when `npm` would open an interactive auth / init / create / exec / publish flow that
-/// never ends under Discord.
+/// True when `npm` would open an interactive auth / init / create / exec / publish /
+/// explore / edit flow that never ends under Discord.
 /// `npm login` / `npm adduser` wait for browser or credentials.
 /// `npm init` / `npm create` without `-y` / `--yes` prompts for package fields on stdin.
 /// Bare / flag-only `npm exec` opens the interactive npm script shell (same hang as bare `npx`).
 /// `npm publish` waits for OTP / credentials on stdin; `npm unpublish` without `-y` prompts.
+/// `npm edit` opens `$EDITOR` on a package folder.
+/// `npm explore` without `-- <cmd>` spawns an interactive subshell in the package dir.
 /// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm create -y …`,
-/// `npm exec cowsay -- hi`, `npm ls`) stay allowed.
+/// `npm exec cowsay -- hi`, `npm explore lodash -- ls`, `npm ls`) stay allowed.
 /// Distinct from interactive `npx` (no package) — `npm` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -874,6 +876,19 @@ pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
         // `npm publish` / `unpublish` wait for OTP / registry credentials (or a confirm prompt).
         // Discord cannot type an OTP — reject always; tip finite `npm view` / `npm pack` / `npm ls`.
         if sub == "publish" || sub == "unpublish" {
+            return true;
+        }
+        // `npm edit` always opens the configured editor on a package folder.
+        if sub == "edit" {
+            return true;
+        }
+        // `npm explore <pkg>` opens a subshell; `npm explore <pkg> -- <cmd>` runs cmd and exits.
+        if sub == "explore" {
+            let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
+            if let Some(dash) = rest.iter().position(|&t| t == "--") {
+                // `--` with no following command still leaves an empty subshell hang.
+                return dash + 1 >= rest.len();
+            }
             return true;
         }
         if sub == "init" || sub == "create" {
@@ -1655,7 +1670,7 @@ const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
 /// slip past allowlist rejects (`http.server`, …). Unbounded `dig` is rejected early via
 /// [`stage_requests_unbounded_dig`]. `node --inspect-brk` / `--inspect-wait` / `--watch` via
 /// [`stage_requests_hanging_node`]. Interactive `npm login` / `adduser` / `init` / `create` /
-/// bare `exec` / `publish` / `unpublish` via [`stage_requests_interactive_npm`]. Interactive
+/// bare `exec` / `publish` / `unpublish` / `edit` / bare `explore` via [`stage_requests_interactive_npm`]. Interactive
 /// `git add -p` / `rebase -i` / notes / `config --edit` / `branch --edit-description` via
 /// [`stage_requests_interactive_git`].
 fn wait_child_interruptible(
@@ -1847,10 +1862,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         if cmd == "npm" && stage_requests_interactive_npm(stage) {
             return Err(
                 "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` / `npm create` / \
-                 bare `npm exec` / `npm publish` / `npm unpublish` stays out of Discord \
-                 (auth, OTP, prompts, or script shell never end). \
+                 bare `npm exec` / `npm publish` / `npm unpublish` / `npm edit` / bare `npm explore` \
+                 stays out of Discord (auth, OTP, prompts, editor, or subshell never end). \
                  Try `npm view <pkg>`, `npm ls`, `npm pack`, `npm init -y`, `npm create -y <pkg>`, \
-                 or `npm exec -y cowsay -- hi`."
+                 `npm exec -y cowsay -- hi`, or `npm explore <pkg> -- ls`."
                     .to_string(),
             );
         }
@@ -2427,6 +2442,18 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_npm(
             "npm unpublish left-pad --yes"
         ));
+        // edit / bare explore open editor or subshell (publish leftover).
+        assert!(super::stage_requests_interactive_npm("npm edit"));
+        assert!(super::stage_requests_interactive_npm("npm edit lodash"));
+        assert!(super::stage_requests_interactive_npm("npm explore"));
+        assert!(super::stage_requests_interactive_npm("npm explore lodash"));
+        assert!(super::stage_requests_interactive_npm("npm explore lodash --"));
+        assert!(!super::stage_requests_interactive_npm(
+            "npm explore lodash -- ls"
+        ));
+        assert!(!super::stage_requests_interactive_npm(
+            "npm explore lodash -- cat package.json"
+        ));
         assert!(!super::stage_requests_interactive_npm("npm install lodash"));
         assert!(!super::stage_requests_interactive_npm("npm view lodash version"));
         assert!(!super::stage_requests_interactive_npm("npm ls"));
@@ -2470,6 +2497,17 @@ mod run_cmd_stage_validate_tests {
             err.contains("npm") && err.contains("unpublish"),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("npm edit lodash").expect_err("interactive npm edit");
+        assert!(
+            err.contains("npm") && err.contains("edit"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm explore lodash")
+            .expect_err("interactive npm explore");
+        assert!(
+            err.contains("npm") && err.contains("explore"),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("npm view lodash version") {
             assert!(
@@ -2479,8 +2517,17 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("exec")
                     && !e.contains("publish")
                     && !e.contains("unpublish")
+                    && !e.contains("edit")
+                    && !e.contains("explore")
                     && !e.contains("interactive `npm"),
                 "finite npm view should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("npm explore lodash -- ls") {
+            // Missing package is fine; must not be the interactive-subshell reject.
+            assert!(
+                !e.contains("interactive `npm") && !e.contains("subshell never end"),
+                "finite npm explore -- cmd should not hit interactive reject: {e}"
             );
         }
     }
