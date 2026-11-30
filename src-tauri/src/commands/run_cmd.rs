@@ -829,11 +829,12 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
     true
 }
 
-/// True when `npm` would open an interactive auth / init / create / exec flow that never ends
-/// under Discord.
+/// True when `npm` would open an interactive auth / init / create / exec / publish flow that
+/// never ends under Discord.
 /// `npm login` / `npm adduser` wait for browser or credentials.
 /// `npm init` / `npm create` without `-y` / `--yes` prompts for package fields on stdin.
 /// Bare / flag-only `npm exec` opens the interactive npm script shell (same hang as bare `npx`).
+/// `npm publish` waits for OTP / credentials on stdin; `npm unpublish` without `-y` prompts.
 /// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm create -y …`,
 /// `npm exec cowsay -- hi`, `npm ls`) stay allowed.
 /// Distinct from interactive `npx` (no package) — `npm` is its own allowlisted first token.
@@ -868,6 +869,11 @@ pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
         }
         let sub = t.to_ascii_lowercase();
         if sub == "login" || sub == "adduser" || sub == "add-user" {
+            return true;
+        }
+        // `npm publish` / `unpublish` wait for OTP / registry credentials (or a confirm prompt).
+        // Discord cannot type an OTP — reject always; tip finite `npm view` / `npm pack` / `npm ls`.
+        if sub == "publish" || sub == "unpublish" {
             return true;
         }
         if sub == "init" || sub == "create" {
@@ -1649,8 +1655,9 @@ const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
 /// slip past allowlist rejects (`http.server`, …). Unbounded `dig` is rejected early via
 /// [`stage_requests_unbounded_dig`]. `node --inspect-brk` / `--inspect-wait` / `--watch` via
 /// [`stage_requests_hanging_node`]. Interactive `npm login` / `adduser` / `init` / `create` /
-/// bare `exec` via [`stage_requests_interactive_npm`]. Interactive `git add -p` / `rebase -i` /
-/// notes / `config --edit` / `branch --edit-description` via [`stage_requests_interactive_git`].
+/// bare `exec` / `publish` / `unpublish` via [`stage_requests_interactive_npm`]. Interactive
+/// `git add -p` / `rebase -i` / notes / `config --edit` / `branch --edit-description` via
+/// [`stage_requests_interactive_git`].
 fn wait_child_interruptible(
     mut child: Child,
     wall: Option<Duration>,
@@ -1840,9 +1847,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         if cmd == "npm" && stage_requests_interactive_npm(stage) {
             return Err(
                 "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` / `npm create` / \
-                 bare `npm exec` stays out of Discord (auth, prompts, or script shell never end). \
-                 Try `npm view <pkg>`, `npm ls`, `npm init -y`, `npm create -y <pkg>`, or \
-                 `npm exec -y cowsay -- hi`."
+                 bare `npm exec` / `npm publish` / `npm unpublish` stays out of Discord \
+                 (auth, OTP, prompts, or script shell never end). \
+                 Try `npm view <pkg>`, `npm ls`, `npm pack`, `npm init -y`, `npm create -y <pkg>`, \
+                 or `npm exec -y cowsay -- hi`."
                     .to_string(),
             );
         }
@@ -2412,9 +2420,17 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_npm(
             "npm exec -y cowsay -- hi"
         ));
+        // publish / unpublish wait for OTP / confirm (create/exec leftover).
+        assert!(super::stage_requests_interactive_npm("npm publish"));
+        assert!(super::stage_requests_interactive_npm("npm publish ./pkg"));
+        assert!(super::stage_requests_interactive_npm("npm unpublish left-pad"));
+        assert!(super::stage_requests_interactive_npm(
+            "npm unpublish left-pad --yes"
+        ));
         assert!(!super::stage_requests_interactive_npm("npm install lodash"));
         assert!(!super::stage_requests_interactive_npm("npm view lodash version"));
         assert!(!super::stage_requests_interactive_npm("npm ls"));
+        assert!(!super::stage_requests_interactive_npm("npm pack"));
         assert!(!super::stage_requests_interactive_npm("npm"));
         assert!(!super::stage_requests_interactive_npm("npx"));
         assert!(!super::stage_requests_interactive_npm("date"));
@@ -2443,6 +2459,17 @@ mod run_cmd_stage_validate_tests {
             err.contains("npm") && err.contains("exec"),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("npm publish").expect_err("interactive npm publish");
+        assert!(
+            err.contains("npm") && err.contains("publish"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm unpublish left-pad")
+            .expect_err("interactive npm unpublish");
+        assert!(
+            err.contains("npm") && err.contains("unpublish"),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("npm view lodash version") {
             assert!(
@@ -2450,6 +2477,8 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("adduser")
                     && !e.contains("create")
                     && !e.contains("exec")
+                    && !e.contains("publish")
+                    && !e.contains("unpublish")
                     && !e.contains("interactive `npm"),
                 "finite npm view should not hit interactive reject: {e}"
             );

@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3209] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `npm publish` and `npm unpublish` so Discord / Instant cannot hang on OTP or registry confirm prompts (leftover after create/exec). Tip: `npm view`, `npm pack`, `npm ls`.
+
 ## [0.1.3208] - 2026-11-30
 
 ### Fixed
