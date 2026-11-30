@@ -1,3 +1,17 @@
+## Overnight note 2026-11-30 ~03:25 CET
+- Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
+- Design review due=false (grace; Agent Ops TCC / Display Shield — no on-screen CPU window); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: hang-guard / SoftDisabled / host-env / processes-empty / chip-unknown closed; OpenClaw host-env parity complete (HOME skipped).
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: allowlisted interactive `git add -p` / `-i` / `rebase -i` / patch modes dump hunk menus into Discord (TTY can hang; null-stdin still dumps menu junk).
+- Shipped **v0.1.3197** — RUN_CMD rejects interactive git patch/rebase menus; tip `git status` / `git log -n 20` / `git add <path>` / `git commit -m`.
+- Ratchet keep @ 25903e1f7; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac Agent Ops / feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git clone.
+
+## Overnight merge — v0.1.3197
+
+- RUN_CMD interactive git patch/rebase reject after metrics None yet v0.1.3196 (closes hunk-menu leftover). Design-review grace (TCC/Display Shield); layout-daily data-poster already marked 2026-11-30. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/interactive-npm/processes-empty/chip-unknown/interactive-git clone.
 ## Overnight note 2026-11-30 ~02:50 CET
 - Digester open: design-review **feature-cpu-metrics** stale (84d) — preferred over empty Slowest/toolish.
 - Design review due=true → polish-without-capture (TCC / screencapture -l could not create image); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
