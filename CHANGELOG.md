@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3201] - 2026-11-30
+
+### Changed
+- AI Chat pause cues use plain words (**Paused · retry soon** · **Chat · Paused · retry soon** · **Nothing here yet — paused a moment**) instead of engineering **circuit open**; Discord `/ollama` chip matches. Design-review `feature-ai-chat`.
+
 ## [0.1.3200] - 2026-11-30
 
 ### Fixed

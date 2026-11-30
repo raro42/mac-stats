@@ -577,7 +577,7 @@ pub fn format_ollama_ready_chip() -> String {
         }
     };
     if circuit_open {
-        return format!("**Ollama** · Offline · circuit open · {model} · {ep}");
+        return format!("**Ollama** · Paused · retry soon · {model} · {ep}");
     }
     let mut line = if model == "no model" {
         format!("**Ollama** · Ready · no model · pick one · {ep}")

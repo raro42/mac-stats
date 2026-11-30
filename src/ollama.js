@@ -326,18 +326,18 @@ async function checkOllamaConnection() {
     if (ollamaWorkPaused()) {
       return connected;
     }
-    // Circuit open blocks chat even when /api/tags still answers — prefer circuit cue.
+    // Circuit open blocks chat even when /api/tags still answers — prefer pause cue (plain words).
     if (circuitOpen) {
       if (typeof window.updateOllamaIconStatus === 'function') {
         window.updateOllamaIconStatus('error');
       }
       if (statusEl) {
-        statusEl.textContent = 'Ollama circuit open — retry soon';
+        statusEl.textContent = 'Ollama paused — retry soon';
         statusEl.classList.remove('connected');
       }
       if (connectionIndicator) {
         connectionIndicator.classList.remove('connected');
-        connectionIndicator.title = 'Ollama circuit open — chat paused; retry soon';
+        connectionIndicator.title = 'Ollama paused — chat resting; retry soon';
       }
       chatModelGlanceState = {
         status: 'error',
@@ -1048,7 +1048,7 @@ function syncOllamaCollapsedGlance() {
   let wash = 'is-empty';
   if (status === 'error') {
     line = chatModelGlanceState.circuitOpen
-      ? 'Circuit open · retry soon'
+      ? 'Paused · retry soon'
       : 'Offline · check Ollama';
     wash = 'is-offline';
   } else if (status === 'unknown') {
@@ -1108,7 +1108,7 @@ function syncOllamaCollapsedGlance() {
   if (wash === 'is-offline') {
     const circuit = !!chatModelGlanceState.circuitOpen;
     glance.title = circuit
-      ? `Open AI Chat — circuit open, retry soon · ${chainHint}`
+      ? `Open AI Chat — paused, retry soon · ${chainHint}`
       : `Open AI Chat — configure Ollama · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
@@ -1318,16 +1318,16 @@ function applyChatModelGlanceState() {
     glance.classList.toggle('is-circuit', circuit);
     if (text) {
       text.textContent = circuit
-        ? 'Offline · circuit open'
+        ? 'Paused · retry soon'
         : 'Offline · check Ollama';
     }
     glance.title = circuit
-      ? 'Ollama circuit open — chat paused; retry soon'
+      ? 'Ollama paused — chat resting; retry soon'
       : 'Ollama is not available — click to set the URL';
     glance.setAttribute(
       'aria-label',
       circuit
-        ? 'Ollama circuit open — retry soon'
+        ? 'Ollama paused — retry soon'
         : 'Ollama offline — click to configure URL'
     );
   } else {
@@ -2245,11 +2245,11 @@ function applyChatOfflineAttentionGlanceState() {
   glance.classList.toggle('is-not-set', status === 'unknown');
   if (status === 'error') {
     if (circuit) {
-      if (text) text.textContent = 'Chat · Circuit open · retry soon';
-      glance.title = 'Ollama circuit open — chat paused; retry soon';
+      if (text) text.textContent = 'Chat · Paused · retry soon';
+      glance.title = 'Ollama paused — chat resting; retry soon';
       glance.setAttribute(
         'aria-label',
-        'AI Chat paused — Ollama circuit open; retry soon'
+        'AI Chat paused — Ollama resting; retry soon'
       );
     } else {
       if (text) text.textContent = 'Chat · Offline · check Ollama';
@@ -2699,12 +2699,12 @@ function syncChatEmptyCalmState(emptyEl) {
   }
   if (circuit) {
     empty.classList.add('is-circuit');
-    if (title) title.textContent = 'Nothing here yet — circuit open';
+    if (title) title.textContent = 'Nothing here yet — paused a moment';
     if (copy) {
       copy.textContent =
-        'Chat is paused for a moment. Retry soon, then try a starter.';
+        'Chat is resting for a moment. Retry soon, then try a starter.';
     }
-    empty.title = 'Ollama circuit open — retry soon';
+    empty.title = 'Ollama paused — retry soon';
     return;
   }
   if (status === 'error') {
