@@ -1,12 +1,20 @@
 # Morning surprise — 2026-11-30
 
-## Shipped overnight
-- **v0.1.3206** — Agent Ops empty run meta (lane / wall / age / size / count) and health refresh-fail Version use **None yet** (not Unknown / Unavailable). Design-review `feature-agent-ops` polish-without-capture (TCC / Display Shield).
-- Earlier same window: **v0.1.3205** Settings credential / model None yet; **v0.1.3204** Monitors collapsed glance; **v0.1.3203** Disk Cleanup collapsed glance; **v0.1.3202** Agent Ops health None yet; **v0.1.3201** AI Chat pause cues.
+Overnight (20:00–06:00) shipped product ratchet work for Ralf.
 
-## Tried / context
-- Digester open empty (stale Slowest). Layout-daily data-poster already marked. Sibling SoftDisabled / host-env / hang-guards closed.
-- Screen Recording TCC still blocks fresh feature-* PNGs — polish-without-capture path.
+## Shipped
 
-## Next
-- Mac window-only recapture when TCC allows; layout Dark next calendar day.
+- **v0.1.3207** — RUN_CMD rejects interactive `npm create` (no `-y`) and bare / flag-only `npm exec` so Discord cannot hang on create prompts or the npm script shell (leftover after login/init v0.1.3194). Tip: `npm create -y <pkg>`, `npm exec -y cowsay -- hi`.
+
+## Context
+
+- Digester open was empty (create-tool / prior-answer / day-date / tool-nudge Slowest already shipped or stale).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-11-30.
+- Not another Quiet/Empty/ops-run-meta / interactive-npm-login clone.
+
+## Next fuel
+
+- Mac feature-* window-only recapture when Screen Recording TCC allows
+- Layout Dark next calendar day
+- SoftDisabled/host-env/hang-guards through npm-create-exec closed
