@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3195] - 2026-11-30
+
+### Changed
+- Top Processes first paint and collapsed keep-header use warmer empty copy (**Nothing here yet — loads with this window** · **None yet · processes**) — Debug Log / Monitors parity (design-review `feature-processes`).
+
 ## [0.1.3194] - 2026-11-30
 
 ### Fixed

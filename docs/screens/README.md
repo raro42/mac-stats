@@ -60,6 +60,8 @@ We keep a local SVG because the public Star History embed needs a sealed token a
 
 ## Refresh log
 
+- **2026-11-30 (~02:30 CET):** Top Processes first-paint + collapsed keep-header warmer empty copy (v0.1.3195 — **Nothing here yet — loads with this window** · **None yet · processes**; Debug Log / Monitors parity). Design-review `feature-processes` (polish-without-capture grace marked — Screen Recording TCC / no on-screen CPU window). Recapture deferred; prior assets kept. Next: Mac capture of stale `feature-processes.png` when TCC allows · layout Dark next calendar day · Agent Ops recapture when TCC allows.
+
 - **2026-11-23 (~02:50 CET):** CPU metrics keyboard hints shorter/warmer (v0.1.2986 — rings · sparklines · Bat/LPM/Power strip; design-review `feature-cpu-metrics` polish-without-capture grace — window capture TCC-blocked). Recapture deferred; prior assets kept. Next: Futuristic layout-daily next calendar day · Mac capture when TCC allows · cream/Swiss Send fill white-on-blue intentional · soft-state sibling/product fuel.
 
 - **2026-11-23 (~02:00 CET):** Swiss Minimalistic Top Processes collapsed Top CPU/GPU/RAM glances (v0.1.2984 — shared Apple `#007aff` focus → theme `--accent` ink `#121216`; filter-attention parity). Design-review `feature-processes` (polish-without-capture grace marked — window capture flaky / TCC). Recapture deferred; prior assets kept. Next: Futuristic layout-daily next day · Mac capture when TCC allows · Send white-on-blue intentional · soft-state product fuel (AirDrop closed in v0.1.2985).

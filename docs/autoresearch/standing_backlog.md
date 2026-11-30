@@ -1,3 +1,18 @@
+## Overnight note 2026-11-30 ~02:30 CET
+- Digester open: design-review **feature-processes** stale (108d) — preferred over empty Slowest/toolish.
+- Design review due=true → polish-without-capture (TCC / no on-screen CPU window); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: hang-guard / SoftDisabled / host-env chain closed; Agent Ops TCC still flaky.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: Top Processes cold empty copy vs Debug Log / Monitors warmth.
+- Shipped **v0.1.3195** — Top Processes first paint **Nothing here yet — loads with this window**; collapsed glance **None yet · processes**.
+- Ratchet keep (pending commit); install/kickstart + push (runtime UI).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac `feature-processes.png` / Agent Ops window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm/processes-empty-copy closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm/processes-empty clone.
+
+## Overnight merge — v0.1.3195
+
+- Top Processes warm empty copy after interactive-npm v0.1.3194 (design-review feature-processes due; TCC polish-without-capture). Layout-daily data-poster already marked 2026-11-30. Next: Mac capture when TCC allows / layout Dark next day — not another Quiet-*/Empty-*/interactive-npm/processes-empty clone.
+
 ## Overnight note 2026-11-30 ~02:05 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace); Agent Ops TCC still flaky; layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).

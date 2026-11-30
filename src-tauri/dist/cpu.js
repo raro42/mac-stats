@@ -998,13 +998,14 @@ function applyProcessesTopGlanceState({ topPid, topName, topCpu, waiting }) {
     // Collapsed: always show a glance so keep-header is useful (Debug Log / Perplexity parity).
     if (isProcessesSectionCollapsed()) {
       glance.hidden = false;
-      if (text) text.textContent = "Waiting · processes";
+      // Design-review feature-processes: None yet / warm keep-header (Debug Log parity).
+      if (text) text.textContent = "None yet · processes";
       glance.setAttribute("role", "button");
       glance.tabIndex = 0;
       glance.title = "Show Top Processes";
       glance.setAttribute(
         "aria-label",
-        "Top Processes waiting — click to expand"
+        "Top Processes — nothing here yet · click to expand"
       );
       return;
     }
@@ -2746,7 +2747,8 @@ async function refresh() {
         const emptyMsg = document.createElement("div");
         emptyMsg.className = "process-empty";
         emptyMsg.setAttribute("role", "status");
-        emptyMsg.textContent = "Waiting for process samples — opens with the CPU window";
+        // Design-review feature-processes: warmer first paint (Debug Log / Monitors parity).
+        emptyMsg.textContent = "Nothing here yet — loads with this window";
         fragment.appendChild(emptyMsg);
       }
       
