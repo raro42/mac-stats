@@ -914,11 +914,27 @@ where
     false
 }
 
+/// True when `git pull` skips the merge-message editor (`--no-edit`) or avoids merges (`--ff-only`).
+fn git_pull_skips_editor<'a, I>(rest: I) -> bool
+where
+    I: IntoIterator<Item = &'a str>,
+{
+    for t in rest {
+        if t == "--no-edit" || t == "--ff-only" {
+            return true;
+        }
+    }
+    false
+}
+
 /// True when `git` asks for an interactive patch / menu / editor flow Discord cannot drive.
 /// `git add -p` / `-i`, `git rebase -i`, and kin dump hunk menus (and hang on a TTY).
 /// Bare `git commit` (no `-m` / `-F` / `-C`) opens an editor — same hang class.
 /// `git merge` / `cherry-pick` / `revert` / annotated `tag` without `--no-edit` / `-m` also open `$EDITOR`.
-/// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`) stay allowed.
+/// `git pull` without `--ff-only` / `--no-edit` can open `$EDITOR` for a merge commit.
+/// `git rebase --continue` / `--reword` / `--edit-todo` open the editor / todo list.
+/// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
+/// `git pull --ff-only`, `git rebase HEAD~1`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -962,11 +978,17 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         }
         let sub = t.to_ascii_lowercase();
         let rest_iter = || tokens.iter().skip(i + 1).map(|s| s.as_str());
-        // Interactive rebase always opens an editor / todo list.
+        // Interactive rebase / continue / reword / edit-todo open an editor or todo list.
+        // Plain `git rebase HEAD~1` (no those flags) stays finite when it can fast-forward.
         if sub == "rebase" {
             for rest in tokens.iter().skip(i + 1) {
                 let r = rest.as_str();
-                if r == "-i" || r == "--interactive" {
+                if r == "-i"
+                    || r == "--interactive"
+                    || r == "--continue"
+                    || r == "--reword"
+                    || r == "--edit-todo"
+                {
                     return true;
                 }
                 if r.starts_with('-') && !r.starts_with("--") {
@@ -981,6 +1003,10 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 }
             }
             return false;
+        }
+        // `git pull` that can create a merge commit opens $EDITOR unless skipped / ff-only.
+        if sub == "pull" {
+            return !git_pull_skips_editor(rest_iter());
         }
         // Commit without a non-editor message opens $EDITOR (hang); -p/-i still patch menus.
         if sub == "commit" {
@@ -1655,10 +1681,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         }
         if cmd == "git" && stage_requests_interactive_git(stage) {
             return Err(
-                "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`, patch modes, \
-                 commit/merge/cherry-pick/revert/annotated-tag without `-m`/`--no-edit`) stays out of \
-                 Discord (hunk menus / editor never end). Try `git status`, `git log -n 20`, \
-                 `git add <path>`, `git commit -m \"…\"`, `git merge --no-edit <branch>`, or \
+                "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`/`--continue`, patch modes, \
+                 commit/merge/cherry-pick/revert/annotated-tag without `-m`/`--no-edit`, \
+                 `pull` without `--ff-only`/`--no-edit`) stays out of Discord (hunk menus / editor \
+                 never end). Try `git status`, `git log -n 20`, `git add <path>`, \
+                 `git commit -m \"…\"`, `git merge --no-edit <branch>`, `git pull --ff-only`, or \
                  `git tag -a v1 -m \"…\"`."
                     .to_string(),
             );
@@ -2253,6 +2280,13 @@ mod run_cmd_stage_validate_tests {
             "git rebase --interactive HEAD~1"
         ));
         assert!(super::stage_requests_interactive_git(
+            "git rebase --continue"
+        ));
+        assert!(super::stage_requests_interactive_git("git rebase --reword"));
+        assert!(super::stage_requests_interactive_git(
+            "git rebase --edit-todo"
+        ));
+        assert!(super::stage_requests_interactive_git(
             "git -C /tmp/repo add -p"
         ));
         // merge / cherry-pick / revert / annotated tag without skip → editor hang.
@@ -2267,6 +2301,12 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git("git revert abc123"));
         assert!(super::stage_requests_interactive_git("git tag -a v1.0.0"));
         assert!(super::stage_requests_interactive_git("git tag -s v1.0.0"));
+        // pull without --ff-only / --no-edit can open $EDITOR for a merge commit.
+        assert!(super::stage_requests_interactive_git("git pull"));
+        assert!(super::stage_requests_interactive_git("git pull origin main"));
+        assert!(super::stage_requests_interactive_git(
+            "git pull --rebase origin main"
+        ));
         assert!(!super::stage_requests_interactive_git("git status"));
         assert!(!super::stage_requests_interactive_git("git log -n 5"));
         assert!(!super::stage_requests_interactive_git("git add README.md"));
@@ -2313,6 +2353,15 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git tag -a v1.0.0 -m ship"
         ));
+        assert!(!super::stage_requests_interactive_git(
+            "git pull --ff-only"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git pull --ff-only origin main"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git pull --no-edit origin main"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -2355,6 +2404,19 @@ mod run_cmd_stage_validate_tests {
                 && (err.contains("tag") || err.contains("editor") || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("git pull").expect_err("editor git pull");
+        assert!(
+            err.contains("git")
+                && (err.contains("pull") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git rebase --continue")
+            .expect_err("editor git rebase --continue");
+        assert!(
+            err.contains("git")
+                && (err.contains("rebase") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -2386,6 +2448,14 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("editor"),
                 "finite lightweight tag should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git pull --ff-only") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor"),
+                "finite git pull --ff-only should not hit interactive reject: {e}"
             );
         }
     }

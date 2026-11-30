@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3200] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `git pull` without `--ff-only` / `--no-edit`, and `git rebase --continue` / `--reword` / `--edit-todo`, so Discord / Instant cannot hang on `$EDITOR` after the merge/tag guard. Tip: `git pull --ff-only` or `git pull --no-edit`. Plain `git rebase HEAD~1` stays allowed.
+
 ## [0.1.3199] - 2026-11-30
 
 ### Fixed
