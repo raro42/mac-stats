@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3211] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `git daemon` so Discord / Instant cannot hang on a forever git protocol server (leftover after npm edit/explore). Tip: `git help daemon`, `git status`, `git log -n 20`.
+
 ## [0.1.3210] - 2026-11-30
 
 ### Fixed

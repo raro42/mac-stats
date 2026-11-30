@@ -1050,6 +1050,7 @@ where
 /// `git rebase --continue` / `--reword` / `--edit-todo` open the editor / todo list.
 /// `git notes add` / `append` without `-m`/`-F`, `git notes edit`, `git config --edit`, and
 /// `git branch --edit-description` also open `$EDITOR` (leftover after pull/rebase guards).
+/// `git daemon` is a forever TCP server (same hang class as `python -m http.server`).
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
@@ -1254,6 +1255,12 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 }
             }
             return false;
+        }
+        // `git daemon` is a forever TCP server (same hang class as `python -m http.server`).
+        // `--help` / `-h` still exit, but Discord has no use for a local git protocol daemon —
+        // reject always; tip `git help daemon` / finite `git status` / `git log`.
+        if sub == "daemon" {
+            return true;
         }
         // Patch / interactive staging for add / checkout / reset / restore / stash / clean.
         if matches!(
@@ -1873,11 +1880,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
             return Err(
                 "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`/`--continue`, patch modes, \
                  commit/merge/cherry-pick/revert/annotated-tag/notes without `-m`/`--no-edit`, \
-                 `pull` without `--ff-only`/`--no-edit`, `config --edit`, `branch --edit-description`) \
-                 stays out of Discord (hunk menus / editor never end). Try `git status`, \
-                 `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
+                 `pull` without `--ff-only`/`--no-edit`, `config --edit`, `branch --edit-description`, \
+                 `daemon`) stays out of Discord (hunk menus / editor / forever server never end). \
+                 Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
-                 `git config --get user.name`, or `git tag -a v1 -m \"…\"`."
+                 `git config --get user.name`, `git tag -a v1 -m \"…\"`, or `git help daemon`."
                     .to_string(),
             );
         }
@@ -2654,6 +2661,14 @@ mod run_cmd_stage_validate_tests {
             "git config --get user.name"
         ));
         assert!(!super::stage_requests_interactive_git("git branch -a"));
+        // `git daemon` is a forever TCP server (http.server hang class).
+        assert!(super::stage_requests_interactive_git("git daemon"));
+        assert!(super::stage_requests_interactive_git(
+            "git daemon --listen=127.0.0.1 --port=9418"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp daemon --export-all"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -2727,6 +2742,12 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("rebase") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git daemon").expect_err("hanging git daemon");
+        assert!(
+            err.contains("git")
+                && (err.contains("daemon") || err.contains("forever") || err.contains("interactive")),
             "unexpected err: {err}"
         );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
