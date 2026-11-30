@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.1.3202] - 2026-11-30
+
+### Changed
+- **Agent Ops health** — first paint and unloaded Version / Discord / Redmine / Schedule / Delivery / Digest show **None yet** (not cold Unknown).
+
+
 ## [0.1.3201] - 2026-11-30
 
 ### Changed

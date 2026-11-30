@@ -5145,8 +5145,8 @@ function parseOpsDiscordGateway(dgRaw) {
     const lastDisc = lastDiscMatch ? lastDiscMatch[1].trim() : '';
     const lastResume = lastResumeMatch ? lastResumeMatch[1].trim() : '';
     const lastReconnect = lastReconnectMatch ? `${lastReconnectMatch[1]}s` : '';
-    // Empty Discord: match aria "status unknown" (bare em dash reads like missing data).
-    let healthText = readyMatch ? readyMatch[1].trim() : dg ? 'see Runs' : 'Unknown';
+    // Empty Discord: match health strip "None yet" (bare Unknown / em dash reads cold).
+    let healthText = readyMatch ? readyMatch[1].trim() : dg ? 'see Runs' : 'None yet';
     if (discN > 0) {
         healthText = lastDisc
             ? `${healthText} · disc×${discN} (${lastDisc})`
@@ -5162,7 +5162,7 @@ function parseOpsDiscordGateway(dgRaw) {
     }
     const stageLower = stage.toLowerCase();
     let wash = 'empty';
-    if (!dg || healthText === 'Unknown') {
+    if (!dg || healthText === 'None yet') {
         wash = 'empty';
     } else if (stageLower === 'disconnected') {
         wash = 'offline';
@@ -5171,7 +5171,7 @@ function parseOpsDiscordGateway(dgRaw) {
     } else if (stageLower === 'connected' || readyMatch) {
         wash = 'ready';
     }
-    let glanceLine = 'Discord · Unknown';
+    let glanceLine = 'Discord · None yet';
     if (wash === 'offline') {
         glanceLine = lastDisc
             ? `Discord · Offline · last disc ${lastDisc}`
@@ -5675,8 +5675,8 @@ function fmtProcessUptime(secs) {
 }
 
 function fmtScheduleEta(sched) {
-    // Unloaded schedule: match Discord "Unknown" (bare em dash reads like missing data).
-    if (!sched || sched.totalEntries == null) return 'Unknown';
+    // Unloaded schedule: match health strip "None yet" (bare Unknown reads cold).
+    if (!sched || sched.totalEntries == null) return 'None yet';
     // Empty Next schedule: match overview head "None yet" (raw "None" reads like an error).
     if (sched.totalEntries === 0) return 'None yet';
     if (sched.secondsUntilNextFire == null) return `${sched.totalEntries} jobs`;
@@ -5716,8 +5716,8 @@ function renderOpsHealth({ version, insights, sched, deliveries, agents, live, r
     const sessionN = (sessionFiles || []).length;
     setText(
         'ops-health-version',
-        // Unloaded version: match Discord "Unknown" (bare em dash reads like missing data).
-        version ? `v${version}${fmtProcessUptime(insights?.process_uptime_secs)}` : 'Unknown'
+        // Unloaded version: match health strip "None yet" (bare Unknown reads cold).
+        version ? `v${version}${fmtProcessUptime(insights?.process_uptime_secs)}` : 'None yet'
     );
     const agentsHint = document.getElementById('ops-health-version');
     if (agentsHint) {
@@ -5772,8 +5772,8 @@ function renderOpsHealth({ version, insights, sched, deliveries, agents, live, r
         if (redmine) {
         const st = String(redmine.status || '').toLowerCase();
         const msg = String(redmine.message || '').trim();
-        // Unloaded / empty Redmine: match Discord "Unknown" (bare em dash reads like missing data).
-        let text = 'Unknown';
+        // Unloaded / empty Redmine: match health strip "None yet" (bare Unknown reads cold).
+        let text = 'None yet';
         if (st === 'ok') text = msg || 'Ok';
         else if (st === 'notconfigured') text = 'Not configured';
         else if (st) text = msg ? `${st}: ${msg}`.slice(0, 36) : st;
@@ -5793,7 +5793,7 @@ function renderOpsHealth({ version, insights, sched, deliveries, agents, live, r
         opsRedmineHealthCache = redmine;
     } else {
         opsRedmineHealthCache = null;
-        setText('ops-health-redmine', 'Unknown');
+        setText('ops-health-redmine', 'None yet');
         const el = document.getElementById('ops-health-redmine');
         if (el) {
             el.title = '';
@@ -5897,8 +5897,8 @@ function renderOpsHealth({ version, insights, sched, deliveries, agents, live, r
         );
         deliveryText = `${age} · ${preview}`;
     } else if (!Array.isArray(deliveries)) {
-        // Unloaded deliveries: match Discord "Unknown".
-        deliveryText = 'Unknown';
+        // Unloaded deliveries: match health strip "None yet".
+        deliveryText = 'None yet';
     }
     setText('ops-health-delivery', deliveryText);
     const deliveryEl = document.getElementById('ops-health-delivery');
@@ -5921,8 +5921,8 @@ function renderOpsHealth({ version, insights, sched, deliveries, agents, live, r
         }
     }
 
-    // Unloaded digest: match Discord "Unknown" (bare em dash reads like missing data).
-    let digestText = 'Unknown';
+    // Unloaded digest: match health strip "None yet" (bare Unknown reads cold).
+    let digestText = 'None yet';
     if (insights) {
         const open = insights.digest_open_count ?? 0;
         const stale = insights.digest_stale_count ?? 0;
