@@ -1027,8 +1027,10 @@ where
 /// `git merge` / `cherry-pick` / `revert` / annotated `tag` without `--no-edit` / `-m` also open `$EDITOR`.
 /// `git pull` without `--ff-only` / `--no-edit` can open `$EDITOR` for a merge commit.
 /// `git rebase --continue` / `--reword` / `--edit-todo` open the editor / todo list.
+/// `git notes add` / `append` without `-m`/`-F`, `git notes edit`, `git config --edit`, and
+/// `git branch --edit-description` also open `$EDITOR` (leftover after pull/rebase guards).
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
-/// `git pull --ff-only`, `git rebase HEAD~1`) stay allowed.
+/// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -1162,6 +1164,75 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 return false;
             }
             return !git_message_flag_present(rest_iter());
+        }
+        // `git notes add` / `append` without `-m`/`-F` open $EDITOR; `edit` always does.
+        if sub == "notes" {
+            let mut note_sub: Option<&str> = None;
+            let mut after_note_sub = false;
+            let mut msg = false;
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if !after_note_sub {
+                    if r.starts_with('-') {
+                        continue;
+                    }
+                    note_sub = Some(r);
+                    after_note_sub = true;
+                    continue;
+                }
+                if r == "-m"
+                    || r == "--message"
+                    || r == "-F"
+                    || r == "--file"
+                    || r.starts_with("--message=")
+                    || r.starts_with("--file=")
+                {
+                    msg = true;
+                } else if r.starts_with('-') && !r.starts_with("--") {
+                    let letters: String = r
+                        .chars()
+                        .skip(1)
+                        .take_while(|c| c.is_ascii_alphabetic())
+                        .collect();
+                    if letters.contains('m') || letters.contains('F') {
+                        msg = true;
+                    }
+                }
+            }
+            return match note_sub.map(|s| s.to_ascii_lowercase()).as_deref() {
+                Some("edit") => true,
+                Some("add") | Some("append") => !msg,
+                _ => false,
+            };
+        }
+        // `git config --edit` / `-e` opens $EDITOR (finite `--get` / `--list` stay allowed).
+        if sub == "config" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r == "-e" || r == "--edit" {
+                    return true;
+                }
+                if r.starts_with('-') && !r.starts_with("--") {
+                    let letters: String = r
+                        .chars()
+                        .skip(1)
+                        .take_while(|c| c.is_ascii_alphabetic())
+                        .collect();
+                    if letters.contains('e') {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        // `git branch --edit-description` opens $EDITOR for the branch description.
+        if sub == "branch" {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--edit-description" {
+                    return true;
+                }
+            }
+            return false;
         }
         // Patch / interactive staging for add / checkout / reset / restore / stash / clean.
         if matches!(
@@ -1578,8 +1649,8 @@ const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
 /// slip past allowlist rejects (`http.server`, …). Unbounded `dig` is rejected early via
 /// [`stage_requests_unbounded_dig`]. `node --inspect-brk` / `--inspect-wait` / `--watch` via
 /// [`stage_requests_hanging_node`]. Interactive `npm login` / `adduser` / `init` / `create` /
-/// bare `exec` via [`stage_requests_interactive_npm`]. Interactive `git add -p` / `rebase -i`
-/// via [`stage_requests_interactive_git`].
+/// bare `exec` via [`stage_requests_interactive_npm`]. Interactive `git add -p` / `rebase -i` /
+/// notes / `config --edit` / `branch --edit-description` via [`stage_requests_interactive_git`].
 fn wait_child_interruptible(
     mut child: Child,
     wall: Option<Duration>,
@@ -1778,11 +1849,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         if cmd == "git" && stage_requests_interactive_git(stage) {
             return Err(
                 "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`/`--continue`, patch modes, \
-                 commit/merge/cherry-pick/revert/annotated-tag without `-m`/`--no-edit`, \
-                 `pull` without `--ff-only`/`--no-edit`) stays out of Discord (hunk menus / editor \
-                 never end). Try `git status`, `git log -n 20`, `git add <path>`, \
-                 `git commit -m \"…\"`, `git merge --no-edit <branch>`, `git pull --ff-only`, or \
-                 `git tag -a v1 -m \"…\"`."
+                 commit/merge/cherry-pick/revert/annotated-tag/notes without `-m`/`--no-edit`, \
+                 `pull` without `--ff-only`/`--no-edit`, `config --edit`, `branch --edit-description`) \
+                 stays out of Discord (hunk menus / editor never end). Try `git status`, \
+                 `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
+                 `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
+                 `git config --get user.name`, or `git tag -a v1 -m \"…\"`."
                     .to_string(),
             );
         }
@@ -2487,6 +2559,25 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git pull --no-edit origin main"
         ));
+        // notes / config --edit / branch --edit-description open $EDITOR (leftover).
+        assert!(super::stage_requests_interactive_git("git notes add"));
+        assert!(super::stage_requests_interactive_git("git notes append HEAD"));
+        assert!(super::stage_requests_interactive_git("git notes edit"));
+        assert!(super::stage_requests_interactive_git("git config --edit"));
+        assert!(super::stage_requests_interactive_git("git config -e"));
+        assert!(super::stage_requests_interactive_git(
+            "git branch --edit-description"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git notes add -m ship"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git notes list"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git config --get user.name"
+        ));
+        assert!(!super::stage_requests_interactive_git("git branch -a"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -2533,6 +2624,26 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("pull") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git notes add").expect_err("editor git notes add");
+        assert!(
+            err.contains("git")
+                && (err.contains("notes") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git config --edit")
+            .expect_err("editor git config --edit");
+        assert!(
+            err.contains("git")
+                && (err.contains("config") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git branch --edit-description")
+            .expect_err("editor git branch --edit-description");
+        assert!(
+            err.contains("git")
+                && (err.contains("branch") || err.contains("editor") || err.contains("interactive")),
             "unexpected err: {err}"
         );
         let err = super::run_local_command("git rebase --continue")

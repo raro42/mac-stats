@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3208] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `git notes add`/`append` without `-m`/`-F`, `git notes edit`, `git config --edit`, and `git branch --edit-description` so Discord cannot hang on leftover `$EDITOR` flows.
+
 ## [0.1.3207] - 2026-11-30
 
 ### Fixed
