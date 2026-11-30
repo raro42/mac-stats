@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3196] - 2026-11-30
+
+### Changed
+- CPU window metrics header: empty chip subtitle is **None yet · chip** (was Unknown); Details collapsed waiting glance is **None yet · details** (Top Processes parity; design-review `feature-cpu-metrics`).
+
 ## [0.1.3195] - 2026-11-30
 
 ### Changed

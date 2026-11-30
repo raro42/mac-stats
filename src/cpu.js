@@ -462,8 +462,8 @@ function updateValue(element, newValue, previousValue, formatter) {
 function updateChipInfo(chipInfo, uptimeSecs) {
   const chipInfoEl = document.getElementById('chip-info');
   if (!chipInfoEl) return;
-  // Empty chip name: match Agents "Unknown" (bare em dash reads like missing data).
-  const chip = String(chipInfo || '').trim() || 'Unknown';
+  // Design-review feature-cpu-metrics: warm empty chip (Top Processes "None yet · …" parity).
+  const chip = String(chipInfo || '').trim() || 'None yet · chip';
   let displayText = chip;
   if (uptimeSecs !== undefined && uptimeSecs > 0) {
     displayText = `${chip} · ${formatUptime(uptimeSecs)}`;
@@ -13945,13 +13945,13 @@ function applyDetailsCollapsedGlanceState({ load1, ramPct, uptime, waiting }) {
     glance.classList.remove("is-hot", "is-ok");
     if (collapsed) {
       glance.hidden = false;
-      if (text) text.textContent = "Waiting · details";
+      if (text) text.textContent = "None yet · details";
       glance.setAttribute("role", "button");
       glance.tabIndex = 0;
       glance.title = "Show Details · ↑ → power strip · ↓ → Top Processes";
       glance.setAttribute(
         "aria-label",
-        "Details waiting — click to expand · ↑ power strip · ↓ Top Processes"
+        "Details — nothing here yet · click to expand · ↑ power strip · ↓ Top Processes"
       );
       return;
     }
