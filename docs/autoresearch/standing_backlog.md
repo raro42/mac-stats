@@ -1,3 +1,18 @@
+## Overnight note 2026-11-30 ~05:10 CET
+- Digester open: design-review **feature-ai-chat** stale (107.7d) — preferred over empty Slowest/toolish.
+- Design review due=true → polish-without-capture (no on-screen CPU window / TCC); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: hang-guard / SoftDisabled / host-env / processes-empty / chip-unknown / interactive-git / git-commit-editor / git-merge-tag-editor / git-pull-rebase-editor closed; OpenClaw host-env parity complete (HOME skipped).
+- Debug.log: 1 interesting line (single-instance lock on relaunch); no ERROR/WARN/panic clusters.
+- Fuel: AI Chat / Discord `/ollama` still said engineering **circuit open** when the HTTP breaker trips.
+- Shipped **v0.1.3201** — pause cues **Paused · retry soon** · **Chat · Paused · retry soon** · **Nothing here yet — paused a moment**; Discord chip match.
+- Ratchet keep @ 5bb58a972; install/kickstart + push (runtime UI).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac Agent Ops / feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit-pause closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit clone.
+
+## Overnight merge — v0.1.3201
+
+- AI Chat circuit→paused plain words after git-pull-rebase-editor v0.1.3200 (design-review feature-ai-chat due; TCC polish-without-capture). Layout-daily data-poster already marked 2026-11-30. Next: Agent Ops / feature-* recapture when TCC allows — not another Quiet-*/Empty-*/git-pull-rebase-editor/ai-chat-circuit clone.
+
 ## Overnight note 2026-11-30 ~04:40 CET
 - Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
 - Design review due=false (grace; Agent Ops TCC / Display Shield); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).

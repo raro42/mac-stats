@@ -60,6 +60,8 @@ We keep a local SVG because the public Star History embed needs a sealed token a
 
 ## Refresh log
 
+- **2026-11-30 (~05:10 CET):** AI Chat pause cues plain words (v0.1.3201 — **Paused · retry soon** · **Chat · Paused · retry soon** · empty **Nothing here yet — paused a moment**; Discord `/ollama` match). Design-review `feature-ai-chat` (polish-without-capture grace marked — no on-screen CPU window / Screen Recording TCC). Recapture deferred; prior assets kept. Next: Mac capture of stale `feature-ai-chat.png` / Agent Ops when TCC allows · layout Dark next calendar day.
+
 - **2026-11-30 (~02:30 CET):** Top Processes first-paint + collapsed keep-header warmer empty copy (v0.1.3195 — **Nothing here yet — loads with this window** · **None yet · processes**; Debug Log / Monitors parity). Design-review `feature-processes` (polish-without-capture grace marked — Screen Recording TCC / no on-screen CPU window). Recapture deferred; prior assets kept. Next: Mac capture of stale `feature-processes.png` when TCC allows · layout Dark next calendar day · Agent Ops recapture when TCC allows.
 
 - **2026-11-23 (~02:50 CET):** CPU metrics keyboard hints shorter/warmer (v0.1.2986 — rings · sparklines · Bat/LPM/Power strip; design-review `feature-cpu-metrics` polish-without-capture grace — window capture TCC-blocked). Recapture deferred; prior assets kept. Next: Futuristic layout-daily next calendar day · Mac capture when TCC allows · cream/Swiss Send fill white-on-blue intentional · soft-state sibling/product fuel.

@@ -1,11 +1,12 @@
 # Morning surprise — 2026-11-30
 
-Overnight autoresearch kept shipping hang guards and warm empty copy while digester open stayed empty.
+Overnight autoresearch kept shipping hang guards, warm empty copy, and AI Chat pause cues while digester Slowest stayed stale.
 
 ## Shipped tonight (keep)
 
 | Version | What |
 |---|---|
+| **v0.1.3201** | AI Chat + Discord `/ollama`: **Paused · retry soon** (was engineering **circuit open**; design-review `feature-ai-chat`) |
 | **v0.1.3200** | RUN_CMD rejects `git pull` without `--ff-only`/`--no-edit` and `git rebase --continue`/`--reword`/`--edit-todo` (editor hang leftover) |
 | **v0.1.3199** | RUN_CMD rejects merge/cherry-pick/revert/annotated-tag without `-m`/`--no-edit` |
 | **v0.1.3198** | RUN_CMD rejects editor `git commit` without `-m`/`-F`/`-C` |
@@ -20,9 +21,9 @@ Overnight autoresearch kept shipping hang guards and warm empty copy while diges
 
 ## Deferred
 
-- Agent Ops / feature-* window-only recapture when Screen Recording TCC allows (Display Shield / could not create image).
+- Agent Ops / feature-* window-only recapture when Screen Recording TCC allows (Display Shield / could not create image). `feature-ai-chat` polish-without-capture grace marked 2026-11-30.
 - Layout Dark next calendar day (data-poster already marked 2026-11-30).
 
 ## Fitness
 
-Discord / Instant cannot hang on `$EDITOR` for allowlisted `git pull` or `git rebase --continue` after the merge/tag guard. Tip: `git pull --ff-only`.
+When Ollama’s HTTP breaker trips, AI Chat and `/ollama` say **Paused · retry soon** instead of **circuit open**. Capture of `feature-ai-chat.png` stays deferred until TCC allows.
