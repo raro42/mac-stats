@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3198] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `git commit` without `-m` / `-F` / `-C` (and `--amend` / `-a` alone) so Discord / Instant cannot hang on `$EDITOR`. Tip: `git commit -m "…"`. Patch / interactive git rejects from v0.1.3197 stay in place.
+
 ## [0.1.3197] - 2026-11-30
 
 ### Fixed

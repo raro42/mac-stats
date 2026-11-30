@@ -797,8 +797,47 @@ pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
     false
 }
 
-/// True when `git` asks for an interactive patch / menu flow Discord cannot drive.
+/// True when `git commit` supplies a non-editor message (`-m` / `-F` / `-C` / long forms).
+/// Bare `git commit` / `--amend` without those opens `$EDITOR` and hangs Discord.
+fn git_commit_has_non_editor_message<'a, I>(rest: I) -> bool
+where
+    I: IntoIterator<Item = &'a str>,
+{
+    for t in rest {
+        if t == "-m"
+            || t == "--message"
+            || t == "-F"
+            || t == "--file"
+            || t == "-C"
+            || t == "--reuse-message"
+        {
+            return true;
+        }
+        if t.starts_with("--message=")
+            || t.starts_with("--file=")
+            || t.starts_with("--reuse-message=")
+        {
+            return true;
+        }
+        // Combined short opts: `-am`, `-qm` carry a message (`m`); `-a` alone does not.
+        // `-F` / `-C` may appear alone or combined (`-aF`, rare).
+        if t.starts_with('-') && !t.starts_with("--") {
+            let letters: String = t
+                .chars()
+                .skip(1)
+                .take_while(|c| c.is_ascii_alphabetic())
+                .collect();
+            if letters.contains('m') || letters.contains('F') || letters.contains('C') {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// True when `git` asks for an interactive patch / menu / editor flow Discord cannot drive.
 /// `git add -p` / `-i`, `git rebase -i`, and kin dump hunk menus (and hang on a TTY).
+/// Bare `git commit` (no `-m` / `-F` / `-C`) opens an editor — same hang class.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
@@ -862,10 +901,36 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             }
             return false;
         }
-        // Patch / interactive staging for add / checkout / reset / restore / stash / clean / commit.
+        // Commit without a non-editor message opens $EDITOR (hang); -p/-i still patch menus.
+        if sub == "commit" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r == "-p"
+                    || r == "--patch"
+                    || r == "-i"
+                    || r == "--interactive"
+                {
+                    return true;
+                }
+                if r.starts_with('-') && !r.starts_with("--") {
+                    let letters: String = r
+                        .chars()
+                        .skip(1)
+                        .take_while(|c| c.is_ascii_alphabetic())
+                        .collect();
+                    if letters.contains('p') || letters.contains('i') {
+                        return true;
+                    }
+                }
+            }
+            return !git_commit_has_non_editor_message(
+                tokens.iter().skip(i + 1).map(|s| s.as_str()),
+            );
+        }
+        // Patch / interactive staging for add / checkout / reset / restore / stash / clean.
         if matches!(
             sub.as_str(),
-            "add" | "checkout" | "reset" | "restore" | "stash" | "clean" | "commit"
+            "add" | "checkout" | "reset" | "restore" | "stash" | "clean"
         ) {
             for rest in tokens.iter().skip(i + 1) {
                 let r = rest.as_str();
@@ -889,7 +954,7 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             }
             return false;
         }
-        // Any other subcommand (`status`, `log`, `diff`, `commit`, …) is treated as finite here.
+        // Any other subcommand (`status`, `log`, `diff`, …) is treated as finite here.
         return false;
     }
     // Bare `git` prints help and exits — allow.
@@ -1474,9 +1539,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         }
         if cmd == "git" && stage_requests_interactive_git(stage) {
             return Err(
-                "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`, patch modes) stays out of \
-                 Discord (hunk menus never end). Try `git status`, `git log -n 20`, \
-                 `git add <path>`, or `git commit -m \"…\"`."
+                "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`, patch modes, or \
+                 `commit` without `-m` / `-F` / `-C`) stays out of Discord (hunk menus / editor \
+                 never end). Try `git status`, `git log -n 20`, `git add <path>`, or \
+                 `git commit -m \"…\"`."
                     .to_string(),
             );
         }
@@ -2062,6 +2128,9 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git("git stash -p"));
         assert!(super::stage_requests_interactive_git("git clean -i"));
         assert!(super::stage_requests_interactive_git("git commit -p"));
+        assert!(super::stage_requests_interactive_git("git commit"));
+        assert!(super::stage_requests_interactive_git("git commit --amend"));
+        assert!(super::stage_requests_interactive_git("git commit -a"));
         assert!(super::stage_requests_interactive_git("git rebase -i HEAD~1"));
         assert!(super::stage_requests_interactive_git(
             "git rebase --interactive HEAD~1"
@@ -2074,6 +2143,18 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git("git add README.md"));
         assert!(!super::stage_requests_interactive_git(
             "git commit -m ship"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git commit --message=ship"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git commit -am ship"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git commit -F /tmp/msg.txt"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git commit -C HEAD"
         ));
         assert!(!super::stage_requests_interactive_git("git rebase HEAD~1"));
         assert!(!super::stage_requests_interactive_git("npm login"));
@@ -2093,11 +2174,34 @@ mod run_cmd_stage_validate_tests {
             err.contains("git") && (err.contains("rebase") || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("git commit").expect_err("editor git commit");
+        assert!(
+            err.contains("git")
+                && (err.contains("commit") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git commit --amend")
+            .expect_err("editor git commit --amend");
+        assert!(
+            err.contains("git")
+                && (err.contains("commit") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
-                !e.contains("interactive `git") && !e.contains("hunk menus"),
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor"),
                 "finite git status should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git commit -m ship") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor"),
+                "finite git commit -m should not hit interactive reject: {e}"
             );
         }
     }
