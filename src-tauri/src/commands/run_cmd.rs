@@ -835,10 +835,90 @@ where
     false
 }
 
+/// True when merge / tag supplies a non-editor message (`-m` / `-F` / long forms).
+/// Note: cherry-pick / revert `-m` is `--mainline` (parent number), not a message — do not use here.
+fn git_message_flag_present<'a, I>(rest: I) -> bool
+where
+    I: IntoIterator<Item = &'a str>,
+{
+    for t in rest {
+        if t == "-m" || t == "--message" || t == "-F" || t == "--file" {
+            return true;
+        }
+        if t.starts_with("--message=") || t.starts_with("--file=") {
+            return true;
+        }
+        if t.starts_with('-') && !t.starts_with("--") {
+            let letters: String = t
+                .chars()
+                .skip(1)
+                .take_while(|c| c.is_ascii_alphabetic())
+                .collect();
+            if letters.contains('m') || letters.contains('F') {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// True when merge / cherry-pick / revert skips the editor (no commit or reuse message).
+fn git_skip_editor_or_no_commit<'a, I>(rest: I) -> bool
+where
+    I: IntoIterator<Item = &'a str>,
+{
+    for t in rest {
+        if t == "--no-edit"
+            || t == "-n"
+            || t == "--no-commit"
+            || t == "--ff-only"
+            || t == "--squash"
+            || t == "--abort"
+            || t == "--quit"
+        {
+            return true;
+        }
+    }
+    false
+}
+
+/// True when `git tag` asks for an annotated / signed tag (editor unless `-m` / `-F`).
+fn git_tag_is_annotated<'a, I>(rest: I) -> bool
+where
+    I: IntoIterator<Item = &'a str>,
+{
+    for t in rest {
+        if t == "-a"
+            || t == "--annotate"
+            || t == "-s"
+            || t == "--sign"
+            || t == "-u"
+            || t == "--local-user"
+        {
+            return true;
+        }
+        if t.starts_with("--local-user=") {
+            return true;
+        }
+        if t.starts_with('-') && !t.starts_with("--") {
+            let letters: String = t
+                .chars()
+                .skip(1)
+                .take_while(|c| c.is_ascii_alphabetic())
+                .collect();
+            if letters.contains('a') || letters.contains('s') || letters.contains('u') {
+                return true;
+            }
+        }
+    }
+    false
+}
+
 /// True when `git` asks for an interactive patch / menu / editor flow Discord cannot drive.
 /// `git add -p` / `-i`, `git rebase -i`, and kin dump hunk menus (and hang on a TTY).
 /// Bare `git commit` (no `-m` / `-F` / `-C`) opens an editor — same hang class.
-/// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`) stay allowed.
+/// `git merge` / `cherry-pick` / `revert` / annotated `tag` without `--no-edit` / `-m` also open `$EDITOR`.
+/// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -881,6 +961,7 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             continue;
         }
         let sub = t.to_ascii_lowercase();
+        let rest_iter = || tokens.iter().skip(i + 1).map(|s| s.as_str());
         // Interactive rebase always opens an editor / todo list.
         if sub == "rebase" {
             for rest in tokens.iter().skip(i + 1) {
@@ -923,9 +1004,44 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                     }
                 }
             }
-            return !git_commit_has_non_editor_message(
-                tokens.iter().skip(i + 1).map(|s| s.as_str()),
-            );
+            return !git_commit_has_non_editor_message(rest_iter());
+        }
+        // Merge opens $EDITOR for the merge message unless skipped / messaged / no-commit.
+        // `merge --continue` always wants an editor for the leftover merge.
+        if sub == "merge" {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--continue" {
+                    return true;
+                }
+            }
+            if git_skip_editor_or_no_commit(rest_iter()) || git_message_flag_present(rest_iter()) {
+                return false;
+            }
+            // Bare `git merge` prints help / usage and exits — allow.
+            // A merge with a revision operand (or only flags that still commit) opens editor.
+            let has_rev = tokens.iter().skip(i + 1).any(|s| !s.starts_with('-'));
+            return has_rev;
+        }
+        // cherry-pick / revert: default opens editor; `--no-edit` / `-n` stay finite.
+        // `-m` here is --mainline (parent), not a message — never treat as skip.
+        if sub == "cherry-pick" || sub == "revert" {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--continue" {
+                    return true;
+                }
+            }
+            if git_skip_editor_or_no_commit(rest_iter()) {
+                return false;
+            }
+            let has_rev = tokens.iter().skip(i + 1).any(|s| !s.starts_with('-'));
+            return has_rev;
+        }
+        // Annotated / signed tag without `-m` / `-F` opens $EDITOR.
+        if sub == "tag" {
+            if !git_tag_is_annotated(rest_iter()) {
+                return false;
+            }
+            return !git_message_flag_present(rest_iter());
         }
         // Patch / interactive staging for add / checkout / reset / restore / stash / clean.
         if matches!(
@@ -1539,10 +1655,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         }
         if cmd == "git" && stage_requests_interactive_git(stage) {
             return Err(
-                "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`, patch modes, or \
-                 `commit` without `-m` / `-F` / `-C`) stays out of Discord (hunk menus / editor \
-                 never end). Try `git status`, `git log -n 20`, `git add <path>`, or \
-                 `git commit -m \"…\"`."
+                "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`, patch modes, \
+                 commit/merge/cherry-pick/revert/annotated-tag without `-m`/`--no-edit`) stays out of \
+                 Discord (hunk menus / editor never end). Try `git status`, `git log -n 20`, \
+                 `git add <path>`, `git commit -m \"…\"`, `git merge --no-edit <branch>`, or \
+                 `git tag -a v1 -m \"…\"`."
                     .to_string(),
             );
         }
@@ -2138,6 +2255,18 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp/repo add -p"
         ));
+        // merge / cherry-pick / revert / annotated tag without skip → editor hang.
+        assert!(super::stage_requests_interactive_git("git merge feature"));
+        assert!(super::stage_requests_interactive_git("git merge --continue"));
+        assert!(super::stage_requests_interactive_git(
+            "git cherry-pick abc123"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git cherry-pick --continue"
+        ));
+        assert!(super::stage_requests_interactive_git("git revert abc123"));
+        assert!(super::stage_requests_interactive_git("git tag -a v1.0.0"));
+        assert!(super::stage_requests_interactive_git("git tag -s v1.0.0"));
         assert!(!super::stage_requests_interactive_git("git status"));
         assert!(!super::stage_requests_interactive_git("git log -n 5"));
         assert!(!super::stage_requests_interactive_git("git add README.md"));
@@ -2157,6 +2286,33 @@ mod run_cmd_stage_validate_tests {
             "git commit -C HEAD"
         ));
         assert!(!super::stage_requests_interactive_git("git rebase HEAD~1"));
+        assert!(!super::stage_requests_interactive_git("git merge"));
+        assert!(!super::stage_requests_interactive_git(
+            "git merge --no-edit feature"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git merge -m ship feature"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git merge --ff-only feature"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git cherry-pick --no-edit abc123"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git cherry-pick -n abc123"
+        ));
+        // cherry-pick -m is --mainline (parent), not a message — still editor without --no-edit.
+        assert!(super::stage_requests_interactive_git(
+            "git cherry-pick -m 1 abc123"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git revert --no-edit abc123"
+        ));
+        assert!(!super::stage_requests_interactive_git("git tag v1.0.0"));
+        assert!(!super::stage_requests_interactive_git(
+            "git tag -a v1.0.0 -m ship"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -2187,6 +2343,18 @@ mod run_cmd_stage_validate_tests {
                 && (err.contains("commit") || err.contains("editor") || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("git merge feature").expect_err("editor git merge");
+        assert!(
+            err.contains("git")
+                && (err.contains("merge") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git tag -a v1").expect_err("editor git tag -a");
+        assert!(
+            err.contains("git")
+                && (err.contains("tag") || err.contains("editor") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -2202,6 +2370,22 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("editor"),
                 "finite git commit -m should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git merge --no-edit feature") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor"),
+                "finite git merge --no-edit should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git tag v1.0.0") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor"),
+                "finite lightweight tag should not hit interactive reject: {e}"
             );
         }
     }

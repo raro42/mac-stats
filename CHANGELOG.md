@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3199] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `git merge` / `cherry-pick` / `revert` / annotated `tag` without `-m` / `--no-edit` (and `--continue`) so Discord / Instant cannot hang on `$EDITOR` after the commit-only guard. Tip: `git merge --no-edit <branch>`, `git cherry-pick --no-edit <sha>`, or `git tag -a v1 -m "…"`. Lightweight tags stay allowed.
+
 ## [0.1.3198] - 2026-11-30
 
 ### Fixed
