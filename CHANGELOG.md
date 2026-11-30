@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3192] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `node --inspect-brk` / `--watch` / `--watch-path` so Discord / Instant cannot hang on a debugger wait or forever file watcher. Tip: `node -e '…'` or `node script.js` without those flags.
+
 ## [0.1.3191] - 2026-11-30
 
 ### Fixed

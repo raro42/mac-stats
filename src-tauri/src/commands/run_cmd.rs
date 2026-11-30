@@ -738,6 +738,34 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
     true
 }
 
+/// True when `node` asks for a forever hang that slips past the bare-REPL check.
+/// `--inspect-brk` pauses until a debugger attaches (even with `-e` / a script).
+/// `--watch` / `--watch-path` keeps the process alive after the script finishes.
+/// Discord / Instant cannot hold that wait (same hang class as interactive REPL / `npx`).
+/// Plain `--inspect` without `-brk` does not pause — finite `-e` / script stays allowed.
+pub(crate) fn stage_requests_hanging_node(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("node") {
+        return false;
+    }
+    for t in tokens.iter().skip(1) {
+        let lower = t.to_ascii_lowercase();
+        if lower == "--inspect-brk" || lower.starts_with("--inspect-brk=") {
+            return true;
+        }
+        if lower == "--watch"
+            || lower == "--watch-path"
+            || lower.starts_with("--watch-path=")
+        {
+            return true;
+        }
+    }
+    false
+}
+
 /// Python `-m` modules that never exit under Discord / Instant (REPL or forever-server).
 /// Ordinary finite modules (`json.tool`, `venv`, `http.client` helpers, …) stay allowed.
 fn is_hanging_python_module(module: &str) -> bool {
@@ -1085,7 +1113,8 @@ const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
 /// Poll `try_wait` so Discord `stop`/`cancel` can kill a stuck RUN_CMD (Hermes interrupt).
 /// When `wall` is `Some`, kill the child after that budget — backstop for hangers that
 /// slip past allowlist rejects (`http.server`, …). Unbounded `dig` is rejected early via
-/// [`stage_requests_unbounded_dig`].
+/// [`stage_requests_unbounded_dig`]. `node --inspect-brk` / `--watch` via
+/// [`stage_requests_hanging_node`].
 fn wait_child_interruptible(
     mut child: Child,
     wall: Option<Duration>,
@@ -1254,6 +1283,14 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                 "RUN_CMD: interactive `python` / `python3` / `node` REPL stays out of Discord \
                  (it never ends). Try `python3 -c 'print(1)'`, `python3 script.py`, \
                  or `node -e 'console.log(1)'`."
+                    .to_string(),
+            );
+        }
+        if cmd == "node" && stage_requests_hanging_node(stage) {
+            return Err(
+                "RUN_CMD: `node --inspect-brk` / `--watch` stays out of Discord (debugger wait \
+                 or file watch never ends). Try `node -e 'console.log(1)'` or `node script.js` \
+                 without `--inspect-brk` / `--watch`."
                     .to_string(),
             );
         }
@@ -1709,6 +1746,51 @@ mod run_cmd_stage_validate_tests {
             "npx -y -- cowsay hi"
         ));
         assert!(!super::stage_requests_interactive_npx("date"));
+    }
+
+    #[test]
+    fn hanging_node_detects_inspect_brk_and_watch() {
+        assert!(super::stage_requests_hanging_node(
+            "node --inspect-brk -e 'console.log(1)'"
+        ));
+        assert!(super::stage_requests_hanging_node(
+            "node --inspect-brk=9229 script.js"
+        ));
+        assert!(super::stage_requests_hanging_node("node --watch /tmp/x.js"));
+        assert!(super::stage_requests_hanging_node(
+            "node --watch-path=/tmp script.js"
+        ));
+        assert!(!super::stage_requests_hanging_node(
+            "node --inspect -e 'console.log(1)'"
+        ));
+        assert!(!super::stage_requests_hanging_node(
+            "node -e 'console.log(1)'"
+        ));
+        assert!(!super::stage_requests_hanging_node("node script.js"));
+        assert!(!super::stage_requests_hanging_node("date"));
+    }
+
+    #[test]
+    fn hanging_node_rejected_by_run_local_command() {
+        let err = super::run_local_command("node --inspect-brk -e 'console.log(1)'")
+            .expect_err("inspect-brk");
+        assert!(
+            err.contains("inspect-brk") || err.contains("watch"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("node --watch /tmp/x.js").expect_err("watch");
+        assert!(
+            err.contains("watch") || err.contains("inspect-brk"),
+            "unexpected err: {err}"
+        );
+        // Finite node stays allowed (may fail missing script — must not be hang reject).
+        let ok_or_missing = super::run_local_command("node -e 'console.log(1)'");
+        if let Err(e) = ok_or_missing {
+            assert!(
+                !e.contains("inspect-brk") && !e.contains("--watch"),
+                "finite node -e must not hit hang reject: {e}"
+            );
+        }
     }
 
     #[test]
