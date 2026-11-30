@@ -5,7 +5,7 @@
 - Debug.log: 1 interesting line (single-instance lock on relaunch); no ERROR/WARN/panic clusters.
 - Fuel: allowlisted `npm publish` / `npm unpublish` still wait for OTP / registry confirm (create/exec leftover).
 - Shipped **v0.1.3209** — RUN_CMD rejects npm publish/unpublish; tip `npm view` / `npm pack` / `npm ls`.
-- Ratchet keep @ PLACEHOLDER; install/kickstart + push (runtime).
+- Ratchet keep @ 1dd0dc501; install/kickstart + push (runtime).
 - Morning surprise: refresh 2026-11-30 + archive.
 - Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit-pause/ops-health-unknown/disk-cleanup-collapsed-glance/monitors-collapsed-glance/settings-unknown/ops-run-meta-unknown/npm-create-exec/git-notes-config-branch-editor/npm-publish-unpublish closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit/ops-health-unknown/disk-cleanup-glance/monitors-glance/settings-unknown/ops-run-meta/npm-create-exec/git-notes-config-branch-editor/npm-publish-unpublish clone.
 
