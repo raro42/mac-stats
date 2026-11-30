@@ -1,3 +1,19 @@
+## Overnight note 2026-12-01 ~00:25 CET
+- Digester open: empty (create-tool date + prior-answer + day/date Slowest already shipped/stale).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due was true; remaps complete → mark + product keep).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through git-send-fetch-http-shell closed; **git credential/GUI hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: RUN_CMD leftover after pack-protocol/shell — `git credential` / `credential-cache` / `difftool` / `mergetool` / `gui` / `citool`.
+- Shipped **v0.1.3214** — RUN_CMD rejects credential stdin, cache daemon, and git GUIs; tip `git help upload-pack` / `git status` / `git log -n 20`.
+- Ratchet keep @ b3cf574c5; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/hang-guards/git-send-fetch-http-shell/git-credential-gui closed; not another Quiet/Empty/git-send-fetch-http-shell/git-credential-gui clone.
+
+## Overnight merge — v0.1.3214
+
+- RUN_CMD git credential/credential-cache/difftool/mergetool/gui/citool reject after send-pack/shell v0.1.3213 (closes credential stdin / cache daemon / GUI leftover). Design-review grace (TCC); layout-daily data-poster marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/git-send-fetch-http-shell/git-credential-gui clone.
+
 ## Overnight note 2026-11-30 ~23:57 CET
 - Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
 - Design review due=false (grace; Agent Ops TCC / Display Shield); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
