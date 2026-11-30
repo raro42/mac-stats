@@ -1055,6 +1055,8 @@ where
 /// `git http-backend` / `upload-archive` / `cvsserver` are forever protocol helpers (daemon leftover).
 /// `git instaweb` starts a local web server that never ends (same forever-server hang class).
 /// `git shell` opens a restricted interactive shell Discord cannot drive.
+/// `git credential` / `credential-cache` wait on credential-helper stdin or a cache daemon.
+/// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
@@ -1269,6 +1271,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // Pack-protocol / CGI / archive helpers wait on stdin forever (same hang class as `git daemon`).
         // `git instaweb` starts a local HTTP viewer that never ends.
         // `git shell` is a restricted interactive shell (Discord cannot type into it).
+        // `git credential` / `credential-cache` wait on helper protocol stdin or a cache daemon.
+        // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
             sub.as_str(),
@@ -1281,6 +1285,12 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "cvsserver"
                 | "instaweb"
                 | "shell"
+                | "credential"
+                | "credential-cache"
+                | "difftool"
+                | "mergetool"
+                | "gui"
+                | "citool"
         ) {
             return true;
         }
@@ -1904,8 +1914,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  commit/merge/cherry-pick/revert/annotated-tag/notes without `-m`/`--no-edit`, \
                  `pull` without `--ff-only`/`--no-edit`, `config --edit`, `branch --edit-description`, \
                  `daemon` / `upload-pack` / `receive-pack` / `send-pack` / `fetch-pack` / \
-                 `http-backend` / `upload-archive` / `cvsserver` / `instaweb` / `shell`) stays out of Discord \
-                 (hunk menus / editor / forever server never end). \
+                 `http-backend` / `upload-archive` / `cvsserver` / `instaweb` / `shell` / \
+                 `credential` / `credential-cache` / `difftool` / `mergetool` / `gui` / `citool`) \
+                 stays out of Discord \
+                 (hunk menus / editor / forever server / credential stdin / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git help daemon`, \
@@ -2722,6 +2734,22 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp shell -c id"
         ));
+        // Credential / GUI leftovers after pack-protocol / shell.
+        assert!(super::stage_requests_interactive_git("git credential fill"));
+        assert!(super::stage_requests_interactive_git(
+            "git credential approve"
+        ));
+        assert!(super::stage_requests_interactive_git("git credential-cache"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp credential-cache --timeout=3600"
+        ));
+        assert!(super::stage_requests_interactive_git("git difftool"));
+        assert!(super::stage_requests_interactive_git(
+            "git difftool HEAD~1"
+        ));
+        assert!(super::stage_requests_interactive_git("git mergetool"));
+        assert!(super::stage_requests_interactive_git("git gui"));
+        assert!(super::stage_requests_interactive_git("git citool"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -2853,6 +2881,45 @@ mod run_cmd_stage_validate_tests {
                 && (err.contains("shell")
                     || err.contains("forever")
                     || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git credential fill")
+            .expect_err("hanging git credential");
+        assert!(
+            err.contains("git")
+                && (err.contains("credential")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("GUI")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git difftool")
+            .expect_err("hanging git difftool");
+        assert!(
+            err.contains("git")
+                && (err.contains("difftool")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("GUI")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git mergetool")
+            .expect_err("hanging git mergetool");
+        assert!(
+            err.contains("git")
+                && (err.contains("mergetool")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("GUI")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git gui").expect_err("hanging git gui");
+        assert!(
+            err.contains("git")
+                && (err.contains("gui")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("GUI")),
             "unexpected err: {err}"
         );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).

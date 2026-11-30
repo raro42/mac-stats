@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3214] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git credential` / `credential-cache` / `difftool` / `mergetool` / `gui` / `citool` so Discord / Instant cannot hang on credential-helper stdin, a credential-cache daemon, or git GUIs (leftover after pack-protocol / shell). Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3213] - 2026-11-30
 
 ### Fixed
