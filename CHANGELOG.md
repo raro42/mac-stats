@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3204] - 2026-11-30
+
+### Fixed
+- **Monitors** collapsed keep-header glance warms from last-known local status (no list IPC while collapsed) and first paint says **None yet · monitors** instead of bare None yet (design-review `feature-monitors`; Mac capture still TCC-blocked — polish-without-capture grace).
+
 ## [0.1.3203] - 2026-11-30
 
 ### Fixed

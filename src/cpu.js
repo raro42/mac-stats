@@ -6674,13 +6674,14 @@ function applyDeferredResumeIdleWindowPolls() {
       void refreshMonitorsSettingsList();
     }
   }
-  // Monitors: collapsed uses last-known icon wash; expanded hydrates + list poll (#14 / #24).
+  // Monitors: collapsed uses last-known icon wash + keep-header glance; expanded hydrates + list poll (#14 / #24).
   if (monitorsCollapsed) {
     if (monitorsUpdateInterval) {
       clearInterval(monitorsUpdateInterval);
       monitorsUpdateInterval = null;
     }
     paintMonitorsIconFromLocal();
+    warmMonitorsCollapsedGlanceFromLocal();
   } else {
     // Focus resume used to arm only the 30s poll — empty first-paint stayed (#24).
     void ensureMonitorsListHydrated();
@@ -8236,9 +8237,10 @@ function initMonitorsSection() {
 
   // Restore saved state before IPC — collapsed skips history + full list (#14).
   monitorsCollapsed = getMonitorsCollapsedState();
-  // Collapsed: last-known icon wash (no list_monitor_statuses). Expanded: history + list (#14).
+  // Collapsed: last-known icon wash + keep-header glance (no list_monitor_statuses). Expanded: history + list (#14).
   if (monitorsCollapsed) {
     paintMonitorsIconFromLocal();
+    warmMonitorsCollapsedGlanceFromLocal();
   } else {
     void ensureMonitorsListHydrated();
     updateMonitorsSummary();
@@ -8258,12 +8260,13 @@ function initMonitorsSection() {
     setIconPaneVisibility(section, content, monitorsCollapsed, divider);
 
     if (monitorsCollapsed) {
-      // Last-known icon wash — no hourly list_monitor_statuses while collapsed (#14).
+      // Last-known icon wash + keep-header glance — no list_monitor_statuses while collapsed (#14).
       if (monitorsUpdateInterval) {
         clearInterval(monitorsUpdateInterval);
         monitorsUpdateInterval = null;
       }
       paintMonitorsIconFromLocal();
+      warmMonitorsCollapsedGlanceFromLocal();
     } else {
       if (monitorsUpdateInterval) {
         clearInterval(monitorsUpdateInterval);
@@ -8306,6 +8309,10 @@ function initMonitorsSection() {
         'is-down-filter',
         'is-slow-filter'
       );
+    }
+    // Disk Cleanup parity: unhide keep-header glance after the hide pass.
+    if (monitorsCollapsed) {
+      syncMonitorsCollapsedGlance();
     }
   };
   applyMonitorsCollapsed();
@@ -8876,8 +8883,13 @@ function syncMonitorsCollapsedGlance() {
     return;
   }
   glance.hidden = false;
-  if (glanceText && summaryText) {
-    glanceText.textContent = summaryText.textContent || 'Monitors';
+  if (glanceText) {
+    // Design-review feature-monitors: warm first-paint wait (Disk Cleanup "None yet · …" parity).
+    let line =
+      (summaryText && summaryText.textContent && summaryText.textContent.trim()) ||
+      'None yet · monitors';
+    if (line === 'None yet') line = 'None yet · monitors';
+    glanceText.textContent = line;
   }
   glance.classList.toggle('has-down', !!summary?.classList.contains('has-down'));
   glance.classList.toggle('is-all-up', !!summary?.classList.contains('is-all-up'));
@@ -11938,7 +11950,12 @@ function paintMonitorsSummaryFromLocal(rows) {
   const summaryText = document.getElementById('monitors-summary-text');
   if (!summaryText) return;
   const list = Array.isArray(rows) ? rows : [];
-  if (list.length === 0) return;
+  if (list.length === 0) {
+    // Design-review feature-monitors: warm empty (expanded "Nothing watching yet" parity).
+    summaryText.textContent = 'Nothing watching yet';
+    applyMonitorsSummaryState({ anyDown: false, allUp: false, empty: true });
+    return;
+  }
   const icon = readMonitorsIconStatusLocal();
   if (icon && icon.totalCount > 0) {
     summaryText.textContent = icon.anyDown
@@ -11961,13 +11978,38 @@ function paintMonitorsSummaryFromLocal(rows) {
     if (st.is_up) up++;
     else down++;
   }
+  // Design-review feature-monitors: warm wait (Disk Cleanup "None yet · cleanup" parity).
   summaryText.textContent =
-    checked === 0 ? 'None yet' : `${up} / ${list.length} sites up`;
+    checked === 0 ? 'None yet · monitors' : `${up} / ${list.length} sites up`;
   applyMonitorsSummaryState({
     anyDown: down > 0,
     allUp: checked > 0 && down === 0 && checked === list.length,
     empty: false,
   });
+}
+
+/**
+ * Collapsed keep-header: paint summary + glance from localStorage (no list IPC, #14).
+ * Stops first paint stuck on bare "None yet" (Disk Cleanup shallow warm parity).
+ */
+function warmMonitorsCollapsedGlanceFromLocal() {
+  if (!monitorsCollapsed) return;
+  ensureMonitorsCollapsedGlance();
+  const cached = readMonitorsListLocal();
+  const icon = readMonitorsIconStatusLocal();
+  if ((cached && cached.length > 0) || (icon && icon.totalCount > 0)) {
+    paintMonitorsSummaryFromLocal(cached || []);
+  } else {
+    const summaryText = document.getElementById('monitors-summary-text');
+    if (summaryText) {
+      const cur = String(summaryText.textContent || '').trim();
+      if (!cur || cur === 'None yet' || cur === 'None yet · monitors') {
+        summaryText.textContent = 'None yet · monitors';
+        applyMonitorsSummaryState({ anyDown: false, allUp: false, empty: true });
+      }
+    }
+  }
+  syncMonitorsCollapsedGlance();
 }
 
 /**
