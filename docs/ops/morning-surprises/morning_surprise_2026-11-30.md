@@ -4,6 +4,7 @@ Overnight (20:00–06:00) shipped product ratchet work for Ralf.
 
 ## Shipped
 
+- **v0.1.3210** — RUN_CMD rejects `npm edit` and bare `npm explore` (no `-- <cmd>`) so Discord cannot hang on package editor or subshell (after publish/unpublish v0.1.3209). Tip: `npm explore <pkg> -- ls`, `npm view`, `npm ls`.
 - **v0.1.3209** — RUN_CMD rejects `npm publish` / `npm unpublish` so Discord cannot hang on OTP or registry confirm prompts (after create/exec v0.1.3207). Tip: `npm view`, `npm pack`, `npm ls`.
 - **v0.1.3208** — RUN_CMD rejects `git notes add`/`append` without `-m`/`-F`, `git notes edit`, `git config --edit`, and `git branch --edit-description` so Discord cannot hang on leftover `$EDITOR` flows (after pull/rebase v0.1.3200). Tip: `git notes add -m "…"`, `git config --get user.name`.
 - **v0.1.3207** — RUN_CMD rejects interactive `npm create` (no `-y`) and bare / flag-only `npm exec`.
@@ -20,10 +21,10 @@ Overnight (20:00–06:00) shipped product ratchet work for Ralf.
 - Digester open was empty (create-tool / prior-answer / day-date / tool-nudge Slowest already shipped or stale).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
 - Layout daily: data-poster marked 2026-11-30.
-- Not another Quiet/Empty/npm-publish-unpublish clone.
+- Not another Quiet/Empty/npm-edit-explore clone.
 
 ## Next fuel
 
 - Mac feature-* window-only recapture when Screen Recording TCC allows
 - Layout Dark next calendar day
-- SoftDisabled/host-env/hang-guards through npm-publish-unpublish closed
+- SoftDisabled/host-env/hang-guards through npm-edit-explore closed
