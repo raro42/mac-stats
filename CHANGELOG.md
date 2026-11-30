@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3205] - 2026-11-30
+
+### Changed
+- **Settings** credential statuses (Discord / Perplexity / Brave / Redmine / Mastodon / MCP / Browser / Cursor / Telegram / Slack) and Perplexity / Ollama model first paint use **None yet** instead of cold Unknown (Agent Ops health parity).
+
 ## [0.1.3204] - 2026-11-30
 
 ### Fixed

@@ -51,8 +51,8 @@
     if (!statusEl) return;
     const invoke = getInvoke();
     if (!invoke) {
-      // Empty status: match Agent Ops health "Unknown" (bare em dash reads like missing data).
-      statusEl.textContent = "Unknown";
+      // Empty status: match Agent Ops health "None yet" (bare Unknown reads cold).
+      statusEl.textContent = "None yet";
       return;
     }
     try {
@@ -66,7 +66,7 @@
       statusEl.style.color = "";
     } catch (_) {
       if (discordWorkPaused()) return;
-      statusEl.textContent = "Unknown";
+      statusEl.textContent = "None yet";
     }
     if (discordWorkPaused()) return;
     if (

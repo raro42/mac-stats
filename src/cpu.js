@@ -14467,7 +14467,7 @@ async function refreshBraveStatus() {
   if (windowWorkPaused()) return;
   const invoke = getInvoke();
   if (!invoke) {
-    updateBraveConfigStatus('Unknown');
+    updateBraveConfigStatus('None yet');
     return;
   }
   try {
@@ -14477,7 +14477,7 @@ async function refreshBraveStatus() {
     updateBraveConfigStatus(configured ? 'Key set' : 'No key');
   } catch (_) {
     if (windowWorkPaused()) return;
-    updateBraveConfigStatus('Unknown');
+    updateBraveConfigStatus('None yet');
   }
   if (windowWorkPaused()) return;
   if (typeof window.applySettingsBraveKeyAttentionGlanceState === 'function') {
@@ -14826,7 +14826,7 @@ async function refreshRedmineStatus() {
   if (windowWorkPaused()) return;
   const invoke = getInvoke();
   if (!invoke) {
-    updateRedmineConfigStatus('Unknown');
+    updateRedmineConfigStatus('None yet');
     return;
   }
   try {
@@ -14841,7 +14841,7 @@ async function refreshRedmineStatus() {
     else updateRedmineConfigStatus('Not set');
   } catch (_) {
     if (windowWorkPaused()) return;
-    updateRedmineConfigStatus('Unknown');
+    updateRedmineConfigStatus('None yet');
   }
   if (windowWorkPaused()) return;
   if (typeof window.applySettingsRedmineAttentionGlanceState === 'function') {
@@ -15409,7 +15409,7 @@ async function refreshMastodonStatus() {
   if (windowWorkPaused()) return;
   const invoke = getInvoke();
   if (!invoke) {
-    updateMastodonConfigStatus('Unknown');
+    updateMastodonConfigStatus('None yet');
     return;
   }
   try {
@@ -15424,7 +15424,7 @@ async function refreshMastodonStatus() {
     else updateMastodonConfigStatus('Not set');
   } catch (_) {
     if (windowWorkPaused()) return;
-    updateMastodonConfigStatus('Unknown');
+    updateMastodonConfigStatus('None yet');
   }
   if (windowWorkPaused()) return;
   if (typeof window.applySettingsMastodonAttentionGlanceState === 'function') {
@@ -15779,7 +15779,7 @@ async function refreshMcpStatus() {
   if (windowWorkPaused()) return;
   const invoke = getInvoke();
   if (!invoke) {
-    updateMcpConfigStatus('Unknown');
+    updateMcpConfigStatus('None yet');
     return;
   }
   try {
@@ -15794,7 +15794,7 @@ async function refreshMcpStatus() {
     else updateMcpConfigStatus('Not set');
   } catch (_) {
     if (windowWorkPaused()) return;
-    updateMcpConfigStatus('Unknown');
+    updateMcpConfigStatus('None yet');
   }
   if (windowWorkPaused()) return;
   if (typeof window.applySettingsMcpAttentionGlanceState === 'function') {
@@ -16161,7 +16161,7 @@ async function refreshBrowserStatus() {
   if (windowWorkPaused()) return;
   const invoke = getInvoke();
   if (!invoke) {
-    updateBrowserConfigStatus('Unknown');
+    updateBrowserConfigStatus('None yet');
     return;
   }
   try {
@@ -16201,7 +16201,7 @@ async function refreshBrowserStatus() {
     }
   } catch (_) {
     if (windowWorkPaused()) return;
-    updateBrowserConfigStatus('Unknown');
+    updateBrowserConfigStatus('None yet');
   }
   if (windowWorkPaused()) return;
   if (typeof window.applySettingsBrowserAttentionGlanceState === 'function') {
@@ -16340,7 +16340,7 @@ async function refreshCursorAgentStatus() {
   if (windowWorkPaused()) return;
   const invoke = getInvoke();
   if (!invoke) {
-    updateCursorAgentConfigStatus('Unknown');
+    updateCursorAgentConfigStatus('None yet');
     return;
   }
   try {
@@ -16380,7 +16380,7 @@ async function refreshCursorAgentStatus() {
     void wsConfigured;
   } catch (_) {
     if (windowWorkPaused()) return;
-    updateCursorAgentConfigStatus('Unknown');
+    updateCursorAgentConfigStatus('None yet');
   }
   if (windowWorkPaused()) return;
   if (typeof window.applySettingsCursorAgentAttentionGlanceState === 'function') {
@@ -16733,7 +16733,7 @@ async function refreshTelegramStatus() {
   if (windowWorkPaused()) return;
   const invoke = getInvoke();
   if (!invoke) {
-    updateTelegramConfigStatus('Unknown');
+    updateTelegramConfigStatus('None yet');
     return;
   }
   try {
@@ -16748,7 +16748,7 @@ async function refreshTelegramStatus() {
     else updateTelegramConfigStatus('Not set');
   } catch (_) {
     if (windowWorkPaused()) return;
-    updateTelegramConfigStatus('Unknown');
+    updateTelegramConfigStatus('None yet');
   }
   if (windowWorkPaused()) return;
   if (typeof window.applySettingsTelegramAttentionGlanceState === 'function') {
@@ -17100,7 +17100,7 @@ async function refreshSlackStatus() {
   if (windowWorkPaused()) return;
   const invoke = getInvoke();
   if (!invoke) {
-    updateSlackConfigStatus('Unknown');
+    updateSlackConfigStatus('None yet');
     return;
   }
   try {
@@ -17112,7 +17112,7 @@ async function refreshSlackStatus() {
     else updateSlackConfigStatus('Not set');
   } catch (_) {
     if (windowWorkPaused()) return;
-    updateSlackConfigStatus('Unknown');
+    updateSlackConfigStatus('None yet');
   }
   if (windowWorkPaused()) return;
   if (typeof window.applySettingsSlackAttentionGlanceState === 'function') {
@@ -19023,7 +19023,7 @@ async function refreshPerplexityStatus() {
       headerStatus.textContent = '';
       headerStatus.hidden = true;
     }
-    updatePerplexityConfigStatus('Unknown', 'perplexity-settings-status');
+    updatePerplexityConfigStatus('None yet', 'perplexity-settings-status');
   }
   if (windowWorkPaused()) return;
   updatePerplexitySetupVisibility();
