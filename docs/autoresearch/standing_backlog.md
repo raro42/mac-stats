@@ -1,3 +1,19 @@
+## Overnight note 2026-12-01 ~00:50 CET
+- Digester open: empty after create-tool clock+tip; Slowest create-tool/time/prior/tool-nudge filtered as shipped noise.
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through git-credential-gui closed; **create-tool Instant clock+tip shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; Bot connected after install.
+- Fuel: digester Slowest #1 create-tool date tip-only Instant forced a second Discord turn.
+- Shipped **v0.1.3215** — Instant create-tool date answers with clock stamp + no-tool tip; digester Slowest noise filters.
+- Ratchet keep @ 91791a189; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/hang-guards/git-credential-gui/create-tool-date closed; not another Quiet/Empty/git-credential-gui/create-tool-date clone.
+
+## Overnight merge — v0.1.3215
+
+- Instant create-tool date clock+tip after credential/GUI hang-guard v0.1.3214 (closes tip-only second-turn leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/git-credential-gui/create-tool-date clone.
+
 ## Overnight note 2026-12-01 ~00:25 CET
 - Digester open: empty (create-tool date + prior-answer + day/date Slowest already shipped/stale).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
