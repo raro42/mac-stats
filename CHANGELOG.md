@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3212] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `git upload-pack` / `receive-pack` / `instaweb` so Discord / Instant cannot hang on pack-protocol stdin or a local git web server (leftover after `git daemon`). Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3211] - 2026-11-30
 
 ### Fixed
