@@ -1,3 +1,17 @@
+## Overnight note 2026-11-30 ~20:35 CET
+- Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
+- Design review due=false (grace; Agent Ops TCC / Display Shield); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: hang-guard / SoftDisabled / host-env / processes-empty / chip-unknown / interactive-git / git editors / ai-chat-circuit-pause / ops-health-unknown / disk-cleanup-collapsed-glance / monitors-collapsed-glance closed; OpenClaw host-env parity complete (HOME skipped).
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: Settings credential statuses + Perplexity/Ollama model first paint still said cold **Unknown** (Agent Ops health None yet miss).
+- Shipped **v0.1.3205** — Settings Discord/Perplexity/Brave/Redmine/Mastodon/MCP/Browser/Cursor/Telegram/Slack + Perplexity/Ollama model **None yet**.
+- Ratchet keep @ 66afb2a54; install/kickstart + push (runtime UI).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit-pause/ops-health-unknown/disk-cleanup-collapsed-glance/monitors-collapsed-glance/settings-unknown closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit/ops-health-unknown/disk-cleanup-glance/monitors-glance/settings-unknown clone.
+
+## Overnight merge — v0.1.3205
+
+- Settings None yet after Monitors collapsed local warm glance v0.1.3204 (Agent Ops health parity; TCC polish path deferred). Layout-daily data-poster already marked 2026-11-30. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/monitors-glance/settings-unknown clone.
 ## Overnight note 2026-11-30 ~20:06 CET
 - Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
 - Design review due=true → **feature-monitors** (108d) polish-without-capture (TCC / Display Shield); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
