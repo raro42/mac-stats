@@ -1,3 +1,17 @@
+## Overnight note 2026-11-30 ~05:35 CET
+- Digester open: empty (create-tool + prior-answer + day/date + tool-nudge Slowest already shipped/stale; toolish skip).
+- Design review due=false (grace; Agent Ops TCC / Display Shield) → polish-without-capture on recommended feature-agent-ops; layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: hang-guard / SoftDisabled / host-env / processes-empty / chip-unknown / interactive-git / git editors / ai-chat-circuit-pause closed; OpenClaw host-env parity complete (HOME skipped).
+- Debug.log: 1 interesting line (single-instance lock on relaunch); no ERROR/WARN/panic clusters.
+- Fuel: Agent Ops health strip first paint + unloaded cells still said cold **Unknown**.
+- Shipped **v0.1.3202** — health Version/Discord/Redmine/Schedule/Delivery/Digest **None yet**.
+- Ratchet keep @ 82123252a; install/kickstart + push (runtime UI).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit-pause/ops-health-unknown closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node/inspect-wait/interactive-npm/processes-empty/chip-unknown/interactive-git/git-commit-editor/git-merge-tag-editor/git-pull-rebase-editor/ai-chat-circuit/ops-health-unknown clone.
+
+## Overnight merge — v0.1.3202
+
+- Agent Ops health None yet after AI Chat pause cues v0.1.3201 (design-review feature-agent-ops polish-without-capture; TCC). Layout-daily data-poster already marked 2026-11-30. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/ai-chat-circuit/ops-health-unknown clone.
 ## Overnight note 2026-11-30 ~05:10 CET
 - Digester open: design-review **feature-ai-chat** stale (107.7d) — preferred over empty Slowest/toolish.
 - Design review due=true → polish-without-capture (no on-screen CPU window / TCC); layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
