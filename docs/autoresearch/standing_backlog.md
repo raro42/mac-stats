@@ -1,3 +1,18 @@
+## Overnight note 2026-11-30 ~01:10 CET
+- Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
+- Design review due=false (grace); Agent Ops TCC still flaky; layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
+- Sibling/standing: OpenClaw blockedOverrideKeys closed (HOME skipped); SoftDisabled pmset *log + Instant + hang guards + host-env + Power blur + Signal Not-wired + interactive REPL + bare npx + hanging python -m + wall-timeout + host -w + open -W + dig-time closed.
+- Debug.log: no ERROR/WARN/panic clusters.
+- Fuel: allowlisted `node --inspect-brk` (debugger wait even with `-e`) and `node --watch` / `--watch-path` (forever watcher) slip past bare-REPL reject.
+- Shipped **v0.1.3192** — RUN_CMD rejects `node --inspect-brk` / `--watch` / `--watch-path`; tip `node -e` / `node script.js`.
+- Ratchet keep @ af88c2244; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-11-30 + archive.
+- Next fuel: Mac Agent Ops window-only recapture when Screen Recording TCC allows / layout Dark next calendar day — SoftDisabled/host-env/Power/Signal/REPL/npx/hanging-python-m/wall-timeout/host-w/open-W/dig-time/hanging-node closed; not another Quiet-*/Empty-*/SoftDisabled/host-env/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node clone.
+
+## Overnight merge — v0.1.3192
+
+- RUN_CMD node --inspect-brk/--watch reject after dig +time v0.1.3191 (closes debugger-wait / forever-watch leftover). Design-review grace (TCC flaky); layout-daily data-poster already marked 2026-11-30. Next: Agent Ops recapture when TCC allows — not another Quiet-*/Empty-*/pmset SoftDisabled/idle-icon/create-tool-date/logstream/ping-vmstat/pager-cat/curl-max-time/pip-uv-index/git-npm-config/git-ssh-editor/pythonstartup-openssl/prompt-wget-classpath/toolchain-home/power-blur/Signal-Not-wired/interactive-REPL/interactive-npx/hanging-python-m/wall-timeout/host-wait-forever/open-wait-apps/dig-max-time/hanging-node clone.
+
 ## Overnight note 2026-11-30 ~00:50 CET
 - Digester open: empty (create-tool marked stale; prior-answer + day/date + tool-nudge shipped; toolish skip).
 - Design review due=false (grace); Agent Ops TCC still flaky; layout daily: data-poster marked 2026-11-30 (due=false for another layout tonight).
