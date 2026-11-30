@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3207] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects interactive `npm create` (without `-y`) and bare / flag-only `npm exec` so Discord / Instant cannot hang on create prompts or the npm script shell (leftover after login/init). Tip: `npm create -y <pkg>`, `npm exec -y cowsay -- hi`, `npm view`, `npm ls`.
+
 ## [0.1.3206] - 2026-11-30
 
 ### Changed

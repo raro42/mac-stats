@@ -738,10 +738,104 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
     true
 }
 
-/// True when `npm` would open an interactive auth / init flow that never ends under Discord.
+/// True when a token is npm's non-interactive yes flag (`-y` / `--yes`).
+fn npm_token_is_yes(t: &str) -> bool {
+    t == "-y"
+        || t == "--yes"
+        || t.eq_ignore_ascii_case("--yes=true")
+        || t.eq_ignore_ascii_case("-y=true")
+}
+
+/// True when `npm exec` has no package / command (bare or flag-only) — same hang as bare `npx`.
+/// One-shot forms with a package stay allowed (`npm exec cowsay -- hi`, `npm exec -y cowsay`).
+fn npm_exec_is_interactive(rest: &[String]) -> bool {
+    const PACKAGE_VALUE_FLAGS: &[&str] = &["-p", "--package"];
+    const META_VALUE_FLAGS: &[&str] = &[
+        "--registry",
+        "--cache",
+        "--userconfig",
+        "--shell",
+        "--node-options",
+        "--prefix",
+        "-C",
+        "-w",
+        "--workspace",
+    ];
+    let mut i = 0usize;
+    while i < rest.len() {
+        let t = rest[i].as_str();
+        if t == "--" {
+            // Command must follow `--`.
+            return i + 1 >= rest.len();
+        }
+        if t.eq_ignore_ascii_case("-c") || t.eq_ignore_ascii_case("--call") {
+            if i + 1 < rest.len() && !rest[i + 1].starts_with('-') {
+                return false;
+            }
+            i += 1;
+            continue;
+        }
+        if let Some(call) = t.strip_prefix("--call=") {
+            if !call.is_empty() {
+                return false;
+            }
+        }
+        if PACKAGE_VALUE_FLAGS
+            .iter()
+            .any(|f| t.eq_ignore_ascii_case(f))
+        {
+            // Consume package name; still need a command / positional to stay finite.
+            if i + 1 < rest.len() && !rest[i + 1].starts_with('-') {
+                i += 2;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        if let Some(pkg) = t.strip_prefix("--package=") {
+            if !pkg.is_empty() {
+                i += 1;
+                continue;
+            }
+        }
+        if META_VALUE_FLAGS.iter().any(|f| t.eq_ignore_ascii_case(f)) {
+            if i + 1 < rest.len() && !rest[i + 1].starts_with('-') {
+                i += 2;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        if let Some(rest_v) = t.strip_prefix("--registry=") {
+            if !rest_v.is_empty() {
+                i += 1;
+                continue;
+            }
+        }
+        if let Some(rest_v) = t.strip_prefix("--node-options=") {
+            if !rest_v.is_empty() {
+                i += 1;
+                continue;
+            }
+        }
+        if t.starts_with('-') {
+            // Boolean / unknown flags (`-y`, `--yes`, `--no-install`, …) — keep scanning.
+            i += 1;
+            continue;
+        }
+        // Positional package or command → finite one-shot.
+        return false;
+    }
+    true
+}
+
+/// True when `npm` would open an interactive auth / init / create / exec flow that never ends
+/// under Discord.
 /// `npm login` / `npm adduser` wait for browser or credentials.
-/// `npm init` without `-y` / `--yes` prompts for package fields on stdin.
-/// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm ls`) stay allowed.
+/// `npm init` / `npm create` without `-y` / `--yes` prompts for package fields on stdin.
+/// Bare / flag-only `npm exec` opens the interactive npm script shell (same hang as bare `npx`).
+/// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm create -y …`,
+/// `npm exec cowsay -- hi`, `npm ls`) stay allowed.
 /// Distinct from interactive `npx` (no package) — `npm` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -776,19 +870,19 @@ pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
         if sub == "login" || sub == "adduser" || sub == "add-user" {
             return true;
         }
-        if sub == "init" {
-            // `npm init -y` / `npm init --yes` is finite; bare `npm init` prompts forever.
+        if sub == "init" || sub == "create" {
+            // `npm init -y` / `npm create -y …` is finite; bare create/init prompts forever.
+            // (`npm create` is the create-<pkg> alias — same prompt hang as bare `npm init`.)
             for rest in tokens.iter().skip(i + 1) {
-                let r = rest.as_str();
-                if r == "-y"
-                    || r == "--yes"
-                    || r.eq_ignore_ascii_case("--yes=true")
-                    || r.eq_ignore_ascii_case("-y=true")
-                {
+                if npm_token_is_yes(rest.as_str()) {
                     return false;
                 }
             }
             return true;
+        }
+        if sub == "exec" {
+            // Bare / flag-only `npm exec` opens the interactive npm script shell.
+            return npm_exec_is_interactive(&tokens[i + 1..]);
         }
         // Any other subcommand (`install`, `view`, `ls`, `test`, …) is treated as finite here.
         return false;
@@ -1483,9 +1577,9 @@ const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
 /// When `wall` is `Some`, kill the child after that budget — backstop for hangers that
 /// slip past allowlist rejects (`http.server`, …). Unbounded `dig` is rejected early via
 /// [`stage_requests_unbounded_dig`]. `node --inspect-brk` / `--inspect-wait` / `--watch` via
-/// [`stage_requests_hanging_node`]. Interactive `npm login` / `adduser` / `init` via
-/// [`stage_requests_interactive_npm`]. Interactive `git add -p` / `rebase -i` via
-/// [`stage_requests_interactive_git`].
+/// [`stage_requests_hanging_node`]. Interactive `npm login` / `adduser` / `init` / `create` /
+/// bare `exec` via [`stage_requests_interactive_npm`]. Interactive `git add -p` / `rebase -i`
+/// via [`stage_requests_interactive_git`].
 fn wait_child_interruptible(
     mut child: Child,
     wall: Option<Duration>,
@@ -1674,8 +1768,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         }
         if cmd == "npm" && stage_requests_interactive_npm(stage) {
             return Err(
-                "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` stays out of Discord \
-                 (auth or prompts never end). Try `npm view <pkg>`, `npm ls`, or `npm init -y`."
+                "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` / `npm create` / \
+                 bare `npm exec` stays out of Discord (auth, prompts, or script shell never end). \
+                 Try `npm view <pkg>`, `npm ls`, `npm init -y`, `npm create -y <pkg>`, or \
+                 `npm exec -y cowsay -- hi`."
                     .to_string(),
             );
         }
@@ -2228,6 +2324,22 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_npm("npm init @scope"));
         assert!(!super::stage_requests_interactive_npm("npm init -y"));
         assert!(!super::stage_requests_interactive_npm("npm init --yes"));
+        // create / bare exec hang leftovers after login/init guard.
+        assert!(super::stage_requests_interactive_npm("npm create"));
+        assert!(super::stage_requests_interactive_npm("npm create vite@latest"));
+        assert!(super::stage_requests_interactive_npm("npm exec"));
+        assert!(super::stage_requests_interactive_npm("npm exec -y"));
+        assert!(super::stage_requests_interactive_npm("npm exec -p cowsay"));
+        assert!(!super::stage_requests_interactive_npm(
+            "npm create -y vite@latest"
+        ));
+        assert!(!super::stage_requests_interactive_npm(
+            "npm create vite@latest --yes"
+        ));
+        assert!(!super::stage_requests_interactive_npm("npm exec cowsay -- hi"));
+        assert!(!super::stage_requests_interactive_npm(
+            "npm exec -y cowsay -- hi"
+        ));
         assert!(!super::stage_requests_interactive_npm("npm install lodash"));
         assert!(!super::stage_requests_interactive_npm("npm view lodash version"));
         assert!(!super::stage_requests_interactive_npm("npm ls"));
@@ -2248,11 +2360,24 @@ mod run_cmd_stage_validate_tests {
             err.contains("npm") && err.contains("init"),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("npm create vite@latest")
+            .expect_err("interactive npm create");
+        assert!(
+            err.contains("npm") && (err.contains("create") || err.contains("init")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm exec").expect_err("interactive npm exec");
+        assert!(
+            err.contains("npm") && err.contains("exec"),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("npm view lodash version") {
             assert!(
                 !e.contains("login")
                     && !e.contains("adduser")
+                    && !e.contains("create")
+                    && !e.contains("exec")
                     && !e.contains("interactive `npm"),
                 "finite npm view should not hit interactive reject: {e}"
             );
