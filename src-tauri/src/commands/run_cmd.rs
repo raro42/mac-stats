@@ -797,6 +797,105 @@ pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
     false
 }
 
+/// True when `git` asks for an interactive patch / menu flow Discord cannot drive.
+/// `git add -p` / `-i`, `git rebase -i`, and kin dump hunk menus (and hang on a TTY).
+/// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`) stay allowed.
+/// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
+pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
+    let tokens = parse_arg(stage);
+    let Some(first) = tokens.first() else {
+        return false;
+    };
+    if !first.eq_ignore_ascii_case("git") {
+        return false;
+    }
+    // Find the git subcommand (skip global flags like `-C` / `--git-dir` before it).
+    let mut i = 1usize;
+    while i < tokens.len() {
+        let t = tokens[i].as_str();
+        if t == "--" {
+            return false;
+        }
+        if t.starts_with('-') {
+            // Flag before subcommand (`git -C ~/repo add -p`) — keep scanning.
+            if matches!(
+                t,
+                "-C" | "--git-dir"
+                    | "--work-tree"
+                    | "--namespace"
+                    | "-c"
+                    | "--config-env"
+            ) && i + 1 < tokens.len()
+                && !tokens[i + 1].starts_with('-')
+            {
+                i += 2;
+            } else if t.starts_with("--git-dir=")
+                || t.starts_with("--work-tree=")
+                || t.starts_with("--namespace=")
+                || t.starts_with("-c")
+                || t.starts_with("--config-env=")
+            {
+                i += 1;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        let sub = t.to_ascii_lowercase();
+        // Interactive rebase always opens an editor / todo list.
+        if sub == "rebase" {
+            for rest in tokens.iter().skip(i + 1) {
+                let r = rest.as_str();
+                if r == "-i" || r == "--interactive" {
+                    return true;
+                }
+                if r.starts_with('-') && !r.starts_with("--") {
+                    let letters: String = r
+                        .chars()
+                        .skip(1)
+                        .take_while(|c| c.is_ascii_alphabetic())
+                        .collect();
+                    if letters.contains('i') {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        // Patch / interactive staging for add / checkout / reset / restore / stash / clean / commit.
+        if matches!(
+            sub.as_str(),
+            "add" | "checkout" | "reset" | "restore" | "stash" | "clean" | "commit"
+        ) {
+            for rest in tokens.iter().skip(i + 1) {
+                let r = rest.as_str();
+                if r == "-p"
+                    || r == "--patch"
+                    || r == "-i"
+                    || r == "--interactive"
+                {
+                    return true;
+                }
+                if r.starts_with('-') && !r.starts_with("--") {
+                    let letters: String = r
+                        .chars()
+                        .skip(1)
+                        .take_while(|c| c.is_ascii_alphabetic())
+                        .collect();
+                    if letters.contains('p') || letters.contains('i') {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+        // Any other subcommand (`status`, `log`, `diff`, `commit`, …) is treated as finite here.
+        return false;
+    }
+    // Bare `git` prints help and exits — allow.
+    false
+}
+
 /// True when `node` asks for a forever hang that slips past the bare-REPL check.
 /// `--inspect-brk` / `--inspect-wait` pause until a debugger attaches (even with `-e` / a script).
 /// `--watch` / `--watch-path` keeps the process alive after the script finishes.
@@ -1178,7 +1277,8 @@ const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
 /// slip past allowlist rejects (`http.server`, …). Unbounded `dig` is rejected early via
 /// [`stage_requests_unbounded_dig`]. `node --inspect-brk` / `--inspect-wait` / `--watch` via
 /// [`stage_requests_hanging_node`]. Interactive `npm login` / `adduser` / `init` via
-/// [`stage_requests_interactive_npm`].
+/// [`stage_requests_interactive_npm`]. Interactive `git add -p` / `rebase -i` via
+/// [`stage_requests_interactive_git`].
 fn wait_child_interruptible(
     mut child: Child,
     wall: Option<Duration>,
@@ -1369,6 +1469,14 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
             return Err(
                 "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` stays out of Discord \
                  (auth or prompts never end). Try `npm view <pkg>`, `npm ls`, or `npm init -y`."
+                    .to_string(),
+            );
+        }
+        if cmd == "git" && stage_requests_interactive_git(stage) {
+            return Err(
+                "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`, patch modes) stays out of \
+                 Discord (hunk menus never end). Try `git status`, `git log -n 20`, \
+                 `git add <path>`, or `git commit -m \"…\"`."
                     .to_string(),
             );
         }
@@ -1937,6 +2045,59 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("adduser")
                     && !e.contains("interactive `npm"),
                 "finite npm view should not hit interactive reject: {e}"
+            );
+        }
+    }
+
+    #[test]
+    fn interactive_git_detects_patch_and_rebase_i() {
+        assert!(super::stage_requests_interactive_git("git add -p"));
+        assert!(super::stage_requests_interactive_git("git add --patch"));
+        assert!(super::stage_requests_interactive_git("git add -i"));
+        assert!(super::stage_requests_interactive_git("git add --interactive"));
+        assert!(super::stage_requests_interactive_git("git add -ip"));
+        assert!(super::stage_requests_interactive_git("git checkout -p HEAD"));
+        assert!(super::stage_requests_interactive_git("git reset -p"));
+        assert!(super::stage_requests_interactive_git("git restore -p"));
+        assert!(super::stage_requests_interactive_git("git stash -p"));
+        assert!(super::stage_requests_interactive_git("git clean -i"));
+        assert!(super::stage_requests_interactive_git("git commit -p"));
+        assert!(super::stage_requests_interactive_git("git rebase -i HEAD~1"));
+        assert!(super::stage_requests_interactive_git(
+            "git rebase --interactive HEAD~1"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp/repo add -p"
+        ));
+        assert!(!super::stage_requests_interactive_git("git status"));
+        assert!(!super::stage_requests_interactive_git("git log -n 5"));
+        assert!(!super::stage_requests_interactive_git("git add README.md"));
+        assert!(!super::stage_requests_interactive_git(
+            "git commit -m ship"
+        ));
+        assert!(!super::stage_requests_interactive_git("git rebase HEAD~1"));
+        assert!(!super::stage_requests_interactive_git("npm login"));
+        assert!(!super::stage_requests_interactive_git("date"));
+    }
+
+    #[test]
+    fn interactive_git_rejected_by_run_local_command() {
+        let err = super::run_local_command("git add -p").expect_err("interactive git add -p");
+        assert!(
+            err.contains("git") && (err.contains("add -p") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git rebase -i HEAD~1")
+            .expect_err("interactive git rebase -i");
+        assert!(
+            err.contains("git") && (err.contains("rebase") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // Finite forms must not trip the interactive reject (may still fail for other reasons).
+        if let Err(e) = super::run_local_command("git status") {
+            assert!(
+                !e.contains("interactive `git") && !e.contains("hunk menus"),
+                "finite git status should not hit interactive reject: {e}"
             );
         }
     }

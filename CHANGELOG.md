@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3197] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects interactive `git` (`add -p` / `-i`, `rebase -i`, patch modes on checkout/reset/restore/stash/clean/commit) so Discord / Instant cannot hang on hunk menus. Tip: `git status`, `git log -n 20`, `git add <path>`, or `git commit -m "…"`.
+
 ## [0.1.3196] - 2026-11-30
 
 ### Changed
