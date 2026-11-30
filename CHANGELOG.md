@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3193] - 2026-11-30
+
+### Fixed
+- RUN_CMD rejects `node --inspect-wait` (and `--inspect-wait=…`) so Discord / Instant cannot hang on the debugger-wait flag that slipped past the `--inspect-brk` / `--watch` reject. Tip: `node -e '…'` or `node script.js` without `--inspect-wait`.
+
 ## [0.1.3192] - 2026-11-30
 
 ### Fixed
