@@ -6592,8 +6592,12 @@ function applyDeferredResumeIdleWindowPolls() {
   ) {
     startLogsAutoRefresh();
   }
-  // Collapsed Disk Cleanup: skip get_disk_cleanup_status glance IPC (#14).
+  // Collapsed Disk Cleanup: shallow glance poll only (no Downloads/Trash deep scan, #14).
   if (typeof diskCleanupCollapsed !== "undefined" && diskCleanupCollapsed) {
+    if (typeof startDiskCleanupGlancePoll === "function") {
+      startDiskCleanupGlancePoll();
+    }
+  } else if (typeof stopDiskCleanupGlancePoll === "function") {
     stopDiskCleanupGlancePoll();
   }
   if (typeof window.__macStatsResumeAgentOpsPolls === "function") {
@@ -21185,6 +21189,10 @@ function syncDiskCleanupCollapsedGlance() {
     (summary && summary.textContent && summary.textContent.trim()) ||
     st.summaryText ||
     'Disk Cleanup';
+  // Design-review feature-disk-cleanup: warm first-paint wait (Top Processes "None yet · …" parity).
+  if (line === 'None yet') {
+    line = 'None yet · cleanup';
+  }
   if (due && reclaimBytes > 0) {
     line = `${line} · Due now`;
   } else if (due && reclaimBytes <= 0) {
@@ -21333,7 +21341,7 @@ function stopDiskCleanupGlancePoll() {
 function startDiskCleanupGlancePoll() {
   stopDiskCleanupGlancePoll();
   if (windowWorkPaused()) return;
-  diskCleanupGlanceInterval = setInterval(() => {
+  const tick = () => {
     if (windowWorkPaused()) return;
     if (!diskCleanupCollapsed) {
       stopDiskCleanupGlancePoll();
@@ -21344,7 +21352,10 @@ function startDiskCleanupGlancePoll() {
       if (windowWorkPaused() || st == null) return;
       syncDiskCleanupCollapsedGlance();
     });
-  }, 60000);
+  };
+  // Immediate shallow warm so keep-header is not stuck on None yet (design-review).
+  tick();
+  diskCleanupGlanceInterval = setInterval(tick, 60000);
 }
 
 /** Focus first disabled scope (or Add form) after empty-list CTA. */
@@ -24378,7 +24389,10 @@ function initDiskCleanupSection() {
   const applyCollapsed = () => {
     setIconPaneVisibility(section, content, diskCleanupCollapsed, null);
     if (diskCleanupCollapsed) {
-      stopDiskCleanupGlancePoll();
+      // Shallow status only — no Downloads/Trash / rebuild / docker / tmutil (#14).
+      ensureDiskCleanupCollapsedGlance();
+      void refreshDiskCleanupPanel({ deep: false });
+      startDiskCleanupGlancePoll();
     } else {
       stopDiskCleanupGlancePoll();
       ensureDiskCleanupBodyWired();
@@ -24416,8 +24430,8 @@ function initDiskCleanupSection() {
     }
   };
   applyCollapsed();
-  // Do not scan Downloads/Trash on every CPU-window open — only when the section is expanded
-  // (applyCollapsed) or the user clicks Refresh / Clean now.
+  // Deep Downloads/Trash / rebuild / docker / tmutil scans stay on expand / Refresh / Clean now.
+  // Collapsed open uses shallow get_disk_cleanup_status so the keep-header glance is not stuck on None yet.
 
   if (typeof wireCollapsibleHeaderA11y === 'function') {
     wireCollapsibleHeaderA11y(header, {

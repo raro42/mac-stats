@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.1.3203] - 2026-11-30
+
+### Fixed
+- **Disk Cleanup** collapsed keep-header glance warms with a shallow status poll (no Downloads/Trash deep scan) and first paint says **None yet · cleanup** instead of bare None yet (design-review `feature-disk-cleanup`; Mac capture still TCC-blocked — polish-without-capture grace).
+
+
 ## [0.1.3202] - 2026-11-30
 
 ### Changed
