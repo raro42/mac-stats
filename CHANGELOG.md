@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3215] - 2026-12-01
+
+### Changed
+- Instant create-tool date asks (**Can you create a tool that can extract today date?**) now answer with the clock stamp plus a short no-tool tip, so Discord skips a second round-trip after the tip-only Instant reply.
+
 ## [0.1.3214] - 2026-12-01
 
 ### Fixed

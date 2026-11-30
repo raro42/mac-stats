@@ -28,12 +28,14 @@ import time
 
 # Instant lanes / Open-Meteo weather landed ~2026-07-20 afternoon–evening UTC.
 SHIPPED_INSTANT_VERSION = datetime(2026, 7, 25, 21, 15, tzinfo=timezone.utc)
-# Instant time/date + day/date starts (v0.1.3158); create-tool date stays direct.
+# Instant time/date + day/date starts (v0.1.3158); create-tool date Instant tip v0.1.3172; clock+tip v0.1.3215.
 SHIPPED_INSTANT_TIME = datetime(2026, 11, 28, 19, 5, tzinfo=timezone.utc)
 # Instant prior-answer recall ("do you remember what you answered before?") — v0.1.3159.
 SHIPPED_INSTANT_PRIOR_RECALL = datetime(2026, 11, 28, 19, 30, tzinfo=timezone.utc)
 # Instant tool-use nudge ("Should use a tool to answer" / short are-you-sure+tool) — v0.1.3166.
 SHIPPED_INSTANT_TOOL_NUDGE = datetime(2026, 11, 28, 22, 35, tzinfo=timezone.utc)
+# Instant create-tool date tip (v0.1.3172) + clock answer (v0.1.3215).
+SHIPPED_INSTANT_CREATE_TOOL_DATE = datetime(2026, 11, 28, 23, 50, tzinfo=timezone.utc)
 SHIPPED_INSTANT_WEATHER = datetime(2026, 7, 20, 21, 0, tzinfo=timezone.utc)
 # v0.1.319–320 — climate/clima/klima voice asks → Open-Meteo (was Brave link-farm).
 SHIPPED_CLIMATE_WEATHER = datetime(2026, 7, 30, 8, 0, tzinfo=timezone.utc)
@@ -1164,6 +1166,88 @@ def looks_like_discord_reach(q: str) -> bool:
     )
 
 
+def looks_like_create_tool_date_ask(q: str) -> bool:
+    """Create/build a tool/function/script that extracts today/date/time — Instant since v0.1.3172."""
+    ql = q.lower()
+    if len(ql) > 160:
+        return False
+    wants_tool = (
+        ("create" in ql or "build" in ql or "write" in ql or "make" in ql)
+        and ("tool" in ql or "function" in ql or "script" in ql)
+    )
+    if not wants_tool:
+        return False
+    return (
+        "today" in ql
+        or "date" in ql
+        or "time" in ql
+        or "clock" in ql
+        or "what day" in ql
+        or "day is" in ql
+    )
+
+
+def looks_like_time_date_ask(q: str) -> bool:
+    """Plain what-day / today's-date Instant clock asks (v0.1.3158) — not create-tool."""
+    ql = q.lower()
+    if looks_like_create_tool_date_ask(ql):
+        return False
+    if len(ql) > 220:
+        return False
+    return (
+        "what day is today" in ql
+        or "what day is it" in ql
+        or "what's today's date" in ql
+        or "whats todays date" in ql
+        or "todays date" in ql
+        or "today's date" in ql
+        or ("what day" in ql and "today" in ql)
+        or ("we are in 2026" in ql and "day" in ql)
+    )
+
+
+def looks_like_prior_answer_recall(q: str) -> bool:
+    """Do-you-remember / last-answer Instant recalls (v0.1.3159)."""
+    ql = q.lower()
+    if len(ql) > 160:
+        return False
+    if "remember that" in ql or "take note" in ql:
+        return False
+    return (
+        "what you answered" in ql
+        or "what you said" in ql
+        or "your last answer" in ql
+        or "what did you say before" in ql
+        or "what did you answer" in ql
+        or "remember what you answered" in ql
+        or "repeat what you said" in ql
+        or "repeat your last answer" in ql
+    )
+
+
+def looks_like_tool_use_nudge(q: str) -> bool:
+    """Should-use-a-tool Instant nudge (v0.1.3166) — not create-tool / delete confirms."""
+    ql = q.lower()
+    if len(ql) > 120:
+        return False
+    if looks_like_create_tool_date_ask(ql):
+        return False
+    if "are you sure you want" in ql or "delete" in ql or "remove" in ql:
+        return False
+    return (
+        "should use a tool" in ql
+        or "use a tool to answer" in ql
+        or "use a tool please" in ql
+        or "please use a tool" in ql
+        or "why didn't you use a tool" in ql
+        or "why didnt you use a tool" in ql
+        or "why no tool" in ql
+        or "try using a tool" in ql
+        or ("use a tool" in ql and ("sure" in ql or "what?" in ql))
+        or ("are you sure" in ql and "tool" in ql)
+    )
+
+
 def looks_like_ollama_ready(q: str) -> bool:
     """Focused Ollama Ready/Offline chip (v0.1.723) — filter historical direct-lane noise."""
     n = q.strip().lower()
@@ -1298,6 +1382,12 @@ def is_now_instant_slowest_noise(r: dict) -> bool:
         return True
     if looks_like_thread_clarifier(q):
         return True
+    # Instant create-tool date (v0.1.3172 tip / v0.1.3215 clock+tip) — historical ~15s direct.
+    if looks_like_create_tool_date_ask(q):
+        return True
+    # Instant time/date + prior-answer + tool-nudge (Nov 2026) — drop historical Slowest noise.
+    if looks_like_time_date_ask(q) or looks_like_prior_answer_recall(q) or looks_like_tool_use_nudge(q):
+        return True
     # Redmine user-chat capability (v0.1.224).
     if (
         "redmine" in q
@@ -1424,6 +1514,8 @@ def is_stale_shipped_candidate(hint: str, q: str, ts: datetime | None) -> bool:
     if "instant version" in hl and ts < SHIPPED_INSTANT_VERSION:
         return True
     if "instant time" in hl and ts < SHIPPED_INSTANT_TIME:
+        return True
+    if "create-tool date" in hl and ts < SHIPPED_INSTANT_CREATE_TOOL_DATE:
         return True
     if ts < SHIPPED_INSTANT_PRIOR_RECALL and (
         "what you answered" in ql
@@ -1690,12 +1782,20 @@ def main() -> int:
                 or "what day" in q
                 or "which day" in q
             ):
-                # Build-a-tool asks are not clock fuel (stay direct; see fast_lane).
+                # Build-a-tool date asks are Instant (clock+tip); not open time/date fuel.
                 toolish = (
-                    ("create" in q or "build" in q or "write" in q)
+                    ("create" in q or "build" in q or "write" in q or "make" in q)
                     and ("tool" in q or "function" in q or "script" in q)
                 )
-                if not toolish:
+                if toolish and (
+                    "today" in q
+                    or "date" in q
+                    or "time" in q
+                    or "clock" in q
+                    or "what day" in q
+                ):
+                    hint = "Promote to INSTANT create-tool date lane"
+                elif not toolish:
                     hint = "Promote to INSTANT time/date lane"
             elif (
                 "what you answered" in q
@@ -1723,12 +1823,15 @@ def main() -> int:
                 hint = "Zero-tool slow turn — consider instant/pre-route or smaller model"
         elif lane == "full" and wall >= 15_000:
             if "time" in q or "uhr" in q or "hora" in q or "date" in q:
-                toolish = (
-                    ("create" in q or "build" in q or "write" in q)
-                    and ("tool" in q or "function" in q or "script" in q)
-                )
-                if not toolish:
-                    hint = "Promote to INSTANT time/date lane"
+                if looks_like_create_tool_date_ask(q):
+                    hint = "Promote to INSTANT create-tool date lane"
+                else:
+                    toolish = (
+                        ("create" in q or "build" in q or "write" in q or "make" in q)
+                        and ("tool" in q or "function" in q or "script" in q)
+                    )
+                    if not toolish:
+                        hint = "Promote to INSTANT time/date lane"
             elif q.startswith("search ") or "search for" in q or "look up" in q:
                 hint = "Ensure BRAVE/PERPLEXITY pre-route + LITE (skip criteria/verify)"
             elif q.startswith("ping") or q in ("hi", "hello", "hey"):

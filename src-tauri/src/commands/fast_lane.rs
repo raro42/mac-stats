@@ -72,12 +72,14 @@ fn alpha_words(n: &str) -> String {
 /// Zero-LLM answers for clock / ping style asks.
 fn try_instant_reply(q: &str) -> Option<String> {
     let n = normalize_q(q);
-    // Before Instant clock — digester Slowest create-tool date (~15s) must tip, not clock.
+    // Digester Slowest create-tool date (~15s) — answer the clock + tip (no second round-trip).
     if is_create_tool_date_ask(&n) {
-        return Some(
-            "No need to build a tool — ask **what day is today?** or **what's today's date?**, or slash `/date` / `/time` (Instant clock)."
-                .to_string(),
-        );
+        let now = Local::now();
+        return Some(format!(
+            "No tool needed — it's **{}** (UTC offset {}). Ask **what day is today?** or slash `/date` / `/time` anytime.",
+            now.format("%A, %Y-%m-%d %H:%M:%S"),
+            now.format("%z")
+        ));
     }
     if is_time_question(&n) {
         let now = Local::now();
@@ -1047,7 +1049,7 @@ fn is_prior_answer_recall(n: &str) -> bool {
 }
 
 /// “Create a tool that extracts today's date” — digester Slowest (~15s direct).
-/// Stays off Instant clock (no fabricated datetime) and off tool-nudge; tip Instant date instead.
+/// Instant answers the clock (same stamp as time/date) plus a short no-tool tip; stays off tool-nudge.
 fn is_create_tool_date_ask(n: &str) -> bool {
     if n.chars().count() > 160 {
         return false;
@@ -1583,7 +1585,7 @@ fn is_git_commit_push_request(n: &str) -> bool {
 
 fn is_time_question(n: &str) -> bool {
     let n = n.trim();
-    // Tool-build asks stay off Instant clock (create-tool tip handles date ones earlier).
+    // Tool-build date asks are Instant earlier (clock + no-tool tip); keep them off plain time match.
     if (n.contains("create") || n.contains("build") || n.contains("write") || n.contains("make"))
         && (n.contains("tool") || n.contains("function") || n.contains("script"))
     {
@@ -2322,12 +2324,12 @@ commit+push, then reply briefly.";
             TurnLane::Instant { reply } => {
                 let lower = reply.to_lowercase();
                 assert!(
-                    lower.contains("no need") || lower.contains("instant"),
+                    lower.contains("no tool") || lower.contains("no need"),
                     "expected create-tool tip, got: {reply}"
                 );
                 assert!(
-                    !reply.contains("UTC offset"),
-                    "create-tool date asks must stay off Instant clock reply: {reply}"
+                    reply.contains("UTC offset"),
+                    "create-tool date asks must include Instant clock: {reply}"
                 );
             }
             other => panic!("expected Instant create-tool tip, got {:?}", other),
@@ -2396,8 +2398,9 @@ commit+push, then reply briefly.";
             TurnLane::Instant { reply } => {
                 let lower = reply.to_lowercase();
                 assert!(
-                    lower.contains("no need") || lower.contains("date"),
-                    "expected create-tool tip, got: {reply}"
+                    (lower.contains("no tool") || lower.contains("no need"))
+                        && reply.contains("UTC offset"),
+                    "expected create-tool clock+tip, got: {reply}"
                 );
                 assert!(
                     !lower.contains("fair —"),
@@ -2420,14 +2423,13 @@ commit+push, then reply briefly.";
                 TurnLane::Instant { reply } => {
                     let lower = reply.to_lowercase();
                     assert!(
-                        lower.contains("no need")
-                            || lower.contains("/date")
-                            || lower.contains("what day"),
+                        (lower.contains("no tool") || lower.contains("no need"))
+                            && (lower.contains("/date") || lower.contains("what day")),
                         "expected create-tool tip for {q:?}: {reply}"
                     );
                     assert!(
-                        !reply.contains("UTC offset"),
-                        "must not be Instant clock for {q:?}: {reply}"
+                        reply.contains("UTC offset"),
+                        "must include Instant clock for {q:?}: {reply}"
                     );
                 }
                 other => panic!("expected Instant for {q:?}, got {:?}", other),
