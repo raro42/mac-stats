@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3227] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects bare `git apply` (no patch path), `git pack-objects`, `git show-index`, `git fmt-merge-msg`, `git interpret-trailers`, `git commit-tree` without `-m`/`-F`, and `git update-ref` / `rev-list` / `name-rev` / `check-mailmap --stdin` so Discord / Instant cannot hang on leftover stdin plumbing after stripspace / mktree / index-pack / unpack-objects / apply --cached. Tip: `git apply <patch>`, `git commit-tree <tree> -m "…"`, `git rev-list HEAD`, `git status`, `git log -n 20`.
+
 ## [0.1.3226] - 2026-12-01
 
 ### Fixed

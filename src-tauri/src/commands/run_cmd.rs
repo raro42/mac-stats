@@ -1087,12 +1087,18 @@ where
 /// `git stripspace` / `mktree` / `index-pack` / `unpack-objects` / `apply --cached` (no patch
 /// path) are leftovers after update-index/check-attr/check-ignore/column: stdin strip/tree/pack
 /// pipes or cached apply-from-stdin Discord cannot drive.
+/// `git apply` (any, no patch path) / `pack-objects` / `show-index` / `fmt-merge-msg` /
+/// `interpret-trailers` / `commit-tree` (no `-m`/`-F`) / `update-ref --stdin` /
+/// `rev-list --stdin` / `name-rev --stdin` / `check-mailmap --stdin` are leftovers after
+/// stripspace/mktree/index-pack/unpack/apply-cached: bare apply-from-stdin, pack/show-index
+/// stdin, merge-msg/trailer stdin, commit-tree message stdin, or --stdin plumbers Discord
+/// cannot drive.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
 /// `git cat-file -t HEAD`, `git hash-object file`, `git update-index --refresh`,
-/// `git check-attr attr -- path`, `git check-ignore path`, `git apply --cached file.patch`)
-/// stay allowed.
+/// `git check-attr attr -- path`, `git check-ignore path`, `git apply file.patch`,
+/// `git commit-tree <tree> -m msg`, `git rev-list HEAD`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -1331,6 +1337,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
         // update-index/check-attr/check-ignore/column: stdin strip/tree/pack pipes Discord
         // cannot drive.
+        // `git pack-objects` / `show-index` / `fmt-merge-msg` / `interpret-trailers` are
+        // leftovers after stripspace/mktree/index-pack/unpack/apply-cached: pack/show-index
+        // stdin or merge-msg/trailer stdin Discord cannot drive.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1385,6 +1394,10 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "mktree"
                 | "index-pack"
                 | "unpack-objects"
+                | "pack-objects"
+                | "show-index"
+                | "fmt-merge-msg"
+                | "interpret-trailers"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -1431,18 +1444,34 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             }
             return false;
         }
-        // `git apply --cached` with no patch path waits on stdin forever (leftover after
-        // update-index/check-attr/check-ignore/column). Finite `git apply --cached file.patch`
-        // stays allowed. Bare `git apply file.patch` (no --cached) stays allowed.
+        // `git apply` with no patch path waits on stdin forever (leftover after
+        // stripspace/mktree/index-pack/unpack/apply-cached — covers bare apply and
+        // `--cached` / `--reverse` forms). Finite `git apply file.patch` stays allowed.
         if sub == "apply" {
             let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
-            let has_cached = rest.iter().any(|r| *r == "--cached");
-            if has_cached {
-                let has_patch_path = rest.iter().any(|r| {
-                    let r = *r;
-                    !r.starts_with('-') && r != "--"
-                });
-                if !has_patch_path {
+            let has_patch_path = rest.iter().any(|r| {
+                let r = *r;
+                !r.starts_with('-') && r != "--"
+            });
+            if !has_patch_path {
+                return true;
+            }
+            return false;
+        }
+        // `git commit-tree` without `-m`/`-F` waits on commit-message stdin forever
+        // (same leftover class). Finite `git commit-tree <tree> -m msg` stays allowed.
+        if sub == "commit-tree" {
+            return !git_message_flag_present(rest_iter());
+        }
+        // `git update-ref --stdin` / `rev-list --stdin` / `name-rev --stdin` /
+        // `check-mailmap --stdin` wait on stdin forever (same leftover class).
+        // Finite path/rev forms stay allowed (`git rev-list HEAD`, `git update-ref ref sha`).
+        if matches!(
+            sub.as_str(),
+            "update-ref" | "rev-list" | "name-rev" | "check-mailmap"
+        ) {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--stdin" {
                     return true;
                 }
             }
@@ -2079,23 +2108,27 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `for-each-repo` / `submodule` / `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `check-attr --stdin` / \
                  `check-ignore --stdin` / `column` / `stripspace` / `mktree` / `index-pack` / \
-                 `unpack-objects` / `apply --cached` (no patch path) / `difftool` / `mergetool` / \
-                 `gui` / `citool`) \
+                 `unpack-objects` / `apply` (no patch path) / `pack-objects` / `show-index` / \
+                 `fmt-merge-msg` / `interpret-trailers` / `commit-tree` (no `-m`/`-F`) / \
+                 `update-ref --stdin` / `rev-list --stdin` / `name-rev --stdin` / \
+                 `check-mailmap --stdin` / `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
                  am / difftool--helper / hook / for-each-repo / submodule / cat-file batch / \
                  hash-object stdin / update-index stdin / check-attr stdin / check-ignore stdin / \
-                 column / stripspace / mktree / index-pack / unpack-objects / apply --cached stdin / \
+                 column / stripspace / mktree / index-pack / unpack-objects / apply stdin / \
+                 pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree \
+                 stdin / update-ref stdin / rev-list stdin / name-rev stdin / check-mailmap stdin / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git cat-file -t HEAD`, \
                  `git hash-object <file>`, `git update-index --refresh`, \
                  `git check-attr attr -- <path>`, `git check-ignore <path>`, \
-                 `git apply --cached <patch>`, `git help daemon`, \
-                 or `git help upload-pack`."
+                 `git apply <patch>`, `git commit-tree <tree> -m \"…\"`, `git rev-list HEAD`, \
+                 `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
         }
@@ -3123,11 +3156,60 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp apply --cached -p1"
         ));
+        assert!(super::stage_requests_interactive_git("git apply"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp apply -p0 --reverse"
+        ));
         assert!(!super::stage_requests_interactive_git(
             "git apply --cached patch.diff"
         ));
         assert!(!super::stage_requests_interactive_git(
             "git apply patch.diff"
+        ));
+        // pack-objects/show-index/fmt-merge-msg/interpret-trailers + commit-tree (no -m/-F) +
+        // update-ref/rev-list/name-rev/check-mailmap --stdin leftovers after
+        // stripspace/mktree/index-pack/unpack/apply-cached.
+        assert!(super::stage_requests_interactive_git("git pack-objects"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp pack-objects --stdout"
+        ));
+        assert!(super::stage_requests_interactive_git("git show-index"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp show-index"
+        ));
+        assert!(super::stage_requests_interactive_git("git fmt-merge-msg"));
+        assert!(super::stage_requests_interactive_git(
+            "git interpret-trailers"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git commit-tree HEAD^{tree}"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp commit-tree deadbeef"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git commit-tree HEAD^{tree} -m ship"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git update-ref --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp update-ref --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git update-ref refs/heads/tmp HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git("git rev-list --stdin"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp rev-list --stdin --all"
+        ));
+        assert!(!super::stage_requests_interactive_git("git rev-list HEAD"));
+        assert!(super::stage_requests_interactive_git("git name-rev --stdin"));
+        assert!(super::stage_requests_interactive_git(
+            "git check-mailmap --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git name-rev HEAD"
         ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
@@ -3725,7 +3807,125 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("mktree")
                     || err.contains("index-pack")
                     || err.contains("unpack-objects")
-                    || err.contains("apply --cached")
+                    || err.contains("apply")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git apply").expect_err("hanging git apply");
+        assert!(
+            err.contains("git")
+                && (err.contains("apply")
+                    || err.contains("pack-objects")
+                    || err.contains("show-index")
+                    || err.contains("fmt-merge-msg")
+                    || err.contains("interpret-trailers")
+                    || err.contains("commit-tree")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err =
+            super::run_local_command("git pack-objects").expect_err("hanging git pack-objects");
+        assert!(
+            err.contains("git")
+                && (err.contains("pack-objects")
+                    || err.contains("show-index")
+                    || err.contains("fmt-merge-msg")
+                    || err.contains("interpret-trailers")
+                    || err.contains("apply")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git show-index").expect_err("hanging git show-index");
+        assert!(
+            err.contains("git")
+                && (err.contains("show-index")
+                    || err.contains("pack-objects")
+                    || err.contains("fmt-merge-msg")
+                    || err.contains("interpret-trailers")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err =
+            super::run_local_command("git fmt-merge-msg").expect_err("hanging git fmt-merge-msg");
+        assert!(
+            err.contains("git")
+                && (err.contains("fmt-merge-msg")
+                    || err.contains("interpret-trailers")
+                    || err.contains("pack-objects")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git interpret-trailers")
+            .expect_err("hanging git interpret-trailers");
+        assert!(
+            err.contains("git")
+                && (err.contains("interpret-trailers")
+                    || err.contains("fmt-merge-msg")
+                    || err.contains("pack-objects")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git commit-tree HEAD^{tree}")
+            .expect_err("hanging git commit-tree");
+        assert!(
+            err.contains("git")
+                && (err.contains("commit-tree")
+                    || err.contains("apply")
+                    || err.contains("pack-objects")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git update-ref --stdin")
+            .expect_err("hanging git update-ref --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("update-ref")
+                    || err.contains("rev-list")
+                    || err.contains("name-rev")
+                    || err.contains("check-mailmap")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err =
+            super::run_local_command("git rev-list --stdin").expect_err("hanging git rev-list --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("rev-list")
+                    || err.contains("update-ref")
+                    || err.contains("name-rev")
+                    || err.contains("check-mailmap")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err =
+            super::run_local_command("git name-rev --stdin").expect_err("hanging git name-rev --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("name-rev")
+                    || err.contains("rev-list")
+                    || err.contains("update-ref")
+                    || err.contains("check-mailmap")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git check-mailmap --stdin")
+            .expect_err("hanging git check-mailmap --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("check-mailmap")
+                    || err.contains("name-rev")
+                    || err.contains("rev-list")
+                    || err.contains("update-ref")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"
@@ -3822,6 +4022,32 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("editor"),
                 "finite git apply --cached path should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git apply /tmp/does-not-exist.patch") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor"),
+                "finite git apply path should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git commit-tree HEAD^{tree} -m ship") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor")
+                    && !e.contains("commit-tree"),
+                "finite git commit-tree -m should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git rev-list HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor")
+                    && !e.contains("rev-list --stdin"),
+                "finite git rev-list HEAD should not hit interactive reject: {e}"
             );
         }
     }
