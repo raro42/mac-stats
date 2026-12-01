@@ -1,3 +1,19 @@
+## Overnight note 2026-12-01 ~02:30 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through filter-branch-askpass-p4 closed; **quiltimport/fast-export/archimport/cvsexportcommit hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: RUN_CMD leftover after filter-branch/askpass/p4 — `git quiltimport` / `fast-export` / `archimport` / `cvsexportcommit`.
+- Shipped **v0.1.3219** — RUN_CMD rejects quiltimport, fast-export, archimport, and cvsexportcommit; tip `git help upload-pack` / `git status` / `git log -n 20`.
+- Ratchet keep @ d213c320c; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / `git request-pull` or `bundle` if tiny — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport clone.
+
+## Overnight merge — v0.1.3219
+
+- RUN_CMD git quiltimport / fast-export / archimport / cvsexportcommit reject after filter-branch/askpass/p4 v0.1.3218 (closes quilt series / stream export / Arch / CVS leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/filter-branch/quiltimport clone.
+
 ## Overnight note 2026-12-01 ~02:10 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
