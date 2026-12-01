@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3221] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git cvsimport` / `svn` so Discord / Instant cannot hang on CVS/SVN bridge network, auth, or long import streams leftover after request-pull / bundle. Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3220] - 2026-12-01
 
 ### Fixed
