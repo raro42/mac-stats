@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3234] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git sparse-checkout set|add --stdin` / `git check-ref-format --stdin` / `git replace --edit` / `git notes add|append -e` (even with `-m`) so Discord / Instant cannot hang on sparse-pattern / ref-format stdin plumbing or force-editor replace/notes leftover after checkout-index/graph stdin. Tip: `git sparse-checkout list`, `git check-ref-format refs/heads/main`, `git replace -l`, `git notes add -m "…"`, `git status`, `git log -n 20`.
+
 ## [0.1.3233] - 2026-12-01
 
 ### Fixed

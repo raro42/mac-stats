@@ -1114,6 +1114,11 @@ where
 /// cannot drive (EOF-less pipes hang). Finite `git checkout-index -a` / `git diff-tree HEAD` /
 /// `git for-each-ref` / `git update-index --refresh` / `git commit-graph verify` /
 /// `git multi-pack-index verify` stay allowed.
+/// `git sparse-checkout set|add --stdin` / `check-ref-format --stdin` / `replace --edit` /
+/// `notes add|append -e` (even with `-m`) are leftovers after checkout-index/graph stdin:
+/// sparse pattern / ref-format stdin plumbers and force-editor replace/notes Discord cannot drive.
+/// Finite `git sparse-checkout list` / `git check-ref-format refs/heads/main` /
+/// `git replace -l` / `git notes add -m "…"` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1261,10 +1266,13 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             return !git_message_flag_present(rest_iter());
         }
         // `git notes add` / `append` without `-m`/`-F` open $EDITOR; `edit` always does.
+        // `-e` / `--edit` forces the editor even when `-m`/`-F` is present (leftover after
+        // checkout-index/graph stdin plumbers — same force-editor hang as `git commit -e`).
         if sub == "notes" {
             let mut note_sub: Option<&str> = None;
             let mut after_note_sub = false;
             let mut msg = false;
+            let mut force_edit = false;
             for r in tokens.iter().skip(i + 1) {
                 let r = r.as_str();
                 if !after_note_sub {
@@ -1275,7 +1283,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                     after_note_sub = true;
                     continue;
                 }
-                if r == "-m"
+                if r == "-e" || r == "--edit" {
+                    force_edit = true;
+                } else if r == "-m"
                     || r == "--message"
                     || r == "-F"
                     || r == "--file"
@@ -1289,6 +1299,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                         .skip(1)
                         .take_while(|c| c.is_ascii_alphabetic())
                         .collect();
+                    if letters.contains('e') {
+                        force_edit = true;
+                    }
                     if letters.contains('m') || letters.contains('F') {
                         msg = true;
                     }
@@ -1296,7 +1309,7 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             }
             return match note_sub.map(|s| s.to_ascii_lowercase()).as_deref() {
                 Some("edit") => true,
-                Some("add") | Some("append") => !msg,
+                Some("add") | Some("append") => force_edit || !msg,
                 _ => false,
             };
         }
@@ -1485,6 +1498,50 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             let stdin_packs = rest.iter().any(|r| *r == "--stdin-packs");
             if is_write && stdin_packs {
                 return true;
+            }
+            return false;
+        }
+        // `git sparse-checkout set|add --stdin` waits on pattern stdin forever (leftover after
+        // checkout-index/graph stdin plumbers). Finite `list` / `set <path>` / `add <path>` stay.
+        if sub == "sparse-checkout" {
+            let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
+            let set_or_add = rest.iter().any(|r| {
+                r.eq_ignore_ascii_case("set") || r.eq_ignore_ascii_case("add")
+            });
+            let stdin = rest.iter().any(|r| *r == "--stdin");
+            if set_or_add && stdin {
+                return true;
+            }
+            return false;
+        }
+        // `git check-ref-format --stdin` waits on ref-name stdin forever (same leftover class).
+        // Finite `git check-ref-format refs/heads/main` stays allowed.
+        if sub == "check-ref-format" {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--stdin" {
+                    return true;
+                }
+            }
+            return false;
+        }
+        // `git replace --edit` / `-e` opens $EDITOR on the object (same leftover force-editor
+        // class as `commit -e` / `notes add -e`). Finite `git replace -l` stays allowed.
+        if sub == "replace" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r == "-e" || r == "--edit" {
+                    return true;
+                }
+                if r.starts_with('-') && !r.starts_with("--") {
+                    let letters: String = r
+                        .chars()
+                        .skip(1)
+                        .take_while(|c| c.is_ascii_alphabetic())
+                        .collect();
+                    if letters.contains('e') {
+                        return true;
+                    }
+                }
             }
             return false;
         }
@@ -2240,6 +2297,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` / \
                  `checkout-index --stdin` / `diff-tree --stdin` / `for-each-ref --stdin` / \
                  `commit-graph write --stdin-commits` / `multi-pack-index write --stdin-packs` / \
+                 `sparse-checkout set|add --stdin` / `check-ref-format --stdin` / \
+                 `replace --edit` / `notes add|append -e` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
@@ -2255,6 +2314,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  lfs / subtree / mktag / get-tar-commit-id / patch-id / mailinfo / mailsplit / \
                  checkout-index stdin / diff-tree stdin / for-each-ref stdin / \
                  commit-graph --stdin-commits / multi-pack-index --stdin-packs / \
+                 sparse-checkout stdin / check-ref-format stdin / replace --edit / notes -e / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -2265,6 +2325,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `git apply <patch>`, `git commit-tree <tree> -m \"…\"`, `git rev-list HEAD`, \
                  `git remote -v`, `git archive HEAD`, `git checkout-index -a`, `git diff-tree HEAD`, \
                  `git for-each-ref`, `git commit-graph verify`, `git multi-pack-index verify`, \
+                 `git sparse-checkout list`, `git check-ref-format refs/heads/main`, \
+                 `git replace -l`, \
                  `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
@@ -3496,6 +3558,48 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git multi-pack-index verify"
         ));
+        // sparse-checkout --stdin / check-ref-format --stdin / replace --edit /
+        // notes add|append -e leftovers after checkout-index/graph stdin.
+        assert!(super::stage_requests_interactive_git(
+            "git sparse-checkout set --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git sparse-checkout add --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp sparse-checkout set --cone --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git sparse-checkout list"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git sparse-checkout set src/"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git check-ref-format --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git check-ref-format refs/heads/main"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git replace --edit HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git replace -e HEAD"
+        ));
+        assert!(!super::stage_requests_interactive_git("git replace -l"));
+        assert!(super::stage_requests_interactive_git(
+            "git notes add -e -m x HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git notes append --edit -m x HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git notes add -em x HEAD"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git notes add -m x HEAD"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -4471,6 +4575,58 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // sparse-checkout --stdin / check-ref-format --stdin / replace --edit /
+        // notes add -e leftovers after checkout-index/graph stdin.
+        let err = super::run_local_command("git sparse-checkout set --stdin")
+            .expect_err("hanging git sparse-checkout set --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("sparse-checkout")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git sparse-checkout add --stdin")
+            .expect_err("hanging git sparse-checkout add --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("sparse-checkout")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git check-ref-format --stdin")
+            .expect_err("hanging git check-ref-format --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("check-ref-format")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git replace --edit HEAD")
+            .expect_err("hanging git replace --edit");
+        assert!(
+            err.contains("git")
+                && (err.contains("replace")
+                    || err.contains("edit")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git notes add -e -m x HEAD")
+            .expect_err("hanging git notes add -e");
+        assert!(
+            err.contains("git")
+                && (err.contains("notes")
+                    || err.contains("edit")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -4606,6 +4762,39 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("stdin-packs"),
                 "finite git multi-pack-index verify should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git sparse-checkout list") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("sparse-checkout set|add --stdin")
+                    && !e.contains("sparse-checkout stdin"),
+                "finite git sparse-checkout list should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git check-ref-format refs/heads/main") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("check-ref-format --stdin"),
+                "finite git check-ref-format refs/heads/main should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git replace -l") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("replace --edit"),
+                "finite git replace -l should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git notes add -m x HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("notes add|append -e"),
+                "finite git notes add -m should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git check-attr text -- Cargo.toml") {
