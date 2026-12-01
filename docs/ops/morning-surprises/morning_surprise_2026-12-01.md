@@ -1,8 +1,9 @@
 # Morning surprise — 2026-12-01
 
-Overnight autoresearch kept **v0.1.3223** (and earlier **v0.1.3222** / **v0.1.3221** / **v0.1.3220** / **v0.1.3219** / **v0.1.3218** / **v0.1.3217** / **v0.1.3216** / **v0.1.3215** / **v0.1.3214**).
+Overnight autoresearch kept **v0.1.3224** (and earlier **v0.1.3223** / **v0.1.3222** / **v0.1.3221** / **v0.1.3220** / **v0.1.3219** / **v0.1.3218** / **v0.1.3217** / **v0.1.3216** / **v0.1.3215** / **v0.1.3214**).
 
 ## Shipped
+- **RUN_CMD hang guard (v0.1.3224):** reject `git submodule` / `cat-file --batch*` / `hash-object --stdin` / `--stdin-paths` — Discord cannot hang on nested clone/update waits or stdin batch/hash pipes leftover after difftool--helper / hook / for-each-repo. Finite `git cat-file -t HEAD` and `git hash-object <file>` stay allowed.
 - **RUN_CMD hang guard (v0.1.3223):** reject `git difftool--helper` / `hook` / `for-each-repo` — Discord cannot hang on GUI helper wait, hook runner wait, or multi-repo command fan-out leftover after maintenance / bisect / am.
 - **RUN_CMD hang guard (v0.1.3222):** reject `git maintenance` / `bisect` / `am` — Discord cannot hang on background scheduler, interactive bisect, or mailbox/stdin apply leftover after cvsimport / svn.
 - **RUN_CMD hang guard (v0.1.3221):** reject `git cvsimport` / `svn` — Discord cannot hang on CVS/SVN bridge network, auth, or long import streams leftover after request-pull / bundle.
@@ -23,5 +24,5 @@ Overnight autoresearch kept **v0.1.3223** (and earlier **v0.1.3222** / **v0.1.32
 ## Try next
 - Dark layout-daily when the next calendar day opens (already spent today).
 - Window-only `feature-*` recapture when Screen Recording TCC allows.
-- Other forever-git leftovers if still allowlisted (`submodule` / `cat-file --batch` / `hash-object --stdin-paths`) — not Quiet clones.
-- Not Quiet / Empty / create-tool-date / credential-helper-mail / remote-http / filter-branch / quiltimport / request-pull / cvsimport / maintenance / difftool--helper clones.
+- Other forever-git leftovers if still allowlisted (`update-index --stdin` / `check-attr --stdin` / `check-ignore --stdin` / `column`) — not Quiet clones.
+- Not Quiet / Empty / create-tool-date / credential-helper-mail / remote-http / filter-branch / quiltimport / request-pull / cvsimport / maintenance / difftool--helper / submodule clones.

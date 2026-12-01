@@ -1,3 +1,18 @@
+## Overnight note 2026-12-01 ~04:35 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through difftool-helper-hook-for-each-repo closed; **submodule/cat-file--batch/hash-object--stdin hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; Bot connected after install.
+- Fuel: RUN_CMD leftover after difftool--helper/hook/for-each-repo — `git submodule` / `cat-file --batch*` / `hash-object --stdin(--paths)`.
+- Shipped **v0.1.3224** — RUN_CMD rejects submodule, cat-file --batch*, and hash-object --stdin/--stdin-paths; tip `git cat-file -t HEAD` / `git hash-object <file>` / `git status` / `git log -n 20`.
+- Ratchet keep @ 8894759c4; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers if tiny (`update-index --stdin` / `check-attr --stdin` / `check-ignore --stdin` / `column`) — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule clone.
+
+## Overnight merge — v0.1.3224
+
+- RUN_CMD git submodule / cat-file --batch* / hash-object --stdin(--paths) reject after difftool--helper/hook/for-each-repo v0.1.3223 (closes nested clone/update / stdin batch/hash leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/difftool--helper/submodule clone.
 ## Overnight note 2026-12-01 ~04:10 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
