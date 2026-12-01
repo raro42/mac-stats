@@ -1129,6 +1129,11 @@ where
 /// stdin plumbers Discord cannot drive (EOF-less pipes hang). Finite `git log -n 20` /
 /// `git show HEAD` / `git format-patch -1 HEAD` / `git diff HEAD~1 HEAD` / `git name-rev HEAD` /
 /// `git notes list` stay allowed.
+/// `git notes remove --stdin` / `blame|annotate --contents -` are leftovers after
+/// log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy: notes-remove stdin and
+/// blame/annotate contents-from-stdin plumbers Discord cannot drive (EOF-less pipes hang).
+/// Finite `git notes remove <object>` / `git blame HEAD -- <file>` / `git annotate <file>` stay
+/// allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1280,6 +1285,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // checkout-index/graph stdin plumbers — same force-editor hang as `git commit -e`).
         // `git notes copy --stdin` waits on object-id stdin forever (leftover after
         // merge-tree/show-ref/diff-pairs/envsubst — same stdin plumber class as log --stdin).
+        // `git notes remove --stdin` waits on object-id stdin forever (leftover after
+        // log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy — same class).
         if sub == "notes" {
             let mut note_sub: Option<&str> = None;
             let mut after_note_sub = false;
@@ -1325,7 +1332,7 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             return match note_sub.map(|s| s.to_ascii_lowercase()).as_deref() {
                 Some("edit") => true,
                 Some("add") | Some("append") => force_edit || !msg,
-                Some("copy") => stdin,
+                Some("copy") | Some("remove") => stdin,
                 _ => false,
             };
         }
@@ -1743,6 +1750,30 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                         return true;
                     }
                 }
+            }
+            return false;
+        }
+        // `git blame --contents -` / `annotate --contents -` (or `--contents=-`) wait on file
+        // contents from stdin forever (leftover after log/show/diff/format-patch/whatchanged/
+        // annotate-stdin/notes-copy). Finite `git blame HEAD -- file` / `git annotate file` stay
+        // allowed (`--contents <path>` with a real path is finite).
+        if matches!(sub.as_str(), "blame" | "annotate") {
+            let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
+            let mut i_rest = 0usize;
+            while i_rest < rest.len() {
+                let r = rest[i_rest];
+                if r == "--contents" {
+                    let next = rest.get(i_rest + 1).copied().unwrap_or("");
+                    if next == "-" {
+                        return true;
+                    }
+                    i_rest += 2;
+                    continue;
+                }
+                if r.strip_prefix("--contents=") == Some("-") {
+                    return true;
+                }
+                i_rest += 1;
             }
             return false;
         }
@@ -2367,6 +2398,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `sh-i18n--envsubst` / \
                  `log --stdin` / `whatchanged --stdin` / `show --stdin` / `format-patch --stdin` / \
                  `diff --stdin` / `name-rev --annotate-stdin` / `notes copy --stdin` / \
+                 `notes remove --stdin` / `blame|annotate --contents -` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
@@ -2386,7 +2418,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  merge-tree stdin / show-ref --exclude-existing / diff-pairs / \
                  sh-i18n--envsubst / log --stdin / whatchanged --stdin / show --stdin / \
                  format-patch --stdin / diff --stdin / name-rev --annotate-stdin / \
-                 notes copy --stdin / \
+                 notes copy --stdin / notes remove --stdin / blame|annotate --contents - / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -2400,7 +2432,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `git sparse-checkout list`, `git check-ref-format refs/heads/main`, \
                  `git replace -l`, `git merge-tree --write-tree <a> <b>`, `git show-ref`, \
                  `git show HEAD`, `git format-patch -1 HEAD`, `git diff HEAD~1 HEAD`, \
-                 `git name-rev HEAD`, `git notes list`, \
+                 `git name-rev HEAD`, `git notes list`, `git notes remove <object>`, \
+                 `git blame HEAD -- <file>`, `git annotate <file>`, \
                  `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
@@ -3742,6 +3775,35 @@ mod run_cmd_stage_validate_tests {
             "git notes copy abc def"
         ));
         assert!(!super::stage_requests_interactive_git("git notes list"));
+        // notes remove --stdin + blame/annotate --contents - leftovers after
+        // log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy.
+        assert!(super::stage_requests_interactive_git(
+            "git notes remove --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git notes remove -f --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git notes remove abcdef"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git blame --contents - -- README.md"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git blame --contents=- -- README.md"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git annotate --contents - -- README.md"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git blame HEAD -- README.md"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git blame --contents /tmp/x -- README.md"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git annotate README.md"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -4883,6 +4945,42 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // notes remove --stdin + blame/annotate --contents - leftovers after
+        // log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy.
+        let err = super::run_local_command("git notes remove --stdin")
+            .expect_err("hanging git notes remove --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("notes")
+                    || err.contains("remove")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git blame --contents - -- README.md")
+            .expect_err("hanging git blame --contents -");
+        assert!(
+            err.contains("git")
+                && (err.contains("blame")
+                    || err.contains("contents")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git annotate --contents=- -- README.md")
+            .expect_err("hanging git annotate --contents=-");
+        assert!(
+            err.contains("git")
+                && (err.contains("annotate")
+                    || err.contains("blame")
+                    || err.contains("contents")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -5115,8 +5213,27 @@ mod run_cmd_stage_validate_tests {
             assert!(
                 !e.contains("interactive `git")
                     && !e.contains("hunk menus")
-                    && !e.contains("notes copy --stdin"),
+                    && !e.contains("notes copy --stdin")
+                    && !e.contains("notes remove --stdin"),
                 "finite git notes list should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git blame HEAD -- README.md") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("blame --contents")
+                    && !e.contains("--contents -"),
+                "finite git blame path should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git annotate README.md") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("annotate --contents")
+                    && !e.contains("--contents -"),
+                "finite git annotate path should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git check-attr text -- Cargo.toml") {

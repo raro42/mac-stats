@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3237] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git notes remove --stdin` and `git blame|annotate --contents -` (or `--contents=-`) so Discord / Instant cannot hang on notes-remove stdin or blame/annotate contents-from-stdin plumbing leftover after log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy. Tip: `git notes remove <object>`, `git blame HEAD -- <file>`, `git annotate <file>`, `git notes list`, `git status`, `git log -n 20`.
+
 ## [0.1.3236] - 2026-12-01
 
 ### Fixed
