@@ -1,8 +1,9 @@
 # Morning surprise — 2026-12-01
 
-Overnight autoresearch kept **v0.1.3221** (and earlier **v0.1.3220** / **v0.1.3219** / **v0.1.3218** / **v0.1.3217** / **v0.1.3216** / **v0.1.3215** / **v0.1.3214**).
+Overnight autoresearch kept **v0.1.3222** (and earlier **v0.1.3221** / **v0.1.3220** / **v0.1.3219** / **v0.1.3218** / **v0.1.3217** / **v0.1.3216** / **v0.1.3215** / **v0.1.3214**).
 
 ## Shipped
+- **RUN_CMD hang guard (v0.1.3222):** reject `git maintenance` / `bisect` / `am` — Discord cannot hang on background scheduler, interactive bisect, or mailbox/stdin apply leftover after cvsimport / svn.
 - **RUN_CMD hang guard (v0.1.3221):** reject `git cvsimport` / `svn` — Discord cannot hang on CVS/SVN bridge network, auth, or long import streams leftover after request-pull / bundle.
 - **RUN_CMD hang guard (v0.1.3220):** reject `git request-pull` / `bundle` — Discord cannot hang on remote pull-summary waits or huge/stdin bundle streams leftover after quiltimport / fast-export.
 - **RUN_CMD hang guard (v0.1.3219):** reject `git quiltimport` / `fast-export` / `archimport` / `cvsexportcommit` — Discord cannot hang on quilt series, stream export, or Arch / CVS bridge leftover after filter-branch / askpass / p4.
@@ -21,5 +22,5 @@ Overnight autoresearch kept **v0.1.3221** (and earlier **v0.1.3220** / **v0.1.32
 ## Try next
 - Dark layout-daily when the next calendar day opens (already spent today).
 - Window-only `feature-*` recapture when Screen Recording TCC allows.
-- Other foreign-VCS / forever git leftovers if still allowlisted (not Quiet clones).
-- Not Quiet / Empty / create-tool-date / credential-helper-mail / remote-http / filter-branch / quiltimport / request-pull / cvsimport clones.
+- Other forever-git leftovers if still allowlisted (`difftool--helper` / `hook` / `for-each-repo`) — not Quiet clones.
+- Not Quiet / Empty / create-tool-date / credential-helper-mail / remote-http / filter-branch / quiltimport / request-pull / cvsimport / maintenance clones.

@@ -1,3 +1,18 @@
+## Overnight note 2026-12-01 ~03:45 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through cvsimport-svn closed; **maintenance/bisect/am hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; Bot connected after install.
+- Fuel: RUN_CMD leftover after cvsimport/svn — `git maintenance` / `bisect` / `am`.
+- Shipped **v0.1.3222** — RUN_CMD rejects maintenance, bisect, and am; tip `git help upload-pack` / `git status` / `git log -n 20`.
+- Ratchet keep @ 83e872944; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers if tiny (`difftool--helper` / `hook` / `for-each-repo`) — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance clone.
+
+## Overnight merge — v0.1.3222
+
+- RUN_CMD git maintenance / bisect / am reject after cvsimport/svn v0.1.3221 (closes scheduler / interactive bisect / mailbox-stdin leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/cvsimport/maintenance clone.
 ## Overnight note 2026-12-01 ~03:20 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
