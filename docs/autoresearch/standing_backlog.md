@@ -1,3 +1,19 @@
+## Overnight note 2026-12-01 ~02:55 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through quilt-fast-export closed; **request-pull/bundle hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: RUN_CMD leftover after quiltimport/fast-export — `git request-pull` / `bundle`.
+- Shipped **v0.1.3220** — RUN_CMD rejects request-pull and bundle; tip `git help upload-pack` / `git status` / `git log -n 20`.
+- Ratchet keep @ 4e09f8be2; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / `git cvsimport` or `git svn` if tiny — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull clone.
+
+## Overnight merge — v0.1.3220
+
+- RUN_CMD git request-pull / bundle reject after quiltimport/fast-export v0.1.3219 (closes remote pull-summary / bundle stream leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/quiltimport/request-pull clone.
+
 ## Overnight note 2026-12-01 ~02:30 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
