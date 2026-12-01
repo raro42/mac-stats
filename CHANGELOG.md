@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3236] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git log --stdin` / `git whatchanged --stdin` / `git show --stdin` / `git format-patch --stdin` / `git diff --stdin` / `git name-rev --annotate-stdin` / `git notes copy --stdin` so Discord / Instant cannot hang on rev-list-family / annotate-stdin / notes-copy stdin plumbing leftover after merge-tree/show-ref/diff-pairs/envsubst. Tip: `git log -n 20`, `git show HEAD`, `git format-patch -1 HEAD`, `git diff HEAD~1 HEAD`, `git name-rev HEAD`, `git notes list`, `git status`.
+
 ## [0.1.3235] - 2026-12-01
 
 ### Fixed

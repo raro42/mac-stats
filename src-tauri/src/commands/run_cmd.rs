@@ -1123,6 +1123,12 @@ where
 /// `sh-i18n--envsubst` are leftovers after sparse-checkout/check-ref-format/replace/notes-e:
 /// merge-batch / exclude-existing / pair-diff / envsubst stdin plumbers Discord cannot drive
 /// (EOF-less pipes hang). Finite `git merge-tree --write-tree a b` / `git show-ref` stay allowed.
+/// `git log --stdin` / `whatchanged --stdin` / `show --stdin` / `format-patch --stdin` /
+/// `diff --stdin` / `name-rev --annotate-stdin` / `notes copy --stdin` are leftovers after
+/// merge-tree/show-ref/diff-pairs/envsubst: rev-list-family / annotate-stdin / notes-copy
+/// stdin plumbers Discord cannot drive (EOF-less pipes hang). Finite `git log -n 20` /
+/// `git show HEAD` / `git format-patch -1 HEAD` / `git diff HEAD~1 HEAD` / `git name-rev HEAD` /
+/// `git notes list` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1272,11 +1278,14 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git notes add` / `append` without `-m`/`-F` open $EDITOR; `edit` always does.
         // `-e` / `--edit` forces the editor even when `-m`/`-F` is present (leftover after
         // checkout-index/graph stdin plumbers — same force-editor hang as `git commit -e`).
+        // `git notes copy --stdin` waits on object-id stdin forever (leftover after
+        // merge-tree/show-ref/diff-pairs/envsubst — same stdin plumber class as log --stdin).
         if sub == "notes" {
             let mut note_sub: Option<&str> = None;
             let mut after_note_sub = false;
             let mut msg = false;
             let mut force_edit = false;
+            let mut stdin = false;
             for r in tokens.iter().skip(i + 1) {
                 let r = r.as_str();
                 if !after_note_sub {
@@ -1289,6 +1298,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 }
                 if r == "-e" || r == "--edit" {
                     force_edit = true;
+                } else if r == "--stdin" {
+                    stdin = true;
                 } else if r == "-m"
                     || r == "--message"
                     || r == "-F"
@@ -1314,6 +1325,7 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             return match note_sub.map(|s| s.to_ascii_lowercase()).as_deref() {
                 Some("edit") => true,
                 Some("add") | Some("append") => force_edit || !msg,
+                Some("copy") => stdin,
                 _ => false,
             };
         }
@@ -1576,6 +1588,21 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         if matches!(sub.as_str(), "diff-pairs" | "sh-i18n--envsubst") {
             return true;
         }
+        // `git log --stdin` / `whatchanged --stdin` / `show --stdin` / `format-patch --stdin` /
+        // `diff --stdin` wait on rev-list stdin forever (leftover after merge-tree/show-ref/
+        // diff-pairs/envsubst). Finite `git log -n 20` / `git show HEAD` /
+        // `git format-patch -1 HEAD` / `git diff HEAD~1 HEAD` stay allowed.
+        if matches!(
+            sub.as_str(),
+            "log" | "whatchanged" | "show" | "format-patch" | "diff"
+        ) {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--stdin" {
+                    return true;
+                }
+            }
+            return false;
+        }
         // `git archive --remote` / `--remote=<url>` waits on a remote forever (network leftover
         // after clone/fetch/push/ls-remote/remote-update). Local `git archive HEAD` stays allowed.
         if sub == "archive" {
@@ -1665,14 +1692,20 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             return !git_message_flag_present(rest_iter());
         }
         // `git update-ref --stdin` / `rev-list --stdin` / `name-rev --stdin` /
-        // `check-mailmap --stdin` wait on stdin forever (same leftover class).
-        // Finite path/rev forms stay allowed (`git rev-list HEAD`, `git update-ref ref sha`).
+        // `name-rev --annotate-stdin` / `check-mailmap --stdin` wait on stdin forever
+        // (same leftover class; `--annotate-stdin` is the name-rev hole after merge-tree).
+        // Finite path/rev forms stay allowed (`git rev-list HEAD`, `git name-rev HEAD`,
+        // `git update-ref ref sha`).
         if matches!(
             sub.as_str(),
             "update-ref" | "rev-list" | "name-rev" | "check-mailmap"
         ) {
             for r in tokens.iter().skip(i + 1) {
-                if r.as_str() == "--stdin" {
+                let r = r.as_str();
+                if r == "--stdin"
+                    || (sub == "name-rev"
+                        && (r == "--annotate-stdin" || r.starts_with("--annotate-stdin=")))
+                {
                     return true;
                 }
             }
@@ -2332,6 +2365,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `replace --edit` / `notes add|append -e` / \
                  `merge-tree --stdin` / `show-ref --exclude-existing` / `diff-pairs` / \
                  `sh-i18n--envsubst` / \
+                 `log --stdin` / `whatchanged --stdin` / `show --stdin` / `format-patch --stdin` / \
+                 `diff --stdin` / `name-rev --annotate-stdin` / `notes copy --stdin` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
@@ -2349,7 +2384,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  commit-graph --stdin-commits / multi-pack-index --stdin-packs / \
                  sparse-checkout stdin / check-ref-format stdin / replace --edit / notes -e / \
                  merge-tree stdin / show-ref --exclude-existing / diff-pairs / \
-                 sh-i18n--envsubst / \
+                 sh-i18n--envsubst / log --stdin / whatchanged --stdin / show --stdin / \
+                 format-patch --stdin / diff --stdin / name-rev --annotate-stdin / \
+                 notes copy --stdin / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -2362,6 +2399,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `git for-each-ref`, `git commit-graph verify`, `git multi-pack-index verify`, \
                  `git sparse-checkout list`, `git check-ref-format refs/heads/main`, \
                  `git replace -l`, `git merge-tree --write-tree <a> <b>`, `git show-ref`, \
+                 `git show HEAD`, `git format-patch -1 HEAD`, `git diff HEAD~1 HEAD`, \
+                 `git name-rev HEAD`, `git notes list`, \
                  `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
@@ -3664,6 +3703,45 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git sh-i18n--envsubst '$1'"
         ));
+        // log/whatchanged/show/format-patch/diff --stdin + name-rev --annotate-stdin +
+        // notes copy --stdin leftovers after merge-tree/show-ref/diff-pairs/envsubst.
+        assert!(super::stage_requests_interactive_git("git log --stdin"));
+        assert!(super::stage_requests_interactive_git(
+            "git log --stdin -n 1"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git whatchanged --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git("git show --stdin"));
+        assert!(super::stage_requests_interactive_git(
+            "git format-patch --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git format-patch --stdout --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git("git diff --stdin"));
+        assert!(!super::stage_requests_interactive_git("git log -n 20"));
+        assert!(!super::stage_requests_interactive_git("git show HEAD"));
+        assert!(!super::stage_requests_interactive_git(
+            "git format-patch -1 HEAD"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git diff HEAD~1 HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git name-rev --annotate-stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git name-rev --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git("git name-rev HEAD"));
+        assert!(super::stage_requests_interactive_git(
+            "git notes copy --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git notes copy abc def"
+        ));
+        assert!(!super::stage_requests_interactive_git("git notes list"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -4731,6 +4809,80 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // log/whatchanged/show/format-patch/diff --stdin + name-rev --annotate-stdin +
+        // notes copy --stdin leftovers after merge-tree/show-ref/diff-pairs/envsubst.
+        let err = super::run_local_command("git log --stdin")
+            .expect_err("hanging git log --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("log --stdin")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git format-patch --stdin")
+            .expect_err("hanging git format-patch --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("format-patch")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git show --stdin")
+            .expect_err("hanging git show --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("show --stdin")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git diff --stdin")
+            .expect_err("hanging git diff --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("diff --stdin")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git whatchanged --stdin")
+            .expect_err("hanging git whatchanged --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("whatchanged")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git name-rev --annotate-stdin")
+            .expect_err("hanging git name-rev --annotate-stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("name-rev")
+                    || err.contains("annotate-stdin")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git notes copy --stdin")
+            .expect_err("hanging git notes copy --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("notes")
+                    || err.contains("copy")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -4916,6 +5068,55 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("show-ref --exclude-existing"),
                 "finite git show-ref should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git log -n 1") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("log --stdin"),
+                "finite git log -n should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git show HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("show --stdin"),
+                "finite git show HEAD should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git format-patch -1 HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("format-patch --stdin"),
+                "finite git format-patch -1 should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git diff HEAD~1 HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("diff --stdin"),
+                "finite git diff revs should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git name-rev HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("annotate-stdin")
+                    && !e.contains("name-rev --stdin"),
+                "finite git name-rev HEAD should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git notes list") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("notes copy --stdin"),
+                "finite git notes list should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git check-attr text -- Cargo.toml") {
