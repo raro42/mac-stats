@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3230] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git add -e` / `--edit` and `git commit -e` / `--edit` so Discord / Instant cannot hang on `$EDITOR` patch/message leftover after archive-remote/backfill. Tip: `git add <path>`, `git commit -m "…"`, `git status`, `git log -n 20`.
+
 ## [0.1.3229] - 2026-12-01
 
 ### Fixed

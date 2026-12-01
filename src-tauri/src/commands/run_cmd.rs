@@ -1099,6 +1099,9 @@ where
 /// `git archive --remote` / `backfill` are leftovers after clone/fetch/push/ls-remote/remote-update:
 /// remote archive fetch and partial-clone backfill wait on the network Discord cannot drive.
 /// Local `git archive HEAD` stays allowed.
+/// `git add -e` / `--edit` and `git commit --edit` / `-e` are leftovers after archive-remote/backfill:
+/// they open `$EDITOR` on a patch / message Discord cannot drive (distinct from `-p`/`-i` hunk menus).
+/// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
@@ -1180,6 +1183,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             return !git_pull_skips_editor(rest_iter());
         }
         // Commit without a non-editor message opens $EDITOR (hang); -p/-i still patch menus.
+        // `--edit` / `-e` forces the editor even when `-m`/`-F`/`-C` is present (leftover after
+        // archive-remote/backfill — same editor hang class as `git add -e`).
         if sub == "commit" {
             for r in tokens.iter().skip(i + 1) {
                 let r = r.as_str();
@@ -1187,6 +1192,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                     || r == "--patch"
                     || r == "-i"
                     || r == "--interactive"
+                    || r == "-e"
+                    || r == "--edit"
                 {
                     return true;
                 }
@@ -1196,7 +1203,7 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                         .skip(1)
                         .take_while(|c| c.is_ascii_alphabetic())
                         .collect();
-                    if letters.contains('p') || letters.contains('i') {
+                    if letters.contains('p') || letters.contains('i') || letters.contains('e') {
                         return true;
                     }
                 }
@@ -1521,16 +1528,20 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             return false;
         }
         // Patch / interactive staging for add / checkout / reset / restore / stash / clean.
+        // `git add -e` / `--edit` opens $EDITOR on a patch (leftover after archive-remote/backfill;
+        // distinct from `-p`/`-i` hunk menus). Other subs here do not take `--edit`.
         if matches!(
             sub.as_str(),
             "add" | "checkout" | "reset" | "restore" | "stash" | "clean"
         ) {
+            let add_edit = sub == "add";
             for rest in tokens.iter().skip(i + 1) {
                 let r = rest.as_str();
                 if r == "-p"
                     || r == "--patch"
                     || r == "-i"
                     || r == "--interactive"
+                    || (add_edit && (r == "-e" || r == "--edit"))
                 {
                     return true;
                 }
@@ -1540,7 +1551,10 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                         .skip(1)
                         .take_while(|c| c.is_ascii_alphabetic())
                         .collect();
-                    if letters.contains('p') || letters.contains('i') {
+                    if letters.contains('p')
+                        || letters.contains('i')
+                        || (add_edit && letters.contains('e'))
+                    {
                         return true;
                     }
                 }
@@ -2136,8 +2150,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         }
         if cmd == "git" && stage_requests_interactive_git(stage) {
             return Err(
-                "RUN_CMD: interactive `git` (`add -p` / `-i`, `rebase -i`/`--continue`, patch modes, \
+                "RUN_CMD: interactive `git` (`add -p` / `-i` / `-e`/`--edit`, `rebase -i`/`--continue`, patch modes, \
                  commit/merge/cherry-pick/revert/annotated-tag/notes without `-m`/`--no-edit`, \
+                 `commit -e`/`--edit`, \
                  `pull` without `--ff-only`/`--no-edit`, `config --edit`, `branch --edit-description`, \
                  `daemon` / `upload-pack` / `receive-pack` / `send-pack` / `fetch-pack` / \
                  `http-backend` / `upload-archive` / `cvsserver` / `instaweb` / `shell` / \
@@ -2836,6 +2851,13 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git("git add -i"));
         assert!(super::stage_requests_interactive_git("git add --interactive"));
         assert!(super::stage_requests_interactive_git("git add -ip"));
+        // add -e / --edit opens $EDITOR on a patch (leftover after archive-remote/backfill).
+        assert!(super::stage_requests_interactive_git("git add -e"));
+        assert!(super::stage_requests_interactive_git("git add --edit"));
+        assert!(super::stage_requests_interactive_git("git add -e README.md"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp add --edit path"
+        ));
         assert!(super::stage_requests_interactive_git("git checkout -p HEAD"));
         assert!(super::stage_requests_interactive_git("git reset -p"));
         assert!(super::stage_requests_interactive_git("git restore -p"));
@@ -2845,6 +2867,11 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git("git commit"));
         assert!(super::stage_requests_interactive_git("git commit --amend"));
         assert!(super::stage_requests_interactive_git("git commit -a"));
+        // commit --edit / -e forces $EDITOR even with -m (same leftover editor hang class).
+        assert!(super::stage_requests_interactive_git(
+            "git commit -m ship --edit"
+        ));
+        assert!(super::stage_requests_interactive_git("git commit -em ship"));
         assert!(super::stage_requests_interactive_git("git rebase -i HEAD~1"));
         assert!(super::stage_requests_interactive_git(
             "git rebase --interactive HEAD~1"
@@ -4098,6 +4125,36 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("archive --remote")
                     || err.contains("clone")
                     || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // add -e / --edit and commit --edit leftovers after archive-remote/backfill.
+        let err = super::run_local_command("git add -e README.md").expect_err("hanging git add -e");
+        assert!(
+            err.contains("git")
+                && (err.contains("add -e")
+                    || err.contains("--edit")
+                    || err.contains("editor")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git add --edit")
+            .expect_err("hanging git add --edit");
+        assert!(
+            err.contains("git")
+                && (err.contains("add -e")
+                    || err.contains("--edit")
+                    || err.contains("editor")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git commit -m ship --edit")
+            .expect_err("hanging git commit --edit");
+        assert!(
+            err.contains("git")
+                && (err.contains("commit -e")
+                    || err.contains("--edit")
+                    || err.contains("editor")
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
