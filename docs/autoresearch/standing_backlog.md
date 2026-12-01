@@ -1,3 +1,19 @@
+## Overnight note 2026-12-01 ~20:09 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through apply-pack-showindex-fmt-trailers-committree-stdinplumbers closed; **clone/fetch/push/ls-remote/remote-update network hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3228; Bot connected.
+- Fuel: clear new forever-git hang class after stdin plumbers — `git clone` / `fetch` / `push` / `ls-remote` / `remote update` (unbounded network; distinct from remote-http helpers).
+- Shipped **v0.1.3228** — RUN_CMD rejects those network leftovers; tip `git status` / `git log -n 20` / `git pull --ff-only` / `git remote -v`.
+- Ratchet keep @ 8c14e9452; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch clone.
+
+## Overnight merge — v0.1.3228
+
+- RUN_CMD git clone / fetch / push / ls-remote / remote update reject after stdin-plumber hang-guards v0.1.3227 (closes unbounded network leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/apply-pack/stdinplumbers/clone-fetch clone.
+
 ## Overnight note 2026-12-01 ~05:50 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
