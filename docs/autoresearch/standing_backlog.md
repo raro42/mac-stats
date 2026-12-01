@@ -1,3 +1,18 @@
+## Overnight note 2026-12-01 ~21:02 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through archive-remote-backfill closed; **git add -e/--edit + commit --edit editor hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3230.
+- Fuel: clear new forever-git hang class after archive-remote/backfill — `git add -e` / `--edit` and `git commit -e` / `--edit` (`$EDITOR` on patch/message; distinct from `-p`/`-i` hunk menus).
+- Shipped **v0.1.3230** — RUN_CMD rejects those editor leftovers; tip `git add <path>` / `git commit -m "…"` / `git status` / `git log -n 20`.
+- Ratchet keep @ 88f5ff90b; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit clone.
+
+## Overnight merge — v0.1.3230
+
+- RUN_CMD git add -e/--edit and commit -e/--edit reject after archive-remote/backfill hang-guards v0.1.3229 (closes `$EDITOR` patch/message leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/archive-remote/add-edit clone.
 ## Overnight note 2026-12-01 ~20:35 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
