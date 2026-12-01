@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3226] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git stripspace`, `git mktree`, `git index-pack`, `git unpack-objects`, and `git apply --cached` with no patch path so Discord / Instant cannot hang on stdin strip/tree/pack pipes or cached apply-from-stdin leftover after update-index / check-attr / check-ignore / column. Tip: `git apply --cached <patch>`, `git status`, `git log -n 20`.
+
 ## [0.1.3225] - 2026-12-01
 
 ### Fixed
