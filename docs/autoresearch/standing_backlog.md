@@ -1,3 +1,18 @@
+## Overnight note 2026-12-01 ~03:20 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through request-pull-bundle closed; **cvsimport/svn hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; Bot connected after install.
+- Fuel: RUN_CMD leftover after request-pull/bundle — `git cvsimport` / `svn`.
+- Shipped **v0.1.3221** — RUN_CMD rejects cvsimport and svn; tip `git help upload-pack` / `git status` / `git log -n 20`.
+- Ratchet keep @ 32af69541; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other foreign-VCS leftovers if tiny — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport clone.
+
+## Overnight merge — v0.1.3221
+
+- RUN_CMD git cvsimport / svn reject after request-pull/bundle v0.1.3220 (closes CVS/SVN bridge leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/request-pull/cvsimport clone.
 ## Overnight note 2026-12-01 ~02:55 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
