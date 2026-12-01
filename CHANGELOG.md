@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3228] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git clone`, `git fetch`, `git push`, `git ls-remote`, and `git remote update` so Discord / Instant cannot hang on unbounded network waits leftover after stdin plumbing hang-guards. Tip: `git status`, `git log -n 20`, `git pull --ff-only`, `git remote -v`.
+
 ## [0.1.3227] - 2026-12-01
 
 ### Fixed

@@ -1093,12 +1093,15 @@ where
 /// stripspace/mktree/index-pack/unpack/apply-cached: bare apply-from-stdin, pack/show-index
 /// stdin, merge-msg/trailer stdin, commit-tree message stdin, or --stdin plumbers Discord
 /// cannot drive.
+/// `git clone` / `fetch` / `push` / `ls-remote` / `remote update` are leftovers after those
+/// stdin plumbers: unbounded network waits Discord cannot drive (distinct from already-blocked
+/// `remote-http` helpers). Finite `git pull --ff-only` stays under the pull editor guard.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
 /// `git cat-file -t HEAD`, `git hash-object file`, `git update-index --refresh`,
 /// `git check-attr attr -- path`, `git check-ignore path`, `git apply file.patch`,
-/// `git commit-tree <tree> -m msg`, `git rev-list HEAD`) stay allowed.
+/// `git commit-tree <tree> -m msg`, `git rev-list HEAD`, `git remote -v`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -1340,6 +1343,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git pack-objects` / `show-index` / `fmt-merge-msg` / `interpret-trailers` are
         // leftovers after stripspace/mktree/index-pack/unpack/apply-cached: pack/show-index
         // stdin or merge-msg/trailer stdin Discord cannot drive.
+        // `git clone` / `fetch` / `push` / `ls-remote` are leftovers after those stdin plumbers:
+        // unbounded network waits Discord cannot drive (distinct from `remote-http` helpers).
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1398,12 +1403,32 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "show-index"
                 | "fmt-merge-msg"
                 | "interpret-trailers"
+                | "clone"
+                | "fetch"
+                | "push"
+                | "ls-remote"
                 | "difftool"
                 | "mergetool"
                 | "gui"
                 | "citool"
         ) {
             return true;
+        }
+        // `git remote update` waits on remotes forever (same network hang class as clone/fetch).
+        // Finite `git remote -v` / `git remote show` stay allowed (local config / short show).
+        if sub == "remote" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r.starts_with('-') {
+                    continue;
+                }
+                if r.eq_ignore_ascii_case("update") {
+                    return true;
+                }
+                // First non-flag remote subcommand decides; other forms stay finite here.
+                break;
+            }
+            return false;
         }
         // `git cat-file --batch` / `--batch-check` / `--batch-command` wait on stdin forever
         // (leftover after difftool--helper/hook/for-each-repo). Finite `-t` / `-p` stay allowed.
@@ -2111,7 +2136,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `unpack-objects` / `apply` (no patch path) / `pack-objects` / `show-index` / \
                  `fmt-merge-msg` / `interpret-trailers` / `commit-tree` (no `-m`/`-F`) / \
                  `update-ref --stdin` / `rev-list --stdin` / `name-rev --stdin` / \
-                 `check-mailmap --stdin` / `difftool` / `mergetool` / `gui` / `citool`) \
+                 `check-mailmap --stdin` / `clone` / `fetch` / `push` / `ls-remote` / \
+                 `remote update` / `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2121,14 +2147,14 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  column / stripspace / mktree / index-pack / unpack-objects / apply stdin / \
                  pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree \
                  stdin / update-ref stdin / rev-list stdin / name-rev stdin / check-mailmap stdin / \
-                 GUI never end). \
+                 clone / fetch / push / ls-remote / remote update / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git cat-file -t HEAD`, \
                  `git hash-object <file>`, `git update-index --refresh`, \
                  `git check-attr attr -- <path>`, `git check-ignore <path>`, \
                  `git apply <patch>`, `git commit-tree <tree> -m \"…\"`, `git rev-list HEAD`, \
-                 `git help daemon`, or `git help upload-pack`."
+                 `git remote -v`, `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
         }
@@ -3211,6 +3237,35 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git name-rev HEAD"
         ));
+        // clone/fetch/push/ls-remote + remote update leftovers after stdin plumbers:
+        // unbounded network waits (distinct from remote-http helpers).
+        assert!(super::stage_requests_interactive_git("git clone"));
+        assert!(super::stage_requests_interactive_git(
+            "git clone https://example.com/repo.git"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp clone --depth 1 https://example.com/r.git"
+        ));
+        assert!(super::stage_requests_interactive_git("git fetch"));
+        assert!(super::stage_requests_interactive_git(
+            "git fetch origin main"
+        ));
+        assert!(super::stage_requests_interactive_git("git push"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp push origin HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git("git ls-remote"));
+        assert!(super::stage_requests_interactive_git(
+            "git ls-remote --heads origin"
+        ));
+        assert!(super::stage_requests_interactive_git("git remote update"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp remote update --prune"
+        ));
+        assert!(!super::stage_requests_interactive_git("git remote -v"));
+        assert!(!super::stage_requests_interactive_git(
+            "git remote show origin"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -3930,6 +3985,62 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("git clone https://example.com/r.git")
+            .expect_err("hanging git clone");
+        assert!(
+            err.contains("git")
+                && (err.contains("clone")
+                    || err.contains("fetch")
+                    || err.contains("push")
+                    || err.contains("ls-remote")
+                    || err.contains("remote update")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git fetch origin").expect_err("hanging git fetch");
+        assert!(
+            err.contains("git")
+                && (err.contains("fetch")
+                    || err.contains("clone")
+                    || err.contains("push")
+                    || err.contains("ls-remote")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git push origin HEAD").expect_err("hanging git push");
+        assert!(
+            err.contains("git")
+                && (err.contains("push")
+                    || err.contains("fetch")
+                    || err.contains("clone")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git ls-remote origin")
+            .expect_err("hanging git ls-remote");
+        assert!(
+            err.contains("git")
+                && (err.contains("ls-remote")
+                    || err.contains("clone")
+                    || err.contains("fetch")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err =
+            super::run_local_command("git remote update").expect_err("hanging git remote update");
+        assert!(
+            err.contains("git")
+                && (err.contains("remote update")
+                    || err.contains("clone")
+                    || err.contains("fetch")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -3969,6 +4080,15 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("editor"),
                 "finite git pull --ff-only should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git remote -v") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("clone")
+                    && !e.contains("remote update"),
+                "finite git remote -v should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git cat-file -t HEAD") {
