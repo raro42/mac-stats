@@ -1,19 +1,3 @@
-## Overnight note 2026-12-01 ~22:25 CET
-- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
-- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
-- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
-- Sibling/standing: SoftDisabled/host-env/hang-guards through mktag-tar-patch-mail closed; **git checkout-index/diff-tree/for-each-ref --stdin + update-index --index-info + commit-graph/midx stdin-write hang reject shipped**.
-- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3233.
-- Fuel: clear new forever-git hang class after mktag-tar-patch-mail — `git checkout-index --stdin` / `diff-tree --stdin` / `update-index --index-info` / `for-each-ref --stdin` / `commit-graph write --stdin-commits` / `multi-pack-index write --stdin-packs` (path-list/tree-diff/index-info/ref-list/graph stdin plumbers; EOF-less pipes hang Discord).
-- Shipped **v0.1.3233** — RUN_CMD rejects those leftovers; tip `git checkout-index -a` / `git diff-tree HEAD` / `git for-each-ref` / `git update-index --refresh` / `git commit-graph verify` / `git multi-pack-index verify` / `git status` / `git log -n 20`.
-- Ratchet keep @ b6b67ad44; install/kickstart + push (runtime).
-- Morning surprise: refresh 2026-12-01 + archive.
-- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index clone.
-
-## Overnight merge — v0.1.3233
-
-- RUN_CMD git checkout-index/diff-tree/for-each-ref --stdin + update-index --index-info + commit-graph/midx stdin-write reject after mktag-tar-patch-mail hang-guards v0.1.3232 (closes path-list/tree-diff/index-info/ref-list/graph stdin leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/mktag/checkout-index clone.
-
 ## Overnight note 2026-12-01 ~21:58 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
