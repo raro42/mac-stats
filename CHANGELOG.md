@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3216] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git credential-store` / `credential-osxkeychain` / `credential-cache--daemon` / `send-email` / `imap-send` / `web--browse` / `fast-import` / `fsmonitor--daemon` so Discord / Instant cannot hang on leftover credential helpers, mail/browser flows, stdin forever, or the fsmonitor daemon (after credential / GUI). Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3215] - 2026-12-01
 
 ### Changed

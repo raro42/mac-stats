@@ -1056,6 +1056,10 @@ where
 /// `git instaweb` starts a local web server that never ends (same forever-server hang class).
 /// `git shell` opens a restricted interactive shell Discord cannot drive.
 /// `git credential` / `credential-cache` wait on credential-helper stdin or a cache daemon.
+/// `git credential-store` / `credential-osxkeychain` / `credential-cache--daemon` are the same
+/// hang class (helper stdin or a forever cache daemon).
+/// `git send-email` / `imap-send` / `web--browse` open mail / browser flows Discord cannot drive.
+/// `git fast-import` waits on stdin forever; `git fsmonitor--daemon` is a forever daemon.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
@@ -1272,6 +1276,10 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git instaweb` starts a local HTTP viewer that never ends.
         // `git shell` is a restricted interactive shell (Discord cannot type into it).
         // `git credential` / `credential-cache` wait on helper protocol stdin or a cache daemon.
+        // `git credential-store` / `credential-osxkeychain` / `credential-cache--daemon` are leftovers
+        // of the same helper/daemon hang class.
+        // `git send-email` / `imap-send` / `web--browse` open mail / browser Discord cannot drive.
+        // `git fast-import` waits on stdin forever; `git fsmonitor--daemon` never exits.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1287,6 +1295,14 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "shell"
                 | "credential"
                 | "credential-cache"
+                | "credential-cache--daemon"
+                | "credential-store"
+                | "credential-osxkeychain"
+                | "send-email"
+                | "imap-send"
+                | "web--browse"
+                | "fast-import"
+                | "fsmonitor--daemon"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -1915,9 +1931,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `pull` without `--ff-only`/`--no-edit`, `config --edit`, `branch --edit-description`, \
                  `daemon` / `upload-pack` / `receive-pack` / `send-pack` / `fetch-pack` / \
                  `http-backend` / `upload-archive` / `cvsserver` / `instaweb` / `shell` / \
-                 `credential` / `credential-cache` / `difftool` / `mergetool` / `gui` / `citool`) \
+                 `credential` / `credential-cache` / `credential-cache--daemon` / `credential-store` / \
+                 `credential-osxkeychain` / `send-email` / `imap-send` / `web--browse` / \
+                 `fast-import` / `fsmonitor--daemon` / `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
-                 (hunk menus / editor / forever server / credential stdin / GUI never end). \
+                 (hunk menus / editor / forever server / credential stdin / mail / browser / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git help daemon`, \
@@ -2750,6 +2768,23 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git("git mergetool"));
         assert!(super::stage_requests_interactive_git("git gui"));
         assert!(super::stage_requests_interactive_git("git citool"));
+        // Helper / mail / browser / daemon leftovers after credential / GUI.
+        assert!(super::stage_requests_interactive_git(
+            "git credential-store"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git credential-osxkeychain get"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git credential-cache--daemon"
+        ));
+        assert!(super::stage_requests_interactive_git("git send-email"));
+        assert!(super::stage_requests_interactive_git("git imap-send"));
+        assert!(super::stage_requests_interactive_git("git web--browse"));
+        assert!(super::stage_requests_interactive_git("git fast-import"));
+        assert!(super::stage_requests_interactive_git(
+            "git fsmonitor--daemon run"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -2920,6 +2955,61 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("forever")
                     || err.contains("interactive")
                     || err.contains("GUI")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git credential-store")
+            .expect_err("hanging git credential-store");
+        assert!(
+            err.contains("git")
+                && (err.contains("credential")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("mail")
+                    || err.contains("browser")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git send-email HEAD~1")
+            .expect_err("hanging git send-email");
+        assert!(
+            err.contains("git")
+                && (err.contains("send-email")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("mail")
+                    || err.contains("browser")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git web--browse")
+            .expect_err("hanging git web--browse");
+        assert!(
+            err.contains("git")
+                && (err.contains("web--browse")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("mail")
+                    || err.contains("browser")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git fast-import")
+            .expect_err("hanging git fast-import");
+        assert!(
+            err.contains("git")
+                && (err.contains("fast-import")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("mail")
+                    || err.contains("browser")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git fsmonitor--daemon run")
+            .expect_err("hanging git fsmonitor--daemon");
+        assert!(
+            err.contains("git")
+                && (err.contains("fsmonitor")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("mail")
+                    || err.contains("browser")),
             "unexpected err: {err}"
         );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
