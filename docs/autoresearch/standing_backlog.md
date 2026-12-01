@@ -1,3 +1,19 @@
+## Overnight note 2026-12-01 ~02:10 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through remote-http closed; **filter-branch/askpass/p4 hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; Bot connected after install.
+- Fuel: RUN_CMD leftover after remote-http — `git filter-branch` / `gui--askpass` / `p4`.
+- Shipped **v0.1.3218** — RUN_CMD rejects filter-branch, gui--askpass, and p4; tip `git help upload-pack` / `git status` / `git log -n 20`.
+- Ratchet keep @ 51b48ce3d; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / `git quiltimport` or `fast-export` if tiny — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4 closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch clone.
+
+## Overnight merge — v0.1.3218
+
+- RUN_CMD git filter-branch / gui--askpass / p4 reject after remote-http v0.1.3217 (closes history-rewrite / askpass / Perforce leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/remote-http/filter-branch clone.
+
 ## Overnight note 2026-12-01 ~01:45 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
