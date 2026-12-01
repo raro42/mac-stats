@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3220] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git request-pull` / `bundle` so Discord / Instant cannot hang on remote pull-summary waits or huge/stdin bundle streams leftover after quiltimport / fast-export. Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3219] - 2026-12-01
 
 ### Fixed

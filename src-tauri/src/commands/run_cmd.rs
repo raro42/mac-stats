@@ -1070,6 +1070,8 @@ where
 /// `git quiltimport` / `fast-export` / `archimport` / `cvsexportcommit` are leftovers after
 /// filter-branch / askpass / p4: patch series / stream export / foreign VCS bridges that can
 /// hang on missing series files, stdin/stdout pipes, or network checkouts Discord cannot drive.
+/// `git request-pull` / `bundle` are leftovers after quilt/fast-export: pull-summary can wait on
+/// remote URLs, and bundle create/unbundle can dump huge streams or wait on stdin Discord cannot drive.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
@@ -1296,6 +1298,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // rewrite / password GUI / Perforce bridge Discord cannot drive.
         // `git quiltimport` / `fast-export` / `archimport` / `cvsexportcommit` are leftovers after
         // filter-branch / askpass / p4: quilt series / stream export / Arch / CVS bridges.
+        // `git request-pull` / `bundle` are leftovers after quilt/fast-export: remote pull-summary
+        // waits and huge/stdin bundle streams Discord cannot drive.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1334,6 +1338,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "fast-export"
                 | "archimport"
                 | "cvsexportcommit"
+                | "request-pull"
+                | "bundle"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -1967,12 +1973,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `fast-import` / `fsmonitor--daemon` / `remote-http` / `remote-https` / `remote-ftp` / \
                  `remote-ftps` / `remote-fd` / `remote-ext` / `http-fetch` / `http-push` / \
                  `filter-branch` / `gui--askpass` / `p4` / `quiltimport` / `fast-export` / \
-                 `archimport` / `cvsexportcommit` / \
+                 `archimport` / `cvsexportcommit` / `request-pull` / `bundle` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
-                 Arch / CVS / GUI never end). \
+                 Arch / CVS / request-pull / bundle / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git help daemon`, \
@@ -2868,6 +2874,19 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git cvsexportcommit -c -p -v HEAD"
         ));
+        // request-pull / bundle leftovers after quilt/fast-export.
+        assert!(super::stage_requests_interactive_git(
+            "git request-pull origin/main https://example.com/repo.git"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp request-pull v1.0 https://example.com/repo.git master"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git bundle create /tmp/x.bundle --all"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp bundle unbundle -"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -3212,6 +3231,28 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("archimport")
                     || err.contains("cvsexportcommit")
                     || err.contains("quilt")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command(
+            "git request-pull origin/main https://example.com/repo.git",
+        )
+        .expect_err("hanging git request-pull");
+        assert!(
+            err.contains("git")
+                && (err.contains("request-pull")
+                    || err.contains("bundle")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git bundle create /tmp/x.bundle --all")
+            .expect_err("hanging git bundle");
+        assert!(
+            err.contains("git")
+                && (err.contains("request-pull")
+                    || err.contains("bundle")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"
