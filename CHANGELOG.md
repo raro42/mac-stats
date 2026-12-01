@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3231] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git lfs` / `git subtree` and `git stage -e`/`-p`/`-i` so Discord / Instant cannot hang on LFS/subtree network waits or the `stage` (add synonym) editor/hunk leftover after add-edit. Tip: `git stage <path>`, `git add <path>`, `git commit -m "…"`, `git status`, `git log -n 20`.
+
 ## [0.1.3230] - 2026-12-01
 
 ### Fixed

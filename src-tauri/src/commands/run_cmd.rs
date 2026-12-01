@@ -1101,10 +1101,14 @@ where
 /// Local `git archive HEAD` stays allowed.
 /// `git add -e` / `--edit` and `git commit --edit` / `-e` are leftovers after archive-remote/backfill:
 /// they open `$EDITOR` on a patch / message Discord cannot drive (distinct from `-p`/`-i` hunk menus).
+/// `git stage` is the `add` synonym — same `-e`/`-p`/`-i` hang hole after add-edit (finite
+/// `git stage <path>` stays allowed).
+/// `git lfs` / `subtree` are leftovers after add-edit: LFS / subtree network waits Discord cannot
+/// drive (distinct from already-blocked `clone`/`fetch`/`push` / `archive --remote` / `backfill`).
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
-/// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
-/// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
+/// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
+/// `git tag v1`, `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
 /// `git cat-file -t HEAD`, `git hash-object file`, `git update-index --refresh`,
 /// `git check-attr attr -- path`, `git check-ignore path`, `git apply file.patch`,
 /// `git commit-tree <tree> -m msg`, `git rev-list HEAD`, `git remote -v`, `git archive HEAD`)
@@ -1358,6 +1362,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // unbounded network waits Discord cannot drive (distinct from `remote-http` helpers).
         // `git backfill` is leftover after clone/fetch/push/ls-remote/remote-update: partial-clone
         // network backfill Discord cannot drive.
+        // `git lfs` / `subtree` are leftovers after add-edit: LFS / subtree network waits Discord
+        // cannot drive (distinct from clone/fetch/push / archive --remote / backfill).
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1421,6 +1427,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "push"
                 | "ls-remote"
                 | "backfill"
+                | "lfs"
+                | "subtree"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -1527,14 +1535,15 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             }
             return false;
         }
-        // Patch / interactive staging for add / checkout / reset / restore / stash / clean.
+        // Patch / interactive staging for add / stage / checkout / reset / restore / stash / clean.
         // `git add -e` / `--edit` opens $EDITOR on a patch (leftover after archive-remote/backfill;
-        // distinct from `-p`/`-i` hunk menus). Other subs here do not take `--edit`.
+        // distinct from `-p`/`-i` hunk menus). `git stage` is the add synonym — same hole after
+        // add-edit. Other subs here do not take `--edit`.
         if matches!(
             sub.as_str(),
-            "add" | "checkout" | "reset" | "restore" | "stash" | "clean"
+            "add" | "stage" | "checkout" | "reset" | "restore" | "stash" | "clean"
         ) {
-            let add_edit = sub == "add";
+            let add_edit = sub == "add" || sub == "stage";
             for rest in tokens.iter().skip(i + 1) {
                 let r = rest.as_str();
                 if r == "-p"
@@ -2150,7 +2159,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         }
         if cmd == "git" && stage_requests_interactive_git(stage) {
             return Err(
-                "RUN_CMD: interactive `git` (`add -p` / `-i` / `-e`/`--edit`, `rebase -i`/`--continue`, patch modes, \
+                "RUN_CMD: interactive `git` (`add -p` / `-i` / `-e`/`--edit`, `stage -p` / `-i` / `-e`/`--edit`, \
+                 `rebase -i`/`--continue`, patch modes, \
                  commit/merge/cherry-pick/revert/annotated-tag/notes without `-m`/`--no-edit`, \
                  `commit -e`/`--edit`, \
                  `pull` without `--ff-only`/`--no-edit`, `config --edit`, `branch --edit-description`, \
@@ -2170,8 +2180,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `fmt-merge-msg` / `interpret-trailers` / `commit-tree` (no `-m`/`-F`) / \
                  `update-ref --stdin` / `rev-list --stdin` / `name-rev --stdin` / \
                  `check-mailmap --stdin` / `clone` / `fetch` / `push` / `ls-remote` / \
-                 `remote update` / `archive --remote` / `backfill` / `difftool` / `mergetool` / \
-                 `gui` / `citool`) \
+                 `remote update` / `archive --remote` / `backfill` / `lfs` / `subtree` / \
+                 `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2182,8 +2192,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree \
                  stdin / update-ref stdin / rev-list stdin / name-rev stdin / check-mailmap stdin / \
                  clone / fetch / push / ls-remote / remote update / archive --remote / backfill / \
-                 GUI never end). \
-                 Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
+                 lfs / subtree / GUI never end). \
+                 Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
+                 `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git cat-file -t HEAD`, \
                  `git hash-object <file>`, `git update-index --refresh`, \
@@ -2858,6 +2869,15 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp add --edit path"
         ));
+        // stage is the add synonym — same -e/-p/-i hole after add-edit.
+        assert!(super::stage_requests_interactive_git("git stage -e"));
+        assert!(super::stage_requests_interactive_git("git stage --edit"));
+        assert!(super::stage_requests_interactive_git("git stage -p"));
+        assert!(super::stage_requests_interactive_git("git stage -i"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp stage --edit path"
+        ));
+        assert!(!super::stage_requests_interactive_git("git stage README.md"));
         assert!(super::stage_requests_interactive_git("git checkout -p HEAD"));
         assert!(super::stage_requests_interactive_git("git reset -p"));
         assert!(super::stage_requests_interactive_git("git restore -p"));
@@ -3331,6 +3351,18 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git("git backfill"));
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp backfill --min-size=100k"
+        ));
+        // lfs / subtree leftovers after add-edit: network waits Discord cannot drive.
+        assert!(super::stage_requests_interactive_git("git lfs pull"));
+        assert!(super::stage_requests_interactive_git("git lfs fetch"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp lfs install"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git subtree pull --prefix=vendor origin main"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git subtree push --prefix=lib origin subtree-branch"
         ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
@@ -4158,6 +4190,37 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // stage / lfs / subtree leftovers after add-edit.
+        let err = super::run_local_command("git stage -e README.md")
+            .expect_err("hanging git stage -e");
+        assert!(
+            err.contains("git")
+                && (err.contains("stage")
+                    || err.contains("add -e")
+                    || err.contains("--edit")
+                    || err.contains("editor")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git lfs pull").expect_err("hanging git lfs");
+        assert!(
+            err.contains("git")
+                && (err.contains("lfs")
+                    || err.contains("subtree")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git subtree pull --prefix=vendor origin main")
+            .expect_err("hanging git subtree");
+        assert!(
+            err.contains("git")
+                && (err.contains("subtree")
+                    || err.contains("lfs")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -4215,6 +4278,16 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("archive --remote")
                     && !e.contains("backfill"),
                 "finite git archive HEAD should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git stage README.md") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("lfs")
+                    && !e.contains("subtree")
+                    && !e.contains("stage -p"),
+                "finite git stage path should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git cat-file -t HEAD") {
