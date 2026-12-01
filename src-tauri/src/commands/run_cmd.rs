@@ -1078,9 +1078,13 @@ where
 /// interactive bisect / mailbox-or-stdin apply that Discord cannot drive.
 /// `git difftool--helper` / `hook` / `for-each-repo` are leftovers after maintenance/bisect/am:
 /// GUI helper wait, hook runner wait, or multi-repo command fan-out Discord cannot drive.
+/// `git submodule` / `cat-file --batch*` / `hash-object --stdin` / `--stdin-paths` are leftovers
+/// after difftool--helper/hook/for-each-repo: nested clone/update waits, or stdin batch/hash
+/// pipes Discord cannot drive.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
-/// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
+/// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
+/// `git cat-file -t HEAD`, `git hash-object file`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -1312,6 +1316,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // scheduler / interactive bisect / mailbox-or-stdin apply Discord cannot drive.
         // `git difftool--helper` / `hook` / `for-each-repo` are leftovers after
         // maintenance/bisect/am: GUI helper wait, hook runner wait, or multi-repo fan-out.
+        // `git submodule` is leftover after those: nested clone/update/network waits Discord
+        // cannot drive.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1360,12 +1366,41 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "difftool--helper"
                 | "hook"
                 | "for-each-repo"
+                | "submodule"
                 | "difftool"
                 | "mergetool"
                 | "gui"
                 | "citool"
         ) {
             return true;
+        }
+        // `git cat-file --batch` / `--batch-check` / `--batch-command` wait on stdin forever
+        // (leftover after difftool--helper/hook/for-each-repo). Finite `-t` / `-p` stay allowed.
+        if sub == "cat-file" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r == "--batch"
+                    || r == "--batch-check"
+                    || r == "--batch-command"
+                    || r.starts_with("--batch=")
+                    || r.starts_with("--batch-check=")
+                    || r.starts_with("--batch-command=")
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+        // `git hash-object --stdin` / `--stdin-paths` wait on stdin forever (same leftover).
+        // Finite `git hash-object file` stays allowed.
+        if sub == "hash-object" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r == "--stdin" || r == "--stdin-paths" {
+                    return true;
+                }
+            }
+            return false;
         }
         // Patch / interactive staging for add / checkout / reset / restore / stash / clean.
         if matches!(
@@ -1995,16 +2030,18 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `filter-branch` / `gui--askpass` / `p4` / `quiltimport` / `fast-export` / \
                  `archimport` / `cvsexportcommit` / `request-pull` / `bundle` / `cvsimport` / \
                  `svn` / `maintenance` / `bisect` / `am` / `difftool--helper` / `hook` / \
-                 `for-each-repo` / `difftool` / `mergetool` / `gui` / `citool`) \
+                 `for-each-repo` / `submodule` / `cat-file --batch*` / `hash-object --stdin` / \
+                 `hash-object --stdin-paths` / `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
-                 am / difftool--helper / hook / for-each-repo / GUI never end). \
+                 am / difftool--helper / hook / for-each-repo / submodule / cat-file batch / \
+                 hash-object stdin / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
-                 `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git help daemon`, \
-                 or `git help upload-pack`."
+                 `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git cat-file -t HEAD`, \
+                 `git hash-object <file>`, `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
         }
@@ -2954,6 +2991,29 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp for-each-repo --config=maintenance.repo gc"
         ));
+        // submodule / cat-file --batch / hash-object --stdin leftovers after
+        // difftool--helper/hook/for-each-repo.
+        assert!(super::stage_requests_interactive_git("git submodule update --init"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp submodule status"
+        ));
+        assert!(super::stage_requests_interactive_git("git cat-file --batch"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp cat-file --batch-check=%(objectname)"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git cat-file --batch-command"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git hash-object --stdin-paths"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp hash-object --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git("git cat-file -t HEAD"));
+        assert!(!super::stage_requests_interactive_git(
+            "git hash-object README.md"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -3413,6 +3473,39 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("git submodule update --init")
+            .expect_err("hanging git submodule");
+        assert!(
+            err.contains("git")
+                && (err.contains("submodule")
+                    || err.contains("cat-file")
+                    || err.contains("hash-object")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git cat-file --batch")
+            .expect_err("hanging git cat-file --batch");
+        assert!(
+            err.contains("git")
+                && (err.contains("submodule")
+                    || err.contains("cat-file")
+                    || err.contains("hash-object")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git hash-object --stdin-paths")
+            .expect_err("hanging git hash-object --stdin-paths");
+        assert!(
+            err.contains("git")
+                && (err.contains("submodule")
+                    || err.contains("cat-file")
+                    || err.contains("hash-object")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -3452,6 +3545,24 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("editor"),
                 "finite git pull --ff-only should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git cat-file -t HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor")
+                    && !e.contains("cat-file --batch"),
+                "finite git cat-file -t should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git hash-object Cargo.toml") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor")
+                    && !e.contains("hash-object --stdin"),
+                "finite git hash-object file should not hit interactive reject: {e}"
             );
         }
     }

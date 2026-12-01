@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3224] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git submodule`, `git cat-file --batch*`, and `git hash-object --stdin` / `--stdin-paths` so Discord / Instant cannot hang on nested clone/update waits or stdin batch/hash pipes leftover after difftool--helper / hook / for-each-repo. Tip: `git cat-file -t HEAD`, `git hash-object <file>`, `git status`, `git log -n 20`.
+
 ## [0.1.3223] - 2026-12-01
 
 ### Fixed
