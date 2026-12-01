@@ -1,8 +1,8 @@
 # Morning surprise — 2026-12-01
 
 ## Shipped overnight
-- **v0.1.3225** — RUN_CMD rejects `git update-index --stdin`, `check-attr --stdin`, `check-ignore --stdin`, and `git column` so Discord / Instant cannot hang on leftover stdin index/attr/ignore pipes or the column formatter (after submodule / cat-file / hash-object).
-- Earlier same window (already kept): v0.1.3216–v0.1.3224 hang-guard chain (credential helpers → remote-http → filter-branch → quilt/fast-export → request-pull/bundle → cvsimport/svn → maintenance/bisect/am → difftool--helper/hook/for-each-repo → submodule/cat-file/hash-object).
+- **v0.1.3226** — RUN_CMD rejects `git stripspace`, `mktree`, `index-pack`, `unpack-objects`, and `git apply --cached` with no patch path so Discord / Instant cannot hang on leftover stdin strip/tree/pack pipes or cached apply-from-stdin (after update-index / check-attr / check-ignore / column).
+- Earlier same window (already kept): v0.1.3216–v0.1.3225 hang-guard chain (credential helpers → remote-http → filter-branch → quilt/fast-export → request-pull/bundle → cvsimport/svn → maintenance/bisect/am → difftool--helper/hook/for-each-repo → submodule/cat-file/hash-object → update-index/check-attr/check-ignore/column).
 
 ## Tried / context
 - Digester open empty all night (create-tool/time/prior Slowest filtered as shipped).
@@ -12,4 +12,4 @@
 ## Next fuel
 - Mac feature-* window-only recapture when TCC allows.
 - Layout Dark next calendar day.
-- Tiny forever-git leftovers if still useful (`stripspace` / `mktree` / `index-pack` / `unpack-objects`) — not Quiet / Empty / update-index clones.
+- Tiny forever-git leftovers only if a clear new hang class appears — not Quiet / Empty / stripspace clones.

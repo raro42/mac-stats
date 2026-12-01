@@ -1,3 +1,19 @@
+## Overnight note 2026-12-01 ~05:21 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through update-index-check-attr-ignore-column closed; **stripspace/mktree/index-pack/unpack-objects + apply --cached stdin hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3226.
+- Fuel: RUN_CMD leftover after update-index/check-attr/check-ignore/column — `git stripspace` / `mktree` / `index-pack` / `unpack-objects` / `apply --cached` (no path).
+- Shipped **v0.1.3226** — RUN_CMD rejects stripspace, mktree, index-pack, unpack-objects, and apply --cached with no patch path; tip `git apply --cached <patch>` / `git status` / `git log -n 20`.
+- Ratchet keep @ 5c0b72169; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace clone.
+
+## Overnight merge — v0.1.3226
+
+- RUN_CMD git stripspace / mktree / index-pack / unpack-objects / apply --cached (no path) reject after update-index/check-attr/check-ignore/column v0.1.3225 (closes stdin strip/tree/pack + cached apply leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/update-index/stripspace clone.
+
 ## Overnight note 2026-12-01 ~04:56 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
