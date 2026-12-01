@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3225] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git update-index --stdin`, `git check-attr --stdin`, `git check-ignore --stdin`, and `git column` so Discord / Instant cannot hang on stdin index/attr/ignore pipes or the column formatter leftover after submodule / cat-file / hash-object. Tip: `git update-index --refresh`, `git check-attr attr -- <path>`, `git check-ignore <path>`, `git status`, `git log -n 20`.
+
 ## [0.1.3224] - 2026-12-01
 
 ### Fixed

@@ -1081,10 +1081,14 @@ where
 /// `git submodule` / `cat-file --batch*` / `hash-object --stdin` / `--stdin-paths` are leftovers
 /// after difftool--helper/hook/for-each-repo: nested clone/update waits, or stdin batch/hash
 /// pipes Discord cannot drive.
+/// `git update-index --stdin` / `check-attr --stdin` / `check-ignore --stdin` / `column` are
+/// leftovers after submodule/cat-file/hash-object: stdin index/attr/ignore pipes or column
+/// formatter that Discord cannot drive.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
-/// `git cat-file -t HEAD`, `git hash-object file`) stay allowed.
+/// `git cat-file -t HEAD`, `git hash-object file`, `git update-index --refresh`,
+/// `git check-attr attr -- path`, `git check-ignore path`) stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -1318,6 +1322,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // maintenance/bisect/am: GUI helper wait, hook runner wait, or multi-repo fan-out.
         // `git submodule` is leftover after those: nested clone/update/network waits Discord
         // cannot drive.
+        // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
+        // often waits on stdin Discord cannot drive.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1367,6 +1373,7 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "hook"
                 | "for-each-repo"
                 | "submodule"
+                | "column"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -1397,6 +1404,17 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             for r in tokens.iter().skip(i + 1) {
                 let r = r.as_str();
                 if r == "--stdin" || r == "--stdin-paths" {
+                    return true;
+                }
+            }
+            return false;
+        }
+        // `git update-index --stdin` / `check-attr --stdin` / `check-ignore --stdin` wait on
+        // stdin forever (leftover after submodule/cat-file/hash-object). Finite path forms stay
+        // allowed (`update-index --refresh`, `check-attr attr -- path`, `check-ignore path`).
+        if matches!(sub.as_str(), "update-index" | "check-attr" | "check-ignore") {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--stdin" {
                     return true;
                 }
             }
@@ -2031,17 +2049,21 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `archimport` / `cvsexportcommit` / `request-pull` / `bundle` / `cvsimport` / \
                  `svn` / `maintenance` / `bisect` / `am` / `difftool--helper` / `hook` / \
                  `for-each-repo` / `submodule` / `cat-file --batch*` / `hash-object --stdin` / \
-                 `hash-object --stdin-paths` / `difftool` / `mergetool` / `gui` / `citool`) \
+                 `hash-object --stdin-paths` / `update-index --stdin` / `check-attr --stdin` / \
+                 `check-ignore --stdin` / `column` / `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
                  am / difftool--helper / hook / for-each-repo / submodule / cat-file batch / \
-                 hash-object stdin / GUI never end). \
+                 hash-object stdin / update-index stdin / check-attr stdin / check-ignore stdin / \
+                 column / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git cat-file -t HEAD`, \
-                 `git hash-object <file>`, `git help daemon`, or `git help upload-pack`."
+                 `git hash-object <file>`, `git update-index --refresh`, \
+                 `git check-attr attr -- <path>`, `git check-ignore <path>`, `git help daemon`, \
+                 or `git help upload-pack`."
                     .to_string(),
             );
         }
@@ -3014,6 +3036,39 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git hash-object README.md"
         ));
+        // update-index/check-attr/check-ignore --stdin + column leftovers after
+        // submodule/cat-file/hash-object.
+        assert!(super::stage_requests_interactive_git(
+            "git update-index --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp update-index --add --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git check-attr --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp check-attr -a --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git check-ignore --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp check-ignore -v --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git("git column"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp column --mode=dense"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git update-index --refresh"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git check-attr text -- README.md"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git check-ignore README.md"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -3506,6 +3561,53 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("git update-index --stdin")
+            .expect_err("hanging git update-index --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("update-index")
+                    || err.contains("check-attr")
+                    || err.contains("check-ignore")
+                    || err.contains("column")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git check-attr --stdin")
+            .expect_err("hanging git check-attr --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("update-index")
+                    || err.contains("check-attr")
+                    || err.contains("check-ignore")
+                    || err.contains("column")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git check-ignore --stdin")
+            .expect_err("hanging git check-ignore --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("update-index")
+                    || err.contains("check-attr")
+                    || err.contains("check-ignore")
+                    || err.contains("column")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git column").expect_err("hanging git column");
+        assert!(
+            err.contains("git")
+                && (err.contains("update-index")
+                    || err.contains("check-attr")
+                    || err.contains("check-ignore")
+                    || err.contains("column")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -3563,6 +3665,33 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("editor")
                     && !e.contains("hash-object --stdin"),
                 "finite git hash-object file should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git update-index --refresh") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor")
+                    && !e.contains("update-index --stdin"),
+                "finite git update-index --refresh should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git check-attr text -- Cargo.toml") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor")
+                    && !e.contains("check-attr --stdin"),
+                "finite git check-attr path should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git check-ignore Cargo.toml") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("editor")
+                    && !e.contains("check-ignore --stdin"),
+                "finite git check-ignore path should not hit interactive reject: {e}"
             );
         }
     }
