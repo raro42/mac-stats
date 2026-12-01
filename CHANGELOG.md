@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3232] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git mktag` / `git get-tar-commit-id` / `git patch-id` / `git mailinfo` / `git mailsplit` so Discord / Instant cannot hang on tag/tar/patch/mail stdin plumbing leftover after lfs/subtree/stage. Tip: `git status`, `git log -n 20`, `git add <path>`, `git commit -m "…"`.
+
 ## [0.1.3231] - 2026-12-01
 
 ### Fixed

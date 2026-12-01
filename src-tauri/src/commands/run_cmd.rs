@@ -1105,6 +1105,8 @@ where
 /// `git stage <path>` stays allowed).
 /// `git lfs` / `subtree` are leftovers after add-edit: LFS / subtree network waits Discord cannot
 /// drive (distinct from already-blocked `clone`/`fetch`/`push` / `archive --remote` / `backfill`).
+/// `git mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` are leftovers after
+/// lfs/subtree/stage: tag/tar/patch/mail stdin plumbers Discord cannot drive (EOF-less pipes hang).
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1364,6 +1366,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // network backfill Discord cannot drive.
         // `git lfs` / `subtree` are leftovers after add-edit: LFS / subtree network waits Discord
         // cannot drive (distinct from clone/fetch/push / archive --remote / backfill).
+        // `git mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` are leftovers
+        // after lfs/subtree/stage: tag/tar/patch/mail stdin plumbers Discord cannot drive.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1429,6 +1433,11 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "backfill"
                 | "lfs"
                 | "subtree"
+                | "mktag"
+                | "get-tar-commit-id"
+                | "patch-id"
+                | "mailinfo"
+                | "mailsplit"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -2181,6 +2190,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `update-ref --stdin` / `rev-list --stdin` / `name-rev --stdin` / \
                  `check-mailmap --stdin` / `clone` / `fetch` / `push` / `ls-remote` / \
                  `remote update` / `archive --remote` / `backfill` / `lfs` / `subtree` / \
+                 `mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
@@ -2192,7 +2202,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree \
                  stdin / update-ref stdin / rev-list stdin / name-rev stdin / check-mailmap stdin / \
                  clone / fetch / push / ls-remote / remote update / archive --remote / backfill / \
-                 lfs / subtree / GUI never end). \
+                 lfs / subtree / mktag / get-tar-commit-id / patch-id / mailinfo / mailsplit / \
+                 GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
@@ -3364,6 +3375,21 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git subtree push --prefix=lib origin subtree-branch"
         ));
+        // mktag / get-tar-commit-id / patch-id / mailinfo / mailsplit leftovers after
+        // lfs/subtree/stage: tag/tar/patch/mail stdin plumbers Discord cannot drive.
+        assert!(super::stage_requests_interactive_git("git mktag"));
+        assert!(super::stage_requests_interactive_git("git get-tar-commit-id"));
+        assert!(super::stage_requests_interactive_git("git patch-id"));
+        assert!(super::stage_requests_interactive_git("git patch-id --stable"));
+        assert!(super::stage_requests_interactive_git(
+            "git mailinfo /tmp/msg /tmp/patch"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git mailsplit -o /tmp/out"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp mktag"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -4217,6 +4243,61 @@ mod run_cmd_stage_validate_tests {
             err.contains("git")
                 && (err.contains("subtree")
                     || err.contains("lfs")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // mktag / get-tar-commit-id / patch-id / mailinfo / mailsplit leftovers after
+        // lfs/subtree/stage: tag/tar/patch/mail stdin plumbers.
+        let err = super::run_local_command("git mktag").expect_err("hanging git mktag");
+        assert!(
+            err.contains("git")
+                && (err.contains("mktag")
+                    || err.contains("patch-id")
+                    || err.contains("mailinfo")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git get-tar-commit-id")
+            .expect_err("hanging git get-tar-commit-id");
+        assert!(
+            err.contains("git")
+                && (err.contains("get-tar-commit-id")
+                    || err.contains("mktag")
+                    || err.contains("patch-id")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git patch-id").expect_err("hanging git patch-id");
+        assert!(
+            err.contains("git")
+                && (err.contains("patch-id")
+                    || err.contains("mktag")
+                    || err.contains("mailinfo")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git mailinfo /tmp/msg /tmp/patch")
+            .expect_err("hanging git mailinfo");
+        assert!(
+            err.contains("git")
+                && (err.contains("mailinfo")
+                    || err.contains("mailsplit")
+                    || err.contains("mktag")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git mailsplit -o /tmp/out")
+            .expect_err("hanging git mailsplit");
+        assert!(
+            err.contains("git")
+                && (err.contains("mailsplit")
+                    || err.contains("mailinfo")
+                    || err.contains("mktag")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"
