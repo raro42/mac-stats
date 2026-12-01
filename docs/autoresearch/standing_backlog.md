@@ -1,3 +1,18 @@
+## Overnight note 2026-12-01 ~04:10 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through maintenance-bisect-am closed; **difftool--helper/hook/for-each-repo hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; Bot connected after install.
+- Fuel: RUN_CMD leftover after maintenance/bisect/am — `git difftool--helper` / `hook` / `for-each-repo`.
+- Shipped **v0.1.3223** — RUN_CMD rejects difftool--helper, hook, and for-each-repo; tip `git help upload-pack` / `git status` / `git log -n 20`.
+- Ratchet keep @ 7f0f8c047; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers if tiny (`submodule` / `cat-file --batch` / `hash-object --stdin-paths`) — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper clone.
+
+## Overnight merge — v0.1.3223
+
+- RUN_CMD git difftool--helper / hook / for-each-repo reject after maintenance/bisect/am v0.1.3222 (closes GUI helper / hook runner / multi-repo fan-out leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/maintenance/difftool--helper clone.
 ## Overnight note 2026-12-01 ~03:45 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
