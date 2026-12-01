@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3217] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git remote-http` / `remote-https` / `remote-ftp` / `remote-ftps` / `remote-fd` / `remote-ext` / `http-fetch` / `http-push` so Discord / Instant cannot hang on leftover remote-http helpers or network waits (after credential-helper / mail / daemon). Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3216] - 2026-12-01
 
 ### Fixed

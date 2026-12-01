@@ -1060,6 +1060,9 @@ where
 /// hang class (helper stdin or a forever cache daemon).
 /// `git send-email` / `imap-send` / `web--browse` open mail / browser flows Discord cannot drive.
 /// `git fast-import` waits on stdin forever; `git fsmonitor--daemon` is a forever daemon.
+/// `git remote-http` / `remote-https` / `remote-ftp` / `remote-ftps` / `remote-fd` / `remote-ext`
+/// and `git http-fetch` / `http-push` talk to remotes / fds and can burn Discord on network waits
+/// (leftover after credential-helper / mail / daemon).
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
@@ -1280,6 +1283,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // of the same helper/daemon hang class.
         // `git send-email` / `imap-send` / `web--browse` open mail / browser Discord cannot drive.
         // `git fast-import` waits on stdin forever; `git fsmonitor--daemon` never exits.
+        // `git remote-http` / `remote-https` / `remote-ftp` / `remote-ftps` / `remote-fd` /
+        // `remote-ext` and `http-fetch` / `http-push` burn Discord on remote / fd / network waits.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1303,6 +1308,14 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "web--browse"
                 | "fast-import"
                 | "fsmonitor--daemon"
+                | "remote-http"
+                | "remote-https"
+                | "remote-ftp"
+                | "remote-ftps"
+                | "remote-fd"
+                | "remote-ext"
+                | "http-fetch"
+                | "http-push"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -1933,9 +1946,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `http-backend` / `upload-archive` / `cvsserver` / `instaweb` / `shell` / \
                  `credential` / `credential-cache` / `credential-cache--daemon` / `credential-store` / \
                  `credential-osxkeychain` / `send-email` / `imap-send` / `web--browse` / \
-                 `fast-import` / `fsmonitor--daemon` / `difftool` / `mergetool` / `gui` / `citool`) \
+                 `fast-import` / `fsmonitor--daemon` / `remote-http` / `remote-https` / `remote-ftp` / \
+                 `remote-ftps` / `remote-fd` / `remote-ext` / `http-fetch` / `http-push` / \
+                 `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
-                 (hunk menus / editor / forever server / credential stdin / mail / browser / GUI never end). \
+                 (hunk menus / editor / forever server / credential stdin / mail / browser / \
+                 remote-http / network wait / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git help daemon`, \
@@ -2785,6 +2801,26 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git fsmonitor--daemon run"
         ));
+        // Remote-http helpers leftover after credential-helper / mail / daemon.
+        assert!(super::stage_requests_interactive_git("git remote-http"));
+        assert!(super::stage_requests_interactive_git(
+            "git remote-https origin https://example.com/repo.git"
+        ));
+        assert!(super::stage_requests_interactive_git("git remote-ftp"));
+        assert!(super::stage_requests_interactive_git("git remote-ftps"));
+        assert!(super::stage_requests_interactive_git(
+            "git remote-fd origin 3,4"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git remote-ext origin \"ssh host %S /path\""
+        ));
+        assert!(super::stage_requests_interactive_git("git http-fetch"));
+        assert!(super::stage_requests_interactive_git(
+            "git http-push https://example.com/repo.git HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp remote-http origin https://example.com/"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -3010,6 +3046,41 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")
                     || err.contains("mail")
                     || err.contains("browser")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git remote-https origin https://example.com/")
+            .expect_err("hanging git remote-https");
+        assert!(
+            err.contains("git")
+                && (err.contains("remote-http")
+                    || err.contains("http-fetch")
+                    || err.contains("http-push")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("network")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git http-push https://example.com/ HEAD")
+            .expect_err("hanging git http-push");
+        assert!(
+            err.contains("git")
+                && (err.contains("remote-http")
+                    || err.contains("http-fetch")
+                    || err.contains("http-push")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("network")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git remote-fd origin 3,4")
+            .expect_err("hanging git remote-fd");
+        assert!(
+            err.contains("git")
+                && (err.contains("remote-http")
+                    || err.contains("remote-fd")
+                    || err.contains("forever")
+                    || err.contains("interactive")
+                    || err.contains("network")),
             "unexpected err: {err}"
         );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
