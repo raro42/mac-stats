@@ -1,3 +1,18 @@
+## Overnight note 2026-12-01 ~22:47 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through checkout-index-diff-tree-index-info-for-each-ref-graph-midx closed; **git sparse-checkout set|add --stdin / check-ref-format --stdin / replace --edit / notes add|append -e hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3234.
+- Fuel: clear new forever-git hang class after checkout-index/graph — `git sparse-checkout set|add --stdin` / `check-ref-format --stdin` / `replace --edit` / `notes add|append -e` (sparse-pattern/ref-format stdin + force-editor leftover; EOF-less pipes / $EDITOR hang Discord).
+- Shipped **v0.1.3234** — RUN_CMD rejects those leftovers; tip `git sparse-checkout list` / `git check-ref-format refs/heads/main` / `git replace -l` / `git notes add -m "…"` / `git status` / `git log -n 20`.
+- Ratchet keep @ cb1759fe7; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout clone.
+
+## Overnight merge — v0.1.3234
+
+- RUN_CMD git sparse-checkout set|add --stdin / check-ref-format --stdin / replace --edit / notes add|append -e reject after checkout-index/graph hang-guards v0.1.3233 (closes sparse-pattern/ref-format stdin + force-editor leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/checkout-index/sparse-checkout clone.
 ## Overnight note 2026-12-01 ~21:58 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
