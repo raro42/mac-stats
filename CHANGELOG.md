@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3229] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git archive --remote` / `--remote=<url>` and `git backfill` so Discord / Instant cannot hang on remote archive fetch or partial-clone network backfill leftover after clone/fetch/push/ls-remote/remote-update. Tip: `git archive HEAD`, `git status`, `git log -n 20`, `git remote -v`.
+
 ## [0.1.3228] - 2026-12-01
 
 ### Fixed

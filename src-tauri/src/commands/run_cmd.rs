@@ -1096,12 +1096,16 @@ where
 /// `git clone` / `fetch` / `push` / `ls-remote` / `remote update` are leftovers after those
 /// stdin plumbers: unbounded network waits Discord cannot drive (distinct from already-blocked
 /// `remote-http` helpers). Finite `git pull --ff-only` stays under the pull editor guard.
+/// `git archive --remote` / `backfill` are leftovers after clone/fetch/push/ls-remote/remote-update:
+/// remote archive fetch and partial-clone backfill wait on the network Discord cannot drive.
+/// Local `git archive HEAD` stays allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
 /// `git cat-file -t HEAD`, `git hash-object file`, `git update-index --refresh`,
 /// `git check-attr attr -- path`, `git check-ignore path`, `git apply file.patch`,
-/// `git commit-tree <tree> -m msg`, `git rev-list HEAD`, `git remote -v`) stay allowed.
+/// `git commit-tree <tree> -m msg`, `git rev-list HEAD`, `git remote -v`, `git archive HEAD`)
+/// stay allowed.
 /// Distinct from interactive `npm` / REPL — `git` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -1345,6 +1349,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // stdin or merge-msg/trailer stdin Discord cannot drive.
         // `git clone` / `fetch` / `push` / `ls-remote` are leftovers after those stdin plumbers:
         // unbounded network waits Discord cannot drive (distinct from `remote-http` helpers).
+        // `git backfill` is leftover after clone/fetch/push/ls-remote/remote-update: partial-clone
+        // network backfill Discord cannot drive.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1407,12 +1413,24 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "fetch"
                 | "push"
                 | "ls-remote"
+                | "backfill"
                 | "difftool"
                 | "mergetool"
                 | "gui"
                 | "citool"
         ) {
             return true;
+        }
+        // `git archive --remote` / `--remote=<url>` waits on a remote forever (network leftover
+        // after clone/fetch/push/ls-remote/remote-update). Local `git archive HEAD` stays allowed.
+        if sub == "archive" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r == "--remote" || r.starts_with("--remote=") {
+                    return true;
+                }
+            }
+            return false;
         }
         // `git remote update` waits on remotes forever (same network hang class as clone/fetch).
         // Finite `git remote -v` / `git remote show` stay allowed (local config / short show).
@@ -2137,7 +2155,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `fmt-merge-msg` / `interpret-trailers` / `commit-tree` (no `-m`/`-F`) / \
                  `update-ref --stdin` / `rev-list --stdin` / `name-rev --stdin` / \
                  `check-mailmap --stdin` / `clone` / `fetch` / `push` / `ls-remote` / \
-                 `remote update` / `difftool` / `mergetool` / `gui` / `citool`) \
+                 `remote update` / `archive --remote` / `backfill` / `difftool` / `mergetool` / \
+                 `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2147,14 +2166,15 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  column / stripspace / mktree / index-pack / unpack-objects / apply stdin / \
                  pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree \
                  stdin / update-ref stdin / rev-list stdin / name-rev stdin / check-mailmap stdin / \
-                 clone / fetch / push / ls-remote / remote update / GUI never end). \
+                 clone / fetch / push / ls-remote / remote update / archive --remote / backfill / \
+                 GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git cat-file -t HEAD`, \
                  `git hash-object <file>`, `git update-index --refresh`, \
                  `git check-attr attr -- <path>`, `git check-ignore <path>`, \
                  `git apply <patch>`, `git commit-tree <tree> -m \"…\"`, `git rev-list HEAD`, \
-                 `git remote -v`, `git help daemon`, or `git help upload-pack`."
+                 `git remote -v`, `git archive HEAD`, `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
         }
@@ -3266,6 +3286,25 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git remote show origin"
         ));
+        // archive --remote / backfill leftovers after clone/fetch/push/ls-remote/remote-update:
+        // remote archive fetch + partial-clone network backfill.
+        assert!(super::stage_requests_interactive_git(
+            "git archive --remote=origin HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git archive --remote origin HEAD:path"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp archive --remote=git@example.com:r.git HEAD"
+        ));
+        assert!(!super::stage_requests_interactive_git("git archive HEAD"));
+        assert!(!super::stage_requests_interactive_git(
+            "git archive --format=tar HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git("git backfill"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp backfill --min-size=100k"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -4041,6 +4080,27 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("git archive --remote=origin HEAD")
+            .expect_err("hanging git archive --remote");
+        assert!(
+            err.contains("git")
+                && (err.contains("archive --remote")
+                    || err.contains("backfill")
+                    || err.contains("clone")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git backfill").expect_err("hanging git backfill");
+        assert!(
+            err.contains("git")
+                && (err.contains("backfill")
+                    || err.contains("archive --remote")
+                    || err.contains("clone")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -4089,6 +4149,15 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("clone")
                     && !e.contains("remote update"),
                 "finite git remote -v should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git archive HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("archive --remote")
+                    && !e.contains("backfill"),
+                "finite git archive HEAD should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git cat-file -t HEAD") {
