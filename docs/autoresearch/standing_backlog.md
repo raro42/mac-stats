@@ -1,3 +1,19 @@
+## Overnight note 2026-12-01 ~20:35 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through clone-fetch-push-lsremote-remote-update closed; **archive --remote / backfill network hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3229.
+- Fuel: clear new forever-git hang class after clone/fetch/push/ls-remote/remote-update — `git archive --remote` / `backfill` (remote archive fetch + partial-clone network backfill; local `git archive HEAD` stays allowed).
+- Shipped **v0.1.3229** — RUN_CMD rejects those network leftovers; tip `git archive HEAD` / `git status` / `git log -n 20` / `git remote -v`.
+- Ratchet keep @ 62ebab5a3; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote clone.
+
+## Overnight merge — v0.1.3229
+
+- RUN_CMD git archive --remote / backfill reject after clone/fetch/push/ls-remote/remote-update hang-guards v0.1.3228 (closes remote archive + partial-clone backfill leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/clone-fetch/archive-remote clone.
+
 ## Overnight note 2026-12-01 ~20:09 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
