@@ -1,6 +1,7 @@
 # Morning surprise — 2026-12-01
 
 ## Shipped overnight
+- **v0.1.3232** (21:58 CET) — RUN_CMD rejects `git mktag` / `git get-tar-commit-id` / `git patch-id` / `git mailinfo` / `git mailsplit` so Discord / Instant cannot hang on tag/tar/patch/mail stdin plumbing leftover after lfs/subtree/stage. Tip: `git status`, `git log -n 20`, `git add <path>`, `git commit -m "…"`.
 - **v0.1.3231** (21:31 CET) — RUN_CMD rejects `git lfs` / `git subtree` and `git stage -e`/`-p`/`-i` so Discord / Instant cannot hang on LFS/subtree network waits or the `stage` (add synonym) editor/hunk leftover after add-edit. Tip: `git stage <path>`, `git add <path>`, `git commit -m "…"`, `git status`, `git log -n 20`.
 - **v0.1.3230** (21:02 CET) — RUN_CMD rejects `git add -e` / `--edit` and `git commit -e` / `--edit` so Discord / Instant cannot hang on `$EDITOR` patch/message leftover after archive-remote/backfill. Tip: `git add <path>`, `git commit -m "…"`, `git status`, `git log -n 20`.
 - **v0.1.3229** (20:35 CET) — RUN_CMD rejects `git archive --remote` / `--remote=<url>` and `git backfill`.
@@ -15,4 +16,4 @@
 ## Next fuel
 - Mac feature-* window-only recapture when TCC allows.
 - Layout Dark next calendar day.
-- Forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through lfs-subtree-stage closed; not Quiet / Empty / archive-remote / add-edit / lfs clones.
+- Forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through mktag-tar-patch-mail closed; not Quiet / Empty / lfs / mktag clones.

@@ -1,3 +1,18 @@
+## Overnight note 2026-12-01 ~21:58 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through lfs-subtree-stage closed; **git mktag / get-tar-commit-id / patch-id / mailinfo / mailsplit stdin hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3232.
+- Fuel: clear new forever-git hang class after lfs/subtree/stage — `git mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` (tag/tar/patch/mail stdin plumbers; EOF-less pipes hang Discord).
+- Shipped **v0.1.3232** — RUN_CMD rejects those leftovers; tip `git status` / `git log -n 20` / `git add <path>` / `git commit -m "…"`.
+- Ratchet keep @ 8ca77446d; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag clone.
+
+## Overnight merge — v0.1.3232
+
+- RUN_CMD git mktag / get-tar-commit-id / patch-id / mailinfo / mailsplit reject after lfs-subtree-stage hang-guards v0.1.3231 (closes tag/tar/patch/mail stdin leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/lfs/mktag clone.
 ## Overnight note 2026-12-01 ~21:31 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
