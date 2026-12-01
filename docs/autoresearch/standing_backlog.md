@@ -1,3 +1,18 @@
+## Overnight note 2026-12-02 ~00:35 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+- Layout daily: due=true (data-poster recommended; remaps empty / screens missing) — deferred this tick for clear forever-git hang class (Werner ~10:30 / next layout tick).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through log-show-diff-format-patch-whatchanged-annotate-notes-copy closed; **git notes remove --stdin + blame|annotate --contents - hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3237; Bot connected.
+- Fuel: clear new forever-git hang class after log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy — `git notes remove --stdin` / `blame|annotate --contents -` (notes-remove stdin / blame contents-from-stdin; EOF-less pipes hang Discord).
+- Shipped **v0.1.3237** — RUN_CMD rejects those leftovers; tip `git notes remove <object>` / `git blame HEAD -- <file>` / `git annotate <file>` / `git notes list` / `git status` / `git log -n 20`.
+- Ratchet keep @ c6a27dc66; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-02 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout-daily data-poster|Dark (due; remaps empty) / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e/merge-tree-show-ref-diff-pairs-envsubst/log-show-diff-format-patch-whatchanged-annotate-notes-copy/notes-remove-blame-contents closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout/merge-tree/log-stdin/notes-remove clone.
+
+## Overnight merge — v0.1.3237
+
+- RUN_CMD git notes remove --stdin + blame|annotate --contents - reject after log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy hang-guards v0.1.3236 (closes notes-remove stdin / blame contents-from-stdin leftover). Design-review grace (TCC); layout-daily due (remaps empty) deferred. Next: feature-* recapture when TCC allows / layout-daily — not another Quiet-*/Empty-*/log-stdin/notes-remove clone.
 ## Overnight note 2026-12-02 ~00:05 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).

@@ -4,6 +4,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
 
 ## Shipped (keep)
 
+- **v0.1.3237** — reject `git notes remove --stdin` and `git blame|annotate --contents -` / `--contents=-` (notes-remove stdin / blame contents-from-stdin).
 - **v0.1.3236** — reject `git log --stdin` / `whatchanged --stdin` / `show --stdin` / `format-patch --stdin` / `diff --stdin` / `name-rev --annotate-stdin` / `notes copy --stdin` (rev-list-family / annotate-stdin / notes-copy stdin).
 - **v0.1.3235** — reject `git merge-tree --stdin` / `show-ref --exclude-existing` / `diff-pairs` / `sh-i18n--envsubst`.
 - **v0.1.3234** — reject `git sparse-checkout set|add --stdin` / `check-ref-format --stdin` / `replace --edit` / `notes add|append -e`.
@@ -13,12 +14,13 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
 ## Tried / context
 
 - Digester open stayed empty (create-tool/time/prior Slowest filtered as shipped noise).
-- Design-review grace (Screen Recording TCC / Display Shield); layout-daily data-poster already marked for 2026-12-01 (Dark still due next calendar day).
+- Design-review grace (Screen Recording TCC / Display Shield).
+- Layout-daily due on 2026-12-02 (data-poster recommended; tracked remaps empty / theme screens missing) — deferred this tick for the clear forever-git hang class; still open for Werner ~10:30 / a later layout tick.
 - ~23:00 Dec 1: overnight_git_flush clean; maybe_run_ci dispatched (≥10 patches); release already cut that calendar day.
-- Install/kickstart v0.1.3236; Discord Bot connected after restart.
+- Install/kickstart v0.1.3237; Discord Bot connected after restart.
 
 ## Next
 
+- Layout-daily data-poster or Dark (due; remaps empty — need visible polish or window-only theme screen when TCC allows).
 - Mac feature-* window-only recapture when TCC allows.
-- Layout Dark on the next calendar day.
-- New forever-git hang class only if clearly distinct (e.g. `remote prune` / `remote set-head --auto` network leftovers).
+- New forever-git hang class only if clearly distinct (not another notes-remove / blame-contents / log-stdin clone).
