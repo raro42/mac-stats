@@ -1,3 +1,18 @@
+## Overnight note 2026-12-01 ~23:25 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through sparse-checkout-check-ref-format-replace-notes-e closed; **git merge-tree --stdin / show-ref --exclude-existing / diff-pairs / sh-i18n--envsubst hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3235; ~23:00 flush clean + maybe_run_ci dispatched; release already cut today.
+- Fuel: clear new forever-git hang class after sparse-checkout/check-ref-format/replace/notes-e — `git merge-tree --stdin` / `show-ref --exclude-existing` / `diff-pairs` / `sh-i18n--envsubst` (merge-batch/exclude-existing/pair-diff/envsubst stdin; EOF-less pipes hang Discord).
+- Shipped **v0.1.3235** — RUN_CMD rejects those leftovers; tip `git merge-tree --write-tree <a> <b>` / `git show-ref` / `git status` / `git log -n 20`.
+- Ratchet keep @ d0407ecc2; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e/merge-tree-show-ref-diff-pairs-envsubst closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout/merge-tree clone.
+
+## Overnight merge — v0.1.3235
+
+- RUN_CMD git merge-tree --stdin / show-ref --exclude-existing / diff-pairs / sh-i18n--envsubst reject after sparse-checkout/check-ref-format/replace/notes-e hang-guards v0.1.3234 (closes merge-batch/exclude-existing/pair-diff/envsubst stdin leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/sparse-checkout/merge-tree clone.
 ## Overnight note 2026-12-01 ~22:47 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
