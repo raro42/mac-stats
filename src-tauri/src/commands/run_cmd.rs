@@ -1063,6 +1063,10 @@ where
 /// `git remote-http` / `remote-https` / `remote-ftp` / `remote-ftps` / `remote-fd` / `remote-ext`
 /// and `git http-fetch` / `http-push` talk to remotes / fds and can burn Discord on network waits
 /// (leftover after credential-helper / mail / daemon).
+/// `git filter-branch` rewrites history with `$FILTER_BRANCH_SQUELCH_WARNING` / editor hooks and
+/// can burn Discord for minutes (or hang on prompts).
+/// `git gui--askpass` opens a password GUI Discord cannot type into.
+/// `git p4` talks to Perforce and can hang on network / auth (same leftover hang class).
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
@@ -1285,6 +1289,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git fast-import` waits on stdin forever; `git fsmonitor--daemon` never exits.
         // `git remote-http` / `remote-https` / `remote-ftp` / `remote-ftps` / `remote-fd` /
         // `remote-ext` and `http-fetch` / `http-push` burn Discord on remote / fd / network waits.
+        // `git filter-branch` / `gui--askpass` / `p4` are leftovers after remote-http: history
+        // rewrite / password GUI / Perforce bridge Discord cannot drive.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1316,6 +1322,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "remote-ext"
                 | "http-fetch"
                 | "http-push"
+                | "filter-branch"
+                | "gui--askpass"
+                | "p4"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -1948,10 +1957,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `credential-osxkeychain` / `send-email` / `imap-send` / `web--browse` / \
                  `fast-import` / `fsmonitor--daemon` / `remote-http` / `remote-https` / `remote-ftp` / \
                  `remote-ftps` / `remote-fd` / `remote-ext` / `http-fetch` / `http-push` / \
+                 `filter-branch` / `gui--askpass` / `p4` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
-                 remote-http / network wait / GUI never end). \
+                 remote-http / network wait / filter-branch / askpass / p4 / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git help daemon`, \
@@ -2821,6 +2831,17 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp remote-http origin https://example.com/"
         ));
+        // filter-branch / askpass / p4 leftovers after remote-http helpers.
+        assert!(super::stage_requests_interactive_git("git filter-branch"));
+        assert!(super::stage_requests_interactive_git(
+            "git filter-branch --env-filter 'export GIT_AUTHOR_NAME=x' HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git("git gui--askpass"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp gui--askpass 'Password:'"
+        ));
+        assert!(super::stage_requests_interactive_git("git p4 clone //depot"));
+        assert!(super::stage_requests_interactive_git("git -C /tmp p4 rebase"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -3081,6 +3102,40 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("forever")
                     || err.contains("interactive")
                     || err.contains("network")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git filter-branch HEAD")
+            .expect_err("hanging git filter-branch");
+        assert!(
+            err.contains("git")
+                && (err.contains("filter-branch")
+                    || err.contains("askpass")
+                    || err.contains("p4")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git gui--askpass Password:")
+            .expect_err("hanging git gui--askpass");
+        assert!(
+            err.contains("git")
+                && (err.contains("filter-branch")
+                    || err.contains("askpass")
+                    || err.contains("gui--askpass")
+                    || err.contains("p4")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git p4 clone //depot")
+            .expect_err("hanging git p4");
+        assert!(
+            err.contains("git")
+                && (err.contains("filter-branch")
+                    || err.contains("askpass")
+                    || err.contains("p4")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
             "unexpected err: {err}"
         );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).

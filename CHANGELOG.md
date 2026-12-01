@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3218] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git filter-branch` / `gui--askpass` / `p4` so Discord / Instant cannot hang on history rewrite, password GUI, or Perforce bridge leftover after remote-http helpers. Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3217] - 2026-12-01
 
 ### Fixed
