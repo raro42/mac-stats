@@ -1,3 +1,18 @@
+## Overnight note 2026-12-01 ~01:45 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through credential-helper-mail closed; **remote-http helper hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; Bot connected after install.
+- Fuel: RUN_CMD leftover after credential-helper/mail/daemon — `git remote-http` / `remote-https` / `remote-ftp` / `remote-ftps` / `remote-fd` / `remote-ext` / `http-fetch` / `http-push`.
+- Shipped **v0.1.3217** — RUN_CMD rejects leftover remote-http helpers and http-fetch/http-push; tip `git help upload-pack` / `git status` / `git log -n 20`.
+- Ratchet keep @ 1c9a18516; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / `git filter-branch` or `gui--askpass` if tiny — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http clone.
+
+## Overnight merge — v0.1.3217
+
+- RUN_CMD git remote-http/https/ftp/ftps/fd/ext + http-fetch/http-push reject after credential-helper/mail v0.1.3216 (closes remote-http / network-wait leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/credential-helper-mail/remote-http clone.
 ## Overnight note 2026-12-01 ~01:16 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).

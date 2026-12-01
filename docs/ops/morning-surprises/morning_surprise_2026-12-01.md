@@ -1,11 +1,12 @@
 # Morning surprise — 2026-12-01
 
-Overnight autoresearch kept **v0.1.3216** (and earlier **v0.1.3215** / **v0.1.3214**).
+Overnight autoresearch kept **v0.1.3217** (and earlier **v0.1.3216** / **v0.1.3215** / **v0.1.3214**).
 
 ## Shipped
-- **RUN_CMD hang guard (v0.1.3216):** reject `git credential-store` / `credential-osxkeychain` / `credential-cache--daemon` / `send-email` / `imap-send` / `web--browse` / `fast-import` / `fsmonitor--daemon` — Discord cannot hang on leftover helpers, mail/browser, stdin forever, or the fsmonitor daemon after credential/GUI.
-- **Instant create-tool date (v0.1.3215):** asks like **Can you create a tool that can extract today date?** answer with the clock stamp plus a short no-tool tip — Discord skips a second round-trip after the tip-only Instant reply.
-- Digester now filters create-tool / time-date / prior-answer / tool-nudge historical Slowest noise (Latency sample cleaned).
+- **RUN_CMD hang guard (v0.1.3217):** reject `git remote-http` / `remote-https` / `remote-ftp` / `remote-ftps` / `remote-fd` / `remote-ext` / `http-fetch` / `http-push` — Discord cannot hang on leftover remote-http helpers or network waits after credential-helper/mail/daemon.
+- **RUN_CMD hang guard (v0.1.3216):** reject `git credential-store` / `credential-osxkeychain` / `credential-cache--daemon` / `send-email` / `imap-send` / `web--browse` / `fast-import` / `fsmonitor--daemon`.
+- **Instant create-tool date (v0.1.3215):** asks like **Can you create a tool that can extract today date?** answer with the clock stamp plus a short no-tool tip.
+- Digester filters create-tool / time-date / prior-answer / tool-nudge historical Slowest noise.
 - **RUN_CMD hang guard (v0.1.3214):** reject `git credential` / `credential-cache` / `difftool` / `mergetool` / `gui` / `citool`.
 
 ## Context
@@ -16,5 +17,5 @@ Overnight autoresearch kept **v0.1.3216** (and earlier **v0.1.3215** / **v0.1.32
 ## Try next
 - Dark layout-daily when the next calendar day opens (already spent today).
 - Window-only `feature-*` recapture when Screen Recording TCC allows.
-- Remote helper leftovers (`git remote-http` / `http-fetch` / kin) if still allowlisted.
-- Not Quiet / Empty / create-tool-date / git-credential-gui / credential-helper-mail clones.
+- `git filter-branch` / `gui--askpass` leftovers if still allowlisted.
+- Not Quiet / Empty / create-tool-date / credential-helper-mail / remote-http clones.
