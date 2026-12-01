@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3235] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git merge-tree --stdin` / `git show-ref --exclude-existing` / `git diff-pairs` / `git sh-i18n--envsubst` so Discord / Instant cannot hang on merge-batch / exclude-existing / pair-diff / envsubst stdin plumbing leftover after sparse-checkout/check-ref-format/replace/notes-e. Tip: `git merge-tree --write-tree <a> <b>`, `git show-ref`, `git status`, `git log -n 20`.
+
 ## [0.1.3234] - 2026-12-01
 
 ### Fixed

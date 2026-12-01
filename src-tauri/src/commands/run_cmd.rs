@@ -1119,6 +1119,10 @@ where
 /// sparse pattern / ref-format stdin plumbers and force-editor replace/notes Discord cannot drive.
 /// Finite `git sparse-checkout list` / `git check-ref-format refs/heads/main` /
 /// `git replace -l` / `git notes add -m "…"` stay allowed.
+/// `git merge-tree --stdin` / `show-ref --exclude-existing` / `diff-pairs` /
+/// `sh-i18n--envsubst` are leftovers after sparse-checkout/check-ref-format/replace/notes-e:
+/// merge-batch / exclude-existing / pair-diff / envsubst stdin plumbers Discord cannot drive
+/// (EOF-less pipes hang). Finite `git merge-tree --write-tree a b` / `git show-ref` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1544,6 +1548,33 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 }
             }
             return false;
+        }
+        // `git merge-tree --stdin` waits on merge-spec stdin forever (leftover after
+        // sparse-checkout/check-ref-format/replace/notes-e). Finite
+        // `git merge-tree --write-tree a b` stays allowed.
+        if sub == "merge-tree" {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--stdin" {
+                    return true;
+                }
+            }
+            return false;
+        }
+        // `git show-ref --exclude-existing` reads refs from stdin forever (same leftover class).
+        // Finite `git show-ref` / `git show-ref --heads` stay allowed.
+        if sub == "show-ref" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r == "--exclude-existing" || r.starts_with("--exclude-existing=") {
+                    return true;
+                }
+            }
+            return false;
+        }
+        // `git diff-pairs` / `sh-i18n--envsubst` always wait on stdin (pair-diff / envsubst
+        // plumbers Discord cannot drive). Reject always; tip finite `git show-ref` / `git status`.
+        if matches!(sub.as_str(), "diff-pairs" | "sh-i18n--envsubst") {
+            return true;
         }
         // `git archive --remote` / `--remote=<url>` waits on a remote forever (network leftover
         // after clone/fetch/push/ls-remote/remote-update). Local `git archive HEAD` stays allowed.
@@ -2299,6 +2330,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `commit-graph write --stdin-commits` / `multi-pack-index write --stdin-packs` / \
                  `sparse-checkout set|add --stdin` / `check-ref-format --stdin` / \
                  `replace --edit` / `notes add|append -e` / \
+                 `merge-tree --stdin` / `show-ref --exclude-existing` / `diff-pairs` / \
+                 `sh-i18n--envsubst` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
@@ -2315,6 +2348,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  checkout-index stdin / diff-tree stdin / for-each-ref stdin / \
                  commit-graph --stdin-commits / multi-pack-index --stdin-packs / \
                  sparse-checkout stdin / check-ref-format stdin / replace --edit / notes -e / \
+                 merge-tree stdin / show-ref --exclude-existing / diff-pairs / \
+                 sh-i18n--envsubst / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -2326,7 +2361,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `git remote -v`, `git archive HEAD`, `git checkout-index -a`, `git diff-tree HEAD`, \
                  `git for-each-ref`, `git commit-graph verify`, `git multi-pack-index verify`, \
                  `git sparse-checkout list`, `git check-ref-format refs/heads/main`, \
-                 `git replace -l`, \
+                 `git replace -l`, `git merge-tree --write-tree <a> <b>`, `git show-ref`, \
                  `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
@@ -3600,6 +3635,35 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git notes add -m x HEAD"
         ));
+        // merge-tree --stdin / show-ref --exclude-existing / diff-pairs /
+        // sh-i18n--envsubst leftovers after sparse-checkout/check-ref-format/replace/notes-e.
+        assert!(super::stage_requests_interactive_git(
+            "git merge-tree --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp merge-tree --write-tree --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git merge-tree --write-tree main feature"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git show-ref --exclude-existing"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git show-ref --exclude-existing=refs/heads/*"
+        ));
+        assert!(!super::stage_requests_interactive_git("git show-ref"));
+        assert!(!super::stage_requests_interactive_git(
+            "git show-ref --heads"
+        ));
+        assert!(super::stage_requests_interactive_git("git diff-pairs"));
+        assert!(super::stage_requests_interactive_git("git diff-pairs -z"));
+        assert!(super::stage_requests_interactive_git(
+            "git sh-i18n--envsubst"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git sh-i18n--envsubst '$1'"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -4627,6 +4691,46 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // merge-tree --stdin / show-ref --exclude-existing / diff-pairs /
+        // sh-i18n--envsubst leftovers after sparse-checkout/check-ref-format/replace/notes-e.
+        let err = super::run_local_command("git merge-tree --stdin")
+            .expect_err("hanging git merge-tree --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("merge-tree")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git show-ref --exclude-existing")
+            .expect_err("hanging git show-ref --exclude-existing");
+        assert!(
+            err.contains("git")
+                && (err.contains("show-ref")
+                    || err.contains("exclude-existing")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git diff-pairs -z")
+            .expect_err("hanging git diff-pairs");
+        assert!(
+            err.contains("git")
+                && (err.contains("diff-pairs")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git sh-i18n--envsubst '$1'")
+            .expect_err("hanging git sh-i18n--envsubst");
+        assert!(
+            err.contains("git")
+                && (err.contains("sh-i18n--envsubst")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -4795,6 +4899,23 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("notes add|append -e"),
                 "finite git notes add -m should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git merge-tree --write-tree HEAD HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("merge-tree --stdin")
+                    && !e.contains("merge-tree stdin"),
+                "finite git merge-tree --write-tree should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git show-ref") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("show-ref --exclude-existing"),
+                "finite git show-ref should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git check-attr text -- Cargo.toml") {
