@@ -1067,6 +1067,9 @@ where
 /// can burn Discord for minutes (or hang on prompts).
 /// `git gui--askpass` opens a password GUI Discord cannot type into.
 /// `git p4` talks to Perforce and can hang on network / auth (same leftover hang class).
+/// `git quiltimport` / `fast-export` / `archimport` / `cvsexportcommit` are leftovers after
+/// filter-branch / askpass / p4: patch series / stream export / foreign VCS bridges that can
+/// hang on missing series files, stdin/stdout pipes, or network checkouts Discord cannot drive.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
@@ -1291,6 +1294,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `remote-ext` and `http-fetch` / `http-push` burn Discord on remote / fd / network waits.
         // `git filter-branch` / `gui--askpass` / `p4` are leftovers after remote-http: history
         // rewrite / password GUI / Perforce bridge Discord cannot drive.
+        // `git quiltimport` / `fast-export` / `archimport` / `cvsexportcommit` are leftovers after
+        // filter-branch / askpass / p4: quilt series / stream export / Arch / CVS bridges.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1325,6 +1330,10 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "filter-branch"
                 | "gui--askpass"
                 | "p4"
+                | "quiltimport"
+                | "fast-export"
+                | "archimport"
+                | "cvsexportcommit"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -1957,11 +1966,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `credential-osxkeychain` / `send-email` / `imap-send` / `web--browse` / \
                  `fast-import` / `fsmonitor--daemon` / `remote-http` / `remote-https` / `remote-ftp` / \
                  `remote-ftps` / `remote-fd` / `remote-ext` / `http-fetch` / `http-push` / \
-                 `filter-branch` / `gui--askpass` / `p4` / \
+                 `filter-branch` / `gui--askpass` / `p4` / `quiltimport` / `fast-export` / \
+                 `archimport` / `cvsexportcommit` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
-                 remote-http / network wait / filter-branch / askpass / p4 / GUI never end). \
+                 remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
+                 Arch / CVS / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git help daemon`, \
@@ -2842,6 +2853,21 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_interactive_git("git p4 clone //depot"));
         assert!(super::stage_requests_interactive_git("git -C /tmp p4 rebase"));
+        // quiltimport / fast-export / archimport / cvsexportcommit leftovers after filter-branch.
+        assert!(super::stage_requests_interactive_git("git quiltimport"));
+        assert!(super::stage_requests_interactive_git(
+            "git quiltimport --patches patches"
+        ));
+        assert!(super::stage_requests_interactive_git("git fast-export HEAD"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp fast-export --all"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git archimport me@host--2005"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git cvsexportcommit -c -p -v HEAD"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -3134,6 +3160,58 @@ mod run_cmd_stage_validate_tests {
                 && (err.contains("filter-branch")
                     || err.contains("askpass")
                     || err.contains("p4")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git quiltimport --patches patches")
+            .expect_err("hanging git quiltimport");
+        assert!(
+            err.contains("git")
+                && (err.contains("quiltimport")
+                    || err.contains("fast-export")
+                    || err.contains("archimport")
+                    || err.contains("cvsexportcommit")
+                    || err.contains("quilt")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git fast-export HEAD")
+            .expect_err("hanging git fast-export");
+        assert!(
+            err.contains("git")
+                && (err.contains("quiltimport")
+                    || err.contains("fast-export")
+                    || err.contains("archimport")
+                    || err.contains("cvsexportcommit")
+                    || err.contains("quilt")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git archimport me@host--2005")
+            .expect_err("hanging git archimport");
+        assert!(
+            err.contains("git")
+                && (err.contains("quiltimport")
+                    || err.contains("fast-export")
+                    || err.contains("archimport")
+                    || err.contains("cvsexportcommit")
+                    || err.contains("quilt")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git cvsexportcommit -c -p -v HEAD")
+            .expect_err("hanging git cvsexportcommit");
+        assert!(
+            err.contains("git")
+                && (err.contains("quiltimport")
+                    || err.contains("fast-export")
+                    || err.contains("archimport")
+                    || err.contains("cvsexportcommit")
+                    || err.contains("quilt")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"

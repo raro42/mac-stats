@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3219] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git quiltimport` / `fast-export` / `archimport` / `cvsexportcommit` so Discord / Instant cannot hang on quilt series, stream export, or Arch / CVS bridge leftover after filter-branch / askpass / p4. Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3218] - 2026-12-01
 
 ### Fixed
