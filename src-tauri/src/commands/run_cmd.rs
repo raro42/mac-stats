@@ -1107,6 +1107,13 @@ where
 /// drive (distinct from already-blocked `clone`/`fetch`/`push` / `archive --remote` / `backfill`).
 /// `git mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` are leftovers after
 /// lfs/subtree/stage: tag/tar/patch/mail stdin plumbers Discord cannot drive (EOF-less pipes hang).
+/// `git checkout-index --stdin` / `diff-tree --stdin` / `update-index --index-info` /
+/// `for-each-ref --stdin` / `commit-graph write --stdin-commits` /
+/// `multi-pack-index write --stdin-packs` are leftovers after mktag-tar-patch-mail: path-list /
+/// tree-diff / index-info / ref-list / commit-graph / multi-pack-index stdin plumbers Discord
+/// cannot drive (EOF-less pipes hang). Finite `git checkout-index -a` / `git diff-tree HEAD` /
+/// `git for-each-ref` / `git update-index --refresh` / `git commit-graph verify` /
+/// `git multi-pack-index verify` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1445,6 +1452,42 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         ) {
             return true;
         }
+        // `git checkout-index --stdin` / `diff-tree --stdin` / `for-each-ref --stdin` wait on
+        // stdin forever (leftover after mktag-tar-patch-mail: path-list / tree-diff / ref-list
+        // plumbers). Finite `git checkout-index -a` / `git diff-tree HEAD` / `git for-each-ref`
+        // stay allowed.
+        if matches!(
+            sub.as_str(),
+            "checkout-index" | "diff-tree" | "for-each-ref"
+        ) {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--stdin" {
+                    return true;
+                }
+            }
+            return false;
+        }
+        // `git commit-graph write --stdin-commits` / `multi-pack-index write --stdin-packs`
+        // wait on stdin forever (same leftover class). Finite `write` / `verify` without those
+        // flags stay allowed.
+        if sub == "commit-graph" {
+            let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
+            let is_write = rest.iter().any(|r| r.eq_ignore_ascii_case("write"));
+            let stdin_commits = rest.iter().any(|r| *r == "--stdin-commits");
+            if is_write && stdin_commits {
+                return true;
+            }
+            return false;
+        }
+        if sub == "multi-pack-index" {
+            let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
+            let is_write = rest.iter().any(|r| r.eq_ignore_ascii_case("write"));
+            let stdin_packs = rest.iter().any(|r| *r == "--stdin-packs");
+            if is_write && stdin_packs {
+                return true;
+            }
+            return false;
+        }
         // `git archive --remote` / `--remote=<url>` waits on a remote forever (network leftover
         // after clone/fetch/push/ls-remote/remote-update). Local `git archive HEAD` stays allowed.
         if sub == "archive" {
@@ -1500,12 +1543,15 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             }
             return false;
         }
-        // `git update-index --stdin` / `check-attr --stdin` / `check-ignore --stdin` wait on
-        // stdin forever (leftover after submodule/cat-file/hash-object). Finite path forms stay
-        // allowed (`update-index --refresh`, `check-attr attr -- path`, `check-ignore path`).
+        // `git update-index --stdin` / `--index-info` / `check-attr --stdin` /
+        // `check-ignore --stdin` wait on stdin forever (leftover after submodule/cat-file/
+        // hash-object; `--index-info` is the mktag-era hole beside `--stdin`). Finite path
+        // forms stay allowed (`update-index --refresh`, `check-attr attr -- path`,
+        // `check-ignore path`).
         if matches!(sub.as_str(), "update-index" | "check-attr" | "check-ignore") {
             for r in tokens.iter().skip(i + 1) {
-                if r.as_str() == "--stdin" {
+                let r = r.as_str();
+                if r == "--stdin" || (sub == "update-index" && r == "--index-info") {
                     return true;
                 }
             }
@@ -2183,7 +2229,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `archimport` / `cvsexportcommit` / `request-pull` / `bundle` / `cvsimport` / \
                  `svn` / `maintenance` / `bisect` / `am` / `difftool--helper` / `hook` / \
                  `for-each-repo` / `submodule` / `cat-file --batch*` / `hash-object --stdin` / \
-                 `hash-object --stdin-paths` / `update-index --stdin` / `check-attr --stdin` / \
+                 `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
+                 `check-attr --stdin` / \
                  `check-ignore --stdin` / `column` / `stripspace` / `mktree` / `index-pack` / \
                  `unpack-objects` / `apply` (no patch path) / `pack-objects` / `show-index` / \
                  `fmt-merge-msg` / `interpret-trailers` / `commit-tree` (no `-m`/`-F`) / \
@@ -2191,18 +2238,23 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `check-mailmap --stdin` / `clone` / `fetch` / `push` / `ls-remote` / \
                  `remote update` / `archive --remote` / `backfill` / `lfs` / `subtree` / \
                  `mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` / \
+                 `checkout-index --stdin` / `diff-tree --stdin` / `for-each-ref --stdin` / \
+                 `commit-graph write --stdin-commits` / `multi-pack-index write --stdin-packs` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
                  am / difftool--helper / hook / for-each-repo / submodule / cat-file batch / \
-                 hash-object stdin / update-index stdin / check-attr stdin / check-ignore stdin / \
+                 hash-object stdin / update-index stdin / update-index --index-info / \
+                 check-attr stdin / check-ignore stdin / \
                  column / stripspace / mktree / index-pack / unpack-objects / apply stdin / \
                  pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree \
                  stdin / update-ref stdin / rev-list stdin / name-rev stdin / check-mailmap stdin / \
                  clone / fetch / push / ls-remote / remote update / archive --remote / backfill / \
                  lfs / subtree / mktag / get-tar-commit-id / patch-id / mailinfo / mailsplit / \
+                 checkout-index stdin / diff-tree stdin / for-each-ref stdin / \
+                 commit-graph --stdin-commits / multi-pack-index --stdin-packs / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -2211,7 +2263,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `git hash-object <file>`, `git update-index --refresh`, \
                  `git check-attr attr -- <path>`, `git check-ignore <path>`, \
                  `git apply <patch>`, `git commit-tree <tree> -m \"…\"`, `git rev-list HEAD`, \
-                 `git remote -v`, `git archive HEAD`, `git help daemon`, or `git help upload-pack`."
+                 `git remote -v`, `git archive HEAD`, `git checkout-index -a`, `git diff-tree HEAD`, \
+                 `git for-each-ref`, `git commit-graph verify`, `git multi-pack-index verify`, \
+                 `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
         }
@@ -3390,6 +3444,58 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp mktag"
         ));
+        // checkout-index / diff-tree / update-index --index-info / for-each-ref /
+        // commit-graph --stdin-commits / multi-pack-index --stdin-packs leftovers after
+        // mktag-tar-patch-mail: path-list / tree-diff / index-info / ref-list / graph stdin.
+        assert!(super::stage_requests_interactive_git(
+            "git checkout-index --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git checkout-index -z --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp checkout-index --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git("git checkout-index -a"));
+        assert!(super::stage_requests_interactive_git("git diff-tree --stdin"));
+        assert!(super::stage_requests_interactive_git(
+            "git diff-tree -r --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git("git diff-tree HEAD"));
+        assert!(super::stage_requests_interactive_git(
+            "git update-index --index-info"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git update-index -z --index-info"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git update-index --refresh"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git for-each-ref --stdin"
+        ));
+        assert!(!super::stage_requests_interactive_git("git for-each-ref"));
+        assert!(super::stage_requests_interactive_git(
+            "git commit-graph write --stdin-commits"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp commit-graph write --stdin-commits"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git commit-graph write"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git commit-graph verify"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git multi-pack-index write --stdin-packs"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git multi-pack-index write"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git multi-pack-index verify"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -4302,6 +4408,69 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // checkout-index / diff-tree / update-index --index-info / for-each-ref /
+        // commit-graph --stdin-commits / multi-pack-index --stdin-packs leftovers after
+        // mktag-tar-patch-mail.
+        let err = super::run_local_command("git checkout-index --stdin")
+            .expect_err("hanging git checkout-index --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("checkout-index")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git diff-tree --stdin")
+            .expect_err("hanging git diff-tree --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("diff-tree")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git update-index --index-info")
+            .expect_err("hanging git update-index --index-info");
+        assert!(
+            err.contains("git")
+                && (err.contains("index-info")
+                    || err.contains("update-index")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git for-each-ref --stdin")
+            .expect_err("hanging git for-each-ref --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("for-each-ref")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git commit-graph write --stdin-commits")
+            .expect_err("hanging git commit-graph --stdin-commits");
+        assert!(
+            err.contains("git")
+                && (err.contains("commit-graph")
+                    || err.contains("stdin-commits")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git multi-pack-index write --stdin-packs")
+            .expect_err("hanging git multi-pack-index --stdin-packs");
+        assert!(
+            err.contains("git")
+                && (err.contains("multi-pack-index")
+                    || err.contains("stdin-packs")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -4394,8 +4563,49 @@ mod run_cmd_stage_validate_tests {
                 !e.contains("interactive `git")
                     && !e.contains("hunk menus")
                     && !e.contains("editor")
-                    && !e.contains("update-index --stdin"),
+                    && !e.contains("update-index --stdin")
+                    && !e.contains("index-info"),
                 "finite git update-index --refresh should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git checkout-index -a") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("checkout-index --stdin"),
+                "finite git checkout-index -a should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git diff-tree HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("diff-tree --stdin"),
+                "finite git diff-tree HEAD should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git for-each-ref") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("for-each-ref --stdin"),
+                "finite git for-each-ref should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git commit-graph verify") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("stdin-commits"),
+                "finite git commit-graph verify should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git multi-pack-index verify") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("stdin-packs"),
+                "finite git multi-pack-index verify should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git check-attr text -- Cargo.toml") {

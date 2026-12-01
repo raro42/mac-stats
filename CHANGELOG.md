@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3233] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git checkout-index --stdin` / `git diff-tree --stdin` / `git update-index --index-info` / `git for-each-ref --stdin` / `git commit-graph write --stdin-commits` / `git multi-pack-index write --stdin-packs` so Discord / Instant cannot hang on path-list / tree-diff / index-info / ref-list / commit-graph / multi-pack-index stdin plumbing leftover after mktag-tar-patch-mail. Tip: `git checkout-index -a`, `git diff-tree HEAD`, `git for-each-ref`, `git update-index --refresh`, `git commit-graph verify`, `git multi-pack-index verify`, `git status`, `git log -n 20`.
+
 ## [0.1.3232] - 2026-12-01
 
 ### Fixed
