@@ -1,3 +1,19 @@
+## Overnight note 2026-12-01 ~05:50 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield).
+- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through stripspace-mktree-index-pack-unpack-apply closed; **bare apply / pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree / --stdin plumbers hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3227.
+- Fuel: clear new forever-git hang class after stripspace/mktree/index-pack/unpack/apply-cached — bare `git apply`, `pack-objects`, `show-index`, `fmt-merge-msg`, `interpret-trailers`, `commit-tree` (no `-m`/`-F`), `update-ref`/`rev-list`/`name-rev`/`check-mailmap --stdin`.
+- Shipped **v0.1.3227** — RUN_CMD rejects those stdin plumbing leftovers; tip `git apply <patch>` / `git commit-tree <tree> -m "…"` / `git rev-list HEAD` / `git status` / `git log -n 20`.
+- Ratchet keep @ 139452834; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-01 + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack clone.
+
+## Overnight merge — v0.1.3227
+
+- RUN_CMD bare git apply / pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree (no -m/-F) / update-ref|rev-list|name-rev|check-mailmap --stdin reject after stripspace/mktree/index-pack/unpack/apply-cached v0.1.3226 (closes leftover stdin plumbing). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/stripspace/apply-pack clone.
+
 ## Overnight note 2026-12-01 ~05:21 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield).
