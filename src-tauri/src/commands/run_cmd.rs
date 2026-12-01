@@ -1076,6 +1076,8 @@ where
 /// hang on network checkouts, auth prompts, or long import streams Discord cannot drive.
 /// `git maintenance` / `bisect` / `am` are leftovers after cvsimport/svn: background scheduler /
 /// interactive bisect / mailbox-or-stdin apply that Discord cannot drive.
+/// `git difftool--helper` / `hook` / `for-each-repo` are leftovers after maintenance/bisect/am:
+/// GUI helper wait, hook runner wait, or multi-repo command fan-out Discord cannot drive.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git commit -m`, `git tag v1`,
 /// `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`) stay allowed.
@@ -1308,6 +1310,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // network / auth / long import streams Discord cannot drive.
         // `git maintenance` / `bisect` / `am` are leftovers after cvsimport/svn: background
         // scheduler / interactive bisect / mailbox-or-stdin apply Discord cannot drive.
+        // `git difftool--helper` / `hook` / `for-each-repo` are leftovers after
+        // maintenance/bisect/am: GUI helper wait, hook runner wait, or multi-repo fan-out.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1353,6 +1357,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "maintenance"
                 | "bisect"
                 | "am"
+                | "difftool--helper"
+                | "hook"
+                | "for-each-repo"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -1987,13 +1994,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `remote-ftps` / `remote-fd` / `remote-ext` / `http-fetch` / `http-push` / \
                  `filter-branch` / `gui--askpass` / `p4` / `quiltimport` / `fast-export` / \
                  `archimport` / `cvsexportcommit` / `request-pull` / `bundle` / `cvsimport` / \
-                 `svn` / `maintenance` / `bisect` / `am` / `difftool` / `mergetool` / `gui` / \
-                 `citool`) \
+                 `svn` / `maintenance` / `bisect` / `am` / `difftool--helper` / `hook` / \
+                 `for-each-repo` / `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
-                 am / GUI never end). \
+                 am / difftool--helper / hook / for-each-repo / GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git help daemon`, \
@@ -2930,6 +2937,23 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp am --3way /tmp/series.mbox"
         ));
+        // difftool--helper / hook / for-each-repo leftovers after maintenance/bisect/am.
+        assert!(super::stage_requests_interactive_git(
+            "git difftool--helper"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp difftool--helper -g -x vimdiff"
+        ));
+        assert!(super::stage_requests_interactive_git("git hook run pre-commit"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp hook list"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git for-each-repo --config=maintenance.repo status"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp for-each-repo --config=maintenance.repo gc"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -3350,6 +3374,41 @@ mod run_cmd_stage_validate_tests {
                 && (err.contains("maintenance")
                     || err.contains("bisect")
                     || err.contains("am")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git difftool--helper")
+            .expect_err("hanging git difftool--helper");
+        assert!(
+            err.contains("git")
+                && (err.contains("difftool--helper")
+                    || err.contains("hook")
+                    || err.contains("for-each-repo")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git hook run pre-commit")
+            .expect_err("hanging git hook");
+        assert!(
+            err.contains("git")
+                && (err.contains("difftool--helper")
+                    || err.contains("hook")
+                    || err.contains("for-each-repo")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command(
+            "git for-each-repo --config=maintenance.repo status",
+        )
+        .expect_err("hanging git for-each-repo");
+        assert!(
+            err.contains("git")
+                && (err.contains("difftool--helper")
+                    || err.contains("hook")
+                    || err.contains("for-each-repo")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"

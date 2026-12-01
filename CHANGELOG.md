@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3223] - 2026-12-01
+
+### Fixed
+- RUN_CMD rejects `git difftool--helper` / `hook` / `for-each-repo` so Discord / Instant cannot hang on GUI helper wait, hook runner wait, or multi-repo command fan-out leftover after maintenance / bisect / am. Tip: `git help upload-pack`, `git status`, `git log -n 20`.
+
 ## [0.1.3222] - 2026-12-01
 
 ### Fixed
