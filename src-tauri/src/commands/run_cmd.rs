@@ -1148,6 +1148,10 @@ where
 /// after gitk/help-web: path/rev stdin plumbers and pager-open that slipped past the other
 /// `--stdin` / browser guards. Finite `git ls-files` / `git rev-parse HEAD` / `git grep pattern`
 /// / `git help status` / `git help daemon` stay allowed.
+/// `git config edit` / `notes merge` are leftovers after ls-files/rev-parse/grep-O: the modern
+/// `config edit` subcommand opens `$EDITOR` (slipped past `--edit`/`-e`), and `notes merge`
+/// drops into a manual conflict worktree Discord cannot drive. Finite `git config --get` /
+/// `git config list` / `git notes list` / `git notes add -m` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1301,6 +1305,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // merge-tree/show-ref/diff-pairs/envsubst — same stdin plumber class as log --stdin).
         // `git notes remove --stdin` waits on object-id stdin forever (leftover after
         // log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy — same class).
+        // `git notes merge` drops into a manual conflict worktree Discord cannot drive
+        // (leftover after ls-files/rev-parse/grep-O).
         if sub == "notes" {
             let mut note_sub: Option<&str> = None;
             let mut after_note_sub = false;
@@ -1344,16 +1350,43 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 }
             }
             return match note_sub.map(|s| s.to_ascii_lowercase()).as_deref() {
-                Some("edit") => true,
+                Some("edit") | Some("merge") => true,
                 Some("add") | Some("append") => force_edit || !msg,
                 Some("copy") | Some("remove") => stdin,
                 _ => false,
             };
         }
-        // `git config --edit` / `-e` opens $EDITOR (finite `--get` / `--list` stay allowed).
+        // `git config --edit` / `-e` / modern `config edit` subcommand open $EDITOR
+        // (`edit` slipped past the flag-only guard after ls-files/rev-parse/grep-O).
+        // Finite `--get` / `list` / `get` stay allowed (`git config get edit` is a key name).
         if sub == "config" {
+            let mut after_sub = false;
             for r in tokens.iter().skip(i + 1) {
                 let r = r.as_str();
+                if !after_sub {
+                    if r.starts_with('-') {
+                        if r == "-e" || r == "--edit" {
+                            return true;
+                        }
+                        if r.starts_with('-') && !r.starts_with("--") {
+                            let letters: String = r
+                                .chars()
+                                .skip(1)
+                                .take_while(|c| c.is_ascii_alphabetic())
+                                .collect();
+                            if letters.contains('e') {
+                                return true;
+                            }
+                        }
+                        continue;
+                    }
+                    // First non-flag token: modern subcommand (`edit` / `get` / `list` / …).
+                    after_sub = true;
+                    if r.eq_ignore_ascii_case("edit") {
+                        return true;
+                    }
+                    continue;
+                }
                 if r == "-e" || r == "--edit" {
                     return true;
                 }
@@ -2487,7 +2520,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `rebase -i`/`--continue`, patch modes, \
                  commit/merge/cherry-pick/revert/annotated-tag/notes without `-m`/`--no-edit`, \
                  `commit -e`/`--edit`, \
-                 `pull` without `--ff-only`/`--no-edit`, `config --edit`, `branch --edit-description`, \
+                 `pull` without `--ff-only`/`--no-edit`, `config --edit`/`config edit`, \
+                 `branch --edit-description`, `notes merge`, \
                  `daemon` / `upload-pack` / `receive-pack` / `send-pack` / `fetch-pack` / \
                  `http-backend` / `upload-archive` / `cvsserver` / `instaweb` / `shell` / \
                  `credential` / `credential-cache` / `credential-cache--daemon` / `credential-store` / \
@@ -2520,7 +2554,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `bugreport` / `diagnose` / \
                  `difftool` / `mergetool` / `gui` / `citool` / `gitk` / \
                  `help --web` / `help -w` / `ls-files --stdin` / `rev-parse --stdin` / \
-                 `grep -O|--open-files-in-pager`) \
+                 `grep -O|--open-files-in-pager` / `config edit` / `notes merge`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2543,12 +2577,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  notes copy --stdin / notes remove --stdin / blame|annotate --contents - / \
                  bugreport editor / diagnose archive / remote-query network / \
                  gitk GUI / help --web browser / ls-files stdin / rev-parse stdin / \
-                 grep pager-open / \
+                 grep pager-open / config edit editor / notes merge conflict worktree / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
-                 `git config --get user.name`, `git tag -a v1 -m \"…\"`, `git cat-file -t HEAD`, \
+                 `git config --get user.name`, `git config list`, `git tag -a v1 -m \"…\"`, \
+                 `git cat-file -t HEAD`, \
                  `git hash-object <file>`, `git update-index --refresh`, \
                  `git check-attr attr -- <path>`, `git check-ignore <path>`, \
                  `git apply <patch>`, `git commit-tree <tree> -m \"…\"`, `git rev-list HEAD`, \
@@ -4001,6 +4036,35 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git("git rev-parse HEAD"));
         assert!(!super::stage_requests_interactive_git("git grep pattern"));
         assert!(!super::stage_requests_interactive_git("git grep -n pattern"));
+        // config edit / notes merge leftovers after ls-files/rev-parse/grep-O:
+        // modern config subcommand editor + notes conflict worktree Discord cannot drive.
+        assert!(super::stage_requests_interactive_git("git config edit"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp config edit"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git config --global edit"
+        ));
+        assert!(super::stage_requests_interactive_git("git notes merge"));
+        assert!(super::stage_requests_interactive_git(
+            "git notes merge refs/notes/other"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git notes merge --commit"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git notes merge --abort"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git config --get user.name"
+        ));
+        assert!(!super::stage_requests_interactive_git("git config list"));
+        assert!(!super::stage_requests_interactive_git(
+            "git config get user.name"
+        ));
+        // Key named `edit` after `get` must not trip the subcommand guard.
+        assert!(!super::stage_requests_interactive_git("git config get edit"));
+        assert!(!super::stage_requests_interactive_git("git notes list"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5295,6 +5359,28 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // config edit / notes merge leftovers after ls-files/rev-parse/grep-O.
+        let err = super::run_local_command("git config edit")
+            .expect_err("hanging git config edit");
+        assert!(
+            err.contains("git")
+                && (err.contains("config edit")
+                    || err.contains("config --edit")
+                    || err.contains("editor")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git notes merge refs/notes/other")
+            .expect_err("hanging git notes merge");
+        assert!(
+            err.contains("git")
+                && (err.contains("notes merge")
+                    || err.contains("merge")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -5559,8 +5645,27 @@ mod run_cmd_stage_validate_tests {
                 !e.contains("interactive `git")
                     && !e.contains("hunk menus")
                     && !e.contains("notes copy --stdin")
-                    && !e.contains("notes remove --stdin"),
+                    && !e.contains("notes remove --stdin")
+                    && !e.contains("notes merge"),
                 "finite git notes list should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git config list") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("config edit")
+                    && !e.contains("config --edit"),
+                "finite git config list should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git config get user.name") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("config edit")
+                    && !e.contains("config --edit"),
+                "finite git config get should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git blame HEAD -- README.md") {

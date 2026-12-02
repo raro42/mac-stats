@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3243] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git config edit` and `git notes merge` so Discord / Instant cannot hang on the modern config-editor subcommand (slipped past `--edit`/`-e`) or notes conflict worktrees leftover after ls-files/rev-parse/grep-O. Tip: `git config --get user.name`, `git config list`, `git notes list`, `git notes add -m "…"`, `git status`, `git log -n 20`.
+
 ## [0.1.3242] - 2026-12-02
 
 ### Fixed
