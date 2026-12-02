@@ -1137,6 +1137,11 @@ where
 /// `git bugreport` / `diagnose` are leftovers after notes-remove/blame-contents: bugreport opens
 /// `$EDITOR` for the report template and diagnose builds a heavy diagnostics archive Discord
 /// cannot drive. Finite `git status` / `git log -n 20` stay allowed.
+/// `git remote show` (without `-n`) / `remote prune` / `remote set-head -a|--auto` are leftovers
+/// after bugreport/diagnose: they query remotes on the network Discord cannot drive (distinct
+/// from already-blocked `remote update` / `ls-remote` / `fetch`). Finite `git remote -v` /
+/// `git remote show -n <name>` / `git remote get-url` / `git remote set-head <name> <branch>`
+/// stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1417,6 +1422,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git bugreport` / `diagnose` are leftovers after notes-remove/blame-contents: bugreport
         // opens `$EDITOR` for the report template; diagnose builds a heavy diagnostics archive
         // Discord cannot drive.
+        // `git remote show` (no `-n`) / `prune` / `set-head -a|--auto` are leftovers after
+        // bugreport/diagnose: remote-query network waits Discord cannot drive (handled in the
+        // `remote` branch below — not the always-reject list).
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1630,20 +1638,53 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             return false;
         }
         // `git remote update` waits on remotes forever (same network hang class as clone/fetch).
-        // Finite `git remote -v` / `git remote show` stay allowed (local config / short show).
+        // `git remote show` without `-n` / `prune` / `set-head -a|--auto` are leftovers after
+        // bugreport/diagnose: they query remotes on the network Discord cannot drive.
+        // Finite `git remote -v` / `git remote show -n <name>` / `git remote get-url` /
+        // `git remote set-head <name> <branch>` / `set-head -d` stay allowed.
         if sub == "remote" {
-            for r in tokens.iter().skip(i + 1) {
-                let r = r.as_str();
-                if r.starts_with('-') {
+            let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
+            let mut remote_sub: Option<&str> = None;
+            let mut after_sub = false;
+            let mut show_no_query = false;
+            let mut set_head_auto = false;
+            for r in &rest {
+                let r = *r;
+                if !after_sub {
+                    if r.starts_with('-') {
+                        // `git remote -v show …` — verbose flag before subcommand.
+                        continue;
+                    }
+                    remote_sub = Some(r);
+                    after_sub = true;
                     continue;
                 }
-                if r.eq_ignore_ascii_case("update") {
-                    return true;
+                if r == "-n" {
+                    // `show -n` = do not query remotes. (`prune -n` is dry-run but still
+                    // contacts the remote — prune stays rejected regardless.)
+                    show_no_query = true;
+                } else if r == "-a" || r == "--auto" {
+                    set_head_auto = true;
+                } else if r.starts_with('-') && !r.starts_with("--") {
+                    let letters: String = r
+                        .chars()
+                        .skip(1)
+                        .take_while(|c| c.is_ascii_alphabetic())
+                        .collect();
+                    if letters.contains('n') {
+                        show_no_query = true;
+                    }
+                    if letters.contains('a') {
+                        set_head_auto = true;
+                    }
                 }
-                // First non-flag remote subcommand decides; other forms stay finite here.
-                break;
             }
-            return false;
+            return match remote_sub.map(|s| s.to_ascii_lowercase()).as_deref() {
+                Some("update") | Some("prune") => true,
+                Some("show") => !show_no_query,
+                Some("set-head") => set_head_auto,
+                _ => false,
+            };
         }
         // `git cat-file --batch` / `--batch-check` / `--batch-command` wait on stdin forever
         // (leftover after difftool--helper/hook/for-each-repo). Finite `-t` / `-p` stay allowed.
@@ -2396,7 +2437,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `fmt-merge-msg` / `interpret-trailers` / `commit-tree` (no `-m`/`-F`) / \
                  `update-ref --stdin` / `rev-list --stdin` / `name-rev --stdin` / \
                  `check-mailmap --stdin` / `clone` / `fetch` / `push` / `ls-remote` / \
-                 `remote update` / `archive --remote` / `backfill` / `lfs` / `subtree` / \
+                 `remote update` / `remote show` (no `-n`) / `remote prune` / \
+                 `remote set-head -a|--auto` / `archive --remote` / `backfill` / `lfs` / `subtree` / \
                  `mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` / \
                  `checkout-index --stdin` / `diff-tree --stdin` / `for-each-ref --stdin` / \
                  `commit-graph write --stdin-commits` / `multi-pack-index write --stdin-packs` / \
@@ -2419,7 +2461,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  column / stripspace / mktree / index-pack / unpack-objects / apply stdin / \
                  pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree \
                  stdin / update-ref stdin / rev-list stdin / name-rev stdin / check-mailmap stdin / \
-                 clone / fetch / push / ls-remote / remote update / archive --remote / backfill / \
+                 clone / fetch / push / ls-remote / remote update / remote show / remote prune / \
+                 remote set-head --auto / archive --remote / backfill / \
                  lfs / subtree / mktag / get-tar-commit-id / patch-id / mailinfo / mailsplit / \
                  checkout-index stdin / diff-tree stdin / for-each-ref stdin / \
                  commit-graph --stdin-commits / multi-pack-index --stdin-packs / \
@@ -2428,7 +2471,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  sh-i18n--envsubst / log --stdin / whatchanged --stdin / show --stdin / \
                  format-patch --stdin / diff --stdin / name-rev --annotate-stdin / \
                  notes copy --stdin / notes remove --stdin / blame|annotate --contents - / \
-                 bugreport editor / diagnose archive / \
+                 bugreport editor / diagnose archive / remote-query network / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -2437,7 +2480,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `git hash-object <file>`, `git update-index --refresh`, \
                  `git check-attr attr -- <path>`, `git check-ignore <path>`, \
                  `git apply <patch>`, `git commit-tree <tree> -m \"…\"`, `git rev-list HEAD`, \
-                 `git remote -v`, `git archive HEAD`, `git checkout-index -a`, `git diff-tree HEAD`, \
+                 `git remote -v`, `git remote show -n <name>`, `git remote get-url <name>`, \
+                 `git archive HEAD`, `git checkout-index -a`, `git diff-tree HEAD`, \
                  `git for-each-ref`, `git commit-graph verify`, `git multi-pack-index verify`, \
                  `git sparse-checkout list`, `git check-ref-format refs/heads/main`, \
                  `git replace -l`, `git merge-tree --write-tree <a> <b>`, `git show-ref`, \
@@ -3574,9 +3618,6 @@ mod run_cmd_stage_validate_tests {
             "git -C /tmp remote update --prune"
         ));
         assert!(!super::stage_requests_interactive_git("git remote -v"));
-        assert!(!super::stage_requests_interactive_git(
-            "git remote show origin"
-        ));
         // archive --remote / backfill leftovers after clone/fetch/push/ls-remote/remote-update:
         // remote archive fetch + partial-clone network backfill.
         assert!(super::stage_requests_interactive_git(
@@ -3826,6 +3867,37 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp bugreport"
+        ));
+        // remote show (no -n) / prune / set-head --auto leftovers after bugreport/diagnose:
+        // remote-query network waits Discord cannot drive.
+        assert!(super::stage_requests_interactive_git(
+            "git remote show origin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp remote show origin"
+        ));
+        assert!(super::stage_requests_interactive_git("git remote prune origin"));
+        assert!(super::stage_requests_interactive_git(
+            "git remote prune -n origin"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git remote set-head origin -a"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git remote set-head origin --auto"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git remote show -n origin"
+        ));
+        assert!(!super::stage_requests_interactive_git("git remote -v"));
+        assert!(!super::stage_requests_interactive_git(
+            "git remote get-url origin"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git remote set-head origin main"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git remote set-head origin -d"
         ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
@@ -5023,6 +5095,38 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // remote show / prune / set-head --auto leftovers after bugreport/diagnose.
+        let err = super::run_local_command("git remote show origin")
+            .expect_err("hanging git remote show");
+        assert!(
+            err.contains("git")
+                && (err.contains("remote show")
+                    || err.contains("remote prune")
+                    || err.contains("set-head")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git remote prune origin")
+            .expect_err("hanging git remote prune");
+        assert!(
+            err.contains("git")
+                && (err.contains("remote prune")
+                    || err.contains("remote show")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git remote set-head origin --auto")
+            .expect_err("hanging git remote set-head --auto");
+        assert!(
+            err.contains("git")
+                && (err.contains("set-head")
+                    || err.contains("remote show")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -5069,8 +5173,29 @@ mod run_cmd_stage_validate_tests {
                 !e.contains("interactive `git")
                     && !e.contains("hunk menus")
                     && !e.contains("clone")
-                    && !e.contains("remote update"),
+                    && !e.contains("remote update")
+                    && !e.contains("remote show")
+                    && !e.contains("remote prune"),
                 "finite git remote -v should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git remote show -n origin") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("remote show")
+                    && !e.contains("remote prune")
+                    && !e.contains("set-head"),
+                "finite git remote show -n should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git remote get-url origin") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("remote show")
+                    && !e.contains("remote prune"),
+                "finite git remote get-url should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git archive HEAD") {

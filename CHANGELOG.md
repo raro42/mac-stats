@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3240] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git remote show` (without `-n`), `git remote prune`, and `git remote set-head -a|--auto` so Discord / Instant cannot hang on remote-query network waits leftover after bugreport/diagnose. Tip: `git remote -v`, `git remote show -n <name>`, `git remote get-url <name>`, `git status`, `git log -n 20`.
+
 ## [0.1.3239] - 2026-12-02
 
 ### Fixed
