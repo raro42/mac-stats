@@ -1,3 +1,18 @@
+## Overnight note 2026-12-02 ~01:30 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+- Layout daily: due=true → **shipped Data Poster** (connection-indicator hover opaque; icon-line hover type opaque; chat input focus accent mix; seeded `theme-data-poster.png`; marked checked).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through bugreport-diagnose closed; layout-daily data-poster closed for 2026-12-02.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3239; Bot connected.
+- Fuel: layout-daily data-poster (priority 2b; remaps empty / screen missing) — visible AI Chat chrome glass leftovers on poster shell.
+- Shipped **v0.1.3239** — Data Poster opaque AI Chat connection-indicator / icon-line / chat-input focus; theme screen seeded.
+- Ratchet keep @ 0c495526d; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-02 + archive.
+- Next fuel: layout Dark (still DUE; remaps empty / screen missing) / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e/merge-tree-show-ref-diff-pairs-envsubst/log-show-diff-format-patch-whatchanged-annotate-notes-copy/notes-remove-blame-contents/bugreport-diagnose closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout/merge-tree/log-stdin/notes-remove/bugreport/data-poster-layout clone.
+
+## Overnight merge — v0.1.3239
+
+- Data Poster layout-daily opaque AI Chat chrome after hang-guards v0.1.3238 (closes connection-indicator opacity / icon-line bare #fff / chat-input bare accent leftover). Design-review grace (TCC); layout-daily data-poster marked 2026-12-02. Next: layout Dark — not another Quiet-*/Empty-*/bugreport/data-poster-layout clone.
 ## Overnight note 2026-12-02 ~01:05 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).

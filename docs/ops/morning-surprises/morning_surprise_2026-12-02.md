@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-02
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards so Discord / Instant RUN_CMD cannot wedge on EOF-less stdin / editor leftovers.
+Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, then closed the deferred layout-daily Data Poster pass so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
 
 ## Shipped (keep)
 
+- **v0.1.3239** — Data Poster layout-daily: opaque AI Chat offline connection-indicator hover (was opacity 0.8 glass), icon-line hover type (was bare `#fff`), chat input focus hairline (was bare `#55c7ff`); seeded `docs/screens/theme-data-poster.png`.
 - **v0.1.3238** — reject `git bugreport` and `git diagnose` (bugreport `$EDITOR` template / heavy diagnostics archive).
 - **v0.1.3237** — reject `git notes remove --stdin` and `git blame|annotate --contents -` / `--contents=-` (notes-remove stdin / blame contents-from-stdin).
 - **v0.1.3236** — reject `git log --stdin` / `whatchanged --stdin` / `show --stdin` / `format-patch --stdin` / `diff --stdin` / `name-rev --annotate-stdin` / `notes copy --stdin` (rev-list-family / annotate-stdin / notes-copy stdin).
@@ -16,12 +17,12 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
 
 - Digester open stayed empty (create-tool/time/prior Slowest filtered as shipped noise).
 - Design-review grace (Screen Recording TCC / Display Shield).
-- Layout-daily due on 2026-12-02 (data-poster recommended; tracked remaps empty / theme screens missing) — deferred again this tick for the clear forever-git hang class (`bugreport`/`diagnose`); still open for Werner ~10:30 / a later layout tick.
+- Layout-daily due on 2026-12-02 — **kept** Data Poster (remaps empty; screen was missing → seeded from gallery; AI Chat chrome polish). Dark / Neon / Futuristic still due next calendar days.
 - ~23:00 Dec 1: overnight_git_flush clean; maybe_run_ci dispatched (≥10 patches); release already cut that calendar day.
-- Install/kickstart v0.1.3238; Discord Bot connected after restart.
+- Install/kickstart v0.1.3239; Discord Bot connected after restart.
 
 ## Next
 
-- Layout-daily data-poster or Dark (due; remaps empty — need visible polish or window-only theme screen when TCC allows).
+- Layout-daily Dark (due; remaps empty — need visible polish or `theme-dark.png` when TCC allows).
 - Mac feature-* window-only recapture when TCC allows.
-- New forever-git hang class only if clearly distinct (not another bugreport / diagnose / notes-remove / blame-contents / log-stdin clone).
+- New forever-git hang class only if clearly distinct (not another bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
