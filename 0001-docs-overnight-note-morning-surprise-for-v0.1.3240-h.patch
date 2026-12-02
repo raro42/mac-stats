@@ -1,0 +1,67 @@
+From 15d3b6da7d8141da772adf0f55d84289d118a4de Mon Sep 17 00:00:00 2001
+From: Ralf Roeber <ralf.roeber@amvara.de>
+Date: Wed, 2 Dec 2026 01:55:28 +0100
+Subject: [PATCH] docs: overnight note + morning surprise for v0.1.3240
+ hang-guard
+
+Record remote show/prune/set-head --auto keep and refresh the 2026-12-02 morning surprise archive.
+---
+ docs/autoresearch/standing_backlog.md             | 15 +++++++++++++++
+ .../morning_surprise_2026-12-02.md                |  7 ++++---
+ 2 files changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/docs/autoresearch/standing_backlog.md b/docs/autoresearch/standing_backlog.md
+index e667475eb..8da9bb8f9 100644
+--- a/docs/autoresearch/standing_backlog.md
++++ b/docs/autoresearch/standing_backlog.md
+@@ -1,3 +1,18 @@
++## Overnight note 2026-12-02 ~01:55 CET
++- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
++- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
++- Layout daily: due=false (data-poster marked 2026-12-02; Dark still DUE next layout day).
++- Sibling/standing: SoftDisabled/host-env/hang-guards through bugreport-diagnose closed; **git remote show (no -n) / prune / set-head --auto hang reject shipped**.
++- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3240; Bot connected.
++- Fuel: clear new forever-git hang class after bugreport/diagnose — `git remote show` without `-n` / `prune` / `set-head -a|--auto` (remote-query network waits that slipped past `remote update` / `ls-remote` / `fetch`; Discord cannot drive).
++- Shipped **v0.1.3240** — RUN_CMD rejects those leftovers; tip `git remote -v` / `git remote show -n <name>` / `git remote get-url <name>` / `git status` / `git log -n 20`.
++- Ratchet keep @ 684c53ba1; install/kickstart + push (runtime).
++- Morning surprise: refresh 2026-12-02 + archive.
++- Next fuel: layout Dark (still DUE; remaps empty / screen missing) / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e/merge-tree-show-ref-diff-pairs-envsubst/log-show-diff-format-patch-whatchanged-annotate-notes-copy/notes-remove-blame-contents/bugreport-diagnose/remote-show-prune-set-head-auto closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout/merge-tree/log-stdin/notes-remove/bugreport/data-poster-layout/remote-show clone.
++
++## Overnight merge — v0.1.3240
++
++- RUN_CMD git remote show (no -n) / prune / set-head --auto reject after bugreport/diagnose hang-guards v0.1.3238 + Data Poster layout-daily v0.1.3239 (closes remote-query network leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-02. Next: layout Dark — not another Quiet-*/Empty-*/bugreport/data-poster/remote-show clone.
+ ## Overnight note 2026-12-02 ~01:30 CET
+ - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+ - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+diff --git a/docs/ops/morning-surprises/morning_surprise_2026-12-02.md b/docs/ops/morning-surprises/morning_surprise_2026-12-02.md
+index 481eaf8e3..0ece926e5 100644
+--- a/docs/ops/morning-surprises/morning_surprise_2026-12-02.md
++++ b/docs/ops/morning-surprises/morning_surprise_2026-12-02.md
+@@ -1,9 +1,10 @@
+ # Morning surprise — 2026-12-02
+ 
+-Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, then closed the deferred layout-daily Data Poster pass so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
++Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, closed the deferred layout-daily Data Poster pass, then closed the remote-query leftover so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
+ 
+ ## Shipped (keep)
+ 
++- **v0.1.3240** — reject `git remote show` (without `-n`), `git remote prune`, and `git remote set-head -a|--auto` (remote-query network waits leftover after bugreport/diagnose; finite `git remote -v` / `show -n` / `get-url` stay allowed).
+ - **v0.1.3239** — Data Poster layout-daily: opaque AI Chat offline connection-indicator hover (was opacity 0.8 glass), icon-line hover type (was bare `#fff`), chat input focus hairline (was bare `#55c7ff`); seeded `docs/screens/theme-data-poster.png`.
+ - **v0.1.3238** — reject `git bugreport` and `git diagnose` (bugreport `$EDITOR` template / heavy diagnostics archive).
+ - **v0.1.3237** — reject `git notes remove --stdin` and `git blame|annotate --contents -` / `--contents=-` (notes-remove stdin / blame contents-from-stdin).
+@@ -19,10 +20,10 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
+ - Design-review grace (Screen Recording TCC / Display Shield).
+ - Layout-daily due on 2026-12-02 — **kept** Data Poster (remaps empty; screen was missing → seeded from gallery; AI Chat chrome polish). Dark / Neon / Futuristic still due next calendar days.
+ - ~23:00 Dec 1: overnight_git_flush clean; maybe_run_ci dispatched (≥10 patches); release already cut that calendar day.
+-- Install/kickstart v0.1.3239; Discord Bot connected after restart.
++- Install/kickstart v0.1.3240; Discord Bot connected after restart.
+ 
+ ## Next
+ 
+ - Layout-daily Dark (due; remaps empty — need visible polish or `theme-dark.png` when TCC allows).
+ - Mac feature-* window-only recapture when TCC allows.
+-- New forever-git hang class only if clearly distinct (not another bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
++- New forever-git hang class only if clearly distinct (not another remote-show / prune / set-head-auto / bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,79 @@
+From 7042d91ae3b1add1d8e1a45111e1b18ed2067029 Mon Sep 17 00:00:00 2001
+From: Ralf Roeber <ralf.roeber@amvara.de>
+Date: Tue, 1 Dec 2026 23:23:07 +0100
+Subject: [PATCH] docs: overnight note + morning surprise for v0.1.3235
+ hang-guard tick
+
+---
+ docs/autoresearch/standing_backlog.md         | 15 +++++++++
+ .../morning_surprise_2026-12-01.md            | 31 ++++++++++---------
+ 2 files changed, 31 insertions(+), 15 deletions(-)
+
+diff --git a/docs/autoresearch/standing_backlog.md b/docs/autoresearch/standing_backlog.md
+index ef8de6315..d712f24e1 100644
+--- a/docs/autoresearch/standing_backlog.md
++++ b/docs/autoresearch/standing_backlog.md
+@@ -1,3 +1,18 @@
++## Overnight note 2026-12-01 ~23:25 CET
++- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
++- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
++- Layout daily: data-poster marked 2026-12-01 (due=false for another layout tonight; Dark still DUE next calendar day).
++- Sibling/standing: SoftDisabled/host-env/hang-guards through sparse-checkout-check-ref-format-replace-notes-e closed; **git merge-tree --stdin / show-ref --exclude-existing / diff-pairs / sh-i18n--envsubst hang reject shipped**.
++- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3235; ~23:00 flush clean + maybe_run_ci dispatched; release already cut today.
++- Fuel: clear new forever-git hang class after sparse-checkout/check-ref-format/replace/notes-e — `git merge-tree --stdin` / `show-ref --exclude-existing` / `diff-pairs` / `sh-i18n--envsubst` (merge-batch/exclude-existing/pair-diff/envsubst stdin; EOF-less pipes hang Discord).
++- Shipped **v0.1.3235** — RUN_CMD rejects those leftovers; tip `git merge-tree --write-tree <a> <b>` / `git show-ref` / `git status` / `git log -n 20`.
++- Ratchet keep @ d0407ecc2; install/kickstart + push (runtime).
++- Morning surprise: refresh 2026-12-01 + archive.
++- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout Dark next calendar day / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e/merge-tree-show-ref-diff-pairs-envsubst closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout/merge-tree clone.
++
++## Overnight merge — v0.1.3235
++
++- RUN_CMD git merge-tree --stdin / show-ref --exclude-existing / diff-pairs / sh-i18n--envsubst reject after sparse-checkout/check-ref-format/replace/notes-e hang-guards v0.1.3234 (closes merge-batch/exclude-existing/pair-diff/envsubst stdin leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-01. Next: feature-* recapture when TCC allows — not another Quiet-*/Empty-*/sparse-checkout/merge-tree clone.
+ ## Overnight note 2026-12-01 ~22:47 CET
+ - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+ - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+diff --git a/docs/ops/morning-surprises/morning_surprise_2026-12-01.md b/docs/ops/morning-surprises/morning_surprise_2026-12-01.md
+index 6d2d05bc9..572c6a141 100644
+--- a/docs/ops/morning-surprises/morning_surprise_2026-12-01.md
++++ b/docs/ops/morning-surprises/morning_surprise_2026-12-01.md
+@@ -1,21 +1,22 @@
+ # Morning surprise — 2026-12-01
+ 
+-## Shipped overnight
+-- **v0.1.3234** (22:47 CET) — RUN_CMD rejects `git sparse-checkout set|add --stdin` / `git check-ref-format --stdin` / `git replace --edit` / `git notes add|append -e` (even with `-m`) so Discord / Instant cannot hang on sparse-pattern / ref-format stdin plumbing or force-editor replace/notes leftover after checkout-index/graph stdin. Tip: `git sparse-checkout list`, `git check-ref-format refs/heads/main`, `git replace -l`, `git notes add -m "…"`, `git status`, `git log -n 20`.
+-- **v0.1.3233** (22:25 CET) — RUN_CMD rejects `git checkout-index --stdin` / `git diff-tree --stdin` / `git update-index --index-info` / `git for-each-ref --stdin` / `git commit-graph write --stdin-commits` / `git multi-pack-index write --stdin-packs` so Discord / Instant cannot hang on path-list / tree-diff / index-info / ref-list / commit-graph / multi-pack-index stdin plumbing leftover after mktag-tar-patch-mail. Tip: `git checkout-index -a`, `git diff-tree HEAD`, `git for-each-ref`, `git update-index --refresh`, `git commit-graph verify`, `git multi-pack-index verify`, `git status`, `git log -n 20`.
+-- **v0.1.3232** (21:58 CET) — RUN_CMD rejects `git mktag` / `git get-tar-commit-id` / `git patch-id` / `git mailinfo` / `git mailsplit` so Discord / Instant cannot hang on tag/tar/patch/mail stdin plumbing leftover after lfs/subtree/stage. Tip: `git status`, `git log -n 20`, `git add <path>`, `git commit -m "…"`.
+-- **v0.1.3231** (21:31 CET) — RUN_CMD rejects `git lfs` / `git subtree` and `git stage -e`/`-p`/`-i` so Discord / Instant cannot hang on LFS/subtree network waits or the `stage` (add synonym) editor/hunk leftover after add-edit. Tip: `git stage <path>`, `git add <path>`, `git commit -m "…"`, `git status`, `git log -n 20`.
+-- **v0.1.3230** (21:02 CET) — RUN_CMD rejects `git add -e` / `--edit` and `git commit -e` / `--edit` so Discord / Instant cannot hang on `$EDITOR` patch/message leftover after archive-remote/backfill. Tip: `git add <path>`, `git commit -m "…"`, `git status`, `git log -n 20`.
+-- **v0.1.3229** (20:35 CET) — RUN_CMD rejects `git archive --remote` / `--remote=<url>` and `git backfill`.
+-- **v0.1.3228** (new 20:00 window) — RUN_CMD rejects `git clone` / `fetch` / `push` / `ls-remote` / `remote update`.
+-- Earlier same calendar night (pre-06:00 window): **v0.1.3227** bare apply / pack-objects / show-index / fmt-merge-msg / interpret-trailers / commit-tree / --stdin plumbers; plus v0.1.3216–v0.1.3226 hang-guard chain.
++Overnight Track B (mac-stats product ratchet) kept shipping forever-git hang guards so Discord / Instant RUN_CMD cannot wedge on EOF-less stdin / editor leftovers.
++
++## Shipped tonight (keep)
++
++- **v0.1.3235** — reject `git merge-tree --stdin` / `show-ref --exclude-existing` / `diff-pairs` / `sh-i18n--envsubst` (merge-batch / exclude-existing / pair-diff / envsubst stdin).
++- **v0.1.3234** — reject `git sparse-checkout set|add --stdin` / `check-ref-format --stdin` / `replace --edit` / `notes add|append -e`.
++- **v0.1.3233** — reject `checkout-index` / `diff-tree` / `for-each-ref --stdin` / `update-index --index-info` / `commit-graph`/`midx` stdin-write.
++- Earlier same night: mktag/tar/patch/mail → lfs/subtree/stage → add-edit → archive-remote/backfill → clone/fetch/push/ls-remote/remote-update → stdin plumbers chain (see CHANGELOG 0.1.3227–3232).
+ 
+ ## Tried / context
+-- Digester open empty (create-tool/time/prior Slowest filtered as shipped).
+-- Design-review grace (Screen Recording TCC / Display Shield); CPU window was closed at tick — Agent Ops still recommended when capture works.
+-- Layout-daily: data-poster marked 2026-12-01; Dark / neon / futuristic still DUE next calendar day.
+ 
+-## Next fuel
++- Digester open stayed empty (create-tool/time/prior Slowest filtered as shipped noise).
++- Design-review grace (Screen Recording TCC / Display Shield); layout-daily data-poster already marked for 2026-12-01 (Dark still due next calendar day).
++- ~23:00: overnight_git_flush clean; maybe_run_ci dispatched (≥10 patches); release already cut today.
++
++## Next
++
+ - Mac feature-* window-only recapture when TCC allows.
+-- Layout Dark next calendar day.
+-- Forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through sparse-checkout-check-ref-format-replace-notes-e closed; not Quiet / Empty / checkout-index / sparse-checkout clones.
++- Layout Dark on the next calendar day.
++- New forever-git hang class only if clearly distinct from the closed sparse-checkout / merge-tree / show-ref / diff-pairs / envsubst set.
+-- 
+2.50.1 (Apple Git-155)
+

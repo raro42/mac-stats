@@ -1,0 +1,66 @@
+From 6819b11a64b95487e9704468783313924b2c1569 Mon Sep 17 00:00:00 2001
+From: Ralf Roeber <ralf.roeber@amvara.de>
+Date: Wed, 2 Dec 2026 03:18:40 +0100
+Subject: [PATCH] docs: overnight note + morning surprise for v0.1.3243
+ hang-guard
+
+---
+ docs/autoresearch/standing_backlog.md             | 15 +++++++++++++++
+ .../morning_surprise_2026-12-02.md                |  7 ++++---
+ 2 files changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/docs/autoresearch/standing_backlog.md b/docs/autoresearch/standing_backlog.md
+index 2725b9287..42aaf948c 100644
+--- a/docs/autoresearch/standing_backlog.md
++++ b/docs/autoresearch/standing_backlog.md
+@@ -1,3 +1,18 @@
++## Overnight note 2026-12-02 ~03:15 CET
++- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
++- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
++- Layout daily: due=false (data-poster marked 2026-12-02; Dark still DUE next layout day).
++- Sibling/standing: SoftDisabled/host-env/hang-guards through ls-files-rev-parse-grep-O closed; **config edit + notes merge hang reject shipped**.
++- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3243; Bot connected.
++- Fuel: clear new forever-git hang class after ls-files/rev-parse/grep-O — `git config edit` / `git notes merge` (modern config-editor subcommand that slipped past `--edit`/`-e` + notes conflict worktree Discord cannot drive).
++- Shipped **v0.1.3243** — RUN_CMD rejects those leftovers; tip `git config --get user.name` / `git config list` / `git notes list` / `git notes add -m` / `git status` / `git log -n 20`.
++- Ratchet keep @ 6588d8b96; install/kickstart + push (runtime).
++- Morning surprise: refresh 2026-12-02 + archive.
++- Next fuel: layout Dark (still DUE; remaps empty / screen missing) / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e/merge-tree-show-ref-diff-pairs-envsubst/log-show-diff-format-patch-whatchanged-annotate-notes-copy/notes-remove-blame-contents/bugreport-diagnose/remote-show-prune-set-head-auto/gitk-help-web/ls-files-rev-parse-grep-O/config-edit-notes-merge closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout/merge-tree/log-stdin/notes-remove/bugreport/data-poster-layout/remote-show/gitk/ls-files/config-edit clone.
++
++## Overnight merge — v0.1.3243
++
++- RUN_CMD config edit + notes merge reject after ls-files/rev-parse/grep-O hang-guards v0.1.3242 (closes modern config-editor subcommand + notes conflict worktree leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-02. Next: layout Dark — not another Quiet-*/Empty-*/ls-files/config-edit clone.
+ ## Overnight note 2026-12-02 ~02:50 CET
+ - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+ - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+diff --git a/docs/ops/morning-surprises/morning_surprise_2026-12-02.md b/docs/ops/morning-surprises/morning_surprise_2026-12-02.md
+index 2d74cad28..4aaa1bea6 100644
+--- a/docs/ops/morning-surprises/morning_surprise_2026-12-02.md
++++ b/docs/ops/morning-surprises/morning_surprise_2026-12-02.md
+@@ -1,9 +1,10 @@
+ # Morning surprise — 2026-12-02
+ 
+-Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, closed the deferred layout-daily Data Poster pass, closed the remote-query leftover, closed the Tk GUI / browser-help leftover, then closed the ls-files/rev-parse stdin + grep pager-open leftover so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
++Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, closed the deferred layout-daily Data Poster pass, closed the remote-query leftover, closed the Tk GUI / browser-help leftover, closed the ls-files/rev-parse stdin + grep pager-open leftover, then closed the modern `config edit` subcommand + `notes merge` leftover so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
+ 
+ ## Shipped (keep)
+ 
++- **v0.1.3243** — reject `git config edit` and `git notes merge` (modern config-editor subcommand that slipped past `--edit`/`-e`, plus notes conflict worktree Discord cannot drive, leftover after ls-files/rev-parse/grep-O; finite `git config --get` / `git config list` / `git notes list` / `git notes add -m` stay allowed).
+ - **v0.1.3242** — reject `git ls-files --stdin`, `git rev-parse --stdin`, and `git grep -O` / `--open-files-in-pager` (path/rev stdin plumbing + pager-open leftovers that slipped past the other `--stdin` / browser guards after gitk/help-web; finite `git ls-files` / `git rev-parse HEAD` / `git grep <pattern>` stay allowed).
+ - **v0.1.3241** — reject `git gitk` and `git help --web` / `git help -w` (Tk GUI / browser-help leftovers that slipped past `gui` / `citool` / `web--browse` after remote-show/prune/set-head-auto; finite `git help status` / `git help daemon` stay allowed).
+ - **v0.1.3240** — reject `git remote show` (without `-n`), `git remote prune`, and `git remote set-head -a|--auto` (remote-query network waits leftover after bugreport/diagnose; finite `git remote -v` / `show -n` / `get-url` stay allowed).
+@@ -22,10 +23,10 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
+ - Design-review grace (Screen Recording TCC / Display Shield).
+ - Layout-daily due on 2026-12-02 — **kept** Data Poster (remaps empty; screen was missing → seeded from gallery; AI Chat chrome polish). Dark / Neon / Futuristic still due next calendar days.
+ - ~23:00 Dec 1: overnight_git_flush clean; maybe_run_ci dispatched (≥10 patches); release already cut that calendar day.
+-- Install/kickstart v0.1.3242; Discord Bot connected after restart.
++- Install/kickstart v0.1.3243; Discord Bot connected after restart.
+ 
+ ## Next
+ 
+ - Layout-daily Dark (due; remaps empty — need visible polish or `theme-dark.png` when TCC allows).
+ - Mac feature-* window-only recapture when TCC allows.
+-- New forever-git hang class only if clearly distinct (not another ls-files/rev-parse/grep-O / gitk / help-web / remote-show / prune / set-head-auto / bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
++- New forever-git hang class only if clearly distinct (not another config-edit / notes-merge / ls-files/rev-parse/grep-O / gitk / help-web / remote-show / prune / set-head-auto / bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
+-- 
+2.50.1 (Apple Git-155)
+

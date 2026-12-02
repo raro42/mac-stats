@@ -1,0 +1,67 @@
+From f5de1e40adceaeed79cf7bab3bdfb37054653d55 Mon Sep 17 00:00:00 2001
+From: Ralf Roeber <ralf.roeber@amvara.de>
+Date: Wed, 2 Dec 2026 00:33:17 +0100
+Subject: [PATCH] docs: overnight note + morning surprise for v0.1.3237
+ hang-guard tick
+
+---
+ docs/autoresearch/standing_backlog.md             | 15 +++++++++++++++
+ .../morning_surprise_2026-12-02.md                | 10 ++++++----
+ 2 files changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/docs/autoresearch/standing_backlog.md b/docs/autoresearch/standing_backlog.md
+index 9bf4192ff..d35566673 100644
+--- a/docs/autoresearch/standing_backlog.md
++++ b/docs/autoresearch/standing_backlog.md
+@@ -1,3 +1,18 @@
++## Overnight note 2026-12-02 ~00:35 CET
++- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
++- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
++- Layout daily: due=true (data-poster recommended; remaps empty / screens missing) — deferred this tick for clear forever-git hang class (Werner ~10:30 / next layout tick).
++- Sibling/standing: SoftDisabled/host-env/hang-guards through log-show-diff-format-patch-whatchanged-annotate-notes-copy closed; **git notes remove --stdin + blame|annotate --contents - hang reject shipped**.
++- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3237; Bot connected.
++- Fuel: clear new forever-git hang class after log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy — `git notes remove --stdin` / `blame|annotate --contents -` (notes-remove stdin / blame contents-from-stdin; EOF-less pipes hang Discord).
++- Shipped **v0.1.3237** — RUN_CMD rejects those leftovers; tip `git notes remove <object>` / `git blame HEAD -- <file>` / `git annotate <file>` / `git notes list` / `git status` / `git log -n 20`.
++- Ratchet keep @ c6a27dc66; install/kickstart + push (runtime).
++- Morning surprise: refresh 2026-12-02 + archive.
++- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / layout-daily data-poster|Dark (due; remaps empty) / other forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e/merge-tree-show-ref-diff-pairs-envsubst/log-show-diff-format-patch-whatchanged-annotate-notes-copy/notes-remove-blame-contents closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout/merge-tree/log-stdin/notes-remove clone.
++
++## Overnight merge — v0.1.3237
++
++- RUN_CMD git notes remove --stdin + blame|annotate --contents - reject after log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy hang-guards v0.1.3236 (closes notes-remove stdin / blame contents-from-stdin leftover). Design-review grace (TCC); layout-daily due (remaps empty) deferred. Next: feature-* recapture when TCC allows / layout-daily — not another Quiet-*/Empty-*/log-stdin/notes-remove clone.
+ ## Overnight note 2026-12-02 ~00:05 CET
+ - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+ - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+diff --git a/docs/ops/morning-surprises/morning_surprise_2026-12-02.md b/docs/ops/morning-surprises/morning_surprise_2026-12-02.md
+index 4e5b4ee3a..e3dca63cf 100644
+--- a/docs/ops/morning-surprises/morning_surprise_2026-12-02.md
++++ b/docs/ops/morning-surprises/morning_surprise_2026-12-02.md
+@@ -4,6 +4,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
+ 
+ ## Shipped (keep)
+ 
++- **v0.1.3237** — reject `git notes remove --stdin` and `git blame|annotate --contents -` / `--contents=-` (notes-remove stdin / blame contents-from-stdin).
+ - **v0.1.3236** — reject `git log --stdin` / `whatchanged --stdin` / `show --stdin` / `format-patch --stdin` / `diff --stdin` / `name-rev --annotate-stdin` / `notes copy --stdin` (rev-list-family / annotate-stdin / notes-copy stdin).
+ - **v0.1.3235** — reject `git merge-tree --stdin` / `show-ref --exclude-existing` / `diff-pairs` / `sh-i18n--envsubst`.
+ - **v0.1.3234** — reject `git sparse-checkout set|add --stdin` / `check-ref-format --stdin` / `replace --edit` / `notes add|append -e`.
+@@ -13,12 +14,13 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
+ ## Tried / context
+ 
+ - Digester open stayed empty (create-tool/time/prior Slowest filtered as shipped noise).
+-- Design-review grace (Screen Recording TCC / Display Shield); layout-daily data-poster already marked for 2026-12-01 (Dark still due next calendar day).
++- Design-review grace (Screen Recording TCC / Display Shield).
++- Layout-daily due on 2026-12-02 (data-poster recommended; tracked remaps empty / theme screens missing) — deferred this tick for the clear forever-git hang class; still open for Werner ~10:30 / a later layout tick.
+ - ~23:00 Dec 1: overnight_git_flush clean; maybe_run_ci dispatched (≥10 patches); release already cut that calendar day.
+-- Install/kickstart v0.1.3236; Discord Bot connected after restart.
++- Install/kickstart v0.1.3237; Discord Bot connected after restart.
+ 
+ ## Next
+ 
++- Layout-daily data-poster or Dark (due; remaps empty — need visible polish or window-only theme screen when TCC allows).
+ - Mac feature-* window-only recapture when TCC allows.
+-- Layout Dark on the next calendar day.
+-- New forever-git hang class only if clearly distinct (e.g. `remote prune` / `remote set-head --auto` network leftovers).
++- New forever-git hang class only if clearly distinct (not another notes-remove / blame-contents / log-stdin clone).
+-- 
+2.50.1 (Apple Git-155)
+
