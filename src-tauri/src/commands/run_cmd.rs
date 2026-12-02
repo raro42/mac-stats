@@ -1176,7 +1176,10 @@ where
 /// `git prune` / `fsck` / `verify-pack` are leftovers after gc/repack/prune-packed: loose-object
 /// prune walks, full connectivity checks, and thorough pack verification Discord cannot drive
 /// (distinct from already-blocked `gc` / `repack` / `prune-packed` / `index-pack` / `pack-objects`).
-/// Finite `git count-objects` / `git status` / `git log` stay allowed.
+/// `git pack-redundant` / `fsck-objects` / `verify-commit` / `verify-tag` are leftovers after
+/// prune/fsck/verify-pack: pack-redundancy walks, the obsolete `fsck` alias that slipped past
+/// already-blocked `fsck`, and GPG signature verification that can hang on pinentry Discord
+/// cannot drive. Finite `git count-objects` / `git status` / `git log` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1488,6 +1491,10 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // loose-object prune walks, full connectivity checks, and thorough pack verification
         // Discord cannot drive (distinct from already-blocked `gc` / `repack` / `prune-packed` /
         // `index-pack` / `pack-objects`).
+        // `git pack-redundant` / `fsck-objects` / `verify-commit` / `verify-tag` are leftovers
+        // after prune/fsck/verify-pack: pack-redundancy walks, the obsolete `fsck` alias that
+        // slipped past already-blocked `fsck`, and GPG signature verification that can hang on
+        // pinentry Discord cannot drive.
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1582,6 +1589,10 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "prune"
                 | "fsck"
                 | "verify-pack"
+                | "pack-redundant"
+                | "fsck-objects"
+                | "verify-commit"
+                | "verify-tag"
                 | "column"
                 | "stripspace"
                 | "mktree"
@@ -2600,7 +2611,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `merge-file` / `merge-recursive` / `merge-recursive-ours` / `merge-recursive-theirs` / \
                  `merge-octopus` / `merge-ours` / `merge-resolve` / \
                  `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
-                 `prune` / `fsck` / `verify-pack` / \
+                 `prune` / `fsck` / `verify-pack` / `pack-redundant` / `fsck-objects` / \
+                 `verify-commit` / `verify-tag` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2629,7 +2641,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `merge-recursive` / `merge-recursive-ours` / `merge-recursive-theirs` / \
                  `merge-octopus` / `merge-ours` / `merge-resolve` / \
                  `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
-                 `prune` / `fsck` / `verify-pack`) \
+                 `prune` / `fsck` / `verify-pack` / `pack-redundant` / `fsck-objects` / \
+                 `verify-commit` / `verify-tag`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2639,6 +2652,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  merge-recursive-ours / merge-recursive-theirs / merge-octopus / \
                  merge-ours / merge-resolve / merge-subtree / worktree / replay / \
                  gc / repack / prune-packed / prune / fsck / verify-pack / \
+                 pack-redundant / fsck-objects / verify-commit / verify-tag / \
                  cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
@@ -2664,6 +2678,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  worktree linked-checkout / replay history-rewrite / \
                  gc pack rewrite / repack / prune-packed / \
                  prune loose objects / fsck connectivity / verify-pack / \
+                 pack-redundant / fsck-objects alias / verify-commit pinentry / \
+                 verify-tag pinentry / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -4228,6 +4244,21 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git verify-pack -v .git/objects/pack/pack-abc.idx"
         ));
+        // pack-redundant / fsck-objects / verify-commit / verify-tag leftover after
+        // prune/fsck/verify-pack: pack-redundancy walks, obsolete fsck alias, GPG pinentry.
+        assert!(super::stage_requests_interactive_git("git pack-redundant"));
+        assert!(super::stage_requests_interactive_git("git pack-redundant --all"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp pack-redundant --all"
+        ));
+        assert!(super::stage_requests_interactive_git("git fsck-objects"));
+        assert!(super::stage_requests_interactive_git("git fsck-objects --full"));
+        assert!(super::stage_requests_interactive_git("git verify-commit"));
+        assert!(super::stage_requests_interactive_git(
+            "git verify-commit HEAD"
+        ));
+        assert!(super::stage_requests_interactive_git("git verify-tag"));
+        assert!(super::stage_requests_interactive_git("git verify-tag v1.0.0"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5686,6 +5717,44 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("verify-pack")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // pack-redundant / fsck-objects / verify-commit / verify-tag leftover after
+        // prune/fsck/verify-pack.
+        let err = super::run_local_command("git pack-redundant --all")
+            .expect_err("hanging git pack-redundant");
+        assert!(
+            err.contains("git")
+                && (err.contains("pack-redundant")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git fsck-objects")
+            .expect_err("hanging git fsck-objects");
+        assert!(
+            err.contains("git")
+                && (err.contains("fsck-objects")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git verify-commit HEAD")
+            .expect_err("hanging git verify-commit");
+        assert!(
+            err.contains("git")
+                && (err.contains("verify-commit")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git verify-tag v1.0.0")
+            .expect_err("hanging git verify-tag");
+        assert!(
+            err.contains("git")
+                && (err.contains("verify-tag")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"

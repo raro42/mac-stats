@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3251] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git pack-redundant`, `git fsck-objects`, `git verify-commit`, and `git verify-tag` so Discord / Instant cannot hang on pack-redundancy walks, the obsolete `fsck` alias that slipped past already-blocked `fsck`, or GPG signature verification / pinentry leftovers after prune/fsck/verify-pack. Tip: `git count-objects`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3250] - 2026-12-02
 
 ### Fixed
