@@ -1029,24 +1029,13 @@ where
     false
 }
 
-/// True when `git pull` skips the merge-message editor (`--no-edit`) or avoids merges (`--ff-only`).
-fn git_pull_skips_editor<'a, I>(rest: I) -> bool
-where
-    I: IntoIterator<Item = &'a str>,
-{
-    for t in rest {
-        if t == "--no-edit" || t == "--ff-only" {
-            return true;
-        }
-    }
-    false
-}
-
 /// True when `git` asks for an interactive patch / menu / editor flow Discord cannot drive.
 /// `git add -p` / `-i`, `git rebase -i`, and kin dump hunk menus (and hang on a TTY).
 /// Bare `git commit` (no `-m` / `-F` / `-C`) opens an editor — same hang class.
 /// `git merge` / `cherry-pick` / `revert` / annotated `tag` without `--no-edit` / `-m` also open `$EDITOR`.
-/// `git pull` without `--ff-only` / `--no-edit` can open `$EDITOR` for a merge commit.
+/// `git pull` (any form, including `--ff-only` / `--no-edit`) is an unbounded network wait —
+/// same leftover hang class as already-blocked `clone` / `fetch` / `push` (the old editor-only
+/// carve-out still hung Discord on the remote).
 /// `git rebase --continue` / `--reword` / `--edit-todo` open the editor / todo list.
 /// `git notes add` / `append` without `-m`/`-F`, `git notes edit`, `git config --edit`, and
 /// `git branch --edit-description` also open `$EDITOR` (leftover after pull/rebase guards).
@@ -1095,7 +1084,8 @@ where
 /// cannot drive.
 /// `git clone` / `fetch` / `push` / `ls-remote` / `remote update` are leftovers after those
 /// stdin plumbers: unbounded network waits Discord cannot drive (distinct from already-blocked
-/// `remote-http` helpers). Finite `git pull --ff-only` stays under the pull editor guard.
+/// `remote-http` helpers). `git pull` (any form, including `--ff-only` / `--no-edit`) is the
+/// leftover after that carve-out: still an unbounded network wait Discord cannot drive.
 /// `git archive --remote` / `backfill` are leftovers after clone/fetch/push/ls-remote/remote-update:
 /// remote archive fetch and partial-clone backfill wait on the network Discord cannot drive.
 /// Local `git archive HEAD` stays allowed.
@@ -1199,10 +1189,13 @@ where
 /// `notes merge`), and shortlog's stdin summary mode (EOF-less pipe hang; with null stdin it
 /// silently returns empty instead of HEAD). Finite `git notes list` / `git notes get-ref` /
 /// `git shortlog -sn HEAD` stay allowed.
+/// `git pull` (any form) is leftover after notes-prune/shortlog + earlier clone/fetch/push:
+/// the `--ff-only` / `--no-edit` editor carve-out still did unbounded remote waits Discord
+/// cannot drive (same network hang class as already-blocked `fetch` / `push`).
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
-/// `git tag v1`, `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
+/// `git tag v1`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`, `git remote -v`,
 /// `git cat-file -t HEAD`, `git hash-object file`, `git update-index --refresh`,
 /// `git check-attr attr -- path`, `git check-ignore path`, `git apply file.patch`,
 /// `git commit-tree <tree> -m msg`, `git rev-list HEAD`, `git remote -v`, `git archive HEAD`)
@@ -1276,9 +1269,12 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             }
             return false;
         }
-        // `git pull` that can create a merge commit opens $EDITOR unless skipped / ff-only.
+        // `git pull` (any form) waits on the remote forever (leftover after clone/fetch/push /
+        // notes-prune/shortlog): the old `--ff-only` / `--no-edit` carve-out only skipped
+        // $EDITOR — network wait still hung Discord. Reject always; tip `git status` /
+        // `git log -n 20` / `git remote -v` / `git help daemon`.
         if sub == "pull" {
-            return !git_pull_skips_editor(rest_iter());
+            return true;
         }
         // Commit without a non-editor message opens $EDITOR (hang); -p/-i still patch menus.
         // `--edit` / `-e` forces the editor even when `-m`/`-F`/`-C` is present (leftover after
@@ -1549,6 +1545,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git notes prune` / `shortlog` (no revision-range) are leftovers after
         // commit-graph/multi-pack-index (handled in the `notes` / `shortlog` branches above):
         // notes unreachable-object walks and shortlog stdin summary mode Discord cannot drive.
+        // `git pull` (any form) is leftover after notes-prune/shortlog + clone/fetch/push
+        // (handled in the `pull` branch above): the `--ff-only` / `--no-edit` carve-out still
+        // did unbounded remote waits Discord cannot drive.
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -2672,7 +2671,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `rebase -i`/`--continue`, patch modes, \
                  commit/merge/cherry-pick/revert/annotated-tag/notes without `-m`/`--no-edit`, \
                  `commit -e`/`--edit`, \
-                 `pull` without `--ff-only`/`--no-edit`, `config --edit`/`config edit`, \
+                 `pull` (any, incl. `--ff-only`/`--no-edit`), `config --edit`/`config edit`, \
                  `branch --edit-description`, `notes merge`, `notes prune`, \
                  `shortlog` (no revision-range) / \
                  `daemon` / `upload-pack` / `receive-pack` / `send-pack` / `fetch-pack` / \
@@ -2692,7 +2691,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
                  `refs` / `range-diff` / `reflog expire` / `reflog delete` / \
                  `commit-graph write` / `multi-pack-index write|expire|repack` / \
-                 `notes prune` / `shortlog` (no revision-range) / \
+                 `notes prune` / `shortlog` (no revision-range) / `pull` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2725,7 +2724,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
                  `refs` / `range-diff` / `reflog expire` / `reflog delete` / \
                  `commit-graph write` / `multi-pack-index write|expire|repack` / \
-                 `notes prune` / `shortlog` (no revision-range)) \
+                 `notes prune` / `shortlog` (no revision-range) / `pull`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2739,7 +2738,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  pack-refs / update-server-info / scalar / \
                  refs migrate/verify / range-diff / reflog expire/delete / \
                  commit-graph write / multi-pack-index write|expire|repack / \
-                 notes prune / shortlog stdin summary / \
+                 notes prune / shortlog stdin summary / pull network / \
                  cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
@@ -2770,11 +2769,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  pack-refs / update-server-info / scalar enroll / \
                  refs migrate/verify / range-diff history walk / reflog expire/delete / \
                  commit-graph write / multi-pack-index write|expire|repack / \
-                 notes prune / shortlog stdin summary / \
+                 notes prune / shortlog stdin summary / pull network / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git reflog -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
-                 `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
+                 `git merge --no-edit <branch>`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git config list`, `git tag -a v1 -m \"…\"`, \
                  `git cat-file -t HEAD`, \
                  `git hash-object <file>`, `git update-index --refresh`, \
@@ -3508,11 +3507,22 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git("git revert abc123"));
         assert!(super::stage_requests_interactive_git("git tag -a v1.0.0"));
         assert!(super::stage_requests_interactive_git("git tag -s v1.0.0"));
-        // pull without --ff-only / --no-edit can open $EDITOR for a merge commit.
+        // pull (any form) is unbounded network leftover after clone/fetch/push —
+        // including the old `--ff-only` / `--no-edit` editor carve-out.
         assert!(super::stage_requests_interactive_git("git pull"));
         assert!(super::stage_requests_interactive_git("git pull origin main"));
         assert!(super::stage_requests_interactive_git(
             "git pull --rebase origin main"
+        ));
+        assert!(super::stage_requests_interactive_git("git pull --ff-only"));
+        assert!(super::stage_requests_interactive_git(
+            "git pull --ff-only origin main"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git pull --no-edit origin main"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp pull --ff-only"
         ));
         assert!(!super::stage_requests_interactive_git("git status"));
         assert!(!super::stage_requests_interactive_git("git log -n 5"));
@@ -3559,15 +3569,6 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git("git tag v1.0.0"));
         assert!(!super::stage_requests_interactive_git(
             "git tag -a v1.0.0 -m ship"
-        ));
-        assert!(!super::stage_requests_interactive_git(
-            "git pull --ff-only"
-        ));
-        assert!(!super::stage_requests_interactive_git(
-            "git pull --ff-only origin main"
-        ));
-        assert!(!super::stage_requests_interactive_git(
-            "git pull --no-edit origin main"
         ));
         // notes / config --edit / branch --edit-description open $EDITOR (leftover).
         assert!(super::stage_requests_interactive_git("git notes add"));
@@ -4453,6 +4454,15 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(!super::stage_requests_interactive_git("git shortlog -sn HEAD"));
         assert!(!super::stage_requests_interactive_git("git shortlog main"));
+        // pull (any form) leftover after notes-prune/shortlog + clone/fetch/push:
+        // `--ff-only` / `--no-edit` still did unbounded remote waits.
+        assert!(super::stage_requests_interactive_git("git pull --ff-only"));
+        assert!(super::stage_requests_interactive_git(
+            "git pull --no-edit origin main"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp pull --ff-only"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -6081,6 +6091,25 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // pull (any form) leftover after notes-prune/shortlog + clone/fetch/push.
+        let err = super::run_local_command("git pull --ff-only")
+            .expect_err("hanging git pull --ff-only");
+        assert!(
+            err.contains("git")
+                && (err.contains("pull")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git pull --no-edit origin main")
+            .expect_err("hanging git pull --no-edit");
+        assert!(
+            err.contains("git")
+                && (err.contains("pull")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -6112,14 +6141,6 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("editor"),
                 "finite lightweight tag should not hit interactive reject: {e}"
-            );
-        }
-        if let Err(e) = super::run_local_command("git pull --ff-only") {
-            assert!(
-                !e.contains("interactive `git")
-                    && !e.contains("hunk menus")
-                    && !e.contains("editor"),
-                "finite git pull --ff-only should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git remote -v") {

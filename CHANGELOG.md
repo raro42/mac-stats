@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3256] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git pull` in any form (including `--ff-only` / `--no-edit`) so Discord / Instant cannot hang on unbounded remote waits leftover after clone/fetch/push and notes-prune/shortlog — the old editor-only carve-out still hung on the network. Tip: `git status`, `git log -n 20`, `git remote -v`, `git help daemon`.
+
 ## [0.1.3255] - 2026-12-02
 
 ### Fixed
