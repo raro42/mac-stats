@@ -1152,6 +1152,9 @@ where
 /// `config edit` subcommand opens `$EDITOR` (slipped past `--edit`/`-e`), and `notes merge`
 /// drops into a manual conflict worktree Discord cannot drive. Finite `git config --get` /
 /// `git config list` / `git notes list` / `git notes add -m` stay allowed.
+/// `git submodule--helper` is leftover after config-edit/notes-merge: the internal submodule
+/// plumbing that slipped past already-blocked `submodule` (same helper-bypass class as
+/// `difftool--helper`). Finite `git status` / `git log` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1442,6 +1445,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // maintenance/bisect/am: GUI helper wait, hook runner wait, or multi-repo fan-out.
         // `git submodule` is leftover after those: nested clone/update/network waits Discord
         // cannot drive.
+        // `git submodule--helper` is leftover after config-edit/notes-merge: internal submodule
+        // plumbing that slipped past already-blocked `submodule` (same helper-bypass class as
+        // `difftool--helper`).
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1517,6 +1523,7 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "hook"
                 | "for-each-repo"
                 | "submodule"
+                | "submodule--helper"
                 | "column"
                 | "stripspace"
                 | "mktree"
@@ -2531,7 +2538,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `filter-branch` / `gui--askpass` / `p4` / `quiltimport` / `fast-export` / \
                  `archimport` / `cvsexportcommit` / `request-pull` / `bundle` / `cvsimport` / \
                  `svn` / `maintenance` / `bisect` / `am` / `difftool--helper` / `hook` / \
-                 `for-each-repo` / `submodule` / `cat-file --batch*` / `hash-object --stdin` / \
+                 `for-each-repo` / `submodule` / `submodule--helper` / `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
                  `check-ignore --stdin` / `column` / `stripspace` / `mktree` / `index-pack` / \
@@ -2554,12 +2561,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `bugreport` / `diagnose` / \
                  `difftool` / `mergetool` / `gui` / `citool` / `gitk` / \
                  `help --web` / `help -w` / `ls-files --stdin` / `rev-parse --stdin` / \
-                 `grep -O|--open-files-in-pager` / `config edit` / `notes merge`) \
+                 `grep -O|--open-files-in-pager` / `config edit` / `notes merge` / \
+                 `submodule--helper`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
-                 am / difftool--helper / hook / for-each-repo / submodule / cat-file batch / \
+                 am / difftool--helper / hook / for-each-repo / submodule / submodule--helper / cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
                  column / stripspace / mktree / index-pack / unpack-objects / apply stdin / \
@@ -2578,6 +2586,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  bugreport editor / diagnose archive / remote-query network / \
                  gitk GUI / help --web browser / ls-files stdin / rev-parse stdin / \
                  grep pager-open / config edit editor / notes merge conflict worktree / \
+                 submodule--helper network / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -4065,6 +4074,15 @@ mod run_cmd_stage_validate_tests {
         // Key named `edit` after `get` must not trip the subcommand guard.
         assert!(!super::stage_requests_interactive_git("git config get edit"));
         assert!(!super::stage_requests_interactive_git("git notes list"));
+        // submodule--helper leftover after config-edit/notes-merge:
+        // internal submodule plumbing that slipped past already-blocked `submodule`.
+        assert!(super::stage_requests_interactive_git("git submodule--helper"));
+        assert!(super::stage_requests_interactive_git(
+            "git submodule--helper update"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp submodule--helper clone"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5377,6 +5395,17 @@ mod run_cmd_stage_validate_tests {
             err.contains("git")
                 && (err.contains("notes merge")
                     || err.contains("merge")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // submodule--helper leftover after config-edit/notes-merge.
+        let err = super::run_local_command("git submodule--helper update")
+            .expect_err("hanging git submodule--helper");
+        assert!(
+            err.contains("git")
+                && (err.contains("submodule--helper")
+                    || err.contains("submodule")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"

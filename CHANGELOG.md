@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3244] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git submodule--helper` so Discord / Instant cannot hang on internal submodule plumbing that slipped past already-blocked `submodule` (same helper-bypass class as `difftool--helper`) leftover after config-edit/notes-merge. Tip: `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3243] - 2026-12-02
 
 ### Fixed
