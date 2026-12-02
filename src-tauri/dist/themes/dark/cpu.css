@@ -2152,7 +2152,9 @@ body {
 }
 
 .connection-indicator:hover:not(.connected) {
-  opacity: 0.8;
+  /* Opaque offline red — was opacity 0.8 glass over the Matrix field (#14 / layout-daily). */
+  background: color-mix(in srgb, #ff3b30 80%, #0a0a0a);
+  opacity: 1;
 }
 
 .connection-indicator:focus-visible:not(.connected) {
@@ -2529,7 +2531,8 @@ body {
 
 #chat-input:focus {
   outline: none;
-  border-color: #00cc66;
+  /* Opaque Matrix accent — was bare #00cc66 hairline over the CRT field (#14 / layout-daily). */
+  border-color: color-mix(in srgb, var(--accent, #00cc66) 70%, #0a0a0a);
   background: color-mix(in srgb, #00cc66 8%, #0a0a0a);
 }
 

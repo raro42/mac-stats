@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3259] - 2026-12-03
+
+### Fixed
+- Dark layout-daily (AI Chat + Monitors): offline connection-indicator hover drops opacity glass for an opaque red mix on `#0a0a0a`; chat input focus hairline mixes Matrix `--accent` on the CRT shell (was bare `#00cc66`). Seeded `docs/screens/theme-dark.png` from the window-only gallery asset.
+
 ## [0.1.3258] - 2026-12-02
 
 ### Fixed
