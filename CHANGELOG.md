@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3250] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git prune`, `git fsck`, and `git verify-pack` so Discord / Instant cannot hang on loose-object prune walks, full connectivity checks, or thorough pack verification leftovers that slipped past already-blocked `gc` / `repack` / `prune-packed`. Tip: `git count-objects`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3249] - 2026-12-02
 
 ### Fixed

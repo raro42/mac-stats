@@ -1173,6 +1173,10 @@ where
 /// `git gc` / `repack` / `prune-packed` are leftovers after worktree/replay: long pack/GC
 /// maintenance that slipped past already-blocked `maintenance` (Discord cannot drive multi-minute
 /// rewrite / prune). Finite `git count-objects` / `git status` / `git log` stay allowed.
+/// `git prune` / `fsck` / `verify-pack` are leftovers after gc/repack/prune-packed: loose-object
+/// prune walks, full connectivity checks, and thorough pack verification Discord cannot drive
+/// (distinct from already-blocked `gc` / `repack` / `prune-packed` / `index-pack` / `pack-objects`).
+/// Finite `git count-objects` / `git status` / `git log` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1480,6 +1484,10 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // (distinct from already-blocked `submodule` / `filter-branch` / merge strategy backends).
         // `git gc` / `repack` / `prune-packed` are leftovers after worktree/replay: long pack/GC
         // maintenance that slipped past already-blocked `maintenance` (Discord cannot drive).
+        // `git prune` / `fsck` / `verify-pack` are leftovers after gc/repack/prune-packed:
+        // loose-object prune walks, full connectivity checks, and thorough pack verification
+        // Discord cannot drive (distinct from already-blocked `gc` / `repack` / `prune-packed` /
+        // `index-pack` / `pack-objects`).
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1571,6 +1579,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "gc"
                 | "repack"
                 | "prune-packed"
+                | "prune"
+                | "fsck"
+                | "verify-pack"
                 | "column"
                 | "stripspace"
                 | "mktree"
@@ -2589,6 +2600,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `merge-file` / `merge-recursive` / `merge-recursive-ours` / `merge-recursive-theirs` / \
                  `merge-octopus` / `merge-ours` / `merge-resolve` / \
                  `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
+                 `prune` / `fsck` / `verify-pack` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2616,7 +2628,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `submodule--helper` / `merge-index` / `merge-one-file` / `merge-file` / \
                  `merge-recursive` / `merge-recursive-ours` / `merge-recursive-theirs` / \
                  `merge-octopus` / `merge-ours` / `merge-resolve` / \
-                 `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed`) \
+                 `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
+                 `prune` / `fsck` / `verify-pack`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2625,7 +2638,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  merge-index / merge-one-file / merge-file / merge-recursive / \
                  merge-recursive-ours / merge-recursive-theirs / merge-octopus / \
                  merge-ours / merge-resolve / merge-subtree / worktree / replay / \
-                 gc / repack / prune-packed / \
+                 gc / repack / prune-packed / prune / fsck / verify-pack / \
                  cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
@@ -2650,6 +2663,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  merge-recursive-ours / merge-recursive-theirs / \
                  worktree linked-checkout / replay history-rewrite / \
                  gc pack rewrite / repack / prune-packed / \
+                 prune loose objects / fsck connectivity / verify-pack / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -4203,6 +4217,17 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp prune-packed -n"
         ));
+        // prune / fsck / verify-pack leftover after gc/repack/prune-packed:
+        // loose-object prune walks, full connectivity checks, thorough pack verification.
+        assert!(super::stage_requests_interactive_git("git prune"));
+        assert!(super::stage_requests_interactive_git("git prune --expire=now"));
+        assert!(super::stage_requests_interactive_git("git -C /tmp prune -n"));
+        assert!(super::stage_requests_interactive_git("git fsck"));
+        assert!(super::stage_requests_interactive_git("git fsck --full"));
+        assert!(super::stage_requests_interactive_git("git verify-pack"));
+        assert!(super::stage_requests_interactive_git(
+            "git verify-pack -v .git/objects/pack/pack-abc.idx"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5635,6 +5660,32 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("prune-packed")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // prune / fsck / verify-pack leftover after gc/repack/prune-packed.
+        let err = super::run_local_command("git prune").expect_err("hanging git prune");
+        assert!(
+            err.contains("git")
+                && (err.contains("prune")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git fsck --full").expect_err("hanging git fsck");
+        assert!(
+            err.contains("git")
+                && (err.contains("fsck")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git verify-pack")
+            .expect_err("hanging git verify-pack");
+        assert!(
+            err.contains("git")
+                && (err.contains("verify-pack")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"
