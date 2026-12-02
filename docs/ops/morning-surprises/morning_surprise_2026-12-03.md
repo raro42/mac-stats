@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-03
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-02 20:00 → 2026-12-03 06:00) closed the notes-prune/shortlog leftover and then the `git pull --ff-only`/`--no-edit` network carve-out so Discord / Instant stay unwedged after clone/fetch/push hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-02 20:00 → 2026-12-03 06:00) closed the notes-prune/shortlog leftover, the `git pull` network carve-out, and then filter-repo / credential-manager leftovers so Discord / Instant stay unwedged after clone/fetch/push hang-guards.
 
 ## Shipped (keep)
 
@@ -11,16 +11,17 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-02 20:00 → 2026-1
 - **v0.1.3254** — reject `git commit-graph write` and `git multi-pack-index write` / `expire` / `repack` (long commit-graph rewrites and multi-pack-index maintenance that slipped past already-blocked `gc` / `repack` / `pack-refs` and past the narrower `--stdin-commits` / `--stdin-packs` rejects; finite `git commit-graph verify` / `git multi-pack-index verify` / `git status` / `git log` stay allowed).
 - **v0.1.3255** — reject `git notes prune` and `git shortlog` without a revision-range (notes unreachable-object walks that slipped past already-blocked `prune` / `notes merge`, and shortlog stdin summary mode that hangs on EOF-less pipes or silently returns empty with null stdin instead of HEAD; finite `git notes list` / `git notes get-ref` / `git shortlog -sn HEAD` stay allowed).
 - **v0.1.3256** — reject `git pull` in any form, including `--ff-only` / `--no-edit` (unbounded remote waits leftover after clone/fetch/push — the old editor-only carve-out still hung Discord on the network; finite `git status` / `git log -n 20` / `git remote -v` stay allowed).
+- **v0.1.3257** — reject `git filter-repo`, `git credential-manager`, and `git credential-manager-core` (modern history-rewrite and GCM OAuth/GUI auth that slipped past already-blocked `filter-branch` / credential helpers after pull-network; finite `git status` / `git log -n 20` / `git remote -v` stay allowed).
 
 ## Tried / context
 
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
 - Design-review grace (Screen Recording TCC / Display Shield; surfaces ~1.0d).
 - Layout-daily due=false (data-poster marked 2026-12-02; Dark / Neon / Futuristic still DUE next calendar days).
-- Install/kickstart v0.1.3256; Discord Bot connected after restart.
+- Install/kickstart v0.1.3257; Discord Bot connected after restart.
 
 ## Next
 
 - Layout-daily Dark (due; remaps empty — need visible polish or `theme-dark.png` when TCC allows).
 - Mac feature-* window-only recapture when TCC allows.
-- Forever-git leftovers only if a clear new hang class appears — not Quiet/Empty/notes-prune/pull clones.
+- Forever-git leftovers only if a clear new hang class appears — not Quiet/Empty/notes-prune/pull/filter-repo clones.
