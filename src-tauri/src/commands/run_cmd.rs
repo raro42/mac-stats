@@ -1179,7 +1179,12 @@ where
 /// `git pack-redundant` / `fsck-objects` / `verify-commit` / `verify-tag` are leftovers after
 /// prune/fsck/verify-pack: pack-redundancy walks, the obsolete `fsck` alias that slipped past
 /// already-blocked `fsck`, and GPG signature verification that can hang on pinentry Discord
-/// cannot drive. Finite `git count-objects` / `git status` / `git log` stay allowed.
+/// cannot drive.
+/// `git pack-refs` / `update-server-info` / `scalar` are leftovers after pack-redundant /
+/// fsck-objects / verify-commit / verify-tag: refs packing, dumb-HTTP server-info rewrites, and
+/// Microsoft large-repo enroll/maintenance that slipped past already-blocked `maintenance` /
+/// pack walks Discord cannot drive. Finite `git count-objects` / `git status` / `git log` stay
+/// allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1495,6 +1500,10 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // after prune/fsck/verify-pack: pack-redundancy walks, the obsolete `fsck` alias that
         // slipped past already-blocked `fsck`, and GPG signature verification that can hang on
         // pinentry Discord cannot drive.
+        // `git pack-refs` / `update-server-info` / `scalar` are leftovers after pack-redundant /
+        // fsck-objects / verify-commit / verify-tag: refs packing, dumb-HTTP server-info rewrites,
+        // and Microsoft large-repo enroll/maintenance that slipped past already-blocked
+        // `maintenance` / pack walks Discord cannot drive.
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1593,6 +1602,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "fsck-objects"
                 | "verify-commit"
                 | "verify-tag"
+                | "pack-refs"
+                | "update-server-info"
+                | "scalar"
                 | "column"
                 | "stripspace"
                 | "mktree"
@@ -2612,7 +2624,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `merge-octopus` / `merge-ours` / `merge-resolve` / \
                  `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
                  `prune` / `fsck` / `verify-pack` / `pack-redundant` / `fsck-objects` / \
-                 `verify-commit` / `verify-tag` / \
+                 `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2642,7 +2654,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `merge-octopus` / `merge-ours` / `merge-resolve` / \
                  `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
                  `prune` / `fsck` / `verify-pack` / `pack-redundant` / `fsck-objects` / \
-                 `verify-commit` / `verify-tag`) \
+                 `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2653,6 +2665,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  merge-ours / merge-resolve / merge-subtree / worktree / replay / \
                  gc / repack / prune-packed / prune / fsck / verify-pack / \
                  pack-redundant / fsck-objects / verify-commit / verify-tag / \
+                 pack-refs / update-server-info / scalar / \
                  cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
@@ -2680,6 +2693,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  prune loose objects / fsck connectivity / verify-pack / \
                  pack-redundant / fsck-objects alias / verify-commit pinentry / \
                  verify-tag pinentry / \
+                 pack-refs / update-server-info / scalar enroll / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -4259,6 +4273,23 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_interactive_git("git verify-tag"));
         assert!(super::stage_requests_interactive_git("git verify-tag v1.0.0"));
+        // pack-refs / update-server-info / scalar leftover after pack-redundant /
+        // fsck-objects / verify-commit / verify-tag: refs packing, dumb-HTTP server-info,
+        // Microsoft large-repo enroll/maintenance.
+        assert!(super::stage_requests_interactive_git("git pack-refs"));
+        assert!(super::stage_requests_interactive_git("git pack-refs --all --prune"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp pack-refs --all"
+        ));
+        assert!(super::stage_requests_interactive_git("git update-server-info"));
+        assert!(super::stage_requests_interactive_git(
+            "git update-server-info --force"
+        ));
+        assert!(super::stage_requests_interactive_git("git scalar"));
+        assert!(super::stage_requests_interactive_git("git scalar register"));
+        assert!(super::stage_requests_interactive_git(
+            "git scalar clone https://example.com/repo.git"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5755,6 +5786,35 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("verify-tag")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // pack-refs / update-server-info / scalar leftover after pack-redundant /
+        // fsck-objects / verify-commit / verify-tag.
+        let err = super::run_local_command("git pack-refs --all --prune")
+            .expect_err("hanging git pack-refs");
+        assert!(
+            err.contains("git")
+                && (err.contains("pack-refs")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git update-server-info")
+            .expect_err("hanging git update-server-info");
+        assert!(
+            err.contains("git")
+                && (err.contains("update-server-info")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git scalar register")
+            .expect_err("hanging git scalar");
+        assert!(
+            err.contains("git")
+                && (err.contains("scalar")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"

@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3252] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git pack-refs`, `git update-server-info`, and `git scalar` so Discord / Instant cannot hang on refs packing, dumb-HTTP server-info rewrites, or Microsoft large-repo enroll/maintenance leftovers after pack-redundant/fsck-objects/verify-commit/verify-tag. Tip: `git count-objects`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3251] - 2026-12-02
 
 ### Fixed
