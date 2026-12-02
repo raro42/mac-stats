@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3247] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git merge-recursive-ours` and `git merge-recursive-theirs` so Discord / Instant cannot hang on named recursive-strategy variants that slipped past already-blocked `merge-recursive` / `merge-ours` leftover after merge-file/strategy backends. Tip: `git merge --no-edit <branch>`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3246] - 2026-12-02
 
 ### Fixed

@@ -1164,6 +1164,9 @@ where
 /// strategy backends Discord cannot drive (conflicted trees / recursive merges; distinct from
 /// already-blocked `mergetool` / `merge-tree --stdin` / `merge-index` / `merge-one-file`). Finite
 /// `git merge --no-edit` / `git status` / `git log` stay allowed.
+/// `git merge-recursive-ours` / `merge-recursive-theirs` are leftovers after merge-file/strategy:
+/// named recursive-strategy variants that slipped past already-blocked `merge-recursive` /
+/// `merge-ours` (same conflicted-tree hang class).
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1463,6 +1466,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git merge-file` / `merge-recursive` / `merge-octopus` / `merge-ours` / `merge-resolve` /
         // `merge-subtree` are leftovers after merge-index/merge-one-file: 3-way file merge + merge
         // strategy backends Discord cannot drive (conflicted trees / recursive merges).
+        // `git merge-recursive-ours` / `merge-recursive-theirs` are leftovers after
+        // merge-file/strategy: named recursive-strategy variants that slipped past already-blocked
+        // `merge-recursive` / `merge-ours` (same conflicted-tree hang class).
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1543,6 +1549,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "merge-one-file"
                 | "merge-file"
                 | "merge-recursive"
+                | "merge-recursive-ours"
+                | "merge-recursive-theirs"
                 | "merge-octopus"
                 | "merge-ours"
                 | "merge-resolve"
@@ -2562,7 +2570,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `archimport` / `cvsexportcommit` / `request-pull` / `bundle` / `cvsimport` / \
                  `svn` / `maintenance` / `bisect` / `am` / `difftool--helper` / `hook` / \
                  `for-each-repo` / `submodule` / `submodule--helper` / `merge-index` / `merge-one-file` / \
-                 `merge-file` / `merge-recursive` / `merge-octopus` / `merge-ours` / `merge-resolve` / \
+                 `merge-file` / `merge-recursive` / `merge-recursive-ours` / `merge-recursive-theirs` / \
+                 `merge-octopus` / `merge-ours` / `merge-resolve` / \
                  `merge-subtree` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
@@ -2589,14 +2598,16 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `help --web` / `help -w` / `ls-files --stdin` / `rev-parse --stdin` / \
                  `grep -O|--open-files-in-pager` / `config edit` / `notes merge` / \
                  `submodule--helper` / `merge-index` / `merge-one-file` / `merge-file` / \
-                 `merge-recursive` / `merge-octopus` / `merge-ours` / `merge-resolve` / \
+                 `merge-recursive` / `merge-recursive-ours` / `merge-recursive-theirs` / \
+                 `merge-octopus` / `merge-ours` / `merge-resolve` / \
                  `merge-subtree`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
                  am / difftool--helper / hook / for-each-repo / submodule / submodule--helper / \
-                 merge-index / merge-one-file / merge-file / merge-recursive / merge-octopus / \
+                 merge-index / merge-one-file / merge-file / merge-recursive / \
+                 merge-recursive-ours / merge-recursive-theirs / merge-octopus / \
                  merge-ours / merge-resolve / merge-subtree / cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
@@ -2618,6 +2629,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  grep pager-open / config edit editor / notes merge conflict worktree / \
                  submodule--helper network / merge-index merge-program / merge-one-file helper / \
                  merge-file 3-way / merge strategy backends / \
+                 merge-recursive-ours / merge-recursive-theirs / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -4137,6 +4149,18 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git("git merge-ours"));
         assert!(super::stage_requests_interactive_git("git merge-resolve"));
         assert!(super::stage_requests_interactive_git("git merge-subtree"));
+        // merge-recursive-ours / merge-recursive-theirs leftover after merge-file/strategy:
+        // named recursive-strategy variants that slipped past merge-recursive / merge-ours.
+        assert!(super::stage_requests_interactive_git("git merge-recursive-ours"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp merge-recursive-ours base -- head remote"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git merge-recursive-theirs"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp merge-recursive-theirs base -- head remote"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5507,6 +5531,25 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("merge-octopus")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // merge-recursive-ours / merge-recursive-theirs leftover after merge-file/strategy.
+        let err = super::run_local_command("git merge-recursive-ours")
+            .expect_err("hanging git merge-recursive-ours");
+        assert!(
+            err.contains("git")
+                && (err.contains("merge-recursive-ours")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git merge-recursive-theirs")
+            .expect_err("hanging git merge-recursive-theirs");
+        assert!(
+            err.contains("git")
+                && (err.contains("merge-recursive-theirs")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"
