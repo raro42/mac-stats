@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3253] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git refs`, `git range-diff`, and `git reflog expire` / `git reflog delete` so Discord / Instant cannot hang on low-level refs migrate/verify, expensive dual-range history walks, or long reflog rewrites leftover after pack-refs/update-server-info/scalar. Tip: `git reflog -n 20`, `git count-objects`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3252] - 2026-12-02
 
 ### Fixed

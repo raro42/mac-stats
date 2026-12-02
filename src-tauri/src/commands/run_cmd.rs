@@ -1183,8 +1183,11 @@ where
 /// `git pack-refs` / `update-server-info` / `scalar` are leftovers after pack-redundant /
 /// fsck-objects / verify-commit / verify-tag: refs packing, dumb-HTTP server-info rewrites, and
 /// Microsoft large-repo enroll/maintenance that slipped past already-blocked `maintenance` /
-/// pack walks Discord cannot drive. Finite `git count-objects` / `git status` / `git log` stay
-/// allowed.
+/// pack walks Discord cannot drive.
+/// `git refs` / `range-diff` / `reflog expire|delete` are leftovers after pack-refs /
+/// update-server-info / scalar: low-level refs migrate/verify, expensive dual-range history
+/// walks, and long reflog rewrites Discord cannot drive. Finite `git reflog` / `git reflog -n 20`
+/// / `git count-objects` / `git status` / `git log` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1504,6 +1507,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // fsck-objects / verify-commit / verify-tag: refs packing, dumb-HTTP server-info rewrites,
         // and Microsoft large-repo enroll/maintenance that slipped past already-blocked
         // `maintenance` / pack walks Discord cannot drive.
+        // `git refs` / `range-diff` are leftovers after pack-refs / update-server-info / scalar:
+        // low-level refs migrate/verify and expensive dual-range history walks Discord cannot
+        // drive (`reflog expire|delete` is handled in the `reflog` branch below).
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1605,6 +1611,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "pack-refs"
                 | "update-server-info"
                 | "scalar"
+                | "refs"
+                | "range-diff"
                 | "column"
                 | "stripspace"
                 | "mktree"
@@ -1635,6 +1643,27 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "gitk"
         ) {
             return true;
+        }
+        // `git reflog expire` / `delete` are leftovers after pack-refs / update-server-info /
+        // scalar: long reflog rewrites Discord cannot drive. Finite `git reflog` /
+        // `git reflog show` / `git reflog -n 20` stay allowed.
+        if sub == "reflog" {
+            let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
+            let mut reflog_sub: Option<&str> = None;
+            for r in &rest {
+                let r = *r;
+                if r.starts_with('-') {
+                    // `git reflog -n 20` / `git reflog --date=iso` — flags before optional
+                    // subcommand; show stays the default and is finite.
+                    continue;
+                }
+                reflog_sub = Some(r);
+                break;
+            }
+            return match reflog_sub.map(|s| s.to_ascii_lowercase()).as_deref() {
+                Some("expire") | Some("delete") => true,
+                _ => false,
+            };
         }
         // `git help --web` / `-w` opens a browser (leftover after remote-show: same browser class
         // as already-blocked `web--browse`). Finite `git help status` / `git help daemon` stay.
@@ -2625,6 +2654,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
                  `prune` / `fsck` / `verify-pack` / `pack-redundant` / `fsck-objects` / \
                  `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
+                 `refs` / `range-diff` / `reflog expire` / `reflog delete` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2654,7 +2684,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `merge-octopus` / `merge-ours` / `merge-resolve` / \
                  `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
                  `prune` / `fsck` / `verify-pack` / `pack-redundant` / `fsck-objects` / \
-                 `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar`) \
+                 `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
+                 `refs` / `range-diff` / `reflog expire` / `reflog delete`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2666,6 +2697,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  gc / repack / prune-packed / prune / fsck / verify-pack / \
                  pack-redundant / fsck-objects / verify-commit / verify-tag / \
                  pack-refs / update-server-info / scalar / \
+                 refs migrate/verify / range-diff / reflog expire/delete / \
                  cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
@@ -2694,8 +2726,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  pack-redundant / fsck-objects alias / verify-commit pinentry / \
                  verify-tag pinentry / \
                  pack-refs / update-server-info / scalar enroll / \
+                 refs migrate/verify / range-diff history walk / reflog expire/delete / \
                  GUI never end). \
-                 Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
+                 Try `git status`, `git log -n 20`, `git reflog -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
                  `git merge --no-edit <branch>`, `git pull --ff-only`, `git notes add -m \"…\"`, \
                  `git config --get user.name`, `git config list`, `git tag -a v1 -m \"…\"`, \
@@ -4290,6 +4323,29 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git scalar clone https://example.com/repo.git"
         ));
+        // refs / range-diff / reflog expire|delete leftover after pack-refs /
+        // update-server-info / scalar: low-level refs migrate/verify, expensive dual-range
+        // walks, long reflog rewrites. Finite `git reflog` / `git reflog -n 20` stay.
+        assert!(super::stage_requests_interactive_git("git refs"));
+        assert!(super::stage_requests_interactive_git("git refs migrate --ref-format=reftable"));
+        assert!(super::stage_requests_interactive_git("git -C /tmp refs verify"));
+        assert!(super::stage_requests_interactive_git("git range-diff"));
+        assert!(super::stage_requests_interactive_git(
+            "git range-diff main...feature"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp range-diff A...B"
+        ));
+        assert!(super::stage_requests_interactive_git("git reflog expire"));
+        assert!(super::stage_requests_interactive_git(
+            "git reflog expire --expire=all --all"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp reflog delete HEAD@{1}"
+        ));
+        assert!(!super::stage_requests_interactive_git("git reflog"));
+        assert!(!super::stage_requests_interactive_git("git reflog -n 20"));
+        assert!(!super::stage_requests_interactive_git("git reflog show"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5819,6 +5875,46 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // refs / range-diff / reflog expire|delete leftover after pack-refs /
+        // update-server-info / scalar.
+        let err = super::run_local_command("git refs migrate --ref-format=reftable")
+            .expect_err("hanging git refs");
+        assert!(
+            err.contains("git")
+                && (err.contains("refs")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git range-diff main...feature")
+            .expect_err("hanging git range-diff");
+        assert!(
+            err.contains("git")
+                && (err.contains("range-diff")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git reflog expire --expire=all --all")
+            .expect_err("hanging git reflog expire");
+        assert!(
+            err.contains("git")
+                && (err.contains("reflog")
+                    || err.contains("expire")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git reflog delete HEAD@{1}")
+            .expect_err("hanging git reflog delete");
+        assert!(
+            err.contains("git")
+                && (err.contains("reflog")
+                    || err.contains("delete")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -5888,6 +5984,17 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("remote show")
                     && !e.contains("remote prune"),
                 "finite git remote get-url should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git reflog -n 20") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("reflog expire")
+                    && !e.contains("reflog delete")
+                    && !e.contains("refs")
+                    && !e.contains("range-diff"),
+                "finite git reflog -n 20 should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git help status") {
