@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3248] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git worktree` and `git replay` so Discord / Instant cannot hang on linked worktree add/remove/lock waits or experimental history-replay leftover after merge-recursive-ours/theirs (distinct from already-blocked `submodule` / `filter-branch` / merge strategy backends). Tip: `git status`, `git log -n 20`, `git branch -a`, `git help daemon`.
+
 ## [0.1.3247] - 2026-12-02
 
 ### Fixed
