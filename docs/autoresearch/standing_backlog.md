@@ -1,3 +1,18 @@
+## Overnight note 2026-12-02 ~01:55 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
+- Layout daily: due=false (data-poster marked 2026-12-02; Dark still DUE next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through bugreport-diagnose closed; **git remote show (no -n) / prune / set-head --auto hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3240; Bot connected.
+- Fuel: clear new forever-git hang class after bugreport/diagnose — `git remote show` without `-n` / `prune` / `set-head -a|--auto` (remote-query network waits that slipped past `remote update` / `ls-remote` / `fetch`; Discord cannot drive).
+- Shipped **v0.1.3240** — RUN_CMD rejects those leftovers; tip `git remote -v` / `git remote show -n <name>` / `git remote get-url <name>` / `git status` / `git log -n 20`.
+- Ratchet keep @ 684c53ba1; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-02 + archive.
+- Next fuel: layout Dark (still DUE; remaps empty / screen missing) / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e/merge-tree-show-ref-diff-pairs-envsubst/log-show-diff-format-patch-whatchanged-annotate-notes-copy/notes-remove-blame-contents/bugreport-diagnose/remote-show-prune-set-head-auto closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout/merge-tree/log-stdin/notes-remove/bugreport/data-poster-layout/remote-show clone.
+
+## Overnight merge — v0.1.3240
+
+- RUN_CMD git remote show (no -n) / prune / set-head --auto reject after bugreport/diagnose hang-guards v0.1.3238 + Data Poster layout-daily v0.1.3239 (closes remote-query network leftover). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-02. Next: layout Dark — not another Quiet-*/Empty-*/bugreport/data-poster/remote-show clone.
 ## Overnight note 2026-12-02 ~01:30 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops TCC / Display Shield; CPU window closed at tick).
