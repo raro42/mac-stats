@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3257] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git filter-repo`, `git credential-manager`, and `git credential-manager-core` so Discord / Instant cannot hang on modern history-rewrite or GCM OAuth/GUI auth leftovers that slipped past already-blocked `filter-branch` / credential helpers after pull-network. Tip: `git status`, `git log -n 20`, `git remote -v`, `git help daemon`.
+
 ## [0.1.3256] - 2026-12-02
 
 ### Fixed

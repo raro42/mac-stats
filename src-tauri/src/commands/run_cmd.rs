@@ -1192,6 +1192,9 @@ where
 /// `git pull` (any form) is leftover after notes-prune/shortlog + earlier clone/fetch/push:
 /// the `--ff-only` / `--no-edit` editor carve-out still did unbounded remote waits Discord
 /// cannot drive (same network hang class as already-blocked `fetch` / `push`).
+/// `git filter-repo` / `credential-manager` / `credential-manager-core` are leftovers after
+/// pull-network + already-blocked `filter-branch` / credential helpers: modern history-rewrite
+/// and GCM OAuth/GUI auth Discord cannot drive.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1548,6 +1551,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git pull` (any form) is leftover after notes-prune/shortlog + clone/fetch/push
         // (handled in the `pull` branch above): the `--ff-only` / `--no-edit` carve-out still
         // did unbounded remote waits Discord cannot drive.
+        // `git filter-repo` / `credential-manager` / `credential-manager-core` are leftovers
+        // after pull-network + already-blocked `filter-branch` / credential helpers: modern
+        // history-rewrite and GCM OAuth/GUI auth Discord cannot drive.
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1592,6 +1598,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "credential-cache--daemon"
                 | "credential-store"
                 | "credential-osxkeychain"
+                | "credential-manager"
+                | "credential-manager-core"
+                | "filter-repo"
                 | "send-email"
                 | "imap-send"
                 | "web--browse"
@@ -2677,7 +2686,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `daemon` / `upload-pack` / `receive-pack` / `send-pack` / `fetch-pack` / \
                  `http-backend` / `upload-archive` / `cvsserver` / `instaweb` / `shell` / \
                  `credential` / `credential-cache` / `credential-cache--daemon` / `credential-store` / \
-                 `credential-osxkeychain` / `send-email` / `imap-send` / `web--browse` / \
+                 `credential-osxkeychain` / `credential-manager` / `credential-manager-core` / \
+                 `filter-repo` / `send-email` / `imap-send` / `web--browse` / \
                  `fast-import` / `fsmonitor--daemon` / `remote-http` / `remote-https` / `remote-ftp` / \
                  `remote-ftps` / `remote-fd` / `remote-ext` / `http-fetch` / `http-push` / \
                  `filter-branch` / `gui--askpass` / `p4` / `quiltimport` / `fast-export` / \
@@ -2692,6 +2702,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `refs` / `range-diff` / `reflog expire` / `reflog delete` / \
                  `commit-graph write` / `multi-pack-index write|expire|repack` / \
                  `notes prune` / `shortlog` (no revision-range) / `pull` / \
+                 `filter-repo` / `credential-manager` / `credential-manager-core` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2724,10 +2735,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
                  `refs` / `range-diff` / `reflog expire` / `reflog delete` / \
                  `commit-graph write` / `multi-pack-index write|expire|repack` / \
-                 `notes prune` / `shortlog` (no revision-range) / `pull`) \
+                 `notes prune` / `shortlog` (no revision-range) / `pull` / \
+                 `filter-repo` / `credential-manager` / `credential-manager-core`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
-                 remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
+                 remote-http / network wait / filter-branch / filter-repo / credential-manager / \
+                 askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
                  am / difftool--helper / hook / for-each-repo / submodule / submodule--helper / \
                  merge-index / merge-one-file / merge-file / merge-recursive / \
@@ -2770,6 +2783,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  refs migrate/verify / range-diff history walk / reflog expire/delete / \
                  commit-graph write / multi-pack-index write|expire|repack / \
                  notes prune / shortlog stdin summary / pull network / \
+                 filter-repo history rewrite / credential-manager OAuth/GUI / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git reflog -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -3650,6 +3664,24 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_interactive_git(
             "git credential-cache--daemon"
+        ));
+        // filter-repo / credential-manager leftovers after pull-network + filter-branch /
+        // credential helpers.
+        assert!(super::stage_requests_interactive_git("git filter-repo"));
+        assert!(super::stage_requests_interactive_git(
+            "git filter-repo --path src/ --invert-paths"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git credential-manager"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git credential-manager get"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git credential-manager-core"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp credential-manager-core erase"
         ));
         assert!(super::stage_requests_interactive_git("git send-email"));
         assert!(super::stage_requests_interactive_git("git imap-send"));
@@ -6106,6 +6138,38 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("pull")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // filter-repo / credential-manager leftovers after pull-network + filter-branch /
+        // credential helpers.
+        let err = super::run_local_command("git filter-repo --path src/ --invert-paths")
+            .expect_err("hanging git filter-repo");
+        assert!(
+            err.contains("git")
+                && (err.contains("filter-repo")
+                    || err.contains("credential-manager")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git credential-manager get")
+            .expect_err("hanging git credential-manager");
+        assert!(
+            err.contains("git")
+                && (err.contains("filter-repo")
+                    || err.contains("credential-manager")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git credential-manager-core erase")
+            .expect_err("hanging git credential-manager-core");
+        assert!(
+            err.contains("git")
+                && (err.contains("filter-repo")
+                    || err.contains("credential-manager")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"
