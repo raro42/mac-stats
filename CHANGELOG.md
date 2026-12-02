@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3258] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `npm start`, `npm stop`, `npm restart`, `npm run`, and `npm run-script` so Discord / Instant cannot hang on forever package lifecycle / script servers leftover after create/exec/publish/explore (same forever-server hang class as `python -m http.server` / `git daemon`). Tip: `npm view <pkg>`, `npm ls`, `npm pack`, `npm test`, `npm init -y`.
+
 ## [0.1.3257] - 2026-12-02
 
 ### Fixed

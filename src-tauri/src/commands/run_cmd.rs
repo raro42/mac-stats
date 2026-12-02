@@ -837,8 +837,12 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
 /// `npm publish` waits for OTP / credentials on stdin; `npm unpublish` without `-y` prompts.
 /// `npm edit` opens `$EDITOR` on a package folder.
 /// `npm explore` without `-- <cmd>` spawns an interactive subshell in the package dir.
+/// `npm start` / `stop` / `restart` / `run` / `run-script` are leftovers after create/exec/
+/// publish/explore: package lifecycle / script servers Discord cannot drive (same forever-
+/// server hang class as `python -m http.server` / `git daemon`).
 /// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm create -y …`,
-/// `npm exec cowsay -- hi`, `npm explore lodash -- ls`, `npm ls`) stay allowed.
+/// `npm exec cowsay -- hi`, `npm explore lodash -- ls`, `npm ls`, `npm test`, `npm pack`)
+/// stay allowed.
 /// Distinct from interactive `npx` (no package) — `npm` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -904,6 +908,15 @@ pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
         if sub == "exec" {
             // Bare / flag-only `npm exec` opens the interactive npm script shell.
             return npm_exec_is_interactive(&tokens[i + 1..]);
+        }
+        // `npm start` / `stop` / `restart` / `run` / `run-script` never end under Discord
+        // (leftover after create/exec/publish/explore): package start servers and arbitrary
+        // lifecycle scripts. Reject always; tip `npm view` / `npm ls` / `npm pack` / `npm test`.
+        if matches!(
+            sub.as_str(),
+            "start" | "stop" | "restart" | "run" | "run-script"
+        ) {
+            return true;
         }
         // Any other subcommand (`install`, `view`, `ls`, `test`, …) is treated as finite here.
         return false;
@@ -2667,10 +2680,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         if cmd == "npm" && stage_requests_interactive_npm(stage) {
             return Err(
                 "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` / `npm create` / \
-                 bare `npm exec` / `npm publish` / `npm unpublish` / `npm edit` / bare `npm explore` \
-                 stays out of Discord (auth, OTP, prompts, editor, or subshell never end). \
-                 Try `npm view <pkg>`, `npm ls`, `npm pack`, `npm init -y`, `npm create -y <pkg>`, \
-                 `npm exec -y cowsay -- hi`, or `npm explore <pkg> -- ls`."
+                 bare `npm exec` / `npm publish` / `npm unpublish` / `npm edit` / bare `npm explore` / \
+                 `npm start` / `npm stop` / `npm restart` / `npm run` / `npm run-script` \
+                 stays out of Discord (auth, OTP, prompts, editor, subshell, or forever script \
+                 server never end). \
+                 Try `npm view <pkg>`, `npm ls`, `npm pack`, `npm test`, `npm init -y`, \
+                 `npm create -y <pkg>`, `npm exec -y cowsay -- hi`, or `npm explore <pkg> -- ls`."
                     .to_string(),
             );
         }
@@ -3380,10 +3395,23 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_npm(
             "npm explore lodash -- cat package.json"
         ));
+        // start / stop / restart / run / run-script forever-script leftovers after
+        // create/exec/publish/explore (same forever-server hang class as http.server).
+        assert!(super::stage_requests_interactive_npm("npm start"));
+        assert!(super::stage_requests_interactive_npm("npm stop"));
+        assert!(super::stage_requests_interactive_npm("npm restart"));
+        assert!(super::stage_requests_interactive_npm("npm run"));
+        assert!(super::stage_requests_interactive_npm("npm run dev"));
+        assert!(super::stage_requests_interactive_npm("npm run build"));
+        assert!(super::stage_requests_interactive_npm("npm run-script start"));
+        assert!(super::stage_requests_interactive_npm(
+            "npm --prefix /tmp start"
+        ));
         assert!(!super::stage_requests_interactive_npm("npm install lodash"));
         assert!(!super::stage_requests_interactive_npm("npm view lodash version"));
         assert!(!super::stage_requests_interactive_npm("npm ls"));
         assert!(!super::stage_requests_interactive_npm("npm pack"));
+        assert!(!super::stage_requests_interactive_npm("npm test"));
         assert!(!super::stage_requests_interactive_npm("npm"));
         assert!(!super::stage_requests_interactive_npm("npx"));
         assert!(!super::stage_requests_interactive_npm("date"));
@@ -3434,6 +3462,22 @@ mod run_cmd_stage_validate_tests {
             err.contains("npm") && err.contains("explore"),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("npm start").expect_err("hanging npm start");
+        assert!(
+            err.contains("npm")
+                && (err.contains("start") || err.contains("run") || err.contains("forever")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm run dev").expect_err("hanging npm run");
+        assert!(
+            err.contains("npm") && (err.contains("run") || err.contains("start")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm stop").expect_err("hanging npm stop");
+        assert!(
+            err.contains("npm") && (err.contains("stop") || err.contains("restart")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("npm view lodash version") {
             assert!(
@@ -3445,6 +3489,11 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("unpublish")
                     && !e.contains("edit")
                     && !e.contains("explore")
+                    && !e.contains("start")
+                    && !e.contains("stop")
+                    && !e.contains("restart")
+                    && !e.contains("`npm run")
+                    && !e.contains("run-script")
                     && !e.contains("interactive `npm"),
                 "finite npm view should not hit interactive reject: {e}"
             );
