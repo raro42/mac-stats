@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~00:45 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.08d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through dark-layout closed; **npx/npm-exec -c/--call forever-script hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3260.
+- Fuel: clear leftover after npm start/run — `npx -c` / `npx --call` and `npm exec -c` / `npm exec --call` still ran package scripts forever (same forever-server hang class Discord cannot drive).
+- Shipped **v0.1.3260** — RUN_CMD rejects those leftovers; tip `npx -y cowsay hi` / `npm exec -y cowsay -- hi` / `npm view` / `npm ls` / `npm pack` / `npm test`.
+- Ratchet keep @ 1300f6fdb; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through npm-start-run + dark-layout + npx-call closed; not another Quiet/Empty/npm-start/dark-layout/npx-call clone.
+
+## Overnight merge — v0.1.3260
+
+- RUN_CMD npx/npm-exec -c/--call reject after Dark layout-daily v0.1.3259 (closes forever package-script leftover that slipped past already-blocked npm run/start). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/npm-start/dark-layout/npx-call clone.
+
 ## Overnight note 2026-12-03 ~00:18 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.06d; CPU window closed at tick).
