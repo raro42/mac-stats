@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-02
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, closed the deferred layout-daily Data Poster pass, closed the remote-query leftover, closed the Tk GUI / browser-help leftover, closed the ls-files/rev-parse stdin + grep pager-open leftover, then closed the modern `config edit` subcommand + `notes merge` leftover, then closed the `submodule--helper` leftover so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
+Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, closed the deferred layout-daily Data Poster pass, closed the remote-query leftover, closed the Tk GUI / browser-help leftover, closed the ls-files/rev-parse stdin + grep pager-open leftover, closed the modern `config edit` subcommand + `notes merge` leftover, closed the `submodule--helper` leftover, then closed the `merge-index` / `merge-one-file` leftover so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
 
 ## Shipped (keep)
 
+- **v0.1.3245** — reject `git merge-index` and `git merge-one-file` (merge-program plumbing that invokes an external merge driver / per-path merge helper Discord cannot drive; leftover after submodule--helper; distinct from already-blocked `mergetool` / `merge-tree --stdin`; finite `git merge --no-edit` / `git status` / `git log` stay allowed).
 - **v0.1.3244** — reject `git submodule--helper` (internal submodule plumbing that slipped past already-blocked `submodule`; same helper-bypass class as `difftool--helper`; leftover after config-edit/notes-merge).
 - **v0.1.3243** — reject `git config edit` and `git notes merge` (modern config-editor subcommand that slipped past `--edit`/`-e`, plus notes conflict worktree Discord cannot drive, leftover after ls-files/rev-parse/grep-O; finite `git config --get` / `git config list` / `git notes list` / `git notes add -m` stay allowed).
 - **v0.1.3242** — reject `git ls-files --stdin`, `git rev-parse --stdin`, and `git grep -O` / `--open-files-in-pager` (path/rev stdin plumbing + pager-open leftovers that slipped past the other `--stdin` / browser guards after gitk/help-web; finite `git ls-files` / `git rev-parse HEAD` / `git grep <pattern>` stay allowed).
@@ -24,10 +25,10 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
 - Design-review grace (Screen Recording TCC / Display Shield).
 - Layout-daily due on 2026-12-02 — **kept** Data Poster (remaps empty; screen was missing → seeded from gallery; AI Chat chrome polish). Dark / Neon / Futuristic still due next calendar days.
 - ~23:00 Dec 1: overnight_git_flush clean; maybe_run_ci dispatched (≥10 patches); release already cut that calendar day.
-- Install/kickstart v0.1.3244; Discord Bot connected after restart.
+- Install/kickstart v0.1.3245; Discord Bot connected after restart.
 
 ## Next
 
 - Layout-daily Dark (due; remaps empty — need visible polish or `theme-dark.png` when TCC allows).
 - Mac feature-* window-only recapture when TCC allows.
-- New forever-git hang class only if clearly distinct (not another submodule--helper / config-edit / notes-merge / ls-files/rev-parse/grep-O / gitk / help-web / remote-show / prune / set-head-auto / bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
+- New forever-git hang class only if clearly distinct (not another merge-index / merge-one-file / submodule--helper / config-edit / notes-merge / ls-files/rev-parse/grep-O / gitk / help-web / remote-show / prune / set-head-auto / bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
