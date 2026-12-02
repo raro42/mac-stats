@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3254] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git commit-graph write` and `git multi-pack-index write` / `expire` / `repack` so Discord / Instant cannot hang on long commit-graph rewrites or multi-pack-index maintenance leftovers after refs/range-diff/reflog expire-delete (narrower `--stdin-commits` / `--stdin-packs` rejects alone were not enough). Tip: `git commit-graph verify`, `git multi-pack-index verify`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3253] - 2026-12-02
 
 ### Fixed

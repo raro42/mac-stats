@@ -1108,12 +1108,13 @@ where
 /// `git mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` are leftovers after
 /// lfs/subtree/stage: tag/tar/patch/mail stdin plumbers Discord cannot drive (EOF-less pipes hang).
 /// `git checkout-index --stdin` / `diff-tree --stdin` / `update-index --index-info` /
-/// `for-each-ref --stdin` / `commit-graph write --stdin-commits` /
-/// `multi-pack-index write --stdin-packs` are leftovers after mktag-tar-patch-mail: path-list /
-/// tree-diff / index-info / ref-list / commit-graph / multi-pack-index stdin plumbers Discord
-/// cannot drive (EOF-less pipes hang). Finite `git checkout-index -a` / `git diff-tree HEAD` /
-/// `git for-each-ref` / `git update-index --refresh` / `git commit-graph verify` /
-/// `git multi-pack-index verify` stay allowed.
+/// `for-each-ref --stdin` / `commit-graph write` (any form) /
+/// `multi-pack-index write|expire|repack` are leftovers after mktag-tar-patch-mail / later
+/// refs-range-diff: path-list / tree-diff / index-info / ref-list plumbers plus long
+/// commit-graph / multi-pack-index maintenance Discord cannot drive. Finite
+/// `git checkout-index -a` / `git diff-tree HEAD` / `git for-each-ref` /
+/// `git update-index --refresh` / `git commit-graph verify` / `git multi-pack-index verify`
+/// stay allowed.
 /// `git sparse-checkout set|add --stdin` / `check-ref-format --stdin` / `replace --edit` /
 /// `notes add|append -e` (even with `-m`) are leftovers after checkout-index/graph stdin:
 /// sparse pattern / ref-format stdin plumbers and force-editor replace/notes Discord cannot drive.
@@ -1188,6 +1189,11 @@ where
 /// update-server-info / scalar: low-level refs migrate/verify, expensive dual-range history
 /// walks, and long reflog rewrites Discord cannot drive. Finite `git reflog` / `git reflog -n 20`
 /// / `git count-objects` / `git status` / `git log` stay allowed.
+/// `git commit-graph write` / `multi-pack-index write|expire|repack` are leftovers after
+/// refs/range-diff/reflog expire-delete: long commit-graph rewrites and multi-pack-index
+/// maintenance that slipped past already-blocked `gc` / `repack` / `pack-refs` (and past the
+/// narrower `--stdin-commits` / `--stdin-packs` rejects). Finite `git commit-graph verify` /
+/// `git multi-pack-index verify` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1510,6 +1516,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git refs` / `range-diff` are leftovers after pack-refs / update-server-info / scalar:
         // low-level refs migrate/verify and expensive dual-range history walks Discord cannot
         // drive (`reflog expire|delete` is handled in the `reflog` branch below).
+        // `git commit-graph write` / `multi-pack-index write|expire|repack` are leftovers after
+        // refs/range-diff/reflog expire-delete (handled in their branches below — not the
+        // always-reject list): long graph/pack-index maintenance Discord cannot drive.
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1701,26 +1710,22 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
             }
             return false;
         }
-        // `git commit-graph write --stdin-commits` / `multi-pack-index write --stdin-packs`
-        // wait on stdin forever (same leftover class). Finite `write` / `verify` without those
-        // flags stay allowed.
+        // `git commit-graph write` (any form, including --stdin-commits) and
+        // `multi-pack-index write|expire|repack` are leftovers after refs/range-diff/reflog
+        // expire-delete: long commit-graph rewrites and multi-pack-index maintenance that
+        // slipped past already-blocked `gc` / `repack` / `pack-refs` Discord cannot drive.
+        // Finite `git commit-graph verify` / `git multi-pack-index verify` stay allowed.
         if sub == "commit-graph" {
             let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
-            let is_write = rest.iter().any(|r| r.eq_ignore_ascii_case("write"));
-            let stdin_commits = rest.iter().any(|r| *r == "--stdin-commits");
-            if is_write && stdin_commits {
-                return true;
-            }
-            return false;
+            return rest.iter().any(|r| r.eq_ignore_ascii_case("write"));
         }
         if sub == "multi-pack-index" {
             let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
-            let is_write = rest.iter().any(|r| r.eq_ignore_ascii_case("write"));
-            let stdin_packs = rest.iter().any(|r| *r == "--stdin-packs");
-            if is_write && stdin_packs {
-                return true;
-            }
-            return false;
+            return rest.iter().any(|r| {
+                r.eq_ignore_ascii_case("write")
+                    || r.eq_ignore_ascii_case("expire")
+                    || r.eq_ignore_ascii_case("repack")
+            });
         }
         // `git sparse-checkout set|add --stdin` waits on pattern stdin forever (leftover after
         // checkout-index/graph stdin plumbers). Finite `list` / `set <path>` / `add <path>` stay.
@@ -2655,6 +2660,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `prune` / `fsck` / `verify-pack` / `pack-redundant` / `fsck-objects` / \
                  `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
                  `refs` / `range-diff` / `reflog expire` / `reflog delete` / \
+                 `commit-graph write` / `multi-pack-index write|expire|repack` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2685,7 +2691,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
                  `prune` / `fsck` / `verify-pack` / `pack-redundant` / `fsck-objects` / \
                  `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
-                 `refs` / `range-diff` / `reflog expire` / `reflog delete`) \
+                 `refs` / `range-diff` / `reflog expire` / `reflog delete` / \
+                 `commit-graph write` / `multi-pack-index write|expire|repack`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2698,6 +2705,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  pack-redundant / fsck-objects / verify-commit / verify-tag / \
                  pack-refs / update-server-info / scalar / \
                  refs migrate/verify / range-diff / reflog expire/delete / \
+                 commit-graph write / multi-pack-index write|expire|repack / \
                  cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
@@ -2727,6 +2735,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  verify-tag pinentry / \
                  pack-refs / update-server-info / scalar enroll / \
                  refs migrate/verify / range-diff history walk / reflog expire/delete / \
+                 commit-graph write / multi-pack-index write|expire|repack / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git reflog -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -3958,8 +3967,17 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp commit-graph write --stdin-commits"
         ));
-        assert!(!super::stage_requests_interactive_git(
+        // commit-graph write / multi-pack-index write|expire|repack leftover after
+        // refs/range-diff/reflog expire-delete: long graph/pack-index maintenance.
+        // Finite verify stays allowed.
+        assert!(super::stage_requests_interactive_git(
             "git commit-graph write"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git commit-graph write --reachable"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp commit-graph write"
         ));
         assert!(!super::stage_requests_interactive_git(
             "git commit-graph verify"
@@ -3967,8 +3985,17 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git multi-pack-index write --stdin-packs"
         ));
-        assert!(!super::stage_requests_interactive_git(
+        assert!(super::stage_requests_interactive_git(
             "git multi-pack-index write"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git multi-pack-index expire"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git multi-pack-index repack"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp multi-pack-index write"
         ));
         assert!(!super::stage_requests_interactive_git(
             "git multi-pack-index verify"
@@ -4346,6 +4373,30 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git("git reflog"));
         assert!(!super::stage_requests_interactive_git("git reflog -n 20"));
         assert!(!super::stage_requests_interactive_git("git reflog show"));
+        // commit-graph write / multi-pack-index write|expire|repack leftover after
+        // refs/range-diff/reflog expire-delete: long graph/pack-index maintenance.
+        // Finite verify stays.
+        assert!(super::stage_requests_interactive_git("git commit-graph write"));
+        assert!(super::stage_requests_interactive_git(
+            "git commit-graph write --reachable"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp commit-graph write"
+        ));
+        assert!(!super::stage_requests_interactive_git("git commit-graph verify"));
+        assert!(super::stage_requests_interactive_git("git multi-pack-index write"));
+        assert!(super::stage_requests_interactive_git(
+            "git multi-pack-index expire"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git multi-pack-index repack"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp multi-pack-index write"
+        ));
+        assert!(!super::stage_requests_interactive_git(
+            "git multi-pack-index verify"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5915,6 +5966,44 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // commit-graph write / multi-pack-index write|expire|repack leftover after
+        // refs/range-diff/reflog expire-delete.
+        let err = super::run_local_command("git commit-graph write")
+            .expect_err("hanging git commit-graph write");
+        assert!(
+            err.contains("git")
+                && (err.contains("commit-graph")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git multi-pack-index write")
+            .expect_err("hanging git multi-pack-index write");
+        assert!(
+            err.contains("git")
+                && (err.contains("multi-pack-index")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git multi-pack-index expire")
+            .expect_err("hanging git multi-pack-index expire");
+        assert!(
+            err.contains("git")
+                && (err.contains("multi-pack-index")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git multi-pack-index repack")
+            .expect_err("hanging git multi-pack-index repack");
+        assert!(
+            err.contains("git")
+                && (err.contains("multi-pack-index")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -6082,7 +6171,8 @@ mod run_cmd_stage_validate_tests {
             assert!(
                 !e.contains("interactive `git")
                     && !e.contains("hunk menus")
-                    && !e.contains("stdin-commits"),
+                    && !e.contains("stdin-commits")
+                    && !e.contains("commit-graph write"),
                 "finite git commit-graph verify should not hit interactive reject: {e}"
             );
         }
