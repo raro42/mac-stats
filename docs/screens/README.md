@@ -60,6 +60,8 @@ We keep a local SVG because the public Star History embed needs a sealed token a
 
 ## Refresh log
 
+- **2026-12-02 (~01:30 CET):** Data Poster layout-daily (v0.1.3239 — AI Chat connection-indicator hover opaque; icon-line hover type opaque; chat input focus accent mix). Seeded `theme-data-poster.png` from window-only `data-poster.png` (live recapture when Screen Recording TCC allows). Next: layout Dark next calendar day · Mac feature-* recapture when TCC allows.
+
 - **2026-11-30 (~05:10 CET):** AI Chat pause cues plain words (v0.1.3201 — **Paused · retry soon** · **Chat · Paused · retry soon** · empty **Nothing here yet — paused a moment**; Discord `/ollama` match). Design-review `feature-ai-chat` (polish-without-capture grace marked — no on-screen CPU window / Screen Recording TCC). Recapture deferred; prior assets kept. Next: Mac capture of stale `feature-ai-chat.png` / Agent Ops when TCC allows · layout Dark next calendar day.
 
 - **2026-11-30 (~02:30 CET):** Top Processes first-paint + collapsed keep-header warmer empty copy (v0.1.3195 — **Nothing here yet — loads with this window** · **None yet · processes**; Debug Log / Monitors parity). Design-review `feature-processes` (polish-without-capture grace marked — Screen Recording TCC / no on-screen CPU window). Recapture deferred; prior assets kept. Next: Mac capture of stale `feature-processes.png` when TCC allows · layout Dark next calendar day · Agent Ops recapture when TCC allows.

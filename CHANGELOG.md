@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3239] - 2026-12-02
+
+### Fixed
+- Data Poster layout-daily (AI Chat + Monitors): offline connection-indicator hover drops opacity glass for an opaque red mix on `#0b0b10`; icon-line hover type uses opaque white mix (was bare `#fff`); chat input focus hairline mixes poster `--accent` on the shell (was bare `#55c7ff`). Seeded `docs/screens/theme-data-poster.png` from the window-only gallery asset.
+
 ## [0.1.3238] - 2026-12-02
 
 ### Fixed

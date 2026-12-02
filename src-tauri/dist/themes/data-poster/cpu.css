@@ -1232,7 +1232,8 @@ body {
 }
 
 .icon-line-item:hover {
-  color: #fff;
+  /* Opaque type — was bare #fff over the poster field (#14 / layout-daily AI Chat + Monitors). */
+  color: color-mix(in srgb, #ffffff 96%, #0b0b10);
   background: #1e1e28;
   border-color: #4a4a54;
 }
@@ -2169,7 +2170,9 @@ body {
 }
 
 .connection-indicator:hover:not(.connected) {
-  opacity: 0.8;
+  /* Opaque offline red — was opacity 0.8 glass over the poster field (#14 / layout-daily). */
+  background: color-mix(in srgb, #ff3b30 80%, #0b0b10);
+  opacity: 1;
 }
 
 .connection-indicator:focus-visible:not(.connected) {
@@ -2551,7 +2554,8 @@ body {
 
 #chat-input:focus {
   outline: none;
-  border-color: #55c7ff;
+  /* Opaque poster accent — was bare #55c7ff hairline over the poster field (#14 / layout-daily). */
+  border-color: color-mix(in srgb, var(--accent, #55c7ff) 70%, #0b0b10);
   background: color-mix(in srgb, #12121a 96%, #0b0b10);
 }
 
