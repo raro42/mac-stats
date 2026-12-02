@@ -1134,6 +1134,9 @@ where
 /// blame/annotate contents-from-stdin plumbers Discord cannot drive (EOF-less pipes hang).
 /// Finite `git notes remove <object>` / `git blame HEAD -- <file>` / `git annotate <file>` stay
 /// allowed.
+/// `git bugreport` / `diagnose` are leftovers after notes-remove/blame-contents: bugreport opens
+/// `$EDITOR` for the report template and diagnose builds a heavy diagnostics archive Discord
+/// cannot drive. Finite `git status` / `git log -n 20` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1411,6 +1414,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // cannot drive (distinct from clone/fetch/push / archive --remote / backfill).
         // `git mktag` / `get-tar-commit-id` / `patch-id` / `mailinfo` / `mailsplit` are leftovers
         // after lfs/subtree/stage: tag/tar/patch/mail stdin plumbers Discord cannot drive.
+        // `git bugreport` / `diagnose` are leftovers after notes-remove/blame-contents: bugreport
+        // opens `$EDITOR` for the report template; diagnose builds a heavy diagnostics archive
+        // Discord cannot drive.
         // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1481,6 +1487,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "patch-id"
                 | "mailinfo"
                 | "mailsplit"
+                | "bugreport"
+                | "diagnose"
                 | "difftool"
                 | "mergetool"
                 | "gui"
@@ -2399,6 +2407,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `log --stdin` / `whatchanged --stdin` / `show --stdin` / `format-patch --stdin` / \
                  `diff --stdin` / `name-rev --annotate-stdin` / `notes copy --stdin` / \
                  `notes remove --stdin` / `blame|annotate --contents -` / \
+                 `bugreport` / `diagnose` / \
                  `difftool` / `mergetool` / `gui` / `citool`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
@@ -2419,6 +2428,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  sh-i18n--envsubst / log --stdin / whatchanged --stdin / show --stdin / \
                  format-patch --stdin / diff --stdin / name-rev --annotate-stdin / \
                  notes copy --stdin / notes remove --stdin / blame|annotate --contents - / \
+                 bugreport editor / diagnose archive / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -3804,6 +3814,19 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git annotate README.md"
         ));
+        // bugreport / diagnose leftovers after notes-remove/blame-contents: editor /
+        // heavy diagnostics archive Discord cannot drive.
+        assert!(super::stage_requests_interactive_git("git bugreport"));
+        assert!(super::stage_requests_interactive_git(
+            "git bugreport -o /tmp"
+        ));
+        assert!(super::stage_requests_interactive_git("git diagnose"));
+        assert!(super::stage_requests_interactive_git(
+            "git diagnose --mode=stats"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp bugreport"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -4977,6 +5000,25 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("blame")
                     || err.contains("contents")
                     || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // bugreport / diagnose leftovers after notes-remove/blame-contents.
+        let err = super::run_local_command("git bugreport").expect_err("hanging git bugreport");
+        assert!(
+            err.contains("git")
+                && (err.contains("bugreport")
+                    || err.contains("diagnose")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git diagnose").expect_err("hanging git diagnose");
+        assert!(
+            err.contains("git")
+                && (err.contains("diagnose")
+                    || err.contains("bugreport")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"

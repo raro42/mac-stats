@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3238] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git bugreport` and `git diagnose` so Discord / Instant cannot hang on bugreport `$EDITOR` templates or heavy diagnostics archives leftover after notes-remove/blame-contents. Tip: `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3237] - 2026-12-02
 
 ### Fixed
