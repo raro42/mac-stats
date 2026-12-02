@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~00:18 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.06d; CPU window closed at tick).
+- Layout daily: due=true → **Dark** (day quota opened 2026-12-03; remaps empty / screen missing).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through npm-start-run closed; **Dark layout-daily opaque AI Chat chrome shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3259; Bot connected.
+- Fuel: layout-daily Dark — offline connection-indicator still used opacity 0.8 glass (Data Poster remapped in v0.1.3239); chat-input focus hairline was bare `#00cc66`.
+- Shipped **v0.1.3259** — opaque red mix + Matrix `--accent` focus hairline on `#0a0a0a`; seeded `docs/screens/theme-dark.png`.
+- Ratchet keep @ ec3c118bb; install/kickstart + push (runtime UI).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through npm-start-run + dark-layout closed; not another Quiet/Empty/npm-start/dark-layout clone.
+
+## Overnight merge — v0.1.3259
+
+- Dark layout-daily opaque connection-indicator hover + chat-input focus hairline after npm start/run hang-guards v0.1.3258 (closes Data Poster parity leftover on Matrix CRT). Design-review grace (TCC). Next: layout Neon — not another Quiet-*/Empty-*/npm-start/dark-layout clone.
+
 ## Overnight note 2026-12-02 ~23:50 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.04d; CPU window closed at tick).
