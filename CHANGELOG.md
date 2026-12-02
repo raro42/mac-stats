@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3255] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git notes prune` and `git shortlog` without a revision-range so Discord / Instant cannot hang on notes unreachable-object walks or shortlog stdin summary mode leftovers after commit-graph/multi-pack-index (null stdin also silently returned empty instead of HEAD). Tip: `git notes list`, `git notes get-ref`, `git shortlog -sn HEAD`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3254] - 2026-12-02
 
 ### Fixed

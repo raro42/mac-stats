@@ -1194,6 +1194,11 @@ where
 /// maintenance that slipped past already-blocked `gc` / `repack` / `pack-refs` (and past the
 /// narrower `--stdin-commits` / `--stdin-packs` rejects). Finite `git commit-graph verify` /
 /// `git multi-pack-index verify` stay allowed.
+/// `git notes prune` / `shortlog` (no revision-range) are leftovers after commit-graph /
+/// multi-pack-index: notes unreachable-object walks (slipped past already-blocked `prune` /
+/// `notes merge`), and shortlog's stdin summary mode (EOF-less pipe hang; with null stdin it
+/// silently returns empty instead of HEAD). Finite `git notes list` / `git notes get-ref` /
+/// `git shortlog -sn HEAD` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1349,6 +1354,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // log/show/diff/format-patch/whatchanged/annotate-stdin/notes-copy — same class).
         // `git notes merge` drops into a manual conflict worktree Discord cannot drive
         // (leftover after ls-files/rev-parse/grep-O).
+        // `git notes prune` walks notes for unreachable objects (leftover after
+        // commit-graph/multi-pack-index — slipped past already-blocked `prune` / `notes merge`).
         if sub == "notes" {
             let mut note_sub: Option<&str> = None;
             let mut after_note_sub = false;
@@ -1392,11 +1399,31 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 }
             }
             return match note_sub.map(|s| s.to_ascii_lowercase()).as_deref() {
-                Some("edit") | Some("merge") => true,
+                Some("edit") | Some("merge") | Some("prune") => true,
                 Some("add") | Some("append") => force_edit || !msg,
                 Some("copy") | Some("remove") => stdin,
                 _ => false,
             };
+        }
+        // `git shortlog` without a revision-range reads log summary from stdin (leftover after
+        // commit-graph/multi-pack-index / log --stdin family): EOF-less pipes hang; with
+        // RUN_CMD's null stdin it silently returns empty instead of HEAD. Finite
+        // `git shortlog -sn HEAD` / `git shortlog main` stay allowed.
+        if sub == "shortlog" {
+            let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
+            let mut saw_rev = false;
+            for r in &rest {
+                let r = *r;
+                if r == "--" {
+                    break;
+                }
+                if r.starts_with('-') {
+                    continue;
+                }
+                saw_rev = true;
+                break;
+            }
+            return !saw_rev;
         }
         // `git config --edit` / `-e` / modern `config edit` subcommand open $EDITOR
         // (`edit` slipped past the flag-only guard after ls-files/rev-parse/grep-O).
@@ -1519,6 +1546,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git commit-graph write` / `multi-pack-index write|expire|repack` are leftovers after
         // refs/range-diff/reflog expire-delete (handled in their branches below — not the
         // always-reject list): long graph/pack-index maintenance Discord cannot drive.
+        // `git notes prune` / `shortlog` (no revision-range) are leftovers after
+        // commit-graph/multi-pack-index (handled in the `notes` / `shortlog` branches above):
+        // notes unreachable-object walks and shortlog stdin summary mode Discord cannot drive.
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -2643,7 +2673,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  commit/merge/cherry-pick/revert/annotated-tag/notes without `-m`/`--no-edit`, \
                  `commit -e`/`--edit`, \
                  `pull` without `--ff-only`/`--no-edit`, `config --edit`/`config edit`, \
-                 `branch --edit-description`, `notes merge`, \
+                 `branch --edit-description`, `notes merge`, `notes prune`, \
+                 `shortlog` (no revision-range) / \
                  `daemon` / `upload-pack` / `receive-pack` / `send-pack` / `fetch-pack` / \
                  `http-backend` / `upload-archive` / `cvsserver` / `instaweb` / `shell` / \
                  `credential` / `credential-cache` / `credential-cache--daemon` / `credential-store` / \
@@ -2661,6 +2692,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
                  `refs` / `range-diff` / `reflog expire` / `reflog delete` / \
                  `commit-graph write` / `multi-pack-index write|expire|repack` / \
+                 `notes prune` / `shortlog` (no revision-range) / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2692,7 +2724,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `prune` / `fsck` / `verify-pack` / `pack-redundant` / `fsck-objects` / \
                  `verify-commit` / `verify-tag` / `pack-refs` / `update-server-info` / `scalar` / \
                  `refs` / `range-diff` / `reflog expire` / `reflog delete` / \
-                 `commit-graph write` / `multi-pack-index write|expire|repack`) \
+                 `commit-graph write` / `multi-pack-index write|expire|repack` / \
+                 `notes prune` / `shortlog` (no revision-range)) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2706,6 +2739,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  pack-refs / update-server-info / scalar / \
                  refs migrate/verify / range-diff / reflog expire/delete / \
                  commit-graph write / multi-pack-index write|expire|repack / \
+                 notes prune / shortlog stdin summary / \
                  cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
@@ -2736,6 +2770,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  pack-refs / update-server-info / scalar enroll / \
                  refs migrate/verify / range-diff history walk / reflog expire/delete / \
                  commit-graph write / multi-pack-index write|expire|repack / \
+                 notes prune / shortlog stdin summary / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git reflog -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -2751,7 +2786,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `git sparse-checkout list`, `git check-ref-format refs/heads/main`, \
                  `git replace -l`, `git merge-tree --write-tree <a> <b>`, `git show-ref`, \
                  `git show HEAD`, `git format-patch -1 HEAD`, `git diff HEAD~1 HEAD`, \
-                 `git name-rev HEAD`, `git notes list`, `git notes remove <object>`, \
+                 `git name-rev HEAD`, `git notes list`, `git notes get-ref`, `git notes remove <object>`, \
+                 `git shortlog -sn HEAD`, \
                  `git blame HEAD -- <file>`, `git annotate <file>`, \
                  `git ls-files`, `git rev-parse HEAD`, `git grep <pattern>`, \
                  `git help status`, `git help daemon`, or `git help upload-pack`."
@@ -4397,6 +4433,26 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git multi-pack-index verify"
         ));
+        // notes prune / shortlog (no revision-range) leftover after
+        // commit-graph/multi-pack-index: notes unreachable walks + stdin summary mode.
+        // Finite notes list/get-ref and shortlog with an explicit rev stay.
+        assert!(super::stage_requests_interactive_git("git notes prune"));
+        assert!(super::stage_requests_interactive_git("git notes prune -n"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp notes prune --dry-run"
+        ));
+        assert!(!super::stage_requests_interactive_git("git notes list"));
+        assert!(!super::stage_requests_interactive_git("git notes get-ref"));
+        assert!(super::stage_requests_interactive_git("git shortlog"));
+        assert!(super::stage_requests_interactive_git("git shortlog -sn"));
+        assert!(super::stage_requests_interactive_git(
+            "git shortlog -sn -- README.md"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp shortlog -sn"
+        ));
+        assert!(!super::stage_requests_interactive_git("git shortlog -sn HEAD"));
+        assert!(!super::stage_requests_interactive_git("git shortlog main"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -6004,6 +6060,27 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // notes prune / shortlog (no revision-range) leftover after
+        // commit-graph/multi-pack-index.
+        let err = super::run_local_command("git notes prune")
+            .expect_err("hanging git notes prune");
+        assert!(
+            err.contains("git")
+                && (err.contains("notes prune")
+                    || err.contains("prune")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git shortlog -sn")
+            .expect_err("hanging git shortlog without rev");
+        assert!(
+            err.contains("git")
+                && (err.contains("shortlog")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -6182,6 +6259,30 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("hunk menus")
                     && !e.contains("stdin-packs"),
                 "finite git multi-pack-index verify should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git notes list") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("notes prune"),
+                "finite git notes list should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git notes get-ref") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("notes prune"),
+                "finite git notes get-ref should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git shortlog -sn HEAD") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("shortlog"),
+                "finite git shortlog -sn HEAD should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git sparse-checkout list") {
