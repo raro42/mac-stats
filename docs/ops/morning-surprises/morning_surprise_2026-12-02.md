@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-02
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, closed the deferred layout-daily Data Poster pass, closed the remote-query leftover, closed the Tk GUI / browser-help leftover, closed the ls-files/rev-parse stdin + grep pager-open leftover, closed the modern `config edit` subcommand + `notes merge` leftover, closed the `submodule--helper` leftover, then closed the `merge-index` / `merge-one-file` leftover, then closed the `merge-file` / merge strategy backend leftover, then closed the named `merge-recursive-ours` / `merge-recursive-theirs` leftover, then closed the `worktree` / `replay` leftover so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
+Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, closed the deferred layout-daily Data Poster pass, closed the remote-query leftover, closed the Tk GUI / browser-help leftover, closed the ls-files/rev-parse stdin + grep pager-open leftover, closed the modern `config edit` subcommand + `notes merge` leftover, closed the `submodule--helper` leftover, then closed the `merge-index` / `merge-one-file` leftover, then closed the `merge-file` / merge strategy backend leftover, then closed the named `merge-recursive-ours` / `merge-recursive-theirs` leftover, then closed the `worktree` / `replay` leftover, then closed the `gc` / `repack` / `prune-packed` leftover so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
 
 ## Shipped (keep)
 
+- **v0.1.3249** — reject `git gc`, `git repack`, and `git prune-packed` (long pack/GC maintenance that slipped past already-blocked `maintenance` leftover after worktree/replay; Discord cannot drive multi-minute rewrite / prune; finite `git count-objects` / `git status` / `git log` stay allowed).
 - **v0.1.3248** — reject `git worktree` and `git replay` (linked worktree add/remove/lock waits + experimental history-replay Discord cannot drive; leftover after merge-recursive-ours/theirs; distinct from already-blocked `submodule` / `filter-branch` / merge strategy backends; finite `git status` / `git log` / `git branch -a` stay allowed).
 - **v0.1.3247** — reject `git merge-recursive-ours` and `git merge-recursive-theirs` (named recursive-strategy variants that slipped past already-blocked `merge-recursive` / `merge-ours` leftover after merge-file/strategy backends; finite `git merge --no-edit` / `git status` / `git log` stay allowed).
 - **v0.1.3246** — reject `git merge-file`, `git merge-recursive`, `git merge-octopus`, `git merge-ours`, `git merge-resolve`, and `git merge-subtree` (3-way file merge + merge strategy backends Discord cannot drive; leftover after merge-index/merge-one-file; distinct from already-blocked `mergetool` / `merge-tree --stdin` / `merge-index` / `merge-one-file`; finite `git merge --no-edit` / `git status` / `git log` stay allowed).
@@ -28,10 +29,10 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
 - Design-review grace (Screen Recording TCC / Display Shield).
 - Layout-daily due on 2026-12-02 — **kept** Data Poster (remaps empty; screen was missing → seeded from gallery; AI Chat chrome polish). Dark / Neon / Futuristic still due next calendar days.
 - ~23:00 Dec 1: overnight_git_flush clean; maybe_run_ci dispatched (≥10 patches); release already cut that calendar day.
-- Install/kickstart v0.1.3248; Discord Bot connected after restart.
+- Install/kickstart v0.1.3249; Discord Bot connected after restart.
 
 ## Next
 
 - Layout-daily Dark (due; remaps empty — need visible polish or `theme-dark.png` when TCC allows).
 - Mac feature-* window-only recapture when TCC allows.
-- New forever-git hang class only if clearly distinct (not another worktree / replay / merge-recursive-ours / merge-recursive-theirs / merge-file / merge-recursive / merge-octopus / merge-ours / merge-resolve / merge-subtree / merge-index / merge-one-file / submodule--helper / config-edit / notes-merge / ls-files/rev-parse/grep-O / gitk / help-web / remote-show / prune / set-head-auto / bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
+- New forever-git hang class only if clearly distinct (not another gc / repack / prune-packed / worktree / replay / merge-recursive-ours / merge-recursive-theirs / merge-file / merge-recursive / merge-octopus / merge-ours / merge-resolve / merge-subtree / merge-index / merge-one-file / submodule--helper / config-edit / notes-merge / ls-files/rev-parse/grep-O / gitk / help-web / remote-show / prune / set-head-auto / bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
