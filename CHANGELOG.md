@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3260] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `npx -c` / `npx --call` and `npm exec -c` / `npm exec --call` so Discord / Instant cannot hang on forever package-script runners leftover after already-blocked `npm run` / `npm start` (same forever-server hang class). Tip: `npx -y cowsay hi`, `npm exec -y cowsay -- hi`, `npm view`, `npm ls`, `npm pack`, `npm test`.
+
 ## [0.1.3259] - 2026-12-03
 
 ### Fixed

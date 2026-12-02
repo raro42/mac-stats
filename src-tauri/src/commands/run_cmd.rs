@@ -647,7 +647,9 @@ pub(crate) fn stage_requests_interactive_nslookup(stage: &str) -> bool {
     true
 }
 
-/// True when bare `npx` (or only install flags like `-y`) would open an interactive npm shell.
+/// True when bare `npx` (or only install flags like `-y`) would open an interactive npm shell,
+/// or when `npx -c` / `--call` would run a package script (forever-server leftover after
+/// already-blocked `npm run` / `npm start`).
 /// With a TTY, `npx` / `npx -y` prints “Entering npm script environment” and waits for `exit`.
 /// Discord / Instant cannot hold that shell (same hang class as interactive `nslookup` / REPL).
 /// One-shot forms with a package / command stay allowed (`npx cowsay hi`, `npx -y cowsay hi`).
@@ -676,17 +678,15 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
             // Command must follow `--`.
             return i + 1 >= tokens.len();
         }
-        // `npx -c <script>` / `--call` runs an npm script and exits (finite).
+        // `npx -c` / `--call` runs package scripts the same forever-server way as
+        // already-blocked `npm run` / `npm start` (leftover after npm-start-run).
+        // Discord cannot drive those — reject always; tip `npx -y cowsay hi`.
         if t.eq_ignore_ascii_case("-c") || t.eq_ignore_ascii_case("--call") {
-            if i + 1 < tokens.len() && !tokens[i + 1].starts_with('-') {
-                return false;
-            }
-            i += 1;
-            continue;
+            return true;
         }
         if let Some(rest) = t.strip_prefix("--call=") {
             if !rest.is_empty() {
-                return false;
+                return true;
             }
         }
         if PACKAGE_VALUE_FLAGS
@@ -746,7 +746,8 @@ fn npm_token_is_yes(t: &str) -> bool {
         || t.eq_ignore_ascii_case("-y=true")
 }
 
-/// True when `npm exec` has no package / command (bare or flag-only) — same hang as bare `npx`.
+/// True when `npm exec` has no package / command (bare or flag-only) — same hang as bare `npx` —
+/// or when `-c` / `--call` runs a package script (forever-script leftover after `npm run`).
 /// One-shot forms with a package stay allowed (`npm exec cowsay -- hi`, `npm exec -y cowsay`).
 fn npm_exec_is_interactive(rest: &[String]) -> bool {
     const PACKAGE_VALUE_FLAGS: &[&str] = &["-p", "--package"];
@@ -768,16 +769,14 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
             // Command must follow `--`.
             return i + 1 >= rest.len();
         }
+        // `npm exec -c` / `--call` is the same forever-script leftover as `npm run`
+        // (and as `npx -c`) after npm-start-run — reject always.
         if t.eq_ignore_ascii_case("-c") || t.eq_ignore_ascii_case("--call") {
-            if i + 1 < rest.len() && !rest[i + 1].starts_with('-') {
-                return false;
-            }
-            i += 1;
-            continue;
+            return true;
         }
         if let Some(call) = t.strip_prefix("--call=") {
             if !call.is_empty() {
-                return false;
+                return true;
             }
         }
         if PACKAGE_VALUE_FLAGS
@@ -834,6 +833,8 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
 /// `npm login` / `npm adduser` wait for browser or credentials.
 /// `npm init` / `npm create` without `-y` / `--yes` prompts for package fields on stdin.
 /// Bare / flag-only `npm exec` opens the interactive npm script shell (same hang as bare `npx`).
+/// `npm exec -c` / `--call` is the forever-script leftover after already-blocked `npm run`
+/// (same class as `npx -c`).
 /// `npm publish` waits for OTP / credentials on stdin; `npm unpublish` without `-y` prompts.
 /// `npm edit` opens `$EDITOR` on a package folder.
 /// `npm explore` without `-- <cmd>` spawns an interactive subshell in the package dir.
@@ -2672,7 +2673,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         }
         if cmd == "npx" && stage_requests_interactive_npx(stage) {
             return Err(
-                "RUN_CMD: interactive `npx` (no package) stays out of Discord (it never ends). \
+                "RUN_CMD: interactive `npx` (no package) / `npx -c` / `npx --call` stays out of Discord \
+                 (interactive shell or forever script server never ends). \
                  Try `npx -y cowsay hi` or `npx --yes <pkg> <args>` for a one-shot run."
                     .to_string(),
             );
@@ -2680,7 +2682,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         if cmd == "npm" && stage_requests_interactive_npm(stage) {
             return Err(
                 "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` / `npm create` / \
-                 bare `npm exec` / `npm publish` / `npm unpublish` / `npm edit` / bare `npm explore` / \
+                 bare `npm exec` / `npm exec -c` / `npm exec --call` / `npm publish` / `npm unpublish` / \
+                 `npm edit` / bare `npm explore` / \
                  `npm start` / `npm stop` / `npm restart` / `npm run` / `npm run-script` \
                  stays out of Discord (auth, OTP, prompts, editor, subshell, or forever script \
                  server never end). \
@@ -3259,10 +3262,12 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_npx(
             "npx --package=cowsay cowsay hi"
         ));
-        assert!(!super::stage_requests_interactive_npx("npx -c test"));
-        assert!(!super::stage_requests_interactive_npx(
-            "npx --call=test"
-        ));
+        // -c / --call forever-script leftovers after npm start/run (same hang class).
+        assert!(super::stage_requests_interactive_npx("npx -c test"));
+        assert!(super::stage_requests_interactive_npx("npx -c \"vite\""));
+        assert!(super::stage_requests_interactive_npx("npx --call=test"));
+        assert!(super::stage_requests_interactive_npx("npx --call start"));
+        assert!(super::stage_requests_interactive_npx("npx -y -c test"));
         assert!(!super::stage_requests_interactive_npx(
             "npx -y -- cowsay hi"
         ));
@@ -3346,6 +3351,18 @@ mod run_cmd_stage_validate_tests {
             err.contains("npx") && err.contains("never ends"),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("npx -c test").expect_err("hanging npx -c");
+        assert!(
+            err.contains("npx")
+                && (err.contains("-c") || err.contains("call") || err.contains("forever")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npx --call=start").expect_err("hanging npx --call");
+        assert!(
+            err.contains("npx")
+                && (err.contains("call") || err.contains("-c") || err.contains("forever")),
+            "unexpected err: {err}"
+        );
     }
 
     #[test]
@@ -3366,6 +3383,12 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_npm("npm exec"));
         assert!(super::stage_requests_interactive_npm("npm exec -y"));
         assert!(super::stage_requests_interactive_npm("npm exec -p cowsay"));
+        // exec -c / --call forever-script leftover after npm start/run.
+        assert!(super::stage_requests_interactive_npm("npm exec -c test"));
+        assert!(super::stage_requests_interactive_npm("npm exec --call=start"));
+        assert!(super::stage_requests_interactive_npm(
+            "npm exec -y -c \"vite\""
+        ));
         assert!(!super::stage_requests_interactive_npm(
             "npm create -y vite@latest"
         ));
@@ -3438,6 +3461,19 @@ mod run_cmd_stage_validate_tests {
         let err = super::run_local_command("npm exec").expect_err("interactive npm exec");
         assert!(
             err.contains("npm") && err.contains("exec"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm exec -c test").expect_err("hanging npm exec -c");
+        assert!(
+            err.contains("npm")
+                && (err.contains("exec") || err.contains("-c") || err.contains("call")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm exec --call=start")
+            .expect_err("hanging npm exec --call");
+        assert!(
+            err.contains("npm")
+                && (err.contains("exec") || err.contains("call") || err.contains("-c")),
             "unexpected err: {err}"
         );
         let err = super::run_local_command("npm publish").expect_err("interactive npm publish");
