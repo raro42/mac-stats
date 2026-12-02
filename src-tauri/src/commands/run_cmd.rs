@@ -1170,6 +1170,9 @@ where
 /// `git worktree` / `replay` are leftovers after merge-recursive-ours/theirs: linked worktree
 /// add/remove/lock waits and experimental history-replay Discord cannot drive (distinct from
 /// already-blocked `submodule` / `filter-branch` / merge strategy backends).
+/// `git gc` / `repack` / `prune-packed` are leftovers after worktree/replay: long pack/GC
+/// maintenance that slipped past already-blocked `maintenance` (Discord cannot drive multi-minute
+/// rewrite / prune). Finite `git count-objects` / `git status` / `git log` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1475,6 +1478,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git worktree` / `replay` are leftovers after merge-recursive-ours/theirs: linked
         // worktree add/remove/lock waits and experimental history-replay Discord cannot drive
         // (distinct from already-blocked `submodule` / `filter-branch` / merge strategy backends).
+        // `git gc` / `repack` / `prune-packed` are leftovers after worktree/replay: long pack/GC
+        // maintenance that slipped past already-blocked `maintenance` (Discord cannot drive).
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1563,6 +1568,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "merge-subtree"
                 | "worktree"
                 | "replay"
+                | "gc"
+                | "repack"
+                | "prune-packed"
                 | "column"
                 | "stripspace"
                 | "mktree"
@@ -2580,7 +2588,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `for-each-repo` / `submodule` / `submodule--helper` / `merge-index` / `merge-one-file` / \
                  `merge-file` / `merge-recursive` / `merge-recursive-ours` / `merge-recursive-theirs` / \
                  `merge-octopus` / `merge-ours` / `merge-resolve` / \
-                 `merge-subtree` / `worktree` / `replay` / \
+                 `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2608,7 +2616,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `submodule--helper` / `merge-index` / `merge-one-file` / `merge-file` / \
                  `merge-recursive` / `merge-recursive-ours` / `merge-recursive-theirs` / \
                  `merge-octopus` / `merge-ours` / `merge-resolve` / \
-                 `merge-subtree` / `worktree` / `replay`) \
+                 `merge-subtree` / `worktree` / `replay` / `gc` / `repack` / `prune-packed`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2617,6 +2625,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  merge-index / merge-one-file / merge-file / merge-recursive / \
                  merge-recursive-ours / merge-recursive-theirs / merge-octopus / \
                  merge-ours / merge-resolve / merge-subtree / worktree / replay / \
+                 gc / repack / prune-packed / \
                  cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
@@ -2640,6 +2649,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  merge-file 3-way / merge strategy backends / \
                  merge-recursive-ours / merge-recursive-theirs / \
                  worktree linked-checkout / replay history-rewrite / \
+                 gc pack rewrite / repack / prune-packed / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -4182,6 +4192,17 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git replay --onto main topic~3..topic"
         ));
+        // gc / repack / prune-packed leftover after worktree/replay:
+        // long pack/GC maintenance that slipped past already-blocked `maintenance`.
+        assert!(super::stage_requests_interactive_git("git gc"));
+        assert!(super::stage_requests_interactive_git("git gc --prune=now"));
+        assert!(super::stage_requests_interactive_git("git -C /tmp gc --auto"));
+        assert!(super::stage_requests_interactive_git("git repack"));
+        assert!(super::stage_requests_interactive_git("git repack -Ad"));
+        assert!(super::stage_requests_interactive_git("git prune-packed"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp prune-packed -n"
+        ));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5590,6 +5611,30 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("replay")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // gc / repack / prune-packed leftover after worktree/replay.
+        let err = super::run_local_command("git gc").expect_err("hanging git gc");
+        assert!(
+            err.contains("git")
+                && (err.contains("gc") || err.contains("forever") || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git repack -Ad").expect_err("hanging git repack");
+        assert!(
+            err.contains("git")
+                && (err.contains("repack")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git prune-packed")
+            .expect_err("hanging git prune-packed");
+        assert!(
+            err.contains("git")
+                && (err.contains("prune-packed")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"

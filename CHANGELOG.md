@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3249] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git gc`, `git repack`, and `git prune-packed` so Discord / Instant cannot hang on long pack/GC maintenance leftovers that slipped past already-blocked `maintenance` after worktree/replay. Tip: `git count-objects`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3248] - 2026-12-02
 
 ### Fixed
