@@ -1,3 +1,19 @@
+## Overnight note 2026-12-02 ~21:52 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~0.96d; CPU window closed at tick).
+- Layout daily: due=false (data-poster marked 2026-12-02; Dark/Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through refs-range-diff-reflog-expire-delete closed; **commit-graph write + multi-pack-index write|expire|repack hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3254; Bot connected.
+- Fuel: clear new forever-git hang class after refs/range-diff/reflog expire-delete — `git commit-graph write` / `git multi-pack-index write|expire|repack` (long commit-graph rewrites and multi-pack-index maintenance that slipped past already-blocked `gc` / `repack` / `pack-refs` and past the narrower `--stdin-commits` / `--stdin-packs` rejects; Discord cannot drive).
+- Shipped **v0.1.3254** — RUN_CMD rejects those leftovers; tip `git commit-graph verify` / `git multi-pack-index verify` / `git status` / `git log -n 20` / `git help daemon`.
+- Ratchet keep @ a08d86d67; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Dark (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-git leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards/create-tool-date/credential-helper-mail/remote-http/filter-branch-askpass-p4/quilt-fast-export/request-pull-bundle/cvsimport-svn/maintenance-bisect-am/difftool-helper-hook-for-each-repo/submodule-cat-file-hash-object/update-index-check-attr-ignore-column/stripspace-mktree-index-pack-unpack-apply/apply-pack-showindex-fmt-trailers-committree-stdinplumbers/clone-fetch-push-lsremote-remote-update/archive-remote-backfill/add-edit-commit-edit/lfs-subtree-stage/mktag-tar-patch-mail/checkout-index-diff-tree-index-info-for-each-ref-graph-midx/sparse-checkout-check-ref-format-replace-notes-e/merge-tree-show-ref-diff-pairs-envsubst/log-show-diff-format-patch-whatchanged-annotate-notes-copy/notes-remove-blame-contents/bugreport-diagnose/remote-show-prune-set-head-auto/gitk-help-web/ls-files-rev-parse-grep-O/config-edit-notes-merge/submodule--helper/merge-index-merge-one-file/merge-file-strategy/merge-recursive-ours-theirs/worktree-replay/gc-repack-prune-packed/prune-fsck-verify-pack/pack-redundant-fsck-objects-verify-commit-tag/pack-refs-update-server-info-scalar/refs-range-diff-reflog-expire-delete/commit-graph-write-multi-pack-index closed; not another Quiet/Empty/create-tool-date/credential-helper-mail/remote-http/filter-branch/quiltimport/request-pull/cvsimport/maintenance/difftool--helper/submodule/update-index/stripspace/apply-pack/stdinplumbers/clone-fetch/archive-remote/add-edit/lfs/mktag/checkout-index/sparse-checkout/merge-tree/log-stdin/notes-remove/bugreport/data-poster-layout/remote-show/gitk/ls-files/config-edit/submodule--helper/merge-index/merge-file/merge-recursive-ours/worktree/gc/prune/pack-redundant/pack-refs/refs/commit-graph clone.
+
+## Overnight merge — v0.1.3254
+
+- RUN_CMD commit-graph write + multi-pack-index write|expire|repack reject after refs/range-diff/reflog expire-delete hang-guards v0.1.3253 (closes long graph/pack-index maintenance leftover that slipped past already-blocked gc/repack/pack-refs and narrower stdin rejects). Design-review grace (TCC); layout-daily data-poster already marked 2026-12-02. Next: layout Dark — not another Quiet-*/Empty-*/refs/commit-graph clone.
+
 ## Overnight note 2026-12-02 ~21:29 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~0.94d; CPU window closed at tick).
