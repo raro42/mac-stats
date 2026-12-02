@@ -1158,6 +1158,11 @@ where
 /// `git merge-index` / `merge-one-file` are leftovers after submodule--helper: merge-program
 /// plumbing that invokes an external merge driver / per-path merge helper Discord cannot drive
 /// (distinct from already-blocked `mergetool` / `merge-tree --stdin`). Finite
+/// `git merge --no-edit` stays allowed.
+/// `git merge-file` / `merge-recursive` / `merge-octopus` / `merge-ours` / `merge-resolve` /
+/// `merge-subtree` are leftovers after merge-index/merge-one-file: 3-way file merge + merge
+/// strategy backends Discord cannot drive (conflicted trees / recursive merges; distinct from
+/// already-blocked `mergetool` / `merge-tree --stdin` / `merge-index` / `merge-one-file`). Finite
 /// `git merge --no-edit` / `git status` / `git log` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
@@ -1455,6 +1460,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git merge-index` / `merge-one-file` are leftovers after submodule--helper: merge-program
         // plumbing that invokes an external merge driver / per-path merge helper Discord cannot
         // drive (distinct from already-blocked `mergetool` / `merge-tree --stdin`).
+        // `git merge-file` / `merge-recursive` / `merge-octopus` / `merge-ours` / `merge-resolve` /
+        // `merge-subtree` are leftovers after merge-index/merge-one-file: 3-way file merge + merge
+        // strategy backends Discord cannot drive (conflicted trees / recursive merges).
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1533,6 +1541,12 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "submodule--helper"
                 | "merge-index"
                 | "merge-one-file"
+                | "merge-file"
+                | "merge-recursive"
+                | "merge-octopus"
+                | "merge-ours"
+                | "merge-resolve"
+                | "merge-subtree"
                 | "column"
                 | "stripspace"
                 | "mktree"
@@ -2548,6 +2562,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `archimport` / `cvsexportcommit` / `request-pull` / `bundle` / `cvsimport` / \
                  `svn` / `maintenance` / `bisect` / `am` / `difftool--helper` / `hook` / \
                  `for-each-repo` / `submodule` / `submodule--helper` / `merge-index` / `merge-one-file` / \
+                 `merge-file` / `merge-recursive` / `merge-octopus` / `merge-ours` / `merge-resolve` / \
+                 `merge-subtree` / \
                  `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
@@ -2572,13 +2588,16 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `difftool` / `mergetool` / `gui` / `citool` / `gitk` / \
                  `help --web` / `help -w` / `ls-files --stdin` / `rev-parse --stdin` / \
                  `grep -O|--open-files-in-pager` / `config edit` / `notes merge` / \
-                 `submodule--helper` / `merge-index` / `merge-one-file`) \
+                 `submodule--helper` / `merge-index` / `merge-one-file` / `merge-file` / \
+                 `merge-recursive` / `merge-octopus` / `merge-ours` / `merge-resolve` / \
+                 `merge-subtree`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
                  am / difftool--helper / hook / for-each-repo / submodule / submodule--helper / \
-                 merge-index / merge-one-file / cat-file batch / \
+                 merge-index / merge-one-file / merge-file / merge-recursive / merge-octopus / \
+                 merge-ours / merge-resolve / merge-subtree / cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
                  column / stripspace / mktree / index-pack / unpack-objects / apply stdin / \
@@ -2598,6 +2617,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  gitk GUI / help --web browser / ls-files stdin / rev-parse stdin / \
                  grep pager-open / config edit editor / notes merge conflict worktree / \
                  submodule--helper network / merge-index merge-program / merge-one-file helper / \
+                 merge-file 3-way / merge strategy backends / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -4104,6 +4124,19 @@ mod run_cmd_stage_validate_tests {
             "git -C /tmp merge-one-file"
         ));
         assert!(super::stage_requests_interactive_git("git merge-one-file"));
+        // merge-file + merge strategy backends leftover after merge-index/merge-one-file:
+        // 3-way file merge / recursive-octopus-ours-resolve-subtree Discord cannot drive.
+        assert!(super::stage_requests_interactive_git("git merge-file"));
+        assert!(super::stage_requests_interactive_git(
+            "git merge-file -p a b c"
+        ));
+        assert!(super::stage_requests_interactive_git("git merge-recursive"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp merge-octopus"
+        ));
+        assert!(super::stage_requests_interactive_git("git merge-ours"));
+        assert!(super::stage_requests_interactive_git("git merge-resolve"));
+        assert!(super::stage_requests_interactive_git("git merge-subtree"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5446,6 +5479,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("git")
                 && (err.contains("merge-one-file")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // merge-file + merge strategy backends leftover after merge-index/merge-one-file.
+        let err = super::run_local_command("git merge-file -p a b c")
+            .expect_err("hanging git merge-file");
+        assert!(
+            err.contains("git")
+                && (err.contains("merge-file")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git merge-recursive")
+            .expect_err("hanging git merge-recursive");
+        assert!(
+            err.contains("git")
+                && (err.contains("merge-recursive")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git merge-octopus")
+            .expect_err("hanging git merge-octopus");
+        assert!(
+            err.contains("git")
+                && (err.contains("merge-octopus")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"

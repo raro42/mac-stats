@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3246] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git merge-file`, `git merge-recursive`, `git merge-octopus`, `git merge-ours`, `git merge-resolve`, and `git merge-subtree` so Discord / Instant cannot hang on 3-way file merge / merge strategy backend leftovers after merge-index/merge-one-file (conflicted trees / recursive merges Discord cannot drive; distinct from already-blocked `mergetool` / `merge-tree --stdin` / `merge-index` / `merge-one-file`). Tip: `git merge --no-edit <branch>`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3245] - 2026-12-02
 
 ### Fixed
