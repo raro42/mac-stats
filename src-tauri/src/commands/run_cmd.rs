@@ -1142,8 +1142,11 @@ where
 /// from already-blocked `remote update` / `ls-remote` / `fetch`). Finite `git remote -v` /
 /// `git remote show -n <name>` / `git remote get-url` / `git remote set-head <name> <branch>`
 /// stay allowed.
+/// `gitk` / `git help --web` / `help -w` are leftovers after remote-show/prune/set-head-auto:
+/// Tk GUI and browser-help that slipped past already-blocked `gui` / `citool` / `web--browse`.
+/// Finite `git help status` / `git help daemon` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
-/// `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
+/// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
 /// `git tag v1`, `git pull --ff-only`, `git rebase HEAD~1`, `git notes add -m`, `git config --get`,
 /// `git cat-file -t HEAD`, `git hash-object file`, `git update-index --refresh`,
@@ -1425,7 +1428,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git remote show` (no `-n`) / `prune` / `set-head -a|--auto` are leftovers after
         // bugreport/diagnose: remote-query network waits Discord cannot drive (handled in the
         // `remote` branch below — not the always-reject list).
-        // `git difftool` / `mergetool` / `gui` / `citool` open GUIs Discord cannot drive.
+        // `gitk` is leftover after remote-show/prune/set-head-auto: Tk GUI that slipped past
+        // `gui` / `citool` (handled here; `help --web`/`-w` is in the `help` branch below).
+        // `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
             sub.as_str(),
@@ -1501,8 +1506,30 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "mergetool"
                 | "gui"
                 | "citool"
+                | "gitk"
         ) {
             return true;
+        }
+        // `git help --web` / `-w` opens a browser (leftover after remote-show: same browser class
+        // as already-blocked `web--browse`). Finite `git help status` / `git help daemon` stay.
+        if sub == "help" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r == "-w" || r == "--web" {
+                    return true;
+                }
+                if r.starts_with('-') && !r.starts_with("--") {
+                    let letters: String = r
+                        .chars()
+                        .skip(1)
+                        .take_while(|c| c.is_ascii_alphabetic())
+                        .collect();
+                    if letters.contains('w') {
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
         // `git checkout-index --stdin` / `diff-tree --stdin` / `for-each-ref --stdin` wait on
         // stdin forever (leftover after mktag-tar-patch-mail: path-list / tree-diff / ref-list
@@ -2450,7 +2477,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `diff --stdin` / `name-rev --annotate-stdin` / `notes copy --stdin` / \
                  `notes remove --stdin` / `blame|annotate --contents -` / \
                  `bugreport` / `diagnose` / \
-                 `difftool` / `mergetool` / `gui` / `citool`) \
+                 `difftool` / `mergetool` / `gui` / `citool` / `gitk` / \
+                 `help --web` / `help -w`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2472,6 +2500,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  format-patch --stdin / diff --stdin / name-rev --annotate-stdin / \
                  notes copy --stdin / notes remove --stdin / blame|annotate --contents - / \
                  bugreport editor / diagnose archive / remote-query network / \
+                 gitk GUI / help --web browser / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -2488,7 +2517,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `git show HEAD`, `git format-patch -1 HEAD`, `git diff HEAD~1 HEAD`, \
                  `git name-rev HEAD`, `git notes list`, `git notes remove <object>`, \
                  `git blame HEAD -- <file>`, `git annotate <file>`, \
-                 `git help daemon`, or `git help upload-pack`."
+                 `git help status`, `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
         }
@@ -3899,6 +3928,15 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_git(
             "git remote set-head origin -d"
         ));
+        // gitk / help --web|-w leftovers after remote-show/prune/set-head-auto:
+        // Tk GUI / browser-help that slipped past gui/citool/web--browse.
+        assert!(super::stage_requests_interactive_git("git gitk"));
+        assert!(super::stage_requests_interactive_git("git -C /tmp gitk"));
+        assert!(super::stage_requests_interactive_git("git help --web status"));
+        assert!(super::stage_requests_interactive_git("git help -w status"));
+        assert!(super::stage_requests_interactive_git("git help -w"));
+        assert!(!super::stage_requests_interactive_git("git help status"));
+        assert!(!super::stage_requests_interactive_git("git help daemon"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5127,6 +5165,40 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("interactive")),
             "unexpected err: {err}"
         );
+        // gitk / help --web leftovers after remote-show/prune/set-head-auto.
+        let err = super::run_local_command("git gitk").expect_err("hanging git gitk");
+        assert!(
+            err.contains("git")
+                && (err.contains("gitk")
+                    || err.contains("gui")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git help --web status")
+            .expect_err("hanging git help --web");
+        assert!(
+            err.contains("git")
+                && (err.contains("help --web")
+                    || err.contains("help -w")
+                    || err.contains("web")
+                    || err.contains("browser")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git help -w status")
+            .expect_err("hanging git help -w");
+        assert!(
+            err.contains("git")
+                && (err.contains("help -w")
+                    || err.contains("help --web")
+                    || err.contains("web")
+                    || err.contains("browser")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("git status") {
             assert!(
@@ -5196,6 +5268,16 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("remote show")
                     && !e.contains("remote prune"),
                 "finite git remote get-url should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("git help status") {
+            assert!(
+                !e.contains("interactive `git")
+                    && !e.contains("hunk menus")
+                    && !e.contains("help --web")
+                    && !e.contains("help -w")
+                    && !e.contains("gitk"),
+                "finite git help status should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("git archive HEAD") {

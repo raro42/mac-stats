@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3241] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git gitk` and `git help --web` / `git help -w` so Discord / Instant cannot hang on Tk GUI or browser-help leftovers that slipped past `gui` / `citool` / `web--browse` after remote-show/prune/set-head-auto. Tip: `git help status`, `git help daemon`, `git status`, `git log -n 20`.
+
 ## [0.1.3240] - 2026-12-02
 
 ### Fixed
