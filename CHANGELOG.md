@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3242] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git ls-files --stdin`, `git rev-parse --stdin`, and `git grep -O` / `--open-files-in-pager` so Discord / Instant cannot hang on path/rev stdin plumbing or pager-open leftovers that slipped past the other `--stdin` / browser guards after gitk/help-web. Tip: `git ls-files`, `git rev-parse HEAD`, `git grep <pattern>`, `git status`, `git log -n 20`.
+
 ## [0.1.3241] - 2026-12-02
 
 ### Fixed

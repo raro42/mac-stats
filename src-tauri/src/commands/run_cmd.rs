@@ -1144,7 +1144,10 @@ where
 /// stay allowed.
 /// `gitk` / `git help --web` / `help -w` are leftovers after remote-show/prune/set-head-auto:
 /// Tk GUI and browser-help that slipped past already-blocked `gui` / `citool` / `web--browse`.
-/// Finite `git help status` / `git help daemon` stay allowed.
+/// `git ls-files --stdin` / `rev-parse --stdin` / `grep -O|--open-files-in-pager` are leftovers
+/// after gitk/help-web: path/rev stdin plumbers and pager-open that slipped past the other
+/// `--stdin` / browser guards. Finite `git ls-files` / `git rev-parse HEAD` / `git grep pattern`
+/// / `git help status` / `git help daemon` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1430,6 +1433,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `remote` branch below — not the always-reject list).
         // `gitk` is leftover after remote-show/prune/set-head-auto: Tk GUI that slipped past
         // `gui` / `citool` (handled here; `help --web`/`-w` is in the `help` branch below).
+        // `git ls-files --stdin` / `rev-parse --stdin` / `grep -O` are leftovers after
+        // gitk/help-web (handled in their branches below — not the always-reject list).
         // `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
         // Reject always; tip `git help upload-pack` / finite `git status` / `git log`.
         if matches!(
@@ -1850,6 +1855,42 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                     return true;
                 }
                 i_rest += 1;
+            }
+            return false;
+        }
+        // `git ls-files --stdin` / `rev-parse --stdin` wait on path/rev stdin forever (leftover
+        // after gitk/help-web: slipped past the other `--stdin` plumber guards). Finite
+        // `git ls-files` / `git rev-parse HEAD` stay allowed.
+        if matches!(sub.as_str(), "ls-files" | "rev-parse") {
+            for r in tokens.iter().skip(i + 1) {
+                if r.as_str() == "--stdin" {
+                    return true;
+                }
+            }
+            return false;
+        }
+        // `git grep -O` / `--open-files-in-pager` opens matched paths in `$GIT_PAGER` (leftover
+        // after gitk/help-web: pager-open that slipped past browser-help). Finite `git grep pat`
+        // stays allowed.
+        if sub == "grep" {
+            for r in tokens.iter().skip(i + 1) {
+                let r = r.as_str();
+                if r == "-O"
+                    || r == "--open-files-in-pager"
+                    || r.starts_with("--open-files-in-pager=")
+                {
+                    return true;
+                }
+                if r.starts_with('-') && !r.starts_with("--") {
+                    let letters: String = r
+                        .chars()
+                        .skip(1)
+                        .take_while(|c| c.is_ascii_alphabetic())
+                        .collect();
+                    if letters.contains('O') {
+                        return true;
+                    }
+                }
             }
             return false;
         }
@@ -2478,7 +2519,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `notes remove --stdin` / `blame|annotate --contents -` / \
                  `bugreport` / `diagnose` / \
                  `difftool` / `mergetool` / `gui` / `citool` / `gitk` / \
-                 `help --web` / `help -w`) \
+                 `help --web` / `help -w` / `ls-files --stdin` / `rev-parse --stdin` / \
+                 `grep -O|--open-files-in-pager`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
@@ -2500,7 +2542,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  format-patch --stdin / diff --stdin / name-rev --annotate-stdin / \
                  notes copy --stdin / notes remove --stdin / blame|annotate --contents - / \
                  bugreport editor / diagnose archive / remote-query network / \
-                 gitk GUI / help --web browser / \
+                 gitk GUI / help --web browser / ls-files stdin / rev-parse stdin / \
+                 grep pager-open / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -2517,6 +2560,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `git show HEAD`, `git format-patch -1 HEAD`, `git diff HEAD~1 HEAD`, \
                  `git name-rev HEAD`, `git notes list`, `git notes remove <object>`, \
                  `git blame HEAD -- <file>`, `git annotate <file>`, \
+                 `git ls-files`, `git rev-parse HEAD`, `git grep <pattern>`, \
                  `git help status`, `git help daemon`, or `git help upload-pack`."
                     .to_string(),
             );
@@ -3937,6 +3981,26 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git("git help -w"));
         assert!(!super::stage_requests_interactive_git("git help status"));
         assert!(!super::stage_requests_interactive_git("git help daemon"));
+        // ls-files --stdin / rev-parse --stdin / grep -O leftovers after gitk/help-web:
+        // path/rev stdin plumbers + pager-open that slipped past other --stdin / browser guards.
+        assert!(super::stage_requests_interactive_git("git ls-files --stdin"));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp ls-files --stdin"
+        ));
+        assert!(super::stage_requests_interactive_git("git rev-parse --stdin"));
+        assert!(super::stage_requests_interactive_git(
+            "git rev-parse --stdin --symbolic"
+        ));
+        assert!(super::stage_requests_interactive_git("git grep -O pattern"));
+        assert!(super::stage_requests_interactive_git(
+            "git grep --open-files-in-pager pattern"
+        ));
+        assert!(super::stage_requests_interactive_git("git grep -nO pattern"));
+        assert!(!super::stage_requests_interactive_git("git ls-files"));
+        assert!(!super::stage_requests_interactive_git("git ls-files src"));
+        assert!(!super::stage_requests_interactive_git("git rev-parse HEAD"));
+        assert!(!super::stage_requests_interactive_git("git grep pattern"));
+        assert!(!super::stage_requests_interactive_git("git grep -n pattern"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5195,6 +5259,38 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("help --web")
                     || err.contains("web")
                     || err.contains("browser")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // ls-files --stdin / rev-parse --stdin / grep -O leftovers after gitk/help-web.
+        let err = super::run_local_command("git ls-files --stdin")
+            .expect_err("hanging git ls-files --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("ls-files")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git rev-parse --stdin")
+            .expect_err("hanging git rev-parse --stdin");
+        assert!(
+            err.contains("git")
+                && (err.contains("rev-parse")
+                    || err.contains("stdin")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git grep -O pattern")
+            .expect_err("hanging git grep -O");
+        assert!(
+            err.contains("git")
+                && (err.contains("grep")
+                    || err.contains("open-files")
+                    || err.contains("pager")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"
