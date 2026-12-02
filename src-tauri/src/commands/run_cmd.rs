@@ -1155,6 +1155,10 @@ where
 /// `git submodule--helper` is leftover after config-edit/notes-merge: the internal submodule
 /// plumbing that slipped past already-blocked `submodule` (same helper-bypass class as
 /// `difftool--helper`). Finite `git status` / `git log` stay allowed.
+/// `git merge-index` / `merge-one-file` are leftovers after submodule--helper: merge-program
+/// plumbing that invokes an external merge driver / per-path merge helper Discord cannot drive
+/// (distinct from already-blocked `mergetool` / `merge-tree --stdin`). Finite
+/// `git merge --no-edit` / `git status` / `git log` stay allowed.
 /// Finite `git add <path>` / `git commit -m` stay allowed.
 /// `git difftool` / `mergetool` / `gui` / `citool` / `gitk` open GUIs Discord cannot drive.
 /// Finite one-shots (`git status`, `git log`, `git add file`, `git stage file`, `git commit -m`,
@@ -1448,6 +1452,9 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
         // `git submodule--helper` is leftover after config-edit/notes-merge: internal submodule
         // plumbing that slipped past already-blocked `submodule` (same helper-bypass class as
         // `difftool--helper`).
+        // `git merge-index` / `merge-one-file` are leftovers after submodule--helper: merge-program
+        // plumbing that invokes an external merge driver / per-path merge helper Discord cannot
+        // drive (distinct from already-blocked `mergetool` / `merge-tree --stdin`).
         // `git column` is leftover after submodule/cat-file/hash-object: column formatter that
         // often waits on stdin Discord cannot drive.
         // `git stripspace` / `mktree` / `index-pack` / `unpack-objects` are leftovers after
@@ -1524,6 +1531,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
                 | "for-each-repo"
                 | "submodule"
                 | "submodule--helper"
+                | "merge-index"
+                | "merge-one-file"
                 | "column"
                 | "stripspace"
                 | "mktree"
@@ -2538,7 +2547,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `filter-branch` / `gui--askpass` / `p4` / `quiltimport` / `fast-export` / \
                  `archimport` / `cvsexportcommit` / `request-pull` / `bundle` / `cvsimport` / \
                  `svn` / `maintenance` / `bisect` / `am` / `difftool--helper` / `hook` / \
-                 `for-each-repo` / `submodule` / `submodule--helper` / `cat-file --batch*` / `hash-object --stdin` / \
+                 `for-each-repo` / `submodule` / `submodule--helper` / `merge-index` / `merge-one-file` / \
+                 `cat-file --batch*` / `hash-object --stdin` / \
                  `hash-object --stdin-paths` / `update-index --stdin` / `update-index --index-info` / \
                  `check-attr --stdin` / \
                  `check-ignore --stdin` / `column` / `stripspace` / `mktree` / `index-pack` / \
@@ -2562,12 +2572,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `difftool` / `mergetool` / `gui` / `citool` / `gitk` / \
                  `help --web` / `help -w` / `ls-files --stdin` / `rev-parse --stdin` / \
                  `grep -O|--open-files-in-pager` / `config edit` / `notes merge` / \
-                 `submodule--helper`) \
+                 `submodule--helper` / `merge-index` / `merge-one-file`) \
                  stays out of Discord \
                  (hunk menus / editor / forever server / credential stdin / mail / browser / \
                  remote-http / network wait / filter-branch / askpass / p4 / quilt / fast-export / \
                  Arch / CVS / request-pull / bundle / cvsimport / svn / maintenance / bisect / \
-                 am / difftool--helper / hook / for-each-repo / submodule / submodule--helper / cat-file batch / \
+                 am / difftool--helper / hook / for-each-repo / submodule / submodule--helper / \
+                 merge-index / merge-one-file / cat-file batch / \
                  hash-object stdin / update-index stdin / update-index --index-info / \
                  check-attr stdin / check-ignore stdin / \
                  column / stripspace / mktree / index-pack / unpack-objects / apply stdin / \
@@ -2586,7 +2597,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  bugreport editor / diagnose archive / remote-query network / \
                  gitk GUI / help --web browser / ls-files stdin / rev-parse stdin / \
                  grep pager-open / config edit editor / notes merge conflict worktree / \
-                 submodule--helper network / \
+                 submodule--helper network / merge-index merge-program / merge-one-file helper / \
                  GUI never end). \
                  Try `git status`, `git log -n 20`, `git add <path>`, `git stage <path>`, \
                  `git commit -m \"…\"`, \
@@ -4083,6 +4094,16 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_git(
             "git -C /tmp submodule--helper clone"
         ));
+        // merge-index / merge-one-file leftover after submodule--helper:
+        // merge-program plumbing Discord cannot drive.
+        assert!(super::stage_requests_interactive_git("git merge-index"));
+        assert!(super::stage_requests_interactive_git(
+            "git merge-index -a /bin/true"
+        ));
+        assert!(super::stage_requests_interactive_git(
+            "git -C /tmp merge-one-file"
+        ));
+        assert!(super::stage_requests_interactive_git("git merge-one-file"));
         assert!(!super::stage_requests_interactive_git("npm login"));
         assert!(!super::stage_requests_interactive_git("date"));
     }
@@ -5406,6 +5427,25 @@ mod run_cmd_stage_validate_tests {
             err.contains("git")
                 && (err.contains("submodule--helper")
                     || err.contains("submodule")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        // merge-index / merge-one-file leftover after submodule--helper.
+        let err = super::run_local_command("git merge-index -a /bin/true")
+            .expect_err("hanging git merge-index");
+        assert!(
+            err.contains("git")
+                && (err.contains("merge-index")
+                    || err.contains("forever")
+                    || err.contains("interactive")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("git merge-one-file")
+            .expect_err("hanging git merge-one-file");
+        assert!(
+            err.contains("git")
+                && (err.contains("merge-one-file")
                     || err.contains("forever")
                     || err.contains("interactive")),
             "unexpected err: {err}"

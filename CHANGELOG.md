@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3245] - 2026-12-02
+
+### Fixed
+- RUN_CMD rejects `git merge-index` and `git merge-one-file` so Discord / Instant cannot hang on merge-program plumbing leftover after submodule--helper (external merge driver / per-path merge helper Discord cannot drive; distinct from already-blocked `mergetool` / `merge-tree --stdin`). Tip: `git merge --no-edit <branch>`, `git status`, `git log -n 20`, `git help daemon`.
+
 ## [0.1.3244] - 2026-12-02
 
 ### Fixed
