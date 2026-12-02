@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-02
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, closed the deferred layout-daily Data Poster pass, closed the remote-query leftover, closed the Tk GUI / browser-help leftover, then closed the ls-files/rev-parse stdin + grep pager-open leftover so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
+Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-12-02 06:00) kept shipping forever-git hang guards, closed the deferred layout-daily Data Poster pass, closed the remote-query leftover, closed the Tk GUI / browser-help leftover, closed the ls-files/rev-parse stdin + grep pager-open leftover, then closed the modern `config edit` subcommand + `notes merge` leftover so Discord / Instant stay unwedged and dark-shell AI Chat chrome stays opaque.
 
 ## Shipped (keep)
 
+- **v0.1.3243** — reject `git config edit` and `git notes merge` (modern config-editor subcommand that slipped past `--edit`/`-e`, plus notes conflict worktree Discord cannot drive, leftover after ls-files/rev-parse/grep-O; finite `git config --get` / `git config list` / `git notes list` / `git notes add -m` stay allowed).
 - **v0.1.3242** — reject `git ls-files --stdin`, `git rev-parse --stdin`, and `git grep -O` / `--open-files-in-pager` (path/rev stdin plumbing + pager-open leftovers that slipped past the other `--stdin` / browser guards after gitk/help-web; finite `git ls-files` / `git rev-parse HEAD` / `git grep <pattern>` stay allowed).
 - **v0.1.3241** — reject `git gitk` and `git help --web` / `git help -w` (Tk GUI / browser-help leftovers that slipped past `gui` / `citool` / `web--browse` after remote-show/prune/set-head-auto; finite `git help status` / `git help daemon` stay allowed).
 - **v0.1.3240** — reject `git remote show` (without `-n`), `git remote prune`, and `git remote set-head -a|--auto` (remote-query network waits leftover after bugreport/diagnose; finite `git remote -v` / `show -n` / `get-url` stay allowed).
@@ -22,10 +23,10 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-01 20:00 → 2026-1
 - Design-review grace (Screen Recording TCC / Display Shield).
 - Layout-daily due on 2026-12-02 — **kept** Data Poster (remaps empty; screen was missing → seeded from gallery; AI Chat chrome polish). Dark / Neon / Futuristic still due next calendar days.
 - ~23:00 Dec 1: overnight_git_flush clean; maybe_run_ci dispatched (≥10 patches); release already cut that calendar day.
-- Install/kickstart v0.1.3242; Discord Bot connected after restart.
+- Install/kickstart v0.1.3243; Discord Bot connected after restart.
 
 ## Next
 
 - Layout-daily Dark (due; remaps empty — need visible polish or `theme-dark.png` when TCC allows).
 - Mac feature-* window-only recapture when TCC allows.
-- New forever-git hang class only if clearly distinct (not another ls-files/rev-parse/grep-O / gitk / help-web / remote-show / prune / set-head-auto / bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
+- New forever-git hang class only if clearly distinct (not another config-edit / notes-merge / ls-files/rev-parse/grep-O / gitk / help-web / remote-show / prune / set-head-auto / bugreport / diagnose / notes-remove / blame-contents / log-stdin / data-poster-layout clone).
