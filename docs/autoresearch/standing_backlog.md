@@ -1,3 +1,18 @@
+## Overnight note 2026-12-03 ~05:22 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.27d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-gui-tk closed; **npm docs/home/bugs/repo browser-open hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3271; Bot connected.
+- Fuel: clear leftover after GUI/Tk — `npm docs` / `home` / `bugs` / `repo` still opened the default browser Discord cannot drive (same browser hang class as already-blocked `git help --web` / `web--browse`; finite `npm fund` / `npm view` / `npm ls` stay allowed).
+- Shipped **v0.1.3271** — RUN_CMD rejects those browser-open leftovers; tip `npm view` / `npm ls` / `npm fund` / `npm pack` / `npm test`.
+- Ratchet keep @ 9d01f29de; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-gui-tk + npm-docs-browser closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs clone.
+
+## Overnight merge — v0.1.3271
+
+- RUN_CMD npm docs/home/bugs/repo browser-open reject after python GUI/Tk hang-guards v0.1.3270 (closes default-browser leftovers that slipped past already-blocked git help --web / npm config edit). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs clone.
 ## Overnight note 2026-12-03 ~04:55 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.25d; CPU window closed at tick).
