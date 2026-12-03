@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3268] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `npx` / `npm exec` / `npm x` forever-test / forever-studio / forever-mobile packages (`vitest`, `jest`, `mocha`, `karma`, `cypress`, `playwright`, `puppeteer`, `prisma`, `drizzle-kit`, `expo`, `gatsby`, `react-scripts`, `electron`, `tauri`, `concurrently`, …) and `--watch` / `--watchAll` / `--ui` / `--headed` on otherwise-finite CLIs so Discord / Instant cannot hang on leftovers that slipped past already-blocked `serve` / `vite` / `next` / `nodemon`. Tip: `npx -y cowsay hi`, `npx -y tsc --noEmit`, `npm exec -y cowsay -- hi`, `npm view`, `npm ls`, `npm pack`, `npm test`.
+
 ## [0.1.3267] - 2026-12-03
 
 ### Fixed

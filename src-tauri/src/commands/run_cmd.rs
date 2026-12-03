@@ -665,10 +665,14 @@ fn npm_package_basename(pkg: &str) -> String {
     p.split('@').next().unwrap_or(&p).to_string()
 }
 
-/// Forever-server / forever-dev packages commonly launched via `npx` / `npm exec`.
+/// Forever-server / forever-dev / forever-test / forever-studio packages commonly launched
+/// via `npx` / `npm exec`.
 /// Leftover after already-blocked `npm start` / `npm run` / `node --run` — Discord cannot
 /// drive these static/dev servers (same forever-server hang class as `python -m http.server`).
-/// Finite CLIs (`cowsay`, `prettier`, `eslint`, `tsc`, …) stay allowed.
+/// Test/studio/mobile leftovers after serve/vite/next (`vitest`, `jest`, `cypress`,
+/// `playwright`, `prisma`, `expo`, `gatsby`, …) hang the same way.
+/// Finite CLIs (`cowsay`, `prettier`, `eslint`, `tsc`, …) stay allowed unless they also
+/// request `--watch` / `--ui` (see [`tokens_request_forever_watch_or_ui`]).
 fn is_hanging_npx_forever_server_package(pkg: &str) -> bool {
     let name = npm_package_basename(pkg);
     matches!(
@@ -678,6 +682,8 @@ fn is_hanging_npx_forever_server_package(pkg: &str) -> bool {
             | "live-server"
             | "local-web-server"
             | "static-server"
+            | "lite-server"
+            | "polyserve"
             | "sirv"
             | "sirv-cli"
             | "vite"
@@ -707,7 +713,60 @@ fn is_hanging_npx_forever_server_package(pkg: &str) -> bool {
             | "@storybook/cli"
             | "@vue/cli"
             | "@angular/cli"
+            // Forever-test / forever-studio / forever-mobile leftovers after serve/vite/next.
+            | "vitest"
+            | "jest"
+            | "mocha"
+            | "karma"
+            | "cypress"
+            | "playwright"
+            | "@playwright/test"
+            | "puppeteer"
+            | "ava"
+            | "prisma"
+            | "drizzle-kit"
+            | "expo"
+            | "expo-cli"
+            | "@expo/cli"
+            | "gatsby"
+            | "gatsby-cli"
+            | "react-scripts"
+            | "react-native"
+            | "@react-native-community/cli"
+            | "metro"
+            | "electron"
+            | "electron-forge"
+            | "tauri"
+            | "@tauri-apps/cli"
+            | "ts-node-dev"
+            | "node-dev"
+            | "supervisor"
+            | "concurrently"
+            | "@web/dev-server"
+            | "wds"
     )
+}
+
+/// True when remaining `npx` / `npm exec` args ask for a forever watch / UI mode.
+/// Leftover after forever-server package names: finite CLIs like `tsc` / `eslint` still hang
+/// under Discord when invoked with `--watch` / `--watchAll` / `--ui`.
+fn tokens_request_forever_watch_or_ui(tokens: &[String]) -> bool {
+    for t in tokens {
+        let lower = t.to_ascii_lowercase();
+        if lower == "--watch"
+            || lower == "--watchall"
+            || lower == "--watch-all"
+            || lower == "--watch-path"
+            || lower.starts_with("--watch-path=")
+            || lower.starts_with("--watch=")
+            || lower == "--ui"
+            || lower.starts_with("--ui=")
+            || lower == "--headed"
+        {
+            return true;
+        }
+    }
+    false
 }
 
 /// True when bare `npx` (or only install flags like `-y`) would open an interactive npm shell,
@@ -739,11 +798,14 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
     while i < tokens.len() {
         let t = tokens[i].as_str();
         if t == "--" {
-            // Command must follow `--`; forever-server packages after `--` still hang.
+            // Command must follow `--`; forever-server packages / `--watch` after `--` still hang.
             if i + 1 >= tokens.len() {
                 return true;
             }
-            return is_hanging_npx_forever_server_package(tokens[i + 1].as_str());
+            if is_hanging_npx_forever_server_package(tokens[i + 1].as_str()) {
+                return true;
+            }
+            return tokens_request_forever_watch_or_ui(&tokens[i + 2..]);
         }
         // `npx -c` / `--call` runs package scripts the same forever-server way as
         // already-blocked `npm run` / `npm start` (leftover after npm-start-run).
@@ -802,11 +864,19 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
         }
         if t.starts_with('-') {
             // Boolean / unknown flags (`-y`, `--yes`, `--no-install`, …) — keep scanning.
+            // Forever-watch/UI flags before a package still hang (`npx --watch tsc`).
+            if tokens_request_forever_watch_or_ui(std::slice::from_ref(&tokens[i])) {
+                return true;
+            }
             i += 1;
             continue;
         }
-        // Positional package or command → finite one-shot unless forever-server package.
-        return is_hanging_npx_forever_server_package(t);
+        // Positional package or command → finite one-shot unless forever-server package
+        // or leftover `--watch` / `--ui` on an otherwise-finite CLI.
+        if is_hanging_npx_forever_server_package(t) {
+            return true;
+        }
+        return tokens_request_forever_watch_or_ui(&tokens[i + 1..]);
     }
     true
 }
@@ -840,11 +910,14 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
     while i < rest.len() {
         let t = rest[i].as_str();
         if t == "--" {
-            // Command must follow `--`; forever-server packages after `--` still hang.
+            // Command must follow `--`; forever-server packages / `--watch` after `--` still hang.
             if i + 1 >= rest.len() {
                 return true;
             }
-            return is_hanging_npx_forever_server_package(rest[i + 1].as_str());
+            if is_hanging_npx_forever_server_package(rest[i + 1].as_str()) {
+                return true;
+            }
+            return tokens_request_forever_watch_or_ui(&rest[i + 2..]);
         }
         // `npm exec -c` / `--call` is the same forever-script leftover as `npm run`
         // (and as `npx -c`) after npm-start-run — reject always.
@@ -902,11 +975,19 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
         }
         if t.starts_with('-') {
             // Boolean / unknown flags (`-y`, `--yes`, `--no-install`, …) — keep scanning.
+            // Forever-watch/UI flags before a package still hang (`npm exec --watch tsc`).
+            if tokens_request_forever_watch_or_ui(std::slice::from_ref(&rest[i])) {
+                return true;
+            }
             i += 1;
             continue;
         }
-        // Positional package or command → finite one-shot unless forever-server package.
-        return is_hanging_npx_forever_server_package(t);
+        // Positional package or command → finite one-shot unless forever-server package
+        // or leftover `--watch` / `--ui` on an otherwise-finite CLI.
+        if is_hanging_npx_forever_server_package(t) {
+            return true;
+        }
+        return tokens_request_forever_watch_or_ui(&rest[i + 1..]);
     }
     true
 }
@@ -2889,9 +2970,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         if cmd == "npx" && stage_requests_interactive_npx(stage) {
             return Err(
                 "RUN_CMD: interactive `npx` (no package) / `npx -c` / `npx --call` / forever-server \
-                 packages (`serve`, `http-server`, `vite`, `next`, `nodemon`, …) stay out of Discord \
-                 (interactive shell or forever script/dev server never ends). \
-                 Try `npx -y cowsay hi` or `npx --yes <finite-pkg> <args>` for a one-shot run."
+                 packages (`serve`, `http-server`, `vite`, `next`, `nodemon`, `vitest`, `jest`, \
+                 `cypress`, `playwright`, `prisma`, `expo`, …) / `--watch` / `--watchAll` / `--ui` \
+                 stay out of Discord (interactive shell or forever script/dev/test/studio never ends). \
+                 Try `npx -y cowsay hi` or `npx --yes <finite-pkg> <args>` without `--watch` / `--ui`."
                     .to_string(),
             );
         }
@@ -2899,7 +2981,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
             return Err(
                 "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` / `npm create` / \
                  bare `npm exec` / `npm x` / `npm exec -c` / `npm x -c` / `npm exec --call` / \
-                 `npm exec` forever-server packages (`serve`, `vite`, `http-server`, …) / \
+                 `npm exec` forever-server packages (`serve`, `vite`, `http-server`, `vitest`, \
+                 `jest`, `cypress`, `playwright`, `prisma`, …) / `--watch` / `--ui` / \
                  `npm publish` / `npm unpublish` / `npm edit` / bare `npm explore` / \
                  `npm start` / `npm stop` / `npm restart` / `npm run` / `npm run-script` / \
                  `npm rum` / `npm urn` / `npm config edit` / `npm c edit` / `npm conf edit` \
@@ -3682,6 +3765,30 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_interactive_npx("npx -p serve serve"));
         assert!(super::stage_requests_interactive_npx("npx -- serve"));
+        // Forever-test / forever-studio leftovers after serve/vite/next.
+        assert!(super::stage_requests_interactive_npx("npx vitest"));
+        assert!(super::stage_requests_interactive_npx("npx -y jest"));
+        assert!(super::stage_requests_interactive_npx("npx cypress"));
+        assert!(super::stage_requests_interactive_npx("npx playwright"));
+        assert!(super::stage_requests_interactive_npx("npx prisma"));
+        assert!(super::stage_requests_interactive_npx("npx expo"));
+        assert!(super::stage_requests_interactive_npx("npx gatsby"));
+        // `--watch` / `--ui` leftovers on otherwise-finite CLIs after forever-server names.
+        assert!(super::stage_requests_interactive_npx("npx tsc --watch"));
+        assert!(super::stage_requests_interactive_npx(
+            "npx -y eslint . --watch"
+        ));
+        assert!(super::stage_requests_interactive_npx(
+            "npx prettier --watchAll"
+        ));
+        assert!(super::stage_requests_interactive_npx(
+            "npx --yes cowsay --ui"
+        ));
+        assert!(super::stage_requests_interactive_npx("npx --watch tsc"));
+        assert!(super::stage_requests_interactive_npx(
+            "npx -y -- tsc --watch"
+        ));
+        assert!(!super::stage_requests_interactive_npx("npx -y tsc --noEmit"));
         assert!(!super::stage_requests_interactive_npx("date"));
     }
 
@@ -3816,6 +3923,24 @@ mod run_cmd_stage_validate_tests {
                     || err.contains("http-server")),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("npx vitest").expect_err("hanging npx vitest");
+        assert!(
+            err.contains("npx")
+                && (err.contains("vitest")
+                    || err.contains("forever")
+                    || err.contains("watch")
+                    || err.contains("jest")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npx tsc --watch").expect_err("hanging npx tsc --watch");
+        assert!(
+            err.contains("npx")
+                && (err.contains("watch")
+                    || err.contains("forever")
+                    || err.contains("vitest")
+                    || err.contains("ui")),
+            "unexpected err: {err}"
+        );
         // Finite npx stays allowed (may fail missing package — must not be hang reject).
         let ok_or_missing = super::run_local_command("npx -y cowsay hi");
         if let Err(e) = ok_or_missing {
@@ -3823,7 +3948,9 @@ mod run_cmd_stage_validate_tests {
                 !e.contains("serve")
                     && !e.contains("vite")
                     && !e.contains("http-server")
-                    && !e.contains("forever-server"),
+                    && !e.contains("forever-server")
+                    && !e.contains("vitest")
+                    && !e.contains("--watch"),
                 "finite npx cowsay must not hit forever-server reject: {e}"
             );
         }
@@ -3872,6 +3999,19 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_npm("npm x -y next"));
         assert!(super::stage_requests_interactive_npm(
             "npm exec --package=serve serve"
+        ));
+        // Forever-test / forever-studio / --watch leftovers after serve/vite/next.
+        assert!(super::stage_requests_interactive_npm("npm exec vitest"));
+        assert!(super::stage_requests_interactive_npm("npm x -y jest"));
+        assert!(super::stage_requests_interactive_npm("npm exec prisma"));
+        assert!(super::stage_requests_interactive_npm(
+            "npm exec -y tsc -- --watch"
+        ));
+        assert!(super::stage_requests_interactive_npm(
+            "npm exec eslint -- --watch"
+        ));
+        assert!(!super::stage_requests_interactive_npm(
+            "npm exec -y tsc -- --noEmit"
         ));
         // publish / unpublish wait for OTP / confirm (create/exec leftover).
         assert!(super::stage_requests_interactive_npm("npm publish"));
