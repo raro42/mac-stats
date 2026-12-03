@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~04:15 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.22d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through npx-forever-server closed; **npx forever-test/studio + --watch/--ui hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3268; Bot connected.
+- Fuel: clear leftover after serve/vite/next package rejects — `npx vitest` / `jest` / `cypress` / `playwright` / `prisma` / `expo` / `gatsby` / kin still hung Discord, and finite CLIs like `tsc` / `eslint` still hung with `--watch` / `--watchAll` / `--ui` / `--headed`.
+- Shipped **v0.1.3268** — RUN_CMD rejects those forever-test/studio packages and watch/UI flags; tip `npx -y cowsay hi` / `npx -y tsc --noEmit` / `npm exec -y cowsay -- hi` / `npm view` / `npm ls` / `npm pack` / `npm test`.
+- Ratchet keep @ f00e6017c; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through npx-forever-server + forever-test-studio-watch closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest clone.
+
+## Overnight merge — v0.1.3268
+
+- RUN_CMD npx/npm-exec/npm-x forever-test/studio/mobile + `--watch`/`--ui` reject after forever-server package hang-guards v0.1.3267 (closes vitest/jest/cypress/playwright/prisma/expo leftovers and watch/UI flags on otherwise-finite CLIs that slipped past already-blocked serve/vite/next). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/npx-serve/vitest clone.
+
 ## Overnight note 2026-12-03 ~03:45 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.2d; CPU window closed at tick).
