@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~23:40 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.03d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-proxy-socks closed; **python -m aiosmtpd/pyftpdlib/amqtt/hbmqtt/gmqtt/dnslib hang reject shipped** (clear new non-HTTP protocol-server hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 1 noise line); install/kickstart v0.1.3282; Bot connected.
+- Fuel: clear leftover after HTTP/SOCKS proxies — `python -m aiosmtpd` / `pyftpdlib` / `amqtt` / `hbmqtt` / `gmqtt` / `dnslib` still started forever SMTP/FTP/MQTT/DNS listeners Discord cannot drive (distinct from already-blocked stdlib smtpd/socketserver and HTTP/SOCKS proxies).
+- Shipped **v0.1.3282** — RUN_CMD rejects those protocol-server leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ ed86f4314; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-proxy-socks + python-protocol-servers closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server clone.
+
+## Overnight merge — v0.1.3282
+
+- RUN_CMD python -m aiosmtpd/pyftpdlib/amqtt/hbmqtt/gmqtt/dnslib reject after proxy hang-guards v0.1.3281 (closes forever non-HTTP protocol-server leftovers that slipped past already-blocked HTTP/SOCKS proxies and stdlib smtpd/socketserver). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server clone.
+
 ## Overnight note 2026-12-03 ~23:15 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.02d; CPU window closed at tick).
