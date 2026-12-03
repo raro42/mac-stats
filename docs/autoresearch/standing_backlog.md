@@ -1,3 +1,18 @@
+## Overnight note 2026-12-03 ~04:55 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.25d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through npm-tip-watch closed; **python -m GUI/Tk + multiprocessing forever-helper hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3270; Bot connected.
+- Fuel: clear leftover after notebook/data-app — `python -m tkinter` / `turtle` / `turtledemo` / `pygame` / `arcade` / `pyglet` / `wx` / `kivy` / `pyqt5` / `pyqt6` / `pyside2` / `pyside6` / `dearpygui` / `customtkinter` / `multiprocessing.forkserver` / `multiprocessing.resource_tracker` still opened desktop event loops / forever helpers Discord cannot drive (distinct from forever web/notebook servers).
+- Shipped **v0.1.3270** — RUN_CMD rejects those GUI/Tk + multiprocessing leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 086c59567; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through npm-tip-watch + python-gui-tk closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter clone.
+
+## Overnight merge — v0.1.3270
+
+- RUN_CMD python -m GUI/Tk event-loop + multiprocessing forever-helper reject after npm tip carve-out watch/UI hang-guards v0.1.3269 (closes tkinter/turtle/pygame/pyqt/kivy/forkserver leftovers that slipped past already-blocked notebook/data-app). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter clone.
 ## Overnight note 2026-12-03 ~04:35 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.24d; CPU window closed at tick).
