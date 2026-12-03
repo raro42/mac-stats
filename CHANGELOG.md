@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3265] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects notebook / data-app forever-servers via `python -m` (`streamlit`, `gradio`, `dash`, `jupyter`, `jupyterlab`, `notebook`, `jupyter_server`, `bokeh`, `panel`, `nicegui`, `reflex`, `tensorboard`, `mlflow`, `marimo`, `flet`, `voila`, `pydoc`) so Discord / Instant cannot hang on leftovers that slipped past already-blocked classic/async web (`aiohttp` / `tornado` / `fastapi` / …). Tip: `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path.
+
 ## [0.1.3264] - 2026-12-03
 
 ### Fixed

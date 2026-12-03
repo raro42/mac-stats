@@ -2206,6 +2206,25 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "falcon"
             | "litestar"
             | "blacksheep"
+            // Notebook / data-app forever-servers leftover after classic/async web
+            // (aiohttp/tornado/fastapi/…) — Discord cannot drive.
+            | "streamlit"
+            | "gradio"
+            | "dash"
+            | "jupyter"
+            | "jupyterlab"
+            | "notebook"
+            | "jupyter_server"
+            | "bokeh"
+            | "panel"
+            | "nicegui"
+            | "reflex"
+            | "tensorboard"
+            | "mlflow"
+            | "marimo"
+            | "flet"
+            | "voila"
+            | "pydoc"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2236,6 +2255,23 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("falcon.")
         || full.starts_with("litestar.")
         || full.starts_with("blacksheep.")
+        || full.starts_with("streamlit.")
+        || full.starts_with("gradio.")
+        || full.starts_with("dash.")
+        || full.starts_with("jupyter.")
+        || full.starts_with("jupyterlab.")
+        || full.starts_with("notebook.")
+        || full.starts_with("jupyter_server.")
+        || full.starts_with("bokeh.")
+        || full.starts_with("panel.")
+        || full.starts_with("nicegui.")
+        || full.starts_with("reflex.")
+        || full.starts_with("tensorboard.")
+        || full.starts_with("mlflow.")
+        || full.starts_with("marimo.")
+        || full.starts_with("flet.")
+        || full.starts_with("voila.")
+        || full.starts_with("pydoc.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -2716,10 +2752,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         {
             return Err(
                 "RUN_CMD: hanging `python -m` modules (`http.server`, `uvicorn`, `gunicorn`, \
-                 `flask`, `django`, `aiohttp`, `tornado`, `bottle`, `cherrypy`, `sanic`, `quart`, \
-                 `werkzeug`, `starlette`, `fastapi`, `twisted`, `code`, `asyncio`, `pdb`, …) stay \
-                 out of Discord (they never end). Try `python3 -c 'print(1)'`, \
-                 `python3 -m json.tool`, or a short script path."
+                 `flask`, `django`, `aiohttp`, `tornado`, `streamlit`, `gradio`, `jupyter`, \
+                 `notebook`, `tensorboard`, `code`, `asyncio`, `pdb`, …) stay out of Discord \
+                 (they never end). Try `python3 -c 'print(1)'`, `python3 -m json.tool`, or a \
+                 short script path."
                     .to_string(),
             );
         }
@@ -3345,6 +3381,58 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m blacksheep"
         ));
+        // Notebook / data-app forever-servers leftover after classic/async web.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m streamlit run app.py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gradio app.py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jupyter notebook"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jupyterlab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m notebook"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dash"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bokeh serve app.py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m panel serve app.py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nicegui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m reflex run"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tensorboard --logdir=logs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mlflow ui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m marimo run app.py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flet run app.py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m voila notebook.ipynb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pydoc -p 8080"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mstreamlit run app.py"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -3393,6 +3481,33 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("tornado")
                 || err.contains("aiohttp")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m streamlit run app.py")
+            .expect_err("hanging streamlit");
+        assert!(
+            err.contains("streamlit")
+                || err.contains("jupyter")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m jupyter notebook")
+            .expect_err("hanging jupyter");
+        assert!(
+            err.contains("jupyter")
+                || err.contains("streamlit")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pydoc -p 8080")
+            .expect_err("hanging pydoc");
+        assert!(
+            err.contains("pydoc")
+                || err.contains("streamlit")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
