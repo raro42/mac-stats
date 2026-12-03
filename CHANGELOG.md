@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3269] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `--watch` / `--watchAll` / `--ui` / `--headed` on tip carve-outs like `npm test` / `npm ls` / `npm view` so Discord / Instant cannot hang on leftovers that slipped past already-blocked `npx vitest` / `npx tsc --watch` (finite `npm test` without those flags stays allowed). Tip: `npm test`, `npm view`, `npm ls`, `npm pack` without `--watch` / `--ui`.
+
 ## [0.1.3268] - 2026-12-03
 
 ### Fixed
