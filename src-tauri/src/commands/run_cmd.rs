@@ -838,9 +838,10 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
 /// `npm publish` waits for OTP / credentials on stdin; `npm unpublish` without `-y` prompts.
 /// `npm edit` opens `$EDITOR` on a package folder.
 /// `npm explore` without `-- <cmd>` spawns an interactive subshell in the package dir.
-/// `npm start` / `stop` / `restart` / `run` / `run-script` are leftovers after create/exec/
-/// publish/explore: package lifecycle / script servers Discord cannot drive (same forever-
-/// server hang class as `python -m http.server` / `git daemon`).
+/// `npm start` / `stop` / `restart` / `run` / `run-script` / aliases `rum` / `urn` are leftovers
+/// after create/exec/publish/explore: package lifecycle / script servers Discord cannot drive
+/// (same forever-server hang class as `python -m http.server` / `git daemon`).
+/// `npm x` is the `exec` alias — same bare/`-c`/`--call` hang leftover after npx-call.
 /// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm create -y …`,
 /// `npm exec cowsay -- hi`, `npm explore lodash -- ls`, `npm ls`, `npm test`, `npm pack`)
 /// stay allowed.
@@ -906,16 +907,18 @@ pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
             }
             return true;
         }
-        if sub == "exec" {
-            // Bare / flag-only `npm exec` opens the interactive npm script shell.
+        // `npm x` is the documented alias for `npm exec` — same interactive / `-c` hang.
+        if sub == "exec" || sub == "x" {
+            // Bare / flag-only `npm exec` / `npm x` opens the interactive npm script shell.
             return npm_exec_is_interactive(&tokens[i + 1..]);
         }
-        // `npm start` / `stop` / `restart` / `run` / `run-script` never end under Discord
-        // (leftover after create/exec/publish/explore): package start servers and arbitrary
-        // lifecycle scripts. Reject always; tip `npm view` / `npm ls` / `npm pack` / `npm test`.
+        // `npm start` / `stop` / `restart` / `run` / `run-script` / aliases `rum` / `urn`
+        // never end under Discord (leftover after create/exec/publish/explore + npx-call):
+        // package start servers and arbitrary lifecycle scripts. Reject always; tip
+        // `npm view` / `npm ls` / `npm pack` / `npm test`.
         if matches!(
             sub.as_str(),
-            "start" | "stop" | "restart" | "run" | "run-script"
+            "start" | "stop" | "restart" | "run" | "run-script" | "rum" | "urn"
         ) {
             return true;
         }
@@ -2682,9 +2685,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         if cmd == "npm" && stage_requests_interactive_npm(stage) {
             return Err(
                 "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` / `npm create` / \
-                 bare `npm exec` / `npm exec -c` / `npm exec --call` / `npm publish` / `npm unpublish` / \
-                 `npm edit` / bare `npm explore` / \
-                 `npm start` / `npm stop` / `npm restart` / `npm run` / `npm run-script` \
+                 bare `npm exec` / `npm x` / `npm exec -c` / `npm x -c` / `npm exec --call` / \
+                 `npm publish` / `npm unpublish` / `npm edit` / bare `npm explore` / \
+                 `npm start` / `npm stop` / `npm restart` / `npm run` / `npm run-script` / \
+                 `npm rum` / `npm urn` \
                  stays out of Discord (auth, OTP, prompts, editor, subshell, or forever script \
                  server never end). \
                  Try `npm view <pkg>`, `npm ls`, `npm pack`, `npm test`, `npm init -y`, \
@@ -3427,6 +3431,19 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_npm("npm run dev"));
         assert!(super::stage_requests_interactive_npm("npm run build"));
         assert!(super::stage_requests_interactive_npm("npm run-script start"));
+        // rum / urn are npm run-script aliases — same forever-script leftover after npx-call.
+        assert!(super::stage_requests_interactive_npm("npm rum"));
+        assert!(super::stage_requests_interactive_npm("npm rum dev"));
+        assert!(super::stage_requests_interactive_npm("npm urn start"));
+        // x is the npm exec alias — bare / -c hang leftover after npx-call.
+        assert!(super::stage_requests_interactive_npm("npm x"));
+        assert!(super::stage_requests_interactive_npm("npm x -y"));
+        assert!(super::stage_requests_interactive_npm("npm x -c test"));
+        assert!(super::stage_requests_interactive_npm("npm x --call=start"));
+        assert!(!super::stage_requests_interactive_npm("npm x cowsay -- hi"));
+        assert!(!super::stage_requests_interactive_npm(
+            "npm x -y cowsay -- hi"
+        ));
         assert!(super::stage_requests_interactive_npm(
             "npm --prefix /tmp start"
         ));
@@ -3514,6 +3531,33 @@ mod run_cmd_stage_validate_tests {
             err.contains("npm") && (err.contains("stop") || err.contains("restart")),
             "unexpected err: {err}"
         );
+        // Alias leftovers after npx-call: `npm x` == exec, `npm rum`/`urn` == run.
+        let err = super::run_local_command("npm x").expect_err("interactive npm x");
+        assert!(
+            err.contains("npm") && (err.contains("exec") || err.contains("`npm x")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm x -c test").expect_err("hanging npm x -c");
+        assert!(
+            err.contains("npm")
+                && (err.contains("exec")
+                    || err.contains("-c")
+                    || err.contains("call")
+                    || err.contains("`npm x")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm rum dev").expect_err("hanging npm rum");
+        assert!(
+            err.contains("npm")
+                && (err.contains("run") || err.contains("rum") || err.contains("urn")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm urn start").expect_err("hanging npm urn");
+        assert!(
+            err.contains("npm")
+                && (err.contains("run") || err.contains("rum") || err.contains("urn")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("npm view lodash version") {
             assert!(
@@ -3530,6 +3574,9 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("restart")
                     && !e.contains("`npm run")
                     && !e.contains("run-script")
+                    && !e.contains("`npm rum")
+                    && !e.contains("`npm urn")
+                    && !e.contains("`npm x")
                     && !e.contains("interactive `npm"),
                 "finite npm view should not hit interactive reject: {e}"
             );
