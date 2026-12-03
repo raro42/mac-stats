@@ -4,6 +4,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 
 ## Shipped (keep)
 
+- **v0.1.3283** — Neon layout-daily: `.chat-kb-hint` opaque white-on-`#08120c` parity with empty/composer hints (shared Apple `#ffffff` mix left the expanded AI Chat message-list keyboard hint muddy on the Neon field).
 - **v0.1.3282** — reject `python -m aiosmtpd` / `pyftpdlib` / `amqtt` / `hbmqtt` / `gmqtt` / `dnslib` (non-HTTP protocol-server leftovers — SMTP / FTP / MQTT / DNS — that slipped past already-blocked HTTP/SOCKS proxies and stdlib `smtpd` / `socketserver`; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3273** — reject `python -m celery` / `rq` / `dramatiq` / `huey` / `arq` / `watchfiles` / `watchdog` (forever task-queue workers + file-watcher leftovers that slipped past already-blocked webbrowser / bpython / GUI-Tk / notebook; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3274** — reject `python -m flower` / `prefect` / `airflow` / `dagster` / `luigi` / `locust` / `mitmproxy` / `mitmdump` / `mitmweb` / `scrapy` / `honcho` / `foreman` (workflow-orchestrator / load-test / MITM-proxy / Procfile leftovers that slipped past already-blocked celery / watchfiles; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
@@ -19,11 +20,11 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
 - Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.03d).
-- Layout-daily Dark marked 2026-12-03 (Neon / Futuristic still DUE next calendar days — day quota used).
-- Install/kickstart v0.1.3282; Discord Bot connected after restart.
+- Layout-daily Neon marked 2026-12-04 (Futuristic still DUE next layout day — day quota used). Dark was 2026-12-03.
+- Install/kickstart v0.1.3283; Discord Bot connected after restart.
 
 ## Next
 
-- Layout-daily Neon (due; remaps empty / screen missing — need opaque offline connection-indicator hover like Dark + `theme-neon.png` when TCC / day quota allows).
+- Layout-daily Futuristic (due; same `.chat-kb-hint` gap likely + screen missing — when day quota opens). Capture `theme-neon.png` when TCC allows.
 - Mac feature-* window-only recapture when TCC allows.
 - Forever leftovers only if a clear new hang class appears — not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server clones.

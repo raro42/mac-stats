@@ -1,3 +1,19 @@
+## Overnight note 2026-12-04 ~00:05 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.05d; CPU window closed at tick).
+- Layout daily: due=true → **Neon** (screen missing; remaps empty for WASH_SELECTORS; day quota open after dark 2026-12-03).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-protocol-servers closed; layout-daily Neon chat-kb-hint remap shipped (clear contrast gap vs empty/composer).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 1 noise line); install/kickstart v0.1.3283; Bot connected.
+- Fuel: layout-daily Neon — `.chat-kb-hint` lagged `.chat-empty-kb-hint` / `.chat-composer-kb-hint` and still mixed Apple `#ffffff`, so the expanded AI Chat message-list keyboard hint looked muddy on the Neon field.
+- Shipped **v0.1.3283** — Neon `.chat-kb-hint` opaque white-on-`#08120c` parity with empty/composer hints.
+- Ratchet keep @ 06de1d98; install/kickstart + push (runtime UI).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Futuristic (still DUE; same `.chat-kb-hint` gap likely) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-protocol-servers + Neon chat-kb-hint closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server clone.
+
+## Overnight merge — v0.1.3283
+
+- Neon layout-daily: `.chat-kb-hint` opaque white-on-`#08120c` after empty/composer remaps (closes muddy Apple `#ffffff` mix on Neon AI Chat message-list keyboard hint). Design-review grace (TCC); layout-daily Neon marked 2026-12-04. Next: layout Futuristic — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server clone.
+
 ## Overnight note 2026-12-03 ~23:40 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.03d; CPU window closed at tick).
