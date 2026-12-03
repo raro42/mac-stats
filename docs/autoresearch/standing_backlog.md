@@ -1,3 +1,18 @@
+## Overnight note 2026-12-03 ~03:20 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.18d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through notebook-data-app-python closed; **node --run package.json forever-script hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3266; Bot connected.
+- Fuel: clear leftover after notebook/data-app — `node --run` / `node --run=<script>` still ran package.json scripts forever (same forever-script hang class as already-blocked `npm run` / `npm start`, but different binary; `--watch` / `--inspect-brk` alone did not cover `--run`).
+- Shipped **v0.1.3266** — RUN_CMD rejects those leftovers; tip `node -e 'console.log(1)'` / `node script.js` without `--run` / `--watch` / `--inspect-brk`.
+- Ratchet keep @ f2eb7b555; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through notebook-data-app-python + node-run closed; not another Quiet/Empty/aiohttp/streamlit/node-run clone.
+
+## Overnight merge — v0.1.3266
+
+- RUN_CMD node --run / --run=<script> forever-script reject after notebook/data-app hang-guards v0.1.3265 (closes package.json script leftover that slipped past already-blocked npm run/start via a different binary). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/node-run clone.
 ## Overnight note 2026-12-03 ~02:50 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.17d; CPU window closed at tick).
