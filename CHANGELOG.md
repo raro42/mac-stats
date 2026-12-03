@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3273] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m celery` / `rq` / `dramatiq` / `huey` / `arq` / `watchfiles` / `watchdog` so Discord / Instant cannot hang on forever task-queue workers or file-watcher leftovers that slipped past already-blocked webbrowser / bpython / GUI-Tk / notebook guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3272] - 2026-12-03
 
 ### Fixed

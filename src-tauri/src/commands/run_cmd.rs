@@ -2439,6 +2439,16 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "antigravity"
             // Extra REPL leftover after already-blocked ipython / ptpython / code.
             | "bpython"
+            // Forever task-queue workers + file watchers leftover after webbrowser/bpython —
+            // Discord cannot drive Celery/RQ/Dramatiq/Huey/Arq workers or watchfiles/watchdog
+            // loops (distinct from already-blocked web/notebook/GUI/REPL hangs).
+            | "celery"
+            | "rq"
+            | "dramatiq"
+            | "huey"
+            | "arq"
+            | "watchfiles"
+            | "watchdog"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2505,6 +2515,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("webbrowser.")
         || full.starts_with("antigravity.")
         || full.starts_with("bpython.")
+        || full.starts_with("celery.")
+        || full.starts_with("rq.")
+        || full.starts_with("dramatiq.")
+        || full.starts_with("huey.")
+        || full.starts_with("arq.")
+        || full.starts_with("watchfiles.")
+        || full.starts_with("watchdog.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3001,7 +3018,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                 "RUN_CMD: hanging `python -m` modules (`http.server`, `uvicorn`, `gunicorn`, \
                  `flask`, `django`, `aiohttp`, `tornado`, `streamlit`, `gradio`, `jupyter`, \
                  `notebook`, `tensorboard`, `tkinter`, `turtle`, `pygame`, `webbrowser`, \
-                 `antigravity`, `bpython`, `code`, `asyncio`, `pdb`, …) stay out of Discord \
+                 `antigravity`, `bpython`, `celery`, `rq`, `dramatiq`, `huey`, `arq`, \
+                 `watchfiles`, `watchdog`, `code`, `asyncio`, `pdb`, …) stay out of Discord \
                  (they never end / open a browser Discord cannot drive). Try `python3 -c 'print(1)'`, \
                  `python3 -m json.tool`, or a short script path."
                     .to_string(),
@@ -3744,6 +3762,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mwebbrowser"
         ));
+        // Forever task-queue / file-watcher leftovers after webbrowser/bpython.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m celery"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m celery worker -A app"
+        ));
+        assert!(super::stage_requests_hanging_python_module("python3 -m rq"));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rq worker"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dramatiq app"
+        ));
+        assert!(super::stage_requests_hanging_python_module("python3 -m huey"));
+        assert!(super::stage_requests_hanging_python_module("python3 -m arq"));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m watchfiles ."
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m watchdog"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mcelery"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -3876,6 +3919,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("bpython")
                 || err.contains("webbrowser")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Forever task-queue / file-watcher leftovers after webbrowser/bpython.
+        let err = super::run_local_command("python3 -m celery worker -A app")
+            .expect_err("hanging celery");
+        assert!(
+            err.contains("celery")
+                || err.contains("rq")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m rq worker").expect_err("hanging rq");
+        assert!(
+            err.contains("rq")
+                || err.contains("celery")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m watchfiles .")
+            .expect_err("hanging watchfiles");
+        assert!(
+            err.contains("watchfiles")
+                || err.contains("watchdog")
+                || err.contains("celery")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
