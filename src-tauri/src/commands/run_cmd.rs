@@ -2543,6 +2543,15 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "sshtunnel"
             | "pytest_httpserver"
             | "wiremock"
+            // Local HTTP/SOCKS proxy leftovers after pyngrok/sshtunnel —
+            // Discord cannot drive proxy.py / pproxy / shadowsocks forward
+            // listeners (distinct from already-blocked reverse tunnels,
+            // MITM mitmproxy, and API-mock stub servers).
+            | "proxy"
+            | "pproxy"
+            | "shadowsocks"
+            | "sslocal"
+            | "ssserver"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2683,6 +2692,11 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("sshtunnel.")
         || full.starts_with("pytest_httpserver.")
         || full.starts_with("wiremock.")
+        || full.starts_with("proxy.")
+        || full.starts_with("pproxy.")
+        || full.starts_with("shadowsocks.")
+        || full.starts_with("sslocal.")
+        || full.starts_with("ssserver.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3190,7 +3204,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `web_pdb`, `pudb`, `ipdb`, `wdb`, `rpdb`, `mkdocs`, `sphinx_autobuild`, \
                  `livereload`, `pelican`, `lektor`, `nikola`, `grip`, `httpbin`, `moto`, \
                  `moto_server`, `localstack`, `localstack_core`, `minio`, `pyngrok`, \
-                 `sshtunnel`, `pytest_httpserver`, `wiremock`, `code`, `asyncio`, `pdb`, …) \
+                 `sshtunnel`, `pytest_httpserver`, `wiremock`, `proxy`, `pproxy`, \
+                 `shadowsocks`, `sslocal`, `ssserver`, `code`, `asyncio`, `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
                  `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
                     .to_string(),
@@ -4238,6 +4253,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mhttpbin"
         ));
+        // Local HTTP/SOCKS proxy leftovers after pyngrok/sshtunnel.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m proxy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m proxy --hostname 127.0.0.1 --port 8899"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pproxy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pproxy -l http://:8080"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m shadowsocks"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sslocal"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ssserver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mproxy"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -4650,6 +4690,35 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pyngrok")
                 || err.contains("sshtunnel")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Local HTTP/SOCKS proxy leftovers after pyngrok/sshtunnel.
+        let err = super::run_local_command("python3 -m proxy")
+            .expect_err("hanging proxy");
+        assert!(
+            err.contains("proxy")
+                || err.contains("pproxy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pproxy -l http://:8080")
+            .expect_err("hanging pproxy");
+        assert!(
+            err.contains("pproxy")
+                || err.contains("shadowsocks")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m ssserver")
+            .expect_err("hanging ssserver");
+        assert!(
+            err.contains("ssserver")
+                || err.contains("sslocal")
+                || err.contains("shadowsocks")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

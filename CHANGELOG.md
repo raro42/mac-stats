@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3281] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m proxy` / `pproxy` / `shadowsocks` / `sslocal` / `ssserver` so Discord / Instant cannot hang on local HTTP/SOCKS proxy leftovers that slipped past already-blocked pyngrok / sshtunnel reverse-tunnel and mitmproxy guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3280] - 2026-12-03
 
 ### Fixed
