@@ -1511,7 +1511,10 @@ body.theme-neon .chat-empty.is-ready .chat-empty-copy {
   opacity: 1;
 }
 body.theme-neon .chat-empty-kb-hint,
-body.theme-neon .chat-composer-kb-hint {
+body.theme-neon .chat-composer-kb-hint,
+body.theme-neon .chat-kb-hint {
+  /* Message-list kb hint lagged empty/composer: shared rule mixed #0c0c10 on
+   * Apple #ffffff → muddy ink on Neon field. Opaque white-on-#08120c parity. */
   color: color-mix(in srgb, #ffffff 63%, #08120c);
   opacity: 1;
 }

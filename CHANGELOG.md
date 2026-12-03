@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3283] - 2026-12-04
+
+### Fixed
+- Neon layout-daily (AI Chat): `.chat-kb-hint` now uses opaque white-on-`#08120c` like `.chat-empty-kb-hint` / `.chat-composer-kb-hint`. The shared Apple `#ffffff` mix no longer leaves the message-list keyboard hint muddy on the Neon field when AI Chat is expanded.
+
 ## [0.1.3282] - 2026-12-03
 
 ### Fixed
