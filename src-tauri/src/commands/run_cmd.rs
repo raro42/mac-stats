@@ -2577,6 +2577,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "thriftpy2"
             | "jsonrpclib"
             | "jsonrpclib_pelix"
+            // AMQP / Kafka / Redis broker-consumer leftovers after RPC remoting —
+            // Discord cannot drive raw broker wait loops (distinct from already-blocked
+            // Celery/RQ/Dramatiq task workers and RPyC/gRPC remote-object daemons).
+            | "pika"
+            | "kombu"
+            | "aio_pika"
+            | "aiokafka"
+            | "kafka"
+            | "redis"
+            | "aredis"
+            | "aioredis"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2739,6 +2750,14 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("thriftpy2.")
         || full.starts_with("jsonrpclib.")
         || full.starts_with("jsonrpclib_pelix.")
+        || full.starts_with("pika.")
+        || full.starts_with("kombu.")
+        || full.starts_with("aio_pika.")
+        || full.starts_with("aiokafka.")
+        || full.starts_with("kafka.")
+        || full.starts_with("redis.")
+        || full.starts_with("aredis.")
+        || full.starts_with("aioredis.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3250,7 +3269,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `shadowsocks`, `sslocal`, `ssserver`, `aiosmtpd`, `pyftpdlib`, \
                  `amqtt`, `hbmqtt`, `gmqtt`, `dnslib`, `rpyc`, `pyro4`, `pyro5`, \
                  `zerorpc`, `nameko`, `grpclib`, `aiogrpc`, `grpc_tools`, `thriftpy2`, \
-                 `jsonrpclib`, `jsonrpclib_pelix`, `code`, `asyncio`, `pdb`, …) \
+                 `jsonrpclib`, `jsonrpclib_pelix`, `pika`, `kombu`, `aio_pika`, \
+                 `aiokafka`, `kafka`, `redis`, `aredis`, `aioredis`, `code`, `asyncio`, \
+                 `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
                  `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
                     .to_string(),
@@ -4391,6 +4412,37 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mrpyc"
         ));
+        // AMQP / Kafka / Redis broker-consumer leftovers after RPC remoting.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pika"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pika.adapters.blocking_connection"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kombu"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aio_pika"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aiokafka"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kafka"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m redis"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aredis"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aioredis"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpika"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -4917,6 +4969,42 @@ mod run_cmd_stage_validate_tests {
             err.contains("grpclib")
                 || err.contains("nameko")
                 || err.contains("jsonrpclib")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // AMQP / Kafka / Redis broker-consumer leftovers after RPC remoting.
+        let err = super::run_local_command("python3 -m pika")
+            .expect_err("hanging pika");
+        assert!(
+            err.contains("pika")
+                || err.contains("kombu")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pika.adapters.blocking_connection")
+            .expect_err("hanging pika.adapters");
+        assert!(
+            err.contains("pika")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m kafka")
+            .expect_err("hanging kafka");
+        assert!(
+            err.contains("kafka")
+                || err.contains("aiokafka")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m redis")
+            .expect_err("hanging redis");
+        assert!(
+            err.contains("redis")
+                || err.contains("aioredis")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

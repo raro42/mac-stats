@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3285] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m pika` / `kombu` / `aio_pika` / `aiokafka` / `kafka` / `redis` / `aredis` / `aioredis` so Discord / Instant cannot hang on AMQP / Kafka / Redis broker-consumer leftovers that slipped past already-blocked Celery task-worker and RPC / remote-object guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3284] - 2026-12-04
 
 ### Fixed
