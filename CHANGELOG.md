@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3275] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m ray` / `dask` / `pyspark` / `ipyparallel` / `supervisor` / `supervisord` / `circus` so Discord / Instant cannot hang on distributed-compute cluster or process-supervisor leftovers that slipped past already-blocked flower / honcho / foreman guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3274] - 2026-12-03
 
 ### Fixed

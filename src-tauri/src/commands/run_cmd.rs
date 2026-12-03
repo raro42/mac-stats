@@ -2465,6 +2465,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "scrapy"
             | "honcho"
             | "foreman"
+            // Distributed-compute / process-supervisor leftovers after flower/honcho —
+            // Discord cannot drive Ray/Dask/PySpark/IPyParallel clusters or
+            // supervisord/circus control daemons (distinct from already-blocked
+            // workflow orchestrators / Procfile managers).
+            | "ray"
+            | "dask"
+            | "pyspark"
+            | "ipyparallel"
+            | "supervisor"
+            | "supervisord"
+            | "circus"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2550,6 +2561,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("scrapy.")
         || full.starts_with("honcho.")
         || full.starts_with("foreman.")
+        || full.starts_with("ray.")
+        || full.starts_with("dask.")
+        || full.starts_with("pyspark.")
+        || full.starts_with("ipyparallel.")
+        || full.starts_with("supervisor.")
+        || full.starts_with("supervisord.")
+        || full.starts_with("circus.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3049,6 +3067,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `antigravity`, `bpython`, `celery`, `rq`, `dramatiq`, `huey`, `arq`, \
                  `watchfiles`, `watchdog`, `flower`, `prefect`, `airflow`, `dagster`, `luigi`, \
                  `locust`, `mitmproxy`, `mitmdump`, `mitmweb`, `scrapy`, `honcho`, `foreman`, \
+                 `ray`, `dask`, `pyspark`, `ipyparallel`, `supervisor`, `supervisord`, `circus`, \
                  `code`, `asyncio`, `pdb`, …) stay out of Discord \
                  (they never end / open a browser Discord cannot drive). Try `python3 -c 'print(1)'`, \
                  `python3 -m json.tool`, or a short script path."
@@ -3872,6 +3891,37 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mflower"
         ));
+        // Distributed-compute / process-supervisor leftovers after flower/honcho.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ray"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ray start --head"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dask"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dask.distributed"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyspark"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ipyparallel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m supervisor"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m supervisord"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m circus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mray"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -4080,6 +4130,43 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("honcho")
                 || err.contains("foreman")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Distributed-compute / process-supervisor leftovers after flower/honcho.
+        let err = super::run_local_command("python3 -m ray start --head")
+            .expect_err("hanging ray");
+        assert!(
+            err.contains("ray")
+                || err.contains("dask")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m dask.distributed")
+            .expect_err("hanging dask");
+        assert!(
+            err.contains("dask")
+                || err.contains("ray")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m supervisord")
+            .expect_err("hanging supervisord");
+        assert!(
+            err.contains("supervisor")
+                || err.contains("circus")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m circus")
+            .expect_err("hanging circus");
+        assert!(
+            err.contains("circus")
+                || err.contains("supervisor")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
