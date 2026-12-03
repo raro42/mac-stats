@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~23:15 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.02d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-api-mock-tunnel closed; **python -m proxy/pproxy/shadowsocks/sslocal/ssserver hang reject shipped** (clear new local HTTP/SOCKS proxy hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 1 noise line); install/kickstart v0.1.3281; Bot connected.
+- Fuel: clear leftover after httpbin/tunnels — `python -m proxy` / `pproxy` / `shadowsocks` / `sslocal` / `ssserver` still started forever local forward HTTP/SOCKS listeners Discord cannot drive (distinct from already-blocked reverse tunnels pyngrok/sshtunnel, MITM mitmproxy, and API-mock stubs).
+- Shipped **v0.1.3281** — RUN_CMD rejects those local proxy leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 34202ee57; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-api-mock-tunnel + python-proxy-socks closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy clone.
+
+## Overnight merge — v0.1.3281
+
+- RUN_CMD python -m proxy/pproxy/shadowsocks/sslocal/ssserver reject after api-mock-tunnel hang-guards v0.1.3280 (closes forever local HTTP/SOCKS proxy leftovers that slipped past already-blocked reverse tunnels / MITM / API-mock stubs). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy clone.
+
 ## Overnight note 2026-12-03 ~22:55 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.0d; CPU window closed at tick).
