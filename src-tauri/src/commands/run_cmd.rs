@@ -2518,6 +2518,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "ipdb"
             | "wdb"
             | "rpdb"
+            // Docs / static-site live-reload leftovers after debugpy — Discord cannot
+            // drive mkdocs/sphinx-autobuild/livereload/pelican/lektor/nikola/grip
+            // preview servers (distinct from already-blocked notebook/data-app /
+            // classic-web forever servers and from IDE debugger attach waits).
+            | "mkdocs"
+            | "sphinx_autobuild"
+            | "livereload"
+            | "pelican"
+            | "lektor"
+            | "nikola"
+            | "grip"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2641,6 +2652,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("ipdb.")
         || full.starts_with("wdb.")
         || full.starts_with("rpdb.")
+        || full.starts_with("mkdocs.")
+        || full.starts_with("sphinx_autobuild.")
+        || full.starts_with("livereload.")
+        || full.starts_with("pelican.")
+        || full.starts_with("lektor.")
+        || full.starts_with("nikola.")
+        || full.starts_with("grip.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3145,8 +3163,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `text_generation_server`, `lmdeploy`, `openllm`, `infinity`, `infinity_emb`, \
                  `tensorrt_llm`, `trtllm`, `chromadb`, `chroma`, `qdrant`, `milvus`, `weaviate`, \
                  `txtai`, `lancedb`, `deeplake`, `debugpy`, `ptvsd`, `pydevd`, `remote_pdb`, \
-                 `web_pdb`, `pudb`, `ipdb`, `wdb`, `rpdb`, `code`, `asyncio`, `pdb`, …) stay out of \
-                 Discord (they never end / open a browser Discord cannot drive). Try \
+                 `web_pdb`, `pudb`, `ipdb`, `wdb`, `rpdb`, `mkdocs`, `sphinx_autobuild`, \
+                 `livereload`, `pelican`, `lektor`, `nikola`, `grip`, `code`, `asyncio`, `pdb`, …) \
+                 stay out of Discord (they never end / open a browser Discord cannot drive). Try \
                  `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
                     .to_string(),
             );
@@ -4113,6 +4132,49 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mdebugpy"
         ));
+        // Docs / static-site live-reload leftovers after debugpy.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mkdocs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mkdocs serve"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sphinx_autobuild"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sphinx_autobuild docs docs/_build/html"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m livereload"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pelican"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pelican --listen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lektor"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lektor server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nikola"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nikola auto"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m grip"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m grip README.md"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mmkdocs"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -4460,6 +4522,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("remote_pdb")
                 || err.contains("web_pdb")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Docs / static-site live-reload leftovers after debugpy.
+        let err = super::run_local_command("python3 -m mkdocs serve")
+            .expect_err("hanging mkdocs");
+        assert!(
+            err.contains("mkdocs")
+                || err.contains("sphinx_autobuild")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m sphinx_autobuild docs out")
+            .expect_err("hanging sphinx_autobuild");
+        assert!(
+            err.contains("sphinx_autobuild")
+                || err.contains("mkdocs")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m grip README.md")
+            .expect_err("hanging grip");
+        assert!(
+            err.contains("grip")
+                || err.contains("livereload")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

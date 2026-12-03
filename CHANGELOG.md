@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3279] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m mkdocs` / `sphinx_autobuild` / `livereload` / `pelican` / `lektor` / `nikola` / `grip` so Discord / Instant cannot hang on docs / static-site live-reload leftovers that slipped past already-blocked debugpy / notebook / classic-web guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3278] - 2026-12-03
 
 ### Fixed
