@@ -2529,6 +2529,20 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "lektor"
             | "nikola"
             | "grip"
+            // API-mock / cloud-emulator / reverse-tunnel leftovers after mkdocs —
+            // Discord cannot drive httpbin/moto/localstack/minio stub servers or
+            // pyngrok/sshtunnel forever tunnels (distinct from already-blocked docs
+            // live-reload, classic-web, MITM-proxy, and vector-DB daemons).
+            | "httpbin"
+            | "moto"
+            | "moto_server"
+            | "localstack"
+            | "localstack_core"
+            | "minio"
+            | "pyngrok"
+            | "sshtunnel"
+            | "pytest_httpserver"
+            | "wiremock"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2659,6 +2673,16 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("lektor.")
         || full.starts_with("nikola.")
         || full.starts_with("grip.")
+        || full.starts_with("httpbin.")
+        || full.starts_with("moto.")
+        || full.starts_with("moto_server.")
+        || full.starts_with("localstack.")
+        || full.starts_with("localstack_core.")
+        || full.starts_with("minio.")
+        || full.starts_with("pyngrok.")
+        || full.starts_with("sshtunnel.")
+        || full.starts_with("pytest_httpserver.")
+        || full.starts_with("wiremock.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3164,7 +3188,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `tensorrt_llm`, `trtllm`, `chromadb`, `chroma`, `qdrant`, `milvus`, `weaviate`, \
                  `txtai`, `lancedb`, `deeplake`, `debugpy`, `ptvsd`, `pydevd`, `remote_pdb`, \
                  `web_pdb`, `pudb`, `ipdb`, `wdb`, `rpdb`, `mkdocs`, `sphinx_autobuild`, \
-                 `livereload`, `pelican`, `lektor`, `nikola`, `grip`, `code`, `asyncio`, `pdb`, …) \
+                 `livereload`, `pelican`, `lektor`, `nikola`, `grip`, `httpbin`, `moto`, \
+                 `moto_server`, `localstack`, `localstack_core`, `minio`, `pyngrok`, \
+                 `sshtunnel`, `pytest_httpserver`, `wiremock`, `code`, `asyncio`, `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
                  `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
                     .to_string(),
@@ -4175,6 +4201,43 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mmkdocs"
         ));
+        // API-mock / cloud-emulator / reverse-tunnel leftovers after mkdocs.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m httpbin"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moto"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moto_server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moto.server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m localstack"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m localstack_core"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m minio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyngrok"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sshtunnel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytest_httpserver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wiremock"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mhttpbin"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -4550,6 +4613,43 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("grip")
                 || err.contains("livereload")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // API-mock / cloud-emulator / reverse-tunnel leftovers after mkdocs.
+        let err = super::run_local_command("python3 -m httpbin")
+            .expect_err("hanging httpbin");
+        assert!(
+            err.contains("httpbin")
+                || err.contains("moto")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m moto_server")
+            .expect_err("hanging moto_server");
+        assert!(
+            err.contains("moto")
+                || err.contains("localstack")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m localstack")
+            .expect_err("hanging localstack");
+        assert!(
+            err.contains("localstack")
+                || err.contains("minio")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pyngrok")
+            .expect_err("hanging pyngrok");
+        assert!(
+            err.contains("pyngrok")
+                || err.contains("sshtunnel")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
