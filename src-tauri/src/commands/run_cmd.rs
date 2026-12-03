@@ -2402,6 +2402,26 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "flet"
             | "voila"
             | "pydoc"
+            // GUI / Tk event-loop leftovers after notebook/data-app — Discord cannot drive
+            // a desktop window mainloop (distinct from forever web/notebook servers).
+            | "tkinter"
+            | "turtle"
+            | "turtledemo"
+            // Desktop GUI frameworks (same event-loop hang class as tkinter/turtle).
+            | "pygame"
+            | "arcade"
+            | "pyglet"
+            | "wx"
+            | "kivy"
+            | "pyqt5"
+            | "pyqt6"
+            | "pyside2"
+            | "pyside6"
+            | "dearpygui"
+            | "customtkinter"
+            // Multiprocessing forever helpers leftover after REPL / notebook rejects.
+            | "multiprocessing.forkserver"
+            | "multiprocessing.resource_tracker"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2449,6 +2469,22 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("flet.")
         || full.starts_with("voila.")
         || full.starts_with("pydoc.")
+        || full.starts_with("tkinter.")
+        || full.starts_with("turtle.")
+        || full.starts_with("turtledemo.")
+        || full.starts_with("pygame.")
+        || full.starts_with("arcade.")
+        || full.starts_with("pyglet.")
+        || full.starts_with("wx.")
+        || full.starts_with("kivy.")
+        || full.starts_with("pyqt5.")
+        || full.starts_with("pyqt6.")
+        || full.starts_with("pyside2.")
+        || full.starts_with("pyside6.")
+        || full.starts_with("dearpygui.")
+        || full.starts_with("customtkinter.")
+        || full.starts_with("multiprocessing.forkserver.")
+        || full.starts_with("multiprocessing.resource_tracker.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -2944,9 +2980,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
             return Err(
                 "RUN_CMD: hanging `python -m` modules (`http.server`, `uvicorn`, `gunicorn`, \
                  `flask`, `django`, `aiohttp`, `tornado`, `streamlit`, `gradio`, `jupyter`, \
-                 `notebook`, `tensorboard`, `code`, `asyncio`, `pdb`, …) stay out of Discord \
-                 (they never end). Try `python3 -c 'print(1)'`, `python3 -m json.tool`, or a \
-                 short script path."
+                 `notebook`, `tensorboard`, `tkinter`, `turtle`, `pygame`, `code`, `asyncio`, \
+                 `pdb`, …) stay out of Discord (they never end). Try `python3 -c 'print(1)'`, \
+                 `python3 -m json.tool`, or a short script path."
                     .to_string(),
             );
         }
@@ -3630,11 +3666,54 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mstreamlit run app.py"
         ));
+        // GUI / Tk event-loop leftovers after notebook/data-app (desktop mainloop hang).
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tkinter"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tkinter.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m turtle"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m turtledemo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pygame"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m arcade"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyqt5"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyside6"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kivy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m customtkinter"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m multiprocessing.forkserver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m multiprocessing.resource_tracker"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mtkinter"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -c 'print(1)'"
+        ));
+        assert!(!super::stage_requests_hanging_python_module(
+            "python3 -m multiprocessing"
         ));
         assert!(!super::stage_requests_hanging_python_module("node"));
         assert!(!super::stage_requests_hanging_python_module("date"));
@@ -3705,6 +3784,31 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pydoc")
                 || err.contains("streamlit")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m tkinter").expect_err("hanging tkinter");
+        assert!(
+            err.contains("tkinter")
+                || err.contains("turtle")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m turtle").expect_err("hanging turtle");
+        assert!(
+            err.contains("turtle")
+                || err.contains("tkinter")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m multiprocessing.forkserver")
+            .expect_err("hanging forkserver");
+        assert!(
+            err.contains("multiprocessing")
+                || err.contains("tkinter")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

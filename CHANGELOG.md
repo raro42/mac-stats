@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3270] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects GUI / Tk event-loop and multiprocessing forever helpers via `python -m` (`tkinter`, `turtle`, `turtledemo`, `pygame`, `arcade`, `pyglet`, `wx`, `kivy`, `pyqt5`, `pyqt6`, `pyside2`, `pyside6`, `dearpygui`, `customtkinter`, `multiprocessing.forkserver`, `multiprocessing.resource_tracker`) so Discord / Instant cannot hang on desktop-window leftovers that slipped past already-blocked notebook / data-app servers. Tip: `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path.
+
 ## [0.1.3269] - 2026-12-03
 
 ### Fixed
