@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3271] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `npm docs` / `npm home` / `npm bugs` / `npm repo` so Discord / Instant cannot hang on default-browser leftovers that slipped past already-blocked `git help --web` / `npm config edit` / GUI-Tk guards (finite `npm view` / `npm ls` / `npm fund` / `npm pack` stay allowed).
+
 ## [0.1.3270] - 2026-12-03
 
 ### Fixed

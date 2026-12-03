@@ -1010,6 +1010,9 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
 /// already-blocked `npm start` / `node --run` (same class as `npx serve`).
 /// `npm config edit` / `npm c edit` / `npm conf edit` open `$EDITOR` on the npmrc (same
 /// editor hang leftover as already-blocked `git config edit` / `npm edit`).
+/// `npm docs` / `home` / `bugs` / `repo` open the default browser (same browser hang leftover
+/// as already-blocked `git help --web` / `git web--browse` after python-gui-tk — Discord
+/// cannot drive a browser tab). Finite `npm fund` (funding tree on stdout) stays allowed.
 /// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm create -y …`,
 /// `npm exec cowsay -- hi`, `npm explore lodash -- ls`, `npm ls`, `npm test`, `npm pack`,
 /// `npm config list`, `npm config get <key>`) stay allowed — unless leftover `--watch` /
@@ -1107,6 +1110,13 @@ pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
                 }
             }
             return false;
+        }
+        // `npm docs` / `home` / `bugs` / `repo` open the default browser — same browser hang
+        // leftover as already-blocked `git help --web` / `web--browse` after python-gui-tk.
+        // Discord cannot drive a browser tab; tip `npm view` / `npm ls`. Finite `npm fund`
+        // (funding tree on stdout) stays allowed.
+        if matches!(sub.as_str(), "docs" | "home" | "bugs" | "repo") {
+            return true;
         }
         // Any other subcommand (`install`, `view`, `ls`, `test`, …) is treated as finite here —
         // unless leftover `--watch` / `--watchAll` / `--ui` / `--headed` (tip carve-out hole
@@ -3025,12 +3035,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `jest`, `cypress`, `playwright`, `prisma`, …) / `--watch` / `--ui` / \
                  `npm publish` / `npm unpublish` / `npm edit` / bare `npm explore` / \
                  `npm start` / `npm stop` / `npm restart` / `npm run` / `npm run-script` / \
-                 `npm rum` / `npm urn` / `npm config edit` / `npm c edit` / `npm conf edit` \
-                 stays out of Discord (auth, OTP, prompts, editor, subshell, forever script \
-                 server, or `--watch` / `--ui` on tip carve-outs like `npm test` never end). \
-                 Try `npm view <pkg>`, `npm ls`, `npm pack`, `npm test` (without `--watch` / \
-                 `--ui`), `npm config list`, `npm init -y`, `npm create -y <pkg>`, \
-                 `npm exec -y cowsay -- hi`, or `npm explore <pkg> -- ls`."
+                 `npm rum` / `npm urn` / `npm config edit` / `npm c edit` / `npm conf edit` / \
+                 `npm docs` / `npm home` / `npm bugs` / `npm repo` \
+                 stays out of Discord (auth, OTP, prompts, editor, browser, subshell, forever \
+                 script server, or `--watch` / `--ui` on tip carve-outs like `npm test` never \
+                 end). Try `npm view <pkg>`, `npm ls`, `npm pack`, `npm fund`, `npm test` \
+                 (without `--watch` / `--ui`), `npm config list`, `npm init -y`, \
+                 `npm create -y <pkg>`, `npm exec -y cowsay -- hi`, or `npm explore <pkg> -- ls`."
                     .to_string(),
             );
         }
@@ -4182,6 +4193,15 @@ mod run_cmd_stage_validate_tests {
             "npm config set fund=false"
         ));
         assert!(!super::stage_requests_interactive_npm("npm c list"));
+        // Browser-open leftovers after python-gui-tk — same class as git help --web.
+        assert!(super::stage_requests_interactive_npm("npm docs"));
+        assert!(super::stage_requests_interactive_npm("npm docs lodash"));
+        assert!(super::stage_requests_interactive_npm("npm home express"));
+        assert!(super::stage_requests_interactive_npm("npm bugs left-pad"));
+        assert!(super::stage_requests_interactive_npm("npm repo lodash"));
+        // `npm fund` prints a funding tree on stdout — finite; stay allowed.
+        assert!(!super::stage_requests_interactive_npm("npm fund"));
+        assert!(!super::stage_requests_interactive_npm("npm fund lodash"));
         assert!(!super::stage_requests_interactive_npm("npm install lodash"));
         assert!(!super::stage_requests_interactive_npm("npm view lodash version"));
         assert!(!super::stage_requests_interactive_npm("npm ls"));
@@ -4327,6 +4347,37 @@ mod run_cmd_stage_validate_tests {
                 && (err.contains("config edit")
                     || err.contains("`npm c edit")
                     || err.contains("edit")),
+            "unexpected err: {err}"
+        );
+        // Browser-open leftovers after python-gui-tk — Discord cannot drive a browser tab.
+        let err = super::run_local_command("npm docs lodash").expect_err("hanging npm docs");
+        assert!(
+            err.contains("npm")
+                && (err.contains("docs")
+                    || err.contains("home")
+                    || err.contains("bugs")
+                    || err.contains("repo")
+                    || err.contains("browser")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm home").expect_err("hanging npm home");
+        assert!(
+            err.contains("npm")
+                && (err.contains("docs")
+                    || err.contains("home")
+                    || err.contains("bugs")
+                    || err.contains("repo")
+                    || err.contains("browser")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm repo lodash").expect_err("hanging npm repo");
+        assert!(
+            err.contains("npm")
+                && (err.contains("docs")
+                    || err.contains("home")
+                    || err.contains("bugs")
+                    || err.contains("repo")
+                    || err.contains("browser")),
             "unexpected err: {err}"
         );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
