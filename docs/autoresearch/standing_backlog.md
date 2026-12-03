@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~21:18 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.93d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-ray-supervisor closed; **python -m vllm/sglang/llama_cpp/bentoml/mlserver/mosec/torchserve/text_generation_server/lmdeploy/openllm/infinity/infinity_emb/tensorrt_llm/trtllm hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3276; Bot connected.
+- Fuel: clear leftover after ray/supervisor — `python -m vllm` / `sglang` / `llama_cpp` / `bentoml` / `mlserver` / `mosec` / `torchserve` / `text_generation_server` / `lmdeploy` / `openllm` / `infinity` / `infinity_emb` / `tensorrt_llm` / `trtllm` still started forever ML model-serving HTTP daemons Discord cannot drive (distinct from already-blocked distributed-compute clusters / process supervisors).
+- Shipped **v0.1.3276** — RUN_CMD rejects those ML model-serving leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ d98c1fa25; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-ray-supervisor + python-ml-model-serve closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm clone.
+
+## Overnight merge — v0.1.3276
+
+- RUN_CMD python -m vllm/sglang/llama_cpp/bentoml/mlserver/mosec/torchserve/text_generation_server/lmdeploy/openllm/infinity/infinity_emb/tensorrt_llm/trtllm reject after ray/dask/supervisor hang-guards v0.1.3275 (closes forever ML model-serving leftovers that slipped past already-blocked distributed-compute clusters / process supervisors). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm clone.
+
 ## Overnight note 2026-12-03 ~20:54 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.92d; CPU window closed at tick).
