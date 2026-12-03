@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3263] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects forever ASGI/WSGI `python -m` servers (`uvicorn`, `gunicorn`, `waitress`, `daphne`, `hypercorn`, `granian`, `flask`, `django`) so Discord / Instant cannot hang on leftovers that slipped past already-blocked `http.server` / `wsgiref.simple_server` / `xmlrpc.server` / `smtpd`. Tip: `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path.
+
 ## [0.1.3262] - 2026-12-03
 
 ### Fixed

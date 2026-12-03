@@ -2180,6 +2180,16 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "ipython"
             | "smtpd"
             | "socketserver"
+            // ASGI/WSGI forever servers leftover after already-blocked http.server /
+            // wsgiref.simple_server / xmlrpc.server / smtpd (Discord cannot drive).
+            | "uvicorn"
+            | "gunicorn"
+            | "waitress"
+            | "daphne"
+            | "hypercorn"
+            | "granian"
+            | "flask"
+            | "django"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2188,6 +2198,14 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full == "wsgiref.simple_server"
         || full.starts_with("wsgiref.simple_server.")
         || full.starts_with("idlelib.")
+        || full.starts_with("uvicorn.")
+        || full.starts_with("gunicorn.")
+        || full.starts_with("waitress.")
+        || full.starts_with("daphne.")
+        || full.starts_with("hypercorn.")
+        || full.starts_with("granian.")
+        || full.starts_with("flask.")
+        || full.starts_with("django.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -2667,9 +2685,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
             && stage_requests_hanging_python_module(stage)
         {
             return Err(
-                "RUN_CMD: hanging `python -m` modules (`http.server`, `code`, `asyncio`, `pdb`, …) \
-                 stay out of Discord (they never end). Try `python3 -c 'print(1)'`, \
-                 `python3 -m json.tool`, or a short script path."
+                "RUN_CMD: hanging `python -m` modules (`http.server`, `uvicorn`, `gunicorn`, \
+                 `flask`, `django`, `code`, `asyncio`, `pdb`, …) stay out of Discord (they never \
+                 end). Try `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
                     .to_string(),
             );
         }
@@ -3224,6 +3242,34 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mhttp.server"
         ));
+        // ASGI/WSGI forever servers leftover after stdlib http.server / wsgiref.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m uvicorn app:app"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gunicorn app:app"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m waitress --listen=127.0.0.1:8080 app"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m daphne app.asgi:application"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hypercorn app:app"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m granian app:app"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flask run"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m django runserver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -muvicorn app:app"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -3245,6 +3291,17 @@ mod run_cmd_stage_validate_tests {
         let err = super::run_local_command("python3 -m code").expect_err("hanging code");
         assert!(
             err.contains("code") || err.contains("never end"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m uvicorn app:app")
+            .expect_err("hanging uvicorn");
+        assert!(
+            err.contains("uvicorn") || err.contains("never end") || err.contains("gunicorn"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m flask run").expect_err("hanging flask");
+        assert!(
+            err.contains("flask") || err.contains("never end") || err.contains("uvicorn"),
             "unexpected err: {err}"
         );
         // Finite -m stays allowed (may fail on missing stdin JSON — must not be hang reject).
