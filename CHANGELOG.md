@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3282] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m aiosmtpd` / `pyftpdlib` / `amqtt` / `hbmqtt` / `gmqtt` / `dnslib` so Discord / Instant cannot hang on non-HTTP protocol-server leftovers (SMTP / FTP / MQTT / DNS) that slipped past already-blocked HTTP/SOCKS proxy and stdlib `smtpd` / `socketserver` guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3281] - 2026-12-03
 
 ### Fixed

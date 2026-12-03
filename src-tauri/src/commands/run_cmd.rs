@@ -2552,6 +2552,16 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "shadowsocks"
             | "sslocal"
             | "ssserver"
+            // Non-HTTP protocol servers leftover after HTTP/SOCKS proxies —
+            // Discord cannot drive aiosmtpd/pyftpdlib/MQTT/DNS listeners
+            // (distinct from already-blocked stdlib smtpd/socketserver,
+            // HTTP proxies, and API-mock stubs).
+            | "aiosmtpd"
+            | "pyftpdlib"
+            | "amqtt"
+            | "hbmqtt"
+            | "gmqtt"
+            | "dnslib"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2697,6 +2707,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("shadowsocks.")
         || full.starts_with("sslocal.")
         || full.starts_with("ssserver.")
+        || full.starts_with("aiosmtpd.")
+        || full.starts_with("pyftpdlib.")
+        || full.starts_with("amqtt.")
+        || full.starts_with("hbmqtt.")
+        || full.starts_with("gmqtt.")
+        || full.starts_with("dnslib.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3205,7 +3221,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `livereload`, `pelican`, `lektor`, `nikola`, `grip`, `httpbin`, `moto`, \
                  `moto_server`, `localstack`, `localstack_core`, `minio`, `pyngrok`, \
                  `sshtunnel`, `pytest_httpserver`, `wiremock`, `proxy`, `pproxy`, \
-                 `shadowsocks`, `sslocal`, `ssserver`, `code`, `asyncio`, `pdb`, …) \
+                 `shadowsocks`, `sslocal`, `ssserver`, `aiosmtpd`, `pyftpdlib`, \
+                 `amqtt`, `hbmqtt`, `gmqtt`, `dnslib`, `code`, `asyncio`, `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
                  `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
                     .to_string(),
@@ -4278,6 +4295,34 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mproxy"
         ));
+        // Non-HTTP protocol servers leftover after HTTP/SOCKS proxies.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aiosmtpd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aiosmtpd -n -l localhost:8025"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyftpdlib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyftpdlib -p 2121"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m amqtt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hbmqtt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gmqtt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dnslib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -maiosmtpd"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -4719,6 +4764,44 @@ mod run_cmd_stage_validate_tests {
             err.contains("ssserver")
                 || err.contains("sslocal")
                 || err.contains("shadowsocks")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Non-HTTP protocol servers leftover after HTTP/SOCKS proxies.
+        let err = super::run_local_command("python3 -m aiosmtpd")
+            .expect_err("hanging aiosmtpd");
+        assert!(
+            err.contains("aiosmtpd")
+                || err.contains("pyftpdlib")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pyftpdlib -p 2121")
+            .expect_err("hanging pyftpdlib");
+        assert!(
+            err.contains("pyftpdlib")
+                || err.contains("aiosmtpd")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m amqtt")
+            .expect_err("hanging amqtt");
+        assert!(
+            err.contains("amqtt")
+                || err.contains("hbmqtt")
+                || err.contains("dnslib")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m dnslib")
+            .expect_err("hanging dnslib");
+        assert!(
+            err.contains("dnslib")
+                || err.contains("amqtt")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
