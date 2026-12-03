@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~01:35 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.11d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through npm-x-rum-urn closed; **npm config edit / c / conf editor hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3262; Bot connected.
+- Fuel: clear leftover after npm-x-rum-urn — `npm config edit` / `npm c edit` / `npm conf edit` (and `-e` / `--edit`) still opened `$EDITOR` on the npmrc (same editor hang class as already-blocked `git config edit` / `npm edit`; Discord cannot drive).
+- Shipped **v0.1.3262** — RUN_CMD rejects those leftovers; tip `npm config list` / `npm config get <key>` / `npm view` / `npm ls` / `npm pack` / `npm test`.
+- Ratchet keep @ a3f6fac61; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through npm-start-run + dark-layout + npx-call + npm-x-rum-urn + npm-config-edit closed; not another Quiet/Empty/npm-start/dark-layout/npx-call/npm-x/npm-config-edit clone.
+
+## Overnight merge — v0.1.3262
+
+- RUN_CMD npm config edit / c / conf editor reject after npm x/rum/urn hang-guards v0.1.3261 (closes `$EDITOR` npmrc leftover that slipped past already-blocked npm edit / git config edit). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/npx-call/npm-x/npm-config-edit clone.
+
 ## Overnight note 2026-12-03 ~01:10 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.09d; CPU window closed at tick).
