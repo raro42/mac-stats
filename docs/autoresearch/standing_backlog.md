@@ -1,3 +1,18 @@
+## Overnight note 2026-12-03 ~02:50 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.17d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through classic-async-python-web closed; **python -m notebook/data-app forever-server hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3265; Bot connected.
+- Fuel: clear leftover after classic/async web — `python -m streamlit` / `gradio` / `dash` / `jupyter` / `jupyterlab` / `notebook` / `jupyter_server` / `bokeh` / `panel` / `nicegui` / `reflex` / `tensorboard` / `mlflow` / `marimo` / `flet` / `voila` / `pydoc` still ran forever notebook/data-app servers Discord cannot drive (slipped past already-blocked `aiohttp` / `tornado` / `fastapi` / `uvicorn` / `flask`).
+- Shipped **v0.1.3265** — RUN_CMD rejects those leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 24aa75225; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through classic-async-python-web + notebook-data-app-python closed; not another Quiet/Empty/asgi/aiohttp/streamlit clone.
+
+## Overnight merge — v0.1.3265
+
+- RUN_CMD python -m notebook/data-app forever-server reject after classic/async web hang-guards v0.1.3264 (closes streamlit/gradio/jupyter/tensorboard/pydoc leftovers that slipped past already-blocked aiohttp/tornado/fastapi). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/aiohttp/streamlit clone.
 ## Overnight note 2026-12-03 ~02:25 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.15d; CPU window closed at tick).
