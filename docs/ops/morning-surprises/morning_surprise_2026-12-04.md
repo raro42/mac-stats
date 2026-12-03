@@ -1,0 +1,20 @@
+# Morning surprise — 2026-12-04
+
+Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-12-04 06:00) opened by closing the forever task-queue / file-watcher leftover after webbrowser/bpython so Discord / Instant stay unwedged.
+
+## Shipped (keep)
+
+- **v0.1.3273** — reject `python -m celery` / `rq` / `dramatiq` / `huey` / `arq` / `watchfiles` / `watchdog` (forever task-queue workers + file-watcher leftovers that slipped past already-blocked webbrowser / bpython / GUI-Tk / notebook; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
+
+## Tried / context
+
+- Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
+- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~1.88d).
+- Layout-daily Dark marked 2026-12-03 (Neon / Futuristic still DUE next calendar days — day quota used).
+- Install/kickstart v0.1.3273; Discord Bot connected after restart.
+
+## Next
+
+- Layout-daily Neon (due; remaps empty — need opaque offline connection-indicator hover like Dark + `theme-neon.png` when TCC / day quota allows).
+- Mac feature-* window-only recapture when TCC allows.
+- Forever leftovers only if a clear new hang class appears — not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery clones.

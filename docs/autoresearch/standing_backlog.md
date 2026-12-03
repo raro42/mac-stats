@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~20:07 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.88d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-webbrowser-bpython closed; **python -m celery/rq/dramatiq/huey/arq/watchfiles/watchdog hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3273; Bot connected.
+- Fuel: clear leftover after webbrowser/bpython — `python -m celery` / `rq` / `dramatiq` / `huey` / `arq` still started forever task-queue workers Discord cannot drive, and `python -m watchfiles` / `watchdog` were forever file-watcher leftovers (distinct from already-blocked web/notebook/GUI/REPL/browser hangs).
+- Shipped **v0.1.3273** — RUN_CMD rejects those task-queue/file-watcher leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 81aeae9ec; install/kickstart + push (runtime).
+- Morning surprise: seed 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-webbrowser-bpython + python-celery-watchfiles closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery clone.
+
+## Overnight merge — v0.1.3273
+
+- RUN_CMD python -m celery/rq/dramatiq/huey/arq/watchfiles/watchdog reject after webbrowser/antigravity/bpython hang-guards v0.1.3272 (closes forever task-queue worker + file-watcher leftovers that slipped past already-blocked webbrowser / bpython / GUI-Tk / notebook). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery clone.
+
 ## Overnight note 2026-12-03 ~05:46 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.29d; CPU window closed at tick).
