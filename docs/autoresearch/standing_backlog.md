@@ -1,3 +1,19 @@
+## Overnight note 2026-12-04 ~00:50 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.08d; CPU window closed at tick).
+- Layout daily: due=false (Neon marked 2026-12-04; Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-rpc-remote + Neon chat-kb-hint closed; **python -m pika/kombu/aio_pika/aiokafka/kafka/redis/aredis/aioredis hang reject shipped** (clear new AMQP/Kafka/Redis broker-consumer hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 1 noise line); install/kickstart v0.1.3285; Bot connected.
+- Fuel: clear leftover after RPC remoting — `python -m pika` / `kombu` / `aio_pika` / `aiokafka` / `kafka` / `redis` / `aredis` / `aioredis` still started forever broker-consumer wait loops Discord cannot drive (distinct from already-blocked Celery/RQ/Dramatiq task workers and RPyC/gRPC remote-object daemons).
+- Shipped **v0.1.3285** — RUN_CMD rejects those broker-consumer leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ b53fe4ce3; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Futuristic (still DUE; `.chat-kb-hint` missing from empty/composer remap group) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-rpc-remote + broker-consumer closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker clone.
+
+## Overnight merge — v0.1.3285
+
+- RUN_CMD python -m pika/kombu/aio_pika/aiokafka/kafka/redis/aredis/aioredis reject after RPC hang-guards v0.1.3284 (closes forever AMQP/Kafka/Redis broker-consumer leftovers that slipped past already-blocked Celery task workers and RPyC/gRPC remoting). Design-review grace (TCC); layout-daily Neon already marked 2026-12-04. Next: layout Futuristic — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker clone.
+
 ## Overnight note 2026-12-04 ~00:30 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.07d; CPU window closed at tick).
