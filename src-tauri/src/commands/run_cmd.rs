@@ -842,9 +842,11 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
 /// after create/exec/publish/explore: package lifecycle / script servers Discord cannot drive
 /// (same forever-server hang class as `python -m http.server` / `git daemon`).
 /// `npm x` is the `exec` alias — same bare/`-c`/`--call` hang leftover after npx-call.
+/// `npm config edit` / `npm c edit` / `npm conf edit` open `$EDITOR` on the npmrc (same
+/// editor hang leftover as already-blocked `git config edit` / `npm edit`).
 /// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm create -y …`,
-/// `npm exec cowsay -- hi`, `npm explore lodash -- ls`, `npm ls`, `npm test`, `npm pack`)
-/// stay allowed.
+/// `npm exec cowsay -- hi`, `npm explore lodash -- ls`, `npm ls`, `npm test`, `npm pack`,
+/// `npm config list`, `npm config get <key>`) stay allowed.
 /// Distinct from interactive `npx` (no package) — `npm` is its own allowlisted first token.
 pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
     let tokens = parse_arg(stage);
@@ -921,6 +923,22 @@ pub(crate) fn stage_requests_interactive_npm(stage: &str) -> bool {
             "start" | "stop" | "restart" | "run" | "run-script" | "rum" | "urn"
         ) {
             return true;
+        }
+        // `npm config edit` (aliases `c` / `conf`) opens `$EDITOR` on the npmrc — same
+        // editor hang leftover as already-blocked `git config edit` / `npm edit` after
+        // npm-x-rum-urn. Finite `npm config list` / `get` / `set` / `delete` stay allowed.
+        if matches!(sub.as_str(), "config" | "c" | "conf") {
+            let rest: Vec<&str> = tokens.iter().skip(i + 1).map(|s| s.as_str()).collect();
+            for t in &rest {
+                if matches!(*t, "-e" | "--edit") || t.eq_ignore_ascii_case("edit") {
+                    return true;
+                }
+                // First non-flag config action decides; only `edit` hangs.
+                if !t.starts_with('-') {
+                    break;
+                }
+            }
+            return false;
         }
         // Any other subcommand (`install`, `view`, `ls`, `test`, …) is treated as finite here.
         return false;
@@ -2688,11 +2706,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  bare `npm exec` / `npm x` / `npm exec -c` / `npm x -c` / `npm exec --call` / \
                  `npm publish` / `npm unpublish` / `npm edit` / bare `npm explore` / \
                  `npm start` / `npm stop` / `npm restart` / `npm run` / `npm run-script` / \
-                 `npm rum` / `npm urn` \
+                 `npm rum` / `npm urn` / `npm config edit` / `npm c edit` / `npm conf edit` \
                  stays out of Discord (auth, OTP, prompts, editor, subshell, or forever script \
                  server never end). \
-                 Try `npm view <pkg>`, `npm ls`, `npm pack`, `npm test`, `npm init -y`, \
-                 `npm create -y <pkg>`, `npm exec -y cowsay -- hi`, or `npm explore <pkg> -- ls`."
+                 Try `npm view <pkg>`, `npm ls`, `npm pack`, `npm test`, `npm config list`, \
+                 `npm init -y`, `npm create -y <pkg>`, `npm exec -y cowsay -- hi`, or \
+                 `npm explore <pkg> -- ls`."
                     .to_string(),
             );
         }
@@ -3447,6 +3466,23 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_interactive_npm(
             "npm --prefix /tmp start"
         ));
+        // config edit leftover after npm-x-rum-urn — same $EDITOR hang as git config edit.
+        assert!(super::stage_requests_interactive_npm("npm config edit"));
+        assert!(super::stage_requests_interactive_npm(
+            "npm config --global edit"
+        ));
+        assert!(super::stage_requests_interactive_npm("npm c edit"));
+        assert!(super::stage_requests_interactive_npm("npm conf edit"));
+        assert!(super::stage_requests_interactive_npm("npm config --edit"));
+        assert!(super::stage_requests_interactive_npm("npm config -e"));
+        assert!(!super::stage_requests_interactive_npm("npm config list"));
+        assert!(!super::stage_requests_interactive_npm(
+            "npm config get registry"
+        ));
+        assert!(!super::stage_requests_interactive_npm(
+            "npm config set fund=false"
+        ));
+        assert!(!super::stage_requests_interactive_npm("npm c list"));
         assert!(!super::stage_requests_interactive_npm("npm install lodash"));
         assert!(!super::stage_requests_interactive_npm("npm view lodash version"));
         assert!(!super::stage_requests_interactive_npm("npm ls"));
@@ -3558,6 +3594,24 @@ mod run_cmd_stage_validate_tests {
                 && (err.contains("run") || err.contains("rum") || err.contains("urn")),
             "unexpected err: {err}"
         );
+        // config edit leftover after npm-x-rum-urn — opens $EDITOR on npmrc.
+        let err = super::run_local_command("npm config edit")
+            .expect_err("hanging npm config edit");
+        assert!(
+            err.contains("npm")
+                && (err.contains("config edit")
+                    || err.contains("`npm c edit")
+                    || err.contains("edit")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npm c edit").expect_err("hanging npm c edit");
+        assert!(
+            err.contains("npm")
+                && (err.contains("config edit")
+                    || err.contains("`npm c edit")
+                    || err.contains("edit")),
+            "unexpected err: {err}"
+        );
         // Finite forms must not trip the interactive reject (may still fail for other reasons).
         if let Err(e) = super::run_local_command("npm view lodash version") {
             assert!(
@@ -3577,8 +3631,17 @@ mod run_cmd_stage_validate_tests {
                     && !e.contains("`npm rum")
                     && !e.contains("`npm urn")
                     && !e.contains("`npm x")
+                    && !e.contains("config edit")
                     && !e.contains("interactive `npm"),
                 "finite npm view should not hit interactive reject: {e}"
+            );
+        }
+        if let Err(e) = super::run_local_command("npm config list") {
+            assert!(
+                !e.contains("config edit")
+                    && !e.contains("interactive `npm")
+                    && !e.contains("`npm c edit"),
+                "finite npm config list should not hit interactive reject: {e}"
             );
         }
         if let Err(e) = super::run_local_command("npm explore lodash -- ls") {

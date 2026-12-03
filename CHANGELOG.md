@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3262] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `npm config edit` / `npm c edit` / `npm conf edit` (and `-e` / `--edit`) so Discord / Instant cannot hang on `$EDITOR` npmrc leftovers that slipped past already-blocked `npm edit` / `git config edit` after npm-x-rum-urn. Tip: `npm config list`, `npm config get <key>`, `npm view`, `npm ls`, `npm pack`, `npm test`.
+
 ## [0.1.3261] - 2026-12-03
 
 ### Fixed
