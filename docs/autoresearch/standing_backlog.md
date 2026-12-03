@@ -1,3 +1,18 @@
+## Overnight note 2026-12-03 ~05:46 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.29d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through npm-docs-browser closed; **python -m webbrowser/antigravity/bpython hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3272; Bot connected.
+- Fuel: clear leftover after npm-docs-browser — `python -m webbrowser` / `antigravity` still opened the default browser Discord cannot drive, and `python -m bpython` was an extra REPL leftover after already-blocked `ipython` / `ptpython` / `code`.
+- Shipped **v0.1.3272** — RUN_CMD rejects those browser/REPL leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ b39038a53; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through npm-docs-browser + python-webbrowser-bpython closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser clone.
+
+## Overnight merge — v0.1.3272
+
+- RUN_CMD python -m webbrowser/antigravity/bpython reject after npm docs/home/bugs/repo hang-guards v0.1.3271 (closes default-browser + extra-REPL leftovers that slipped past already-blocked npm docs / ipython / ptpython / GUI-Tk). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser clone.
 ## Overnight note 2026-12-03 ~05:22 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.27d; CPU window closed at tick).
