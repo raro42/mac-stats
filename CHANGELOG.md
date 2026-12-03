@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3278] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m debugpy` / `ptvsd` / `pydevd` / `remote_pdb` / `web_pdb` / `pudb` / `ipdb` / `wdb` / `rpdb` so Discord / Instant cannot hang on remote/IDE debugger-attach or extra interactive-debugger leftovers that slipped past already-blocked chromadb / pdb / ipython / bpython guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3277] - 2026-12-03
 
 ### Fixed
