@@ -2432,6 +2432,13 @@ fn is_hanging_python_module(module: &str) -> bool {
             // Multiprocessing forever helpers leftover after REPL / notebook rejects.
             | "multiprocessing.forkserver"
             | "multiprocessing.resource_tracker"
+            // Browser-open leftovers after npm docs/home/bugs/repo — Discord cannot drive
+            // a default-browser tab (same browser hang class as already-blocked `npm docs`
+            // / `git help --web`, via `python -m`).
+            | "webbrowser"
+            | "antigravity"
+            // Extra REPL leftover after already-blocked ipython / ptpython / code.
+            | "bpython"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2495,6 +2502,9 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("customtkinter.")
         || full.starts_with("multiprocessing.forkserver.")
         || full.starts_with("multiprocessing.resource_tracker.")
+        || full.starts_with("webbrowser.")
+        || full.starts_with("antigravity.")
+        || full.starts_with("bpython.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -2990,8 +3000,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
             return Err(
                 "RUN_CMD: hanging `python -m` modules (`http.server`, `uvicorn`, `gunicorn`, \
                  `flask`, `django`, `aiohttp`, `tornado`, `streamlit`, `gradio`, `jupyter`, \
-                 `notebook`, `tensorboard`, `tkinter`, `turtle`, `pygame`, `code`, `asyncio`, \
-                 `pdb`, …) stay out of Discord (they never end). Try `python3 -c 'print(1)'`, \
+                 `notebook`, `tensorboard`, `tkinter`, `turtle`, `pygame`, `webbrowser`, \
+                 `antigravity`, `bpython`, `code`, `asyncio`, `pdb`, …) stay out of Discord \
+                 (they never end / open a browser Discord cannot drive). Try `python3 -c 'print(1)'`, \
                  `python3 -m json.tool`, or a short script path."
                     .to_string(),
             );
@@ -3717,6 +3728,22 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mtkinter"
         ));
+        // Browser-open / extra REPL leftovers after npm-docs-browser + ipython/ptpython.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m webbrowser"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m webbrowser https://example.com"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m antigravity"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bpython"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mwebbrowser"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -3820,6 +3847,35 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("multiprocessing")
                 || err.contains("tkinter")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Browser-open leftovers after npm-docs-browser — Discord cannot drive a browser tab.
+        let err = super::run_local_command("python3 -m webbrowser https://example.com")
+            .expect_err("hanging webbrowser");
+        assert!(
+            err.contains("webbrowser")
+                || err.contains("antigravity")
+                || err.contains("browser")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m antigravity")
+            .expect_err("hanging antigravity");
+        assert!(
+            err.contains("antigravity")
+                || err.contains("webbrowser")
+                || err.contains("browser")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m bpython").expect_err("hanging bpython");
+        assert!(
+            err.contains("bpython")
+                || err.contains("webbrowser")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

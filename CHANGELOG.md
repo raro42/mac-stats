@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3272] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m webbrowser` / `antigravity` / `bpython` so Discord / Instant cannot hang on default-browser or extra-REPL leftovers that slipped past already-blocked `npm docs` / `ipython` / `ptpython` / GUI-Tk guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3271] - 2026-12-03
 
 ### Fixed
