@@ -2132,6 +2132,8 @@ pub(crate) fn stage_requests_interactive_git(stage: &str) -> bool {
 /// True when `node` asks for a forever hang that slips past the bare-REPL check.
 /// `--inspect-brk` / `--inspect-wait` pause until a debugger attaches (even with `-e` / a script).
 /// `--watch` / `--watch-path` keeps the process alive after the script finishes.
+/// `--run` / `--run=<script>` runs a `package.json` script (same forever-script leftover as
+/// already-blocked `npm run` / `npm start` after notebook-data-app-python — Discord cannot drive).
 /// Discord / Instant cannot hold that wait (same hang class as interactive REPL / `npx`).
 /// Plain `--inspect` without `-brk` / `-wait` does not pause — finite `-e` / script stays allowed.
 pub(crate) fn stage_requests_hanging_node(stage: &str) -> bool {
@@ -2155,6 +2157,11 @@ pub(crate) fn stage_requests_hanging_node(stage: &str) -> bool {
             || lower == "--watch-path"
             || lower.starts_with("--watch-path=")
         {
+            return true;
+        }
+        // `node --run <script>` / `node --run=<script>` is the package.json forever-script
+        // leftover that slipped past already-blocked `npm run` / `npm start` (different binary).
+        if lower == "--run" || lower.starts_with("--run=") {
             return true;
         }
     }
@@ -2379,6 +2386,20 @@ pub(crate) fn stage_requests_interactive_repl(stage: &str) -> bool {
                     return false;
                 }
             }
+            // `--run` / `--watch` / inspect-brk|wait are forever hangs handled by
+            // [`stage_requests_hanging_node`] — not a bare REPL (incl. `--run=dev` with no positional).
+            if t == "--run"
+                || t.starts_with("--run=")
+                || t == "--watch"
+                || t == "--watch-path"
+                || t.starts_with("--watch-path=")
+                || t == "--inspect-brk"
+                || t.starts_with("--inspect-brk=")
+                || t == "--inspect-wait"
+                || t.starts_with("--inspect-wait=")
+            {
+                return false;
+            }
             if t == "-i" || t == "--interactive" {
                 i += 1;
                 continue;
@@ -2592,8 +2613,8 @@ const RUN_CMD_WALL_TIMEOUT: Duration = Duration::from_secs(90);
 /// Poll `try_wait` so Discord `stop`/`cancel` can kill a stuck RUN_CMD (Hermes interrupt).
 /// When `wall` is `Some`, kill the child after that budget — backstop for hangers that
 /// slip past allowlist rejects (`http.server`, …). Unbounded `dig` is rejected early via
-/// [`stage_requests_unbounded_dig`]. `node --inspect-brk` / `--inspect-wait` / `--watch` via
-/// [`stage_requests_hanging_node`]. Interactive `npm login` / `adduser` / `init` / `create` /
+/// [`stage_requests_unbounded_dig`]. `node --inspect-brk` / `--inspect-wait` / `--watch` /
+/// `--run` via [`stage_requests_hanging_node`]. Interactive `npm login` / `adduser` / `init` / `create` /
 /// bare `exec` / `publish` / `unpublish` / `edit` / bare `explore` via [`stage_requests_interactive_npm`]. Interactive
 /// `git add -p` / `rebase -i` / notes / `config --edit` / `branch --edit-description` via
 /// [`stage_requests_interactive_git`].
@@ -2759,6 +2780,16 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                     .to_string(),
             );
         }
+        // Before bare-REPL: `node --run=dev` looks flag-only to the REPL heuristic (no positional),
+        // same as `--watch` without a path — hang-specific tip must win.
+        if cmd == "node" && stage_requests_hanging_node(stage) {
+            return Err(
+                "RUN_CMD: `node --inspect-brk` / `--inspect-wait` / `--watch` / `--run` stays out of Discord \
+                 (debugger wait, file watch, or package.json script server never ends). Try `node -e 'console.log(1)'` or \
+                 `node script.js` without `--inspect-brk` / `--inspect-wait` / `--watch` / `--run`."
+                    .to_string(),
+            );
+        }
         if matches!(cmd.as_str(), "python" | "python3" | "node")
             && !has_stdin
             && stage_requests_interactive_repl(stage)
@@ -2767,14 +2798,6 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                 "RUN_CMD: interactive `python` / `python3` / `node` REPL stays out of Discord \
                  (it never ends). Try `python3 -c 'print(1)'`, `python3 script.py`, \
                  or `node -e 'console.log(1)'`."
-                    .to_string(),
-            );
-        }
-        if cmd == "node" && stage_requests_hanging_node(stage) {
-            return Err(
-                "RUN_CMD: `node --inspect-brk` / `--inspect-wait` / `--watch` stays out of Discord \
-                 (debugger wait or file watch never ends). Try `node -e 'console.log(1)'` or \
-                 `node script.js` without `--inspect-brk` / `--inspect-wait` / `--watch`."
                     .to_string(),
             );
         }
@@ -3580,6 +3603,12 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_node(
             "node --watch-path=/tmp script.js"
         ));
+        // `node --run` forever-script leftover after already-blocked npm run/start.
+        assert!(super::stage_requests_hanging_node("node --run start"));
+        assert!(super::stage_requests_hanging_node("node --run=dev"));
+        assert!(super::stage_requests_hanging_node(
+            "node --run test"
+        ));
         assert!(!super::stage_requests_hanging_node(
             "node --inspect -e 'console.log(1)'"
         ));
@@ -3597,7 +3626,8 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("inspect-brk")
                 || err.contains("inspect-wait")
-                || err.contains("watch"),
+                || err.contains("watch")
+                || err.contains("--run"),
             "unexpected err: {err}"
         );
         let err = super::run_local_command("node --inspect-wait -e 'console.log(1)'")
@@ -3605,14 +3635,30 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("inspect-wait")
                 || err.contains("inspect-brk")
-                || err.contains("watch"),
+                || err.contains("watch")
+                || err.contains("--run"),
             "unexpected err: {err}"
         );
         let err = super::run_local_command("node --watch /tmp/x.js").expect_err("watch");
         assert!(
             err.contains("watch")
                 || err.contains("inspect-brk")
-                || err.contains("inspect-wait"),
+                || err.contains("inspect-wait")
+                || err.contains("--run"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("node --run start").expect_err("node --run");
+        assert!(
+            err.contains("--run")
+                || err.contains("inspect-brk")
+                || err.contains("watch"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("node --run=dev").expect_err("node --run=");
+        assert!(
+            err.contains("--run")
+                || err.contains("inspect-brk")
+                || err.contains("watch"),
             "unexpected err: {err}"
         );
         // Finite node stays allowed (may fail missing script — must not be hang reject).
@@ -3621,7 +3667,8 @@ mod run_cmd_stage_validate_tests {
             assert!(
                 !e.contains("inspect-brk")
                     && !e.contains("inspect-wait")
-                    && !e.contains("--watch"),
+                    && !e.contains("--watch")
+                    && !e.contains("--run"),
                 "finite node -e must not hit hang reject: {e}"
             );
         }

@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3266] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `node --run` / `node --run=<script>` so Discord / Instant cannot hang on package.json forever-script leftovers that slipped past already-blocked `npm run` / `npm start` (different binary; `--watch` / `--inspect-brk` alone did not cover `--run`). Tip: `node -e 'console.log(1)'`, or `node script.js` without `--run` / `--watch` / `--inspect-brk`.
+
 ## [0.1.3265] - 2026-12-03
 
 ### Fixed
