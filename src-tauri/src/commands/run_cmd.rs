@@ -2476,6 +2476,23 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "supervisor"
             | "supervisord"
             | "circus"
+            // ML model-serving leftovers after ray/dask/supervisor — Discord cannot
+            // drive local LLM/HTTP inference daemons (distinct from already-blocked
+            // distributed-compute clusters / process supervisors).
+            | "vllm"
+            | "sglang"
+            | "llama_cpp"
+            | "bentoml"
+            | "mlserver"
+            | "mosec"
+            | "torchserve"
+            | "text_generation_server"
+            | "lmdeploy"
+            | "openllm"
+            | "infinity"
+            | "infinity_emb"
+            | "tensorrt_llm"
+            | "trtllm"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2568,6 +2585,20 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("supervisor.")
         || full.starts_with("supervisord.")
         || full.starts_with("circus.")
+        || full.starts_with("vllm.")
+        || full.starts_with("sglang.")
+        || full.starts_with("llama_cpp.")
+        || full.starts_with("bentoml.")
+        || full.starts_with("mlserver.")
+        || full.starts_with("mosec.")
+        || full.starts_with("torchserve.")
+        || full.starts_with("text_generation_server.")
+        || full.starts_with("lmdeploy.")
+        || full.starts_with("openllm.")
+        || full.starts_with("infinity.")
+        || full.starts_with("infinity_emb.")
+        || full.starts_with("tensorrt_llm.")
+        || full.starts_with("trtllm.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3068,7 +3099,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `watchfiles`, `watchdog`, `flower`, `prefect`, `airflow`, `dagster`, `luigi`, \
                  `locust`, `mitmproxy`, `mitmdump`, `mitmweb`, `scrapy`, `honcho`, `foreman`, \
                  `ray`, `dask`, `pyspark`, `ipyparallel`, `supervisor`, `supervisord`, `circus`, \
-                 `code`, `asyncio`, `pdb`, …) stay out of Discord \
+                 `vllm`, `sglang`, `llama_cpp`, `bentoml`, `mlserver`, `mosec`, `torchserve`, \
+                 `text_generation_server`, `lmdeploy`, `openllm`, `infinity`, `infinity_emb`, \
+                 `tensorrt_llm`, `trtllm`, `code`, `asyncio`, `pdb`, …) stay out of Discord \
                  (they never end / open a browser Discord cannot drive). Try `python3 -c 'print(1)'`, \
                  `python3 -m json.tool`, or a short script path."
                     .to_string(),
@@ -3922,6 +3955,55 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mray"
         ));
+        // ML model-serving leftovers after ray/dask/supervisor.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vllm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vllm.entrypoints.openai.api_server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sglang"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m llama_cpp.server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bentoml"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mlserver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mosec"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m torchserve"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m text_generation_server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lmdeploy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openllm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m infinity"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m infinity_emb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tensorrt_llm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m trtllm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mvllm"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -4167,6 +4249,43 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("circus")
                 || err.contains("supervisor")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // ML model-serving leftovers after ray/dask/supervisor.
+        let err = super::run_local_command("python3 -m vllm.entrypoints.openai.api_server")
+            .expect_err("hanging vllm");
+        assert!(
+            err.contains("vllm")
+                || err.contains("sglang")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m llama_cpp.server")
+            .expect_err("hanging llama_cpp");
+        assert!(
+            err.contains("llama_cpp")
+                || err.contains("vllm")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m bentoml serve")
+            .expect_err("hanging bentoml");
+        assert!(
+            err.contains("bentoml")
+                || err.contains("mlserver")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m torchserve")
+            .expect_err("hanging torchserve");
+        assert!(
+            err.contains("torchserve")
+                || err.contains("vllm")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

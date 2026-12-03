@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3276] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m vllm` / `sglang` / `llama_cpp` / `bentoml` / `mlserver` / `mosec` / `torchserve` / `text_generation_server` / `lmdeploy` / `openllm` / `infinity` / `infinity_emb` / `tensorrt_llm` / `trtllm` so Discord / Instant cannot hang on ML model-serving leftovers that slipped past already-blocked ray / dask / supervisor guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3275] - 2026-12-03
 
 ### Fixed
