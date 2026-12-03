@@ -2562,6 +2562,21 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "hbmqtt"
             | "gmqtt"
             | "dnslib"
+            // RPC / remote-object forever-servers leftover after protocol-servers —
+            // Discord cannot drive RPyC/Pyro/ZeroRPC/Nameko/gRPC listeners
+            // (distinct from already-blocked SMTP/FTP/MQTT/DNS and stdlib
+            // xmlrpc.server — these are remote-call daemons, not HTTP stubs).
+            | "rpyc"
+            | "pyro4"
+            | "pyro5"
+            | "zerorpc"
+            | "nameko"
+            | "grpclib"
+            | "aiogrpc"
+            | "grpc_tools"
+            | "thriftpy2"
+            | "jsonrpclib"
+            | "jsonrpclib_pelix"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2713,6 +2728,17 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("hbmqtt.")
         || full.starts_with("gmqtt.")
         || full.starts_with("dnslib.")
+        || full.starts_with("rpyc.")
+        || full.starts_with("pyro4.")
+        || full.starts_with("pyro5.")
+        || full.starts_with("zerorpc.")
+        || full.starts_with("nameko.")
+        || full.starts_with("grpclib.")
+        || full.starts_with("aiogrpc.")
+        || full.starts_with("grpc_tools.")
+        || full.starts_with("thriftpy2.")
+        || full.starts_with("jsonrpclib.")
+        || full.starts_with("jsonrpclib_pelix.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3222,7 +3248,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `moto_server`, `localstack`, `localstack_core`, `minio`, `pyngrok`, \
                  `sshtunnel`, `pytest_httpserver`, `wiremock`, `proxy`, `pproxy`, \
                  `shadowsocks`, `sslocal`, `ssserver`, `aiosmtpd`, `pyftpdlib`, \
-                 `amqtt`, `hbmqtt`, `gmqtt`, `dnslib`, `code`, `asyncio`, `pdb`, …) \
+                 `amqtt`, `hbmqtt`, `gmqtt`, `dnslib`, `rpyc`, `pyro4`, `pyro5`, \
+                 `zerorpc`, `nameko`, `grpclib`, `aiogrpc`, `grpc_tools`, `thriftpy2`, \
+                 `jsonrpclib`, `jsonrpclib_pelix`, `code`, `asyncio`, `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
                  `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
                     .to_string(),
@@ -4323,6 +4351,46 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -maiosmtpd"
         ));
+        // RPC / remote-object forever-servers leftover after protocol-servers.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rpyc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rpyc.servers.classic_server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyro4"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyro5"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zerorpc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nameko"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m grpclib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aiogrpc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m grpc_tools"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m thriftpy2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jsonrpclib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jsonrpclib_pelix"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mrpyc"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -4802,6 +4870,53 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("dnslib")
                 || err.contains("amqtt")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // RPC / remote-object forever-servers leftover after protocol-servers.
+        let err = super::run_local_command("python3 -m rpyc")
+            .expect_err("hanging rpyc");
+        assert!(
+            err.contains("rpyc")
+                || err.contains("pyro4")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m rpyc.servers.classic_server")
+            .expect_err("hanging rpyc.servers");
+        assert!(
+            err.contains("rpyc")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pyro5")
+            .expect_err("hanging pyro5");
+        assert!(
+            err.contains("pyro5")
+                || err.contains("rpyc")
+                || err.contains("zerorpc")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m nameko")
+            .expect_err("hanging nameko");
+        assert!(
+            err.contains("nameko")
+                || err.contains("grpclib")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m grpclib")
+            .expect_err("hanging grpclib");
+        assert!(
+            err.contains("grpclib")
+                || err.contains("nameko")
+                || err.contains("jsonrpclib")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

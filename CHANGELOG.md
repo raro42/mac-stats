@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3284] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m rpyc` / `pyro4` / `pyro5` / `zerorpc` / `nameko` / `grpclib` / `aiogrpc` / `grpc_tools` / `thriftpy2` / `jsonrpclib` / `jsonrpclib_pelix` so Discord / Instant cannot hang on RPC / remote-object forever-server leftovers that slipped past already-blocked non-HTTP protocol-server guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3283] - 2026-12-04
 
 ### Fixed
