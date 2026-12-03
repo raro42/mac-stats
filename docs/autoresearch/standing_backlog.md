@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~04:35 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.24d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through forever-test-studio-watch closed; **npm tip carve-out --watch/--ui hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3269; Bot connected.
+- Fuel: clear leftover after forever-test/watch package rejects — tip carve-outs like `npm test` / `npm ls` / `npm view` still hung Discord under `--watch` / `--watchAll` / `--ui` / `--headed` (finite without those flags stay allowed).
+- Shipped **v0.1.3269** — RUN_CMD rejects those tip carve-out watch/UI flags; tip `npm test` / `npm view` / `npm ls` / `npm pack` without `--watch` / `--ui`.
+- Ratchet keep @ adf3b6700; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through forever-test-studio-watch + npm-tip-watch closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch clone.
+
+## Overnight merge — v0.1.3269
+
+- RUN_CMD npm tip carve-out `--watch`/`--ui` reject after forever-test/studio hang-guards v0.1.3268 (closes `npm test -- --watch` leftovers that slipped past already-blocked `npx vitest` / `npx tsc --watch`). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/npx-serve/vitest/npm-test-watch clone.
+
 ## Overnight note 2026-12-03 ~04:15 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.22d; CPU window closed at tick).
