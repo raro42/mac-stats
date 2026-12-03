@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3274] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m flower` / `prefect` / `airflow` / `dagster` / `luigi` / `locust` / `mitmproxy` / `mitmdump` / `mitmweb` / `scrapy` / `honcho` / `foreman` so Discord / Instant cannot hang on workflow-orchestrator, load-test, MITM-proxy, or Procfile leftovers that slipped past already-blocked celery / watchfiles guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3273] - 2026-12-03
 
 ### Fixed

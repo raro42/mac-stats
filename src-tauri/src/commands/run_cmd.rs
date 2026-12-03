@@ -2449,6 +2449,22 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "arq"
             | "watchfiles"
             | "watchdog"
+            // Workflow-orchestrator / load-test / MITM-proxy / Procfile leftovers after
+            // celery/watchfiles — Discord cannot drive Flower dashboards, Prefect/Airflow/
+            // Dagster/Luigi schedulers, Locust UIs, mitmproxy listeners, Scrapy shell, or
+            // honcho/foreman process managers (distinct from already-blocked workers/watchers).
+            | "flower"
+            | "prefect"
+            | "airflow"
+            | "dagster"
+            | "luigi"
+            | "locust"
+            | "mitmproxy"
+            | "mitmdump"
+            | "mitmweb"
+            | "scrapy"
+            | "honcho"
+            | "foreman"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2522,6 +2538,18 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("arq.")
         || full.starts_with("watchfiles.")
         || full.starts_with("watchdog.")
+        || full.starts_with("flower.")
+        || full.starts_with("prefect.")
+        || full.starts_with("airflow.")
+        || full.starts_with("dagster.")
+        || full.starts_with("luigi.")
+        || full.starts_with("locust.")
+        || full.starts_with("mitmproxy.")
+        || full.starts_with("mitmdump.")
+        || full.starts_with("mitmweb.")
+        || full.starts_with("scrapy.")
+        || full.starts_with("honcho.")
+        || full.starts_with("foreman.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3019,7 +3047,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `flask`, `django`, `aiohttp`, `tornado`, `streamlit`, `gradio`, `jupyter`, \
                  `notebook`, `tensorboard`, `tkinter`, `turtle`, `pygame`, `webbrowser`, \
                  `antigravity`, `bpython`, `celery`, `rq`, `dramatiq`, `huey`, `arq`, \
-                 `watchfiles`, `watchdog`, `code`, `asyncio`, `pdb`, …) stay out of Discord \
+                 `watchfiles`, `watchdog`, `flower`, `prefect`, `airflow`, `dagster`, `luigi`, \
+                 `locust`, `mitmproxy`, `mitmdump`, `mitmweb`, `scrapy`, `honcho`, `foreman`, \
+                 `code`, `asyncio`, `pdb`, …) stay out of Discord \
                  (they never end / open a browser Discord cannot drive). Try `python3 -c 'print(1)'`, \
                  `python3 -m json.tool`, or a short script path."
                     .to_string(),
@@ -3787,6 +3817,61 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mcelery"
         ));
+        // Workflow-orchestrator / load-test / MITM-proxy / Procfile leftovers after celery/watchfiles.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flower"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flower --port=5555"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prefect"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prefect server start"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m airflow"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m airflow webserver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dagster"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dagster dev"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m luigi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m locust"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mitmproxy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mitmdump"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mitmweb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scrapy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scrapy shell"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m honcho start"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m foreman start"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mflower"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -3947,6 +4032,54 @@ mod run_cmd_stage_validate_tests {
             err.contains("watchfiles")
                 || err.contains("watchdog")
                 || err.contains("celery")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Workflow-orchestrator / load-test / MITM-proxy leftovers after celery/watchfiles.
+        let err = super::run_local_command("python3 -m flower --port=5555")
+            .expect_err("hanging flower");
+        assert!(
+            err.contains("flower")
+                || err.contains("prefect")
+                || err.contains("celery")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m prefect server start")
+            .expect_err("hanging prefect");
+        assert!(
+            err.contains("prefect")
+                || err.contains("airflow")
+                || err.contains("flower")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m mitmproxy")
+            .expect_err("hanging mitmproxy");
+        assert!(
+            err.contains("mitmproxy")
+                || err.contains("mitmdump")
+                || err.contains("mitmweb")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m locust").expect_err("hanging locust");
+        assert!(
+            err.contains("locust")
+                || err.contains("flower")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m honcho start")
+            .expect_err("hanging honcho");
+        assert!(
+            err.contains("honcho")
+                || err.contains("foreman")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
