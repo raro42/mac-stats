@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~22:55 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.0d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-docs-live-reload closed; **python -m httpbin/moto/moto_server/localstack/localstack_core/minio/pyngrok/sshtunnel/pytest_httpserver/wiremock hang reject shipped** (clear new API-mock/cloud-emulator/tunnel hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 1 noise line); install/kickstart v0.1.3280; Bot connected.
+- Fuel: clear leftover after mkdocs — `python -m httpbin` / `moto` / `moto_server` / `localstack` / `localstack_core` / `minio` still started forever API-mock / cloud-emulator stub servers Discord cannot drive, and `pyngrok` / `sshtunnel` / `pytest_httpserver` / `wiremock` were reverse-tunnel / contract-mock leftovers distinct from already-blocked docs live-reload / MITM / classic-web.
+- Shipped **v0.1.3280** — RUN_CMD rejects those API-mock/cloud-emulator/tunnel leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ bc86f9608; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-docs-live-reload + python-api-mock-tunnel closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin clone.
+
+## Overnight merge — v0.1.3280
+
+- RUN_CMD python -m httpbin/moto/moto_server/localstack/localstack_core/minio/pyngrok/sshtunnel/pytest_httpserver/wiremock reject after mkdocs hang-guards v0.1.3279 (closes forever API-mock / cloud-emulator / reverse-tunnel leftovers that slipped past already-blocked docs live-reload / MITM / classic-web). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin clone.
+
 ## Overnight note 2026-12-03 ~22:45 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.98d; CPU window closed at tick).
