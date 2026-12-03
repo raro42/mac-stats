@@ -1,3 +1,18 @@
+## Overnight note 2026-12-03 ~02:00 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.13d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through npm-config-edit closed; **python -m ASGI/WSGI forever-server hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3263; Bot connected.
+- Fuel: clear new forever-server hang class after npm-config-edit — `python -m uvicorn` / `gunicorn` / `waitress` / `daphne` / `hypercorn` / `granian` / `flask` / `django` still ran forever ASGI/WSGI servers Discord cannot drive (slipped past already-blocked `http.server` / `wsgiref.simple_server` / `xmlrpc.server` / `smtpd`).
+- Shipped **v0.1.3263** — RUN_CMD rejects those leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ b1d661827; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through npm-config-edit + asgi-wsgi-python closed; not another Quiet/Empty/npm-config-edit/asgi clone.
+
+## Overnight merge — v0.1.3263
+
+- RUN_CMD python -m ASGI/WSGI forever-server reject after npm config edit hang-guards v0.1.3262 (closes uvicorn/gunicorn/waitress/daphne/hypercorn/granian/flask/django leftovers that slipped past already-blocked http.server/wsgiref). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/npm-config-edit/asgi clone.
 ## Overnight note 2026-12-03 ~01:35 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.11d; CPU window closed at tick).
