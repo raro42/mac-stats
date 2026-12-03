@@ -1,3 +1,18 @@
+## Overnight note 2026-12-03 ~03:45 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.2d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through node-run closed; **npx/npm-exec forever-server package hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3267; Bot connected.
+- Fuel: clear leftover after node --run / npm start/run — `npx serve` / `vite` / `http-server` / `next` / `nodemon` / kin (and `npm exec` / `npm x` of the same) still started forever static/dev servers Discord cannot drive (positional packages were treated as finite one-shots).
+- Shipped **v0.1.3267** — RUN_CMD rejects those forever-server packages; tip `npx -y cowsay hi` / `npm exec -y cowsay -- hi` / `npm view` / `npm ls` / `npm pack` / `npm test`.
+- Ratchet keep @ 72593f97f; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through node-run + npx-forever-server closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve clone.
+
+## Overnight merge — v0.1.3267
+
+- RUN_CMD npx/npm-exec/npm-x forever-server package reject after node --run hang-guards v0.1.3266 (closes serve/vite/http-server/next/nodemon leftovers that slipped past already-blocked npm start/run via positional package one-shot carve-out). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/node-run/npx-serve clone.
 ## Overnight note 2026-12-03 ~03:20 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.18d; CPU window closed at tick).
