@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~01:10 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.09d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through npx-call closed; **npm x / rum / urn forever-script alias hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3261.
+- Fuel: clear leftover after npx-call — `npm x` (exec alias) and `npm rum` / `npm urn` (run-script aliases) still ran forever package scripts Discord cannot drive.
+- Shipped **v0.1.3261** — RUN_CMD rejects those aliases; tip `npm exec -y cowsay -- hi` / `npm view` / `npm ls` / `npm pack` / `npm test`.
+- Ratchet keep @ 2a2cdd4b9; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through npm-start-run + dark-layout + npx-call + npm-x-rum-urn closed; not another Quiet/Empty/npm-start/dark-layout/npx-call/npm-x clone.
+
+## Overnight merge — v0.1.3261
+
+- RUN_CMD npm x/rum/urn alias reject after npx/npm-exec -c forever-script hang-guards v0.1.3260 (closes exec/run alias leftovers that slipped past already-blocked npm exec/run). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/npx-call/npm-x clone.
+
 ## Overnight note 2026-12-03 ~00:45 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.08d; CPU window closed at tick).

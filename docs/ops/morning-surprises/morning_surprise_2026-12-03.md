@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-03
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-02 20:00 → 2026-12-03 06:00) closed the notes-prune/shortlog leftover, the `git pull` network carve-out, filter-repo / credential-manager leftovers, npm start/run forever-script leftovers, Dark layout-daily opaque AI Chat chrome, and then the `npx`/`npm exec` `-c`/`--call` forever-script leftover so Discord / Instant stay unwedged and the Matrix theme matches Data Poster contrast.
+Overnight Track B (mac-stats product ratchet, window 2026-12-02 20:00 → 2026-12-03 06:00) closed the notes-prune/shortlog leftover, the `git pull` network carve-out, filter-repo / credential-manager leftovers, npm start/run forever-script leftovers, Dark layout-daily opaque AI Chat chrome, then the `npx`/`npm exec` `-c`/`--call` forever-script leftover, and finally the `npm x` / `rum` / `urn` alias leftovers so Discord / Instant stay unwedged and the Matrix theme matches Data Poster contrast.
 
 ## Shipped (keep)
 
@@ -13,6 +13,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-02 20:00 → 2026-1
 - **v0.1.3256** — reject `git pull` in any form, including `--ff-only` / `--no-edit` (unbounded remote waits leftover after clone/fetch/push — the old editor-only carve-out still hung Discord on the network; finite `git status` / `git log -n 20` / `git remote -v` stay allowed).
 - **v0.1.3257** — reject `git filter-repo`, `git credential-manager`, and `git credential-manager-core` (modern history-rewrite and GCM OAuth/GUI auth that slipped past already-blocked `filter-branch` / credential helpers after pull-network; finite `git status` / `git log -n 20` / `git remote -v` stay allowed).
 - **v0.1.3258** — reject `npm start`, `npm stop`, `npm restart`, `npm run`, and `npm run-script` (forever package lifecycle / script servers leftover after create/exec/publish/explore; same forever-server hang class as `python -m http.server` / `git daemon`; finite `npm view` / `npm ls` / `npm pack` / `npm test` stay allowed).
+- **v0.1.3261** — reject `npm x` (exec alias) and `npm rum` / `npm urn` (run-script aliases) so Discord cannot hang on forever package-script leftovers that slipped past already-blocked `npm exec` / `npm run` after npx-call; finite `npm exec -y cowsay -- hi` / `npm view` / `npm ls` / `npm pack` / `npm test` stay allowed.
 - **v0.1.3260** — reject `npx -c` / `npx --call` and `npm exec -c` / `npm exec --call` (forever package-script runners leftover after already-blocked `npm run` / `npm start`; same forever-server hang class; finite `npx -y cowsay hi` / `npm exec -y cowsay -- hi` / `npm view` / `npm ls` / `npm pack` / `npm test` stay allowed).
 - **v0.1.3259** — Dark layout-daily (AI Chat + Monitors): offline connection-indicator hover uses opaque red mix on `#0a0a0a` (was opacity 0.8 glass); chat-input focus hairline mixes Matrix `--accent` on the CRT shell (was bare `#00cc66`); seeded `docs/screens/theme-dark.png`.
 
@@ -21,10 +22,10 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-02 20:00 → 2026-1
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
 - Design-review grace (Screen Recording TCC / Display Shield; surfaces ~1.08d).
 - Layout-daily Dark marked 2026-12-03 (Neon / Futuristic still DUE next calendar days — day quota used).
-- Install/kickstart v0.1.3260; Discord Bot connected after restart.
+- Install/kickstart v0.1.3261; Discord Bot connected after restart.
 
 ## Next
 
 - Layout-daily Neon (due; remaps empty — need visible polish or `theme-neon.png` when TCC allows).
 - Mac feature-* window-only recapture when TCC allows.
-- Forever-script leftovers only if a clear new hang class appears — not Quiet/Empty/notes-prune/pull/filter-repo/npm-start/dark-layout/npx-call clones.
+- Forever-script leftovers only if a clear new hang class appears — not Quiet/Empty/notes-prune/pull/filter-repo/npm-start/dark-layout/npx-call/npm-x clones.
