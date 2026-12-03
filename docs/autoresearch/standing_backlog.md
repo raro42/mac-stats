@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~22:10 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.97d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-vector-db closed; **python -m debugpy/ptvsd/pydevd/remote_pdb/web_pdb/pudb/ipdb/wdb/rpdb hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3278; Bot connected.
+- Fuel: clear leftover after chromadb/vector-DB — `python -m debugpy` / `ptvsd` / `pydevd` / `remote_pdb` / `web_pdb` still waited forever for IDE attach Discord cannot drive, and `pudb` / `ipdb` / `wdb` / `rpdb` were extra interactive debuggers distinct from already-blocked `pdb` / `ipython` / `bpython` / embedding-index daemons.
+- Shipped **v0.1.3278** — RUN_CMD rejects those remote/IDE debugger leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 1d346b8c3; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-vector-db + python-debugger-attach closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy clone.
+
+## Overnight merge — v0.1.3278
+
+- RUN_CMD python -m debugpy/ptvsd/pydevd/remote_pdb/web_pdb/pudb/ipdb/wdb/rpdb reject after chromadb/vector-DB hang-guards v0.1.3277 (closes forever remote/IDE debugger-attach leftovers that slipped past already-blocked vector-DB / pdb / ipython / bpython). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy clone.
+
 ## Overnight note 2026-12-03 ~21:45 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.95d; CPU window closed at tick).
