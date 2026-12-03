@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~21:45 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.95d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-ml-model-serve closed; **python -m chromadb/chroma/qdrant/milvus/weaviate/txtai/lancedb/deeplake hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3277; Bot connected.
+- Fuel: clear leftover after vllm/sglang — `python -m chromadb` / `chroma` / `qdrant` / `milvus` / `weaviate` / `txtai` / `lancedb` / `deeplake` still started forever vector-DB / embedding-index HTTP daemons Discord cannot drive (distinct from already-blocked ML model-serving / inference engines).
+- Shipped **v0.1.3277** — RUN_CMD rejects those vector-DB/embedding leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 6bcbf689f; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-ml-model-serve + python-vector-db closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb clone.
+
+## Overnight merge — v0.1.3277
+
+- RUN_CMD python -m chromadb/chroma/qdrant/milvus/weaviate/txtai/lancedb/deeplake reject after vllm/sglang/bentoml hang-guards v0.1.3276 (closes forever vector-DB / embedding-index leftovers that slipped past already-blocked ML model-serving / inference engines). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb clone.
+
 ## Overnight note 2026-12-03 ~21:18 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.93d; CPU window closed at tick).
