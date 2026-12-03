@@ -4,6 +4,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 
 ## Shipped (keep)
 
+- **v0.1.3284** — reject `python -m rpyc` / `pyro4` / `pyro5` / `zerorpc` / `nameko` / `grpclib` / `aiogrpc` / `grpc_tools` / `thriftpy2` / `jsonrpclib` / `jsonrpclib_pelix` (RPC / remote-object forever-server leftovers that slipped past already-blocked non-HTTP protocol-servers and stdlib `xmlrpc.server`; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3283** — Neon layout-daily: `.chat-kb-hint` opaque white-on-`#08120c` parity with empty/composer hints (shared Apple `#ffffff` mix left the expanded AI Chat message-list keyboard hint muddy on the Neon field).
 - **v0.1.3282** — reject `python -m aiosmtpd` / `pyftpdlib` / `amqtt` / `hbmqtt` / `gmqtt` / `dnslib` (non-HTTP protocol-server leftovers — SMTP / FTP / MQTT / DNS — that slipped past already-blocked HTTP/SOCKS proxies and stdlib `smtpd` / `socketserver`; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3273** — reject `python -m celery` / `rq` / `dramatiq` / `huey` / `arq` / `watchfiles` / `watchdog` (forever task-queue workers + file-watcher leftovers that slipped past already-blocked webbrowser / bpython / GUI-Tk / notebook; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
@@ -19,12 +20,12 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 ## Tried / context
 
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
-- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.03d).
-- Layout-daily Neon marked 2026-12-04 (Futuristic still DUE next layout day — day quota used). Dark was 2026-12-03.
-- Install/kickstart v0.1.3283; Discord Bot connected after restart.
+- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.07d).
+- Layout-daily Neon marked 2026-12-04 (Futuristic still DUE next layout day — day quota used; `.chat-kb-hint` still missing from Futuristic empty/composer remap). Dark was 2026-12-03.
+- Install/kickstart v0.1.3284; Discord Bot connected after restart.
 
 ## Next
 
-- Layout-daily Futuristic (due; same `.chat-kb-hint` gap likely + screen missing — when day quota opens). Capture `theme-neon.png` when TCC allows.
+- Layout-daily Futuristic (due; `.chat-kb-hint` missing from empty/composer remap + screen missing — when day quota opens). Capture `theme-neon.png` when TCC allows.
 - Mac feature-* window-only recapture when TCC allows.
-- Forever leftovers only if a clear new hang class appears — not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server clones.
+- Forever leftovers only if a clear new hang class appears — not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc clones.
