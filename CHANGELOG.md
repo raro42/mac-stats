@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3277] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `python -m chromadb` / `chroma` / `qdrant` / `milvus` / `weaviate` / `txtai` / `lancedb` / `deeplake` so Discord / Instant cannot hang on vector-DB / embedding-index leftovers that slipped past already-blocked vllm / sglang / bentoml guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3276] - 2026-12-03
 
 ### Fixed

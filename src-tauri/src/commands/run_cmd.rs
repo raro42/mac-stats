@@ -2493,6 +2493,18 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "infinity_emb"
             | "tensorrt_llm"
             | "trtllm"
+            // Vector-DB / embedding-index HTTP leftovers after vllm/sglang/bentoml —
+            // Discord cannot drive Chroma/Qdrant/Milvus/Weaviate/txtai/LanceDB/
+            // Deep Lake index servers (distinct from already-blocked LLM inference
+            // / model-serving daemons).
+            | "chromadb"
+            | "chroma"
+            | "qdrant"
+            | "milvus"
+            | "weaviate"
+            | "txtai"
+            | "lancedb"
+            | "deeplake"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2599,6 +2611,14 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("infinity_emb.")
         || full.starts_with("tensorrt_llm.")
         || full.starts_with("trtllm.")
+        || full.starts_with("chromadb.")
+        || full.starts_with("chroma.")
+        || full.starts_with("qdrant.")
+        || full.starts_with("milvus.")
+        || full.starts_with("weaviate.")
+        || full.starts_with("txtai.")
+        || full.starts_with("lancedb.")
+        || full.starts_with("deeplake.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3101,7 +3121,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `ray`, `dask`, `pyspark`, `ipyparallel`, `supervisor`, `supervisord`, `circus`, \
                  `vllm`, `sglang`, `llama_cpp`, `bentoml`, `mlserver`, `mosec`, `torchserve`, \
                  `text_generation_server`, `lmdeploy`, `openllm`, `infinity`, `infinity_emb`, \
-                 `tensorrt_llm`, `trtllm`, `code`, `asyncio`, `pdb`, …) stay out of Discord \
+                 `tensorrt_llm`, `trtllm`, `chromadb`, `chroma`, `qdrant`, `milvus`, `weaviate`, \
+                 `txtai`, `lancedb`, `deeplake`, `code`, `asyncio`, `pdb`, …) stay out of Discord \
                  (they never end / open a browser Discord cannot drive). Try `python3 -c 'print(1)'`, \
                  `python3 -m json.tool`, or a short script path."
                     .to_string(),
@@ -4004,6 +4025,37 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mvllm"
         ));
+        // Vector-DB / embedding-index leftovers after vllm/sglang/bentoml.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chromadb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chromadb.app"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chroma run"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qdrant"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m milvus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m weaviate"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m txtai"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lancedb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deeplake"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mchromadb"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -4286,6 +4338,43 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("torchserve")
                 || err.contains("vllm")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Vector-DB / embedding-index leftovers after vllm/sglang/bentoml.
+        let err = super::run_local_command("python3 -m chromadb.app")
+            .expect_err("hanging chromadb");
+        assert!(
+            err.contains("chromadb")
+                || err.contains("chroma")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m qdrant")
+            .expect_err("hanging qdrant");
+        assert!(
+            err.contains("qdrant")
+                || err.contains("chromadb")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m weaviate")
+            .expect_err("hanging weaviate");
+        assert!(
+            err.contains("weaviate")
+                || err.contains("milvus")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m lancedb")
+            .expect_err("hanging lancedb");
+        assert!(
+            err.contains("lancedb")
+                || err.contains("deeplake")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
