@@ -2190,6 +2190,22 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "granian"
             | "flask"
             | "django"
+            // Classic / async Python web forever-servers leftover after ASGI/WSGI
+            // binaries (uvicorn/gunicorn/flask/django) — Discord cannot drive.
+            | "aiohttp"
+            | "tornado"
+            | "bottle"
+            | "cherrypy"
+            | "cheroot"
+            | "sanic"
+            | "quart"
+            | "werkzeug"
+            | "starlette"
+            | "fastapi"
+            | "twisted"
+            | "falcon"
+            | "litestar"
+            | "blacksheep"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2206,6 +2222,20 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("granian.")
         || full.starts_with("flask.")
         || full.starts_with("django.")
+        || full.starts_with("aiohttp.")
+        || full.starts_with("tornado.")
+        || full.starts_with("bottle.")
+        || full.starts_with("cherrypy.")
+        || full.starts_with("cheroot.")
+        || full.starts_with("sanic.")
+        || full.starts_with("quart.")
+        || full.starts_with("werkzeug.")
+        || full.starts_with("starlette.")
+        || full.starts_with("fastapi.")
+        || full.starts_with("twisted.")
+        || full.starts_with("falcon.")
+        || full.starts_with("litestar.")
+        || full.starts_with("blacksheep.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -2686,8 +2716,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         {
             return Err(
                 "RUN_CMD: hanging `python -m` modules (`http.server`, `uvicorn`, `gunicorn`, \
-                 `flask`, `django`, `code`, `asyncio`, `pdb`, …) stay out of Discord (they never \
-                 end). Try `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
+                 `flask`, `django`, `aiohttp`, `tornado`, `bottle`, `cherrypy`, `sanic`, `quart`, \
+                 `werkzeug`, `starlette`, `fastapi`, `twisted`, `code`, `asyncio`, `pdb`, …) stay \
+                 out of Discord (they never end). Try `python3 -c 'print(1)'`, \
+                 `python3 -m json.tool`, or a short script path."
                     .to_string(),
             );
         }
@@ -3270,6 +3302,49 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -muvicorn app:app"
         ));
+        // Classic / async Python web leftovers after ASGI/WSGI binaries.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aiohttp.web"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tornado.httpserver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bottle"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cherrypy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cheroot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sanic server.app"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m quart run"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m werkzeug.serving"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m starlette"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fastapi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m twisted"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m falcon"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m litestar"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m blacksheep"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -3302,6 +3377,24 @@ mod run_cmd_stage_validate_tests {
         let err = super::run_local_command("python3 -m flask run").expect_err("hanging flask");
         assert!(
             err.contains("flask") || err.contains("never end") || err.contains("uvicorn"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m aiohttp.web")
+            .expect_err("hanging aiohttp");
+        assert!(
+            err.contains("aiohttp")
+                || err.contains("tornado")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m tornado")
+            .expect_err("hanging tornado");
+        assert!(
+            err.contains("tornado")
+                || err.contains("aiohttp")
+                || err.contains("never end")
+                || err.contains("hanging"),
             "unexpected err: {err}"
         );
         // Finite -m stays allowed (may fail on missing stdin JSON — must not be hang reject).

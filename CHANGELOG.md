@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3264] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects classic / async Python web forever-servers via `python -m` (`aiohttp`, `tornado`, `bottle`, `cherrypy`, `cheroot`, `sanic`, `quart`, `werkzeug`, `starlette`, `fastapi`, `twisted`, `falcon`, `litestar`, `blacksheep`) so Discord / Instant cannot hang on leftovers that slipped past already-blocked ASGI/WSGI binaries (`uvicorn` / `gunicorn` / `flask` / `django`). Tip: `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path.
+
 ## [0.1.3263] - 2026-12-03
 
 ### Fixed
