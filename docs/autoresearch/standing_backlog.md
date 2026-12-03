@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~20:54 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.92d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-flower-mitmproxy closed; **python -m ray/dask/pyspark/ipyparallel/supervisor/supervisord/circus hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3275; Bot connected.
+- Fuel: clear leftover after flower/honcho — `python -m ray` / `dask` / `pyspark` / `ipyparallel` still started forever distributed-compute clusters Discord cannot drive, and `supervisor` / `supervisord` / `circus` were process-control daemons distinct from already-blocked Procfile managers (honcho/foreman).
+- Shipped **v0.1.3275** — RUN_CMD rejects those distributed-compute/process-supervisor leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 05c0c7989; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-flower-mitmproxy + python-ray-supervisor closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray clone.
+
+## Overnight merge — v0.1.3275
+
+- RUN_CMD python -m ray/dask/pyspark/ipyparallel/supervisor/supervisord/circus reject after flower/prefect/honcho hang-guards v0.1.3274 (closes forever distributed-compute cluster + process-supervisor leftovers that slipped past already-blocked workflow orchestrators / Procfile managers). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray clone.
+
 ## Overnight note 2026-12-03 ~20:31 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.9d; CPU window closed at tick).
