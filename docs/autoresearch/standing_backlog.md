@@ -1,3 +1,18 @@
+## Overnight note 2026-12-03 ~02:25 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.15d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through asgi-wsgi-python closed; **python -m classic/async web forever-server hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3264; Bot connected.
+- Fuel: clear leftover after ASGI/WSGI binaries — `python -m aiohttp` / `tornado` / `bottle` / `cherrypy` / `cheroot` / `sanic` / `quart` / `werkzeug` / `starlette` / `fastapi` / `twisted` / `falcon` / `litestar` / `blacksheep` still ran forever web servers Discord cannot drive (slipped past already-blocked `uvicorn` / `gunicorn` / `flask` / `django` / `http.server`).
+- Shipped **v0.1.3264** — RUN_CMD rejects those leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ fe00490e2; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-03 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever-script leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through asgi-wsgi-python + classic-async-python-web closed; not another Quiet/Empty/asgi/aiohttp clone.
+
+## Overnight merge — v0.1.3264
+
+- RUN_CMD python -m classic/async web forever-server reject after ASGI/WSGI hang-guards v0.1.3263 (closes aiohttp/tornado/bottle/cherrypy/cheroot/sanic/quart/werkzeug/starlette/fastapi/twisted/falcon/litestar/blacksheep leftovers that slipped past already-blocked uvicorn/gunicorn/flask/django). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/asgi/aiohttp clone.
 ## Overnight note 2026-12-03 ~02:00 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.13d; CPU window closed at tick).
