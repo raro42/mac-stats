@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~20:31 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.9d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-celery-watchfiles closed; **python -m flower/prefect/airflow/dagster/luigi/locust/mitmproxy/mitmdump/mitmweb/scrapy/honcho/foreman hang reject shipped**.
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3274; Bot connected.
+- Fuel: clear leftover after celery/watchfiles — `python -m flower` / `prefect` / `airflow` / `dagster` / `luigi` still started forever workflow dashboards Discord cannot drive, `locust` / `mitmproxy` / `mitmdump` / `mitmweb` / `scrapy` were load-test/MITM/shell leftovers, and `honcho` / `foreman` were forever Procfile process managers (distinct from already-blocked workers/watchers).
+- Shipped **v0.1.3274** — RUN_CMD rejects those workflow/load-test/MITM/Procfile leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 8b87dd226; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-celery-watchfiles + python-flower-mitmproxy closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower clone.
+
+## Overnight merge — v0.1.3274
+
+- RUN_CMD python -m flower/prefect/airflow/dagster/luigi/locust/mitmproxy/mitmdump/mitmweb/scrapy/honcho/foreman reject after celery/rq/watchfiles hang-guards v0.1.3273 (closes forever workflow-orchestrator, load-test, MITM-proxy, and Procfile leftovers that slipped past already-blocked celery / watchfiles). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower clone.
+
 ## Overnight note 2026-12-03 ~20:07 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.88d; CPU window closed at tick).
