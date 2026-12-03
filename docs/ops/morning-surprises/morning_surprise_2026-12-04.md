@@ -10,16 +10,17 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 - **v0.1.3276** — reject `python -m vllm` / `sglang` / `llama_cpp` / `bentoml` / `mlserver` / `mosec` / `torchserve` / `text_generation_server` / `lmdeploy` / `openllm` / `infinity` / `infinity_emb` / `tensorrt_llm` / `trtllm` (ML model-serving leftovers that slipped past already-blocked ray / dask / supervisor; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3277** — reject `python -m chromadb` / `chroma` / `qdrant` / `milvus` / `weaviate` / `txtai` / `lancedb` / `deeplake` (vector-DB / embedding-index leftovers that slipped past already-blocked vllm / sglang / bentoml; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3278** — reject `python -m debugpy` / `ptvsd` / `pydevd` / `remote_pdb` / `web_pdb` / `pudb` / `ipdb` / `wdb` / `rpdb` (remote/IDE debugger-attach + extra interactive-debugger leftovers that slipped past already-blocked chromadb / pdb / ipython / bpython; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
+- **v0.1.3279** — reject `python -m mkdocs` / `sphinx_autobuild` / `livereload` / `pelican` / `lektor` / `nikola` / `grip` (docs / static-site live-reload leftovers that slipped past already-blocked debugpy / notebook / classic-web; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 
 ## Tried / context
 
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
-- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~1.97d).
+- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~1.98d).
 - Layout-daily Dark marked 2026-12-03 (Neon / Futuristic still DUE next calendar days — day quota used).
-- Install/kickstart v0.1.3278; Discord Bot connected after restart.
+- Install/kickstart v0.1.3279; Discord Bot connected after restart.
 
 ## Next
 
 - Layout-daily Neon (due; remaps empty / screen missing — need opaque offline connection-indicator hover like Dark + `theme-neon.png` when TCC / day quota allows).
 - Mac feature-* window-only recapture when TCC allows.
-- Forever leftovers only if a clear new hang class appears — not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy clones.
+- Forever leftovers only if a clear new hang class appears — not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs clones.

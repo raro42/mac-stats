@@ -1,3 +1,19 @@
+## Overnight note 2026-12-03 ~22:45 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~1.98d; CPU window closed at tick).
+- Layout daily: due=false (dark marked 2026-12-03; Neon/Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-debugger-attach closed; **python -m mkdocs/sphinx_autobuild/livereload/pelican/lektor/nikola/grip hang reject shipped** (clear new docs/live-reload hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window; install/kickstart v0.1.3279; Bot connected.
+- Fuel: clear leftover after debugpy — `python -m mkdocs` / `sphinx_autobuild` / `livereload` / `pelican` / `lektor` / `nikola` / `grip` still started forever docs/static-site preview servers Discord cannot drive (distinct from already-blocked notebook/data-app / classic-web / IDE debugger attach).
+- Shipped **v0.1.3279** — RUN_CMD rejects those docs/live-reload leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 818badb2f; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Neon (still DUE; remaps empty / screen missing) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-debugger-attach + python-docs-live-reload closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs clone.
+
+## Overnight merge — v0.1.3279
+
+- RUN_CMD python -m mkdocs/sphinx_autobuild/livereload/pelican/lektor/nikola/grip reject after debugpy hang-guards v0.1.3278 (closes forever docs/static-site live-reload leftovers that slipped past already-blocked notebook/classic-web / IDE debugger attach). Design-review grace (TCC); layout-daily dark already marked 2026-12-03. Next: layout Neon — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs clone.
+
 ## Overnight note 2026-12-03 ~22:10 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~1.97d; CPU window closed at tick).
