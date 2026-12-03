@@ -647,12 +647,76 @@ pub(crate) fn stage_requests_interactive_nslookup(stage: &str) -> bool {
     true
 }
 
+/// Strip a trailing `@version` from an npm package token (`serve@14`, `@scope/pkg@1`).
+fn npm_package_basename(pkg: &str) -> String {
+    let p = pkg.trim().to_ascii_lowercase();
+    if p.is_empty() {
+        return p;
+    }
+    if p.starts_with('@') {
+        // Scoped: keep `@scope/name`; drop only a second `@version` suffix.
+        if p.matches('@').count() >= 2 {
+            if let Some((name, _)) = p.rsplit_once('@') {
+                return name.to_string();
+            }
+        }
+        return p;
+    }
+    p.split('@').next().unwrap_or(&p).to_string()
+}
+
+/// Forever-server / forever-dev packages commonly launched via `npx` / `npm exec`.
+/// Leftover after already-blocked `npm start` / `npm run` / `node --run` — Discord cannot
+/// drive these static/dev servers (same forever-server hang class as `python -m http.server`).
+/// Finite CLIs (`cowsay`, `prettier`, `eslint`, `tsc`, …) stay allowed.
+fn is_hanging_npx_forever_server_package(pkg: &str) -> bool {
+    let name = npm_package_basename(pkg);
+    matches!(
+        name.as_str(),
+        "serve"
+            | "http-server"
+            | "live-server"
+            | "local-web-server"
+            | "static-server"
+            | "sirv"
+            | "sirv-cli"
+            | "vite"
+            | "webpack"
+            | "webpack-dev-server"
+            | "webpack-cli"
+            | "next"
+            | "nuxt"
+            | "nuxi"
+            | "remix"
+            | "astro"
+            | "parcel"
+            | "parcel-bundler"
+            | "snowpack"
+            | "browser-sync"
+            | "json-server"
+            | "nodemon"
+            | "pm2"
+            | "forever"
+            | "storybook"
+            | "turbo"
+            | "nx"
+            | "wrangler"
+            | "vercel"
+            | "netlify"
+            | "netlify-cli"
+            | "@storybook/cli"
+            | "@vue/cli"
+            | "@angular/cli"
+    )
+}
+
 /// True when bare `npx` (or only install flags like `-y`) would open an interactive npm shell,
-/// or when `npx -c` / `--call` would run a package script (forever-server leftover after
-/// already-blocked `npm run` / `npm start`).
+/// when `npx -c` / `--call` would run a package script (forever-server leftover after
+/// already-blocked `npm run` / `npm start`), or when the package is a forever-server /
+/// forever-dev binary (`serve`, `vite`, `http-server`, …) leftover after `node --run`.
 /// With a TTY, `npx` / `npx -y` prints “Entering npm script environment” and waits for `exit`.
 /// Discord / Instant cannot hold that shell (same hang class as interactive `nslookup` / REPL).
-/// One-shot forms with a package / command stay allowed (`npx cowsay hi`, `npx -y cowsay hi`).
+/// One-shot forms with a finite package stay allowed (`npx cowsay hi`, `npx -y cowsay hi`).
 pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
     let tokens = parse_arg(stage);
     let Some(first) = tokens.first() else {
@@ -675,8 +739,11 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
     while i < tokens.len() {
         let t = tokens[i].as_str();
         if t == "--" {
-            // Command must follow `--`.
-            return i + 1 >= tokens.len();
+            // Command must follow `--`; forever-server packages after `--` still hang.
+            if i + 1 >= tokens.len() {
+                return true;
+            }
+            return is_hanging_npx_forever_server_package(tokens[i + 1].as_str());
         }
         // `npx -c` / `--call` runs package scripts the same forever-server way as
         // already-blocked `npm run` / `npm start` (leftover after npm-start-run).
@@ -693,8 +760,11 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
             .iter()
             .any(|f| t.eq_ignore_ascii_case(f))
         {
-            // Consume package name; still need a command / positional to stay finite.
+            // Consume package name; forever-server `-p serve` hangs even with a command.
             if i + 1 < tokens.len() && !tokens[i + 1].starts_with('-') {
+                if is_hanging_npx_forever_server_package(tokens[i + 1].as_str()) {
+                    return true;
+                }
                 i += 2;
             } else {
                 i += 1;
@@ -703,6 +773,9 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
         }
         if let Some(rest) = t.strip_prefix("--package=") {
             if !rest.is_empty() {
+                if is_hanging_npx_forever_server_package(rest) {
+                    return true;
+                }
                 i += 1;
                 continue;
             }
@@ -732,8 +805,8 @@ pub(crate) fn stage_requests_interactive_npx(stage: &str) -> bool {
             i += 1;
             continue;
         }
-        // Positional package or command → finite one-shot.
-        return false;
+        // Positional package or command → finite one-shot unless forever-server package.
+        return is_hanging_npx_forever_server_package(t);
     }
     true
 }
@@ -747,8 +820,9 @@ fn npm_token_is_yes(t: &str) -> bool {
 }
 
 /// True when `npm exec` has no package / command (bare or flag-only) — same hang as bare `npx` —
-/// or when `-c` / `--call` runs a package script (forever-script leftover after `npm run`).
-/// One-shot forms with a package stay allowed (`npm exec cowsay -- hi`, `npm exec -y cowsay`).
+/// when `-c` / `--call` runs a package script (forever-script leftover after `npm run`),
+/// or when the package is a forever-server / forever-dev binary leftover after `node --run`.
+/// One-shot forms with a finite package stay allowed (`npm exec cowsay -- hi`, `npm exec -y cowsay`).
 fn npm_exec_is_interactive(rest: &[String]) -> bool {
     const PACKAGE_VALUE_FLAGS: &[&str] = &["-p", "--package"];
     const META_VALUE_FLAGS: &[&str] = &[
@@ -766,8 +840,11 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
     while i < rest.len() {
         let t = rest[i].as_str();
         if t == "--" {
-            // Command must follow `--`.
-            return i + 1 >= rest.len();
+            // Command must follow `--`; forever-server packages after `--` still hang.
+            if i + 1 >= rest.len() {
+                return true;
+            }
+            return is_hanging_npx_forever_server_package(rest[i + 1].as_str());
         }
         // `npm exec -c` / `--call` is the same forever-script leftover as `npm run`
         // (and as `npx -c`) after npm-start-run — reject always.
@@ -783,8 +860,11 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
             .iter()
             .any(|f| t.eq_ignore_ascii_case(f))
         {
-            // Consume package name; still need a command / positional to stay finite.
+            // Consume package name; forever-server `-p serve` hangs even with a command.
             if i + 1 < rest.len() && !rest[i + 1].starts_with('-') {
+                if is_hanging_npx_forever_server_package(rest[i + 1].as_str()) {
+                    return true;
+                }
                 i += 2;
             } else {
                 i += 1;
@@ -793,6 +873,9 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
         }
         if let Some(pkg) = t.strip_prefix("--package=") {
             if !pkg.is_empty() {
+                if is_hanging_npx_forever_server_package(pkg) {
+                    return true;
+                }
                 i += 1;
                 continue;
             }
@@ -822,8 +905,8 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
             i += 1;
             continue;
         }
-        // Positional package or command → finite one-shot.
-        return false;
+        // Positional package or command → finite one-shot unless forever-server package.
+        return is_hanging_npx_forever_server_package(t);
     }
     true
 }
@@ -842,6 +925,8 @@ fn npm_exec_is_interactive(rest: &[String]) -> bool {
 /// after create/exec/publish/explore: package lifecycle / script servers Discord cannot drive
 /// (same forever-server hang class as `python -m http.server` / `git daemon`).
 /// `npm x` is the `exec` alias — same bare/`-c`/`--call` hang leftover after npx-call.
+/// `npm exec serve` / `vite` / `http-server` / kin are forever-server leftovers after
+/// already-blocked `npm start` / `node --run` (same class as `npx serve`).
 /// `npm config edit` / `npm c edit` / `npm conf edit` open `$EDITOR` on the npmrc (same
 /// editor hang leftover as already-blocked `git config edit` / `npm edit`).
 /// Finite one-shots (`npm install`, `npm view`, `npm init -y`, `npm create -y …`,
@@ -2803,9 +2888,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
         }
         if cmd == "npx" && stage_requests_interactive_npx(stage) {
             return Err(
-                "RUN_CMD: interactive `npx` (no package) / `npx -c` / `npx --call` stays out of Discord \
-                 (interactive shell or forever script server never ends). \
-                 Try `npx -y cowsay hi` or `npx --yes <pkg> <args>` for a one-shot run."
+                "RUN_CMD: interactive `npx` (no package) / `npx -c` / `npx --call` / forever-server \
+                 packages (`serve`, `http-server`, `vite`, `next`, `nodemon`, …) stay out of Discord \
+                 (interactive shell or forever script/dev server never ends). \
+                 Try `npx -y cowsay hi` or `npx --yes <finite-pkg> <args>` for a one-shot run."
                     .to_string(),
             );
         }
@@ -2813,6 +2899,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
             return Err(
                 "RUN_CMD: interactive `npm login` / `npm adduser` / `npm init` / `npm create` / \
                  bare `npm exec` / `npm x` / `npm exec -c` / `npm x -c` / `npm exec --call` / \
+                 `npm exec` forever-server packages (`serve`, `vite`, `http-server`, …) / \
                  `npm publish` / `npm unpublish` / `npm edit` / bare `npm explore` / \
                  `npm start` / `npm stop` / `npm restart` / `npm run` / `npm run-script` / \
                  `npm rum` / `npm urn` / `npm config edit` / `npm c edit` / `npm conf edit` \
@@ -3582,6 +3669,19 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_npx(
             "npx -y -- cowsay hi"
         ));
+        // Forever-server packages leftover after node --run / npm start/run.
+        assert!(super::stage_requests_interactive_npx("npx serve"));
+        assert!(super::stage_requests_interactive_npx("npx -y serve ."));
+        assert!(super::stage_requests_interactive_npx("npx serve@14"));
+        assert!(super::stage_requests_interactive_npx("npx vite"));
+        assert!(super::stage_requests_interactive_npx("npx http-server"));
+        assert!(super::stage_requests_interactive_npx("npx -y next"));
+        assert!(super::stage_requests_interactive_npx("npx nodemon app.js"));
+        assert!(super::stage_requests_interactive_npx(
+            "npx --package=vite vite"
+        ));
+        assert!(super::stage_requests_interactive_npx("npx -p serve serve"));
+        assert!(super::stage_requests_interactive_npx("npx -- serve"));
         assert!(!super::stage_requests_interactive_npx("date"));
     }
 
@@ -3698,6 +3798,35 @@ mod run_cmd_stage_validate_tests {
                 && (err.contains("call") || err.contains("-c") || err.contains("forever")),
             "unexpected err: {err}"
         );
+        let err = super::run_local_command("npx -y serve .").expect_err("hanging npx serve");
+        assert!(
+            err.contains("npx")
+                && (err.contains("serve")
+                    || err.contains("forever")
+                    || err.contains("vite")
+                    || err.contains("http-server")),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("npx vite").expect_err("hanging npx vite");
+        assert!(
+            err.contains("npx")
+                && (err.contains("vite")
+                    || err.contains("serve")
+                    || err.contains("forever")
+                    || err.contains("http-server")),
+            "unexpected err: {err}"
+        );
+        // Finite npx stays allowed (may fail missing package — must not be hang reject).
+        let ok_or_missing = super::run_local_command("npx -y cowsay hi");
+        if let Err(e) = ok_or_missing {
+            assert!(
+                !e.contains("serve")
+                    && !e.contains("vite")
+                    && !e.contains("http-server")
+                    && !e.contains("forever-server"),
+                "finite npx cowsay must not hit forever-server reject: {e}"
+            );
+        }
     }
 
     #[test]
@@ -3733,6 +3862,16 @@ mod run_cmd_stage_validate_tests {
         assert!(!super::stage_requests_interactive_npm("npm exec cowsay -- hi"));
         assert!(!super::stage_requests_interactive_npm(
             "npm exec -y cowsay -- hi"
+        ));
+        // Forever-server packages via npm exec / npm x leftover after node --run.
+        assert!(super::stage_requests_interactive_npm("npm exec serve"));
+        assert!(super::stage_requests_interactive_npm("npm exec -y vite"));
+        assert!(super::stage_requests_interactive_npm(
+            "npm exec http-server -- ."
+        ));
+        assert!(super::stage_requests_interactive_npm("npm x -y next"));
+        assert!(super::stage_requests_interactive_npm(
+            "npm exec --package=serve serve"
         ));
         // publish / unpublish wait for OTP / confirm (create/exec leftover).
         assert!(super::stage_requests_interactive_npm("npm publish"));

@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3267] - 2026-12-03
+
+### Fixed
+- RUN_CMD rejects `npx` / `npm exec` / `npm x` forever-server packages (`serve`, `http-server`, `live-server`, `vite`, `next`, `nuxt`, `nodemon`, `webpack-dev-server`, …) so Discord / Instant cannot hang on static/dev servers that slipped past already-blocked `npm start` / `npm run` / `node --run`. Tip: `npx -y cowsay hi`, `npm exec -y cowsay -- hi`, `npm view`, `npm ls`, `npm pack`, `npm test`.
+
 ## [0.1.3266] - 2026-12-03
 
 ### Fixed
