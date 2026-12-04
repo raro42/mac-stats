@@ -2688,6 +2688,18 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "atomacos"
             | "atomac"
             | "autopy"
+            // Voice / mic forever-listener leftovers after desktop automation —
+            // Discord cannot drive speech_recognition/vosk/sounddevice/pyaudio
+            // streams that sit forever waiting on microphone / wake-word audio
+            // (distinct from already-blocked pyautogui screen-control loops and
+            // pynput raw input hooks — these are audio I/O event loops).
+            | "speech_recognition"
+            | "vosk"
+            | "sounddevice"
+            | "pyaudio"
+            | "pvporcupine"
+            | "pvrecorder"
+            | "pyttsx3"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2912,6 +2924,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("atomacos.")
         || full.starts_with("atomac.")
         || full.starts_with("autopy.")
+        || full.starts_with("speech_recognition.")
+        || full.starts_with("vosk.")
+        || full.starts_with("sounddevice.")
+        || full.starts_with("pyaudio.")
+        || full.starts_with("pvporcupine.")
+        || full.starts_with("pvrecorder.")
+        || full.starts_with("pyttsx3.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3434,7 +3453,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `webview`, `eel`, `cefpython3`, `flaskwebgui`, `rumps`, \
                  `pystray`, `pynput`, `keyboard`, `mouse`, `pyautogui`, \
                  `pydirectinput`, `mouseinfo`, `pywinauto`, `atomacos`, \
-                 `atomac`, `autopy`, \
+                 `atomac`, `autopy`, `speech_recognition`, `vosk`, \
+                 `sounddevice`, `pyaudio`, `pvporcupine`, `pvrecorder`, \
+                 `pyttsx3`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4825,6 +4846,34 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mpyautogui"
         ));
+        // Voice / mic forever-listener leftovers after desktop automation.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m speech_recognition"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m speech_recognition.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vosk"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sounddevice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyaudio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pvporcupine"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pvrecorder"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyttsx3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mspeech_recognition"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5686,6 +5735,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("atomacos")
                 || err.contains("pyautogui")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Voice / mic forever-listener leftovers after desktop automation.
+        let err = super::run_local_command("python3 -m speech_recognition")
+            .expect_err("hanging speech_recognition");
+        assert!(
+            err.contains("speech_recognition")
+                || err.contains("vosk")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m sounddevice")
+            .expect_err("hanging sounddevice");
+        assert!(
+            err.contains("sounddevice")
+                || err.contains("pyaudio")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pyaudio")
+            .expect_err("hanging pyaudio");
+        assert!(
+            err.contains("pyaudio")
+                || err.contains("sounddevice")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
