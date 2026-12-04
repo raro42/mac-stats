@@ -4,6 +4,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 
 ## Shipped (keep)
 
+- **v0.1.3296** — reject `python -m pyautogui` / `pydirectinput` / `mouseinfo` / `pywinauto` / `atomacos` / `atomac` / `autopy` (desktop automation / screen-control leftovers that slipped past already-blocked global input listeners (pynput/keyboard/mouse) and native widget GUIs (tkinter/PyQt); finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3295** — reject `python -m pynput` / `keyboard` / `mouse` (global input / hotkey listener leftovers that slipped past already-blocked menu-bar tray (rumps/pystray) and native widget GUIs (tkinter/PyQt); finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3294** — reject `python -m rumps` / `pystray` (menu-bar / status-item tray leftovers that slipped past already-blocked desktop webview / CEF (pywebview/…) and native widget GUIs (tkinter/PyQt); finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3293** — reject `python -m pywebview` / `webview` / `eel` / `cefpython3` / `flaskwebgui` (embedded desktop webview / CEF leftovers that slipped past already-blocked TUI frameworks (textual/…) and native widget GUIs (tkinter/PyQt); finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
@@ -33,10 +34,10 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
 - Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.25d).
 - Layout-daily Neon + Futuristic marked 2026-12-04 (Architect remaps already present — spot-check next layout day). Dark was 2026-12-03.
-- Install/kickstart v0.1.3295; Discord Bot connected after restart.
+- Install/kickstart v0.1.3296; Discord Bot connected after restart.
 
 ## Next
 
 - Capture `theme-futuristic.png` / `theme-neon.png` when TCC allows.
 - Mac feature-* window-only recapture when TCC allows.
-- Forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through desktop-webview + menu-bar-tray closed; not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps clones.
+- Forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through input-hotkey-listener + desktop-automation closed; not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui clones.
