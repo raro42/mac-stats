@@ -1,3 +1,18 @@
+## Overnight note 2026-12-04 ~05:00 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.25d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through menu-bar-tray closed; **python -m pynput/keyboard/mouse hang reject shipped** (clear new global input / hotkey listener hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3295; Bot connected.
+- Fuel: clear leftover after menu-bar tray — `python -m pynput` / `keyboard` / `mouse` still started forever OS-level input/hotkey listeners Discord cannot drive (distinct from already-blocked rumps/pystray tray apps and tkinter/PyQt windows — headless input hooks).
+- Shipped **v0.1.3295** — RUN_CMD rejects those input-listener leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 9e1f55ffa; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through menu-bar-tray + input-hotkey-listener closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput clone.
+
+## Overnight merge — v0.1.3295
+
+- RUN_CMD python -m pynput/keyboard/mouse reject after menu-bar-tray hang-guards v0.1.3294 (closes forever global input / hotkey listener leftovers that slipped past already-blocked rumps/pystray tray and native widget GUIs). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput clone.
 ## Overnight note 2026-12-04 ~04:35 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.24d; CPU window closed at tick).

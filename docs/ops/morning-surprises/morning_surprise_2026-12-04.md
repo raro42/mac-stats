@@ -4,6 +4,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 
 ## Shipped (keep)
 
+- **v0.1.3295** — reject `python -m pynput` / `keyboard` / `mouse` (global input / hotkey listener leftovers that slipped past already-blocked menu-bar tray (rumps/pystray) and native widget GUIs (tkinter/PyQt); finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3294** — reject `python -m rumps` / `pystray` (menu-bar / status-item tray leftovers that slipped past already-blocked desktop webview / CEF (pywebview/…) and native widget GUIs (tkinter/PyQt); finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3293** — reject `python -m pywebview` / `webview` / `eel` / `cefpython3` / `flaskwebgui` (embedded desktop webview / CEF leftovers that slipped past already-blocked TUI frameworks (textual/…) and native widget GUIs (tkinter/PyQt); finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3292** — reject `python -m textual` / `urwid` / `asciimatics` / `npyscreen` / `jupyter_console` / `xonsh` (general TUI app framework / interactive console-frontend leftovers that slipped past already-blocked data-explorer TUIs (duckdb/harlequin/visidata) and python REPL; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
@@ -30,9 +31,9 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 ## Tried / context
 
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
-- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.24d).
+- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.25d).
 - Layout-daily Neon + Futuristic marked 2026-12-04 (Architect remaps already present — spot-check next layout day). Dark was 2026-12-03.
-- Install/kickstart v0.1.3294; Discord Bot connected after restart.
+- Install/kickstart v0.1.3295; Discord Bot connected after restart.
 
 ## Next
 
