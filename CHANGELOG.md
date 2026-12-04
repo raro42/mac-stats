@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3302] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m mss` / `dxcam` / `bettercam` / `pyscreenshot` / `desktopmagic` / `python_mss` so Discord / Instant cannot hang on screen-capture / framebuffer-grab forever leftovers that slipped past already-blocked browser-automation (selenium/…) and desktop automation (pyautogui/…) (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3301] - 2026-12-04
 
 ### Fixed

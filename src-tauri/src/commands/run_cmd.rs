@@ -2749,6 +2749,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pyppeteer"
             | "seleniumwire"
             | "helium"
+            // Screen-capture / framebuffer-grab forever leftovers after browser-
+            // automation — Discord cannot drive mss/dxcam/… that sit forever
+            // pumping screen frames (distinct from already-blocked selenium
+            // WebDriver sessions and pyautogui input injection — these are
+            // continuous framebuffer capture loops).
+            | "mss"
+            | "dxcam"
+            | "bettercam"
+            | "pyscreenshot"
+            | "desktopmagic"
+            | "python_mss"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3009,6 +3020,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pyppeteer.")
         || full.starts_with("seleniumwire.")
         || full.starts_with("helium.")
+        || full.starts_with("mss.")
+        || full.starts_with("dxcam.")
+        || full.starts_with("bettercam.")
+        || full.starts_with("pyscreenshot.")
+        || full.starts_with("desktopmagic.")
+        || full.starts_with("python_mss.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3539,7 +3556,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `easyhid`, `cython_hidapi`, `scapy`, `pyshark`, `pcapy`, \
                  `pcapyplus`, `pypcap`, `netfilterqueue`, `nflog`, \
                  `selenium`, `playwright`, `splinter`, `pyppeteer`, \
-                 `seleniumwire`, `helium`, \
+                 `seleniumwire`, `helium`, `mss`, `dxcam`, `bettercam`, \
+                 `pyscreenshot`, `desktopmagic`, `python_mss`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5073,6 +5091,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mselenium"
         ));
+        // Screen-capture / framebuffer-grab forever leftovers after browser-automation.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mss"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mss.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dxcam"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bettercam"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyscreenshot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m desktopmagic"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_mss"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mmss"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6074,6 +6117,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pyppeteer")
                 || err.contains("selenium")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Screen-capture / framebuffer-grab forever leftovers after browser-automation.
+        let err = super::run_local_command("python3 -m mss")
+            .expect_err("hanging mss");
+        assert!(
+            err.contains("mss")
+                || err.contains("dxcam")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m dxcam")
+            .expect_err("hanging dxcam");
+        assert!(
+            err.contains("dxcam")
+                || err.contains("mss")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pyscreenshot")
+            .expect_err("hanging pyscreenshot");
+        assert!(
+            err.contains("pyscreenshot")
+                || err.contains("mss")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
