@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3300] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m scapy` / `pyshark` / `pcapy` / `pcapyplus` / `pypcap` / `netfilterqueue` / `nflog` so Discord / Instant cannot hang on packet-capture / sniff forever leftovers that slipped past already-blocked USB / HID device-I/O listeners (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3299] - 2026-12-04
 
 ### Fixed

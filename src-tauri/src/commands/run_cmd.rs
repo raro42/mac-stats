@@ -2726,6 +2726,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "hidapi"
             | "easyhid"
             | "cython_hidapi"
+            // Packet-capture / sniff forever leftovers after USB/HID —
+            // Discord cannot drive scapy/pyshark/pcapy/… that sit forever
+            // waiting on live frames (distinct from already-blocked USB/HID
+            // bus I/O — these are network capture event loops).
+            | "scapy"
+            | "pyshark"
+            | "pcapy"
+            | "pcapyplus"
+            | "pypcap"
+            | "netfilterqueue"
+            | "nflog"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2973,6 +2984,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("hidapi.")
         || full.starts_with("easyhid.")
         || full.starts_with("cython_hidapi.")
+        || full.starts_with("scapy.")
+        || full.starts_with("pyshark.")
+        || full.starts_with("pcapy.")
+        || full.starts_with("pcapyplus.")
+        || full.starts_with("pypcap.")
+        || full.starts_with("netfilterqueue.")
+        || full.starts_with("nflog.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3500,7 +3518,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `pyttsx3`, `bleak`, `bluepy`, `pybluez`, `bleson`, \
                  `adafruit_ble`, `zeroconf`, `netdisco`, `pybonjour`, \
                  `pyusb`, `usb`, `usb1`, `libusb1`, `hid`, `hidapi`, \
-                 `easyhid`, `cython_hidapi`, \
+                 `easyhid`, `cython_hidapi`, `scapy`, `pyshark`, `pcapy`, \
+                 `pcapyplus`, `pypcap`, `netfilterqueue`, `nflog`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4981,6 +5000,34 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mpyusb"
         ));
+        // Packet-capture / sniff forever leftovers after USB/HID.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scapy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scapy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyshark"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pcapy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pcapyplus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pypcap"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m netfilterqueue"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nflog"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mscapy"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5926,6 +5973,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("usb1")
                 || err.contains("pyusb")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Packet-capture / sniff forever leftovers after USB/HID.
+        let err = super::run_local_command("python3 -m scapy")
+            .expect_err("hanging scapy");
+        assert!(
+            err.contains("scapy")
+                || err.contains("pyshark")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pyshark")
+            .expect_err("hanging pyshark");
+        assert!(
+            err.contains("pyshark")
+                || err.contains("scapy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pcapy")
+            .expect_err("hanging pcapy");
+        assert!(
+            err.contains("pcapy")
+                || err.contains("scapy")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
