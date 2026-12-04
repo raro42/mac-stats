@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3295] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m pynput` / `keyboard` / `mouse` so Discord / Instant cannot hang on global input / hotkey listener leftovers that slipped past already-blocked menu-bar tray (rumps/pystray) and native widget GUIs (tkinter/PyQt) (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3294] - 2026-12-04
 
 ### Fixed

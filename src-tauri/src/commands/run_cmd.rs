@@ -2668,6 +2668,14 @@ fn is_hanging_python_module(module: &str) -> bool {
             // these are tray-only event loops that wait forever).
             | "rumps"
             | "pystray"
+            // Global input / hotkey listener leftovers after menu-bar tray —
+            // Discord cannot drive pynput/keyboard/mouse OS-level listeners
+            // that sit forever waiting for key/mouse events with no Discord-
+            // visible UI (distinct from already-blocked rumps/pystray tray
+            // apps and tkinter/PyQt windows — these are headless input hooks).
+            | "pynput"
+            | "keyboard"
+            | "mouse"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2882,6 +2890,9 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("flaskwebgui.")
         || full.starts_with("rumps.")
         || full.starts_with("pystray.")
+        || full.starts_with("pynput.")
+        || full.starts_with("keyboard.")
+        || full.starts_with("mouse.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3402,7 +3413,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `harlequin`, `visidata`, `textual`, `urwid`, `asciimatics`, \
                  `npyscreen`, `jupyter_console`, `xonsh`, `pywebview`, \
                  `webview`, `eel`, `cefpython3`, `flaskwebgui`, `rumps`, \
-                 `pystray`, \
+                 `pystray`, `pynput`, `keyboard`, `mouse`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4749,6 +4760,22 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mrumps"
         ));
+        // Global input / hotkey listener leftovers after menu-bar tray.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pynput"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pynput.keyboard"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m keyboard"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mouse"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpynput"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5553,6 +5580,35 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pystray")
                 || err.contains("rumps")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Global input / hotkey listener leftovers after menu-bar tray.
+        let err = super::run_local_command("python3 -m pynput")
+            .expect_err("hanging pynput");
+        assert!(
+            err.contains("pynput")
+                || err.contains("keyboard")
+                || err.contains("mouse")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m keyboard")
+            .expect_err("hanging keyboard");
+        assert!(
+            err.contains("keyboard")
+                || err.contains("pynput")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m mouse")
+            .expect_err("hanging mouse");
+        assert!(
+            err.contains("mouse")
+                || err.contains("pynput")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
