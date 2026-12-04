@@ -2599,6 +2599,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "etcd3"
             | "consul"
             | "kazoo"
+            // WebSocket / Socket.IO forever listeners leftover after NATS/Pulsar —
+            // Discord cannot drive `websockets` / `socketio` / `engineio` event loops
+            // (distinct from already-blocked HTTP ASGI/WSGI servers like aiohttp/
+            // uvicorn/tornado — these are persistent bidirectional socket daemons,
+            // not request/response HTTP stubs or broker-consumer wait loops).
+            | "websockets"
+            | "websocket"
+            | "socketio"
+            | "python_socketio"
+            | "engineio"
+            | "python_engineio"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2776,6 +2787,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("etcd3.")
         || full.starts_with("consul.")
         || full.starts_with("kazoo.")
+        || full.starts_with("websockets.")
+        || full.starts_with("websocket.")
+        || full.starts_with("socketio.")
+        || full.starts_with("python_socketio.")
+        || full.starts_with("engineio.")
+        || full.starts_with("python_engineio.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3289,7 +3306,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `zerorpc`, `nameko`, `grpclib`, `aiogrpc`, `grpc_tools`, `thriftpy2`, \
                  `jsonrpclib`, `jsonrpclib_pelix`, `pika`, `kombu`, `aio_pika`, \
                  `aiokafka`, `kafka`, `redis`, `aredis`, `aioredis`, `nats`, `pulsar`, \
-                 `memcached`, `pymemcache`, `etcd3`, `consul`, `kazoo`, `code`, `asyncio`, \
+                 `memcached`, `pymemcache`, `etcd3`, `consul`, `kazoo`, `websockets`, \
+                 `websocket`, `socketio`, `python_socketio`, `engineio`, `python_engineio`, \
+                 `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
                  `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
@@ -4490,6 +4509,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mnats"
         ));
+        // WebSocket / Socket.IO leftovers after NATS/Pulsar / HTTP ASGI.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m websockets"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m websockets.legacy.server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m websocket"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m socketio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_socketio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m engineio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_engineio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mwebsockets"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5098,6 +5142,43 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("kazoo")
                 || err.contains("consul")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // WebSocket / Socket.IO leftovers after NATS/Pulsar / HTTP ASGI.
+        let err = super::run_local_command("python3 -m websockets")
+            .expect_err("hanging websockets");
+        assert!(
+            err.contains("websockets")
+                || err.contains("socketio")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m websockets.legacy.server")
+            .expect_err("hanging websockets.legacy");
+        assert!(
+            err.contains("websockets")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m socketio")
+            .expect_err("hanging socketio");
+        assert!(
+            err.contains("socketio")
+                || err.contains("engineio")
+                || err.contains("websockets")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m engineio")
+            .expect_err("hanging engineio");
+        assert!(
+            err.contains("engineio")
+                || err.contains("socketio")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

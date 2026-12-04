@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3287] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m websockets` / `websocket` / `socketio` / `python_socketio` / `engineio` / `python_engineio` so Discord / Instant cannot hang on WebSocket / Socket.IO forever listeners that slipped past already-blocked HTTP ASGI/WSGI and NATS/Pulsar alt-messaging guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3286] - 2026-12-04
 
 ### Fixed
