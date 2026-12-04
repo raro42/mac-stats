@@ -1,3 +1,18 @@
+## Overnight note 2026-12-04 ~04:35 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.24d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through desktop-webview closed; **python -m rumps/pystray hang reject shipped** (clear new menu-bar / status-item tray hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3294; Bot connected.
+- Fuel: clear leftover after desktop-webview — `python -m rumps` / `pystray` still started forever menu-bar / status-item tray apps Discord cannot drive (distinct from already-blocked tkinter/PyQt native widget GUIs and pywebview/CEF embedded browsers).
+- Shipped **v0.1.3294** — RUN_CMD rejects those menu-bar tray leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 70f1e00df; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through desktop-webview + menu-bar-tray closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps clone.
+
+## Overnight merge — v0.1.3294
+
+- RUN_CMD python -m rumps/pystray reject after desktop-webview hang-guards v0.1.3293 (closes forever menu-bar / status-item tray leftovers that slipped past already-blocked pywebview/CEF and native widget GUIs). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps clone.
 ## Overnight note 2026-12-04 ~04:10 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.22d; CPU window closed at tick).
