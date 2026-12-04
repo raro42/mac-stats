@@ -1,3 +1,18 @@
+## Overnight note 2026-12-04 ~22:05 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.97d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through screen-capture-grab closed; **python -m cv2/opencv/picamera/picamera2/pygrabber/v4l2capture/simplecv hang reject shipped** (clear new camera/webcam-capture forever hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3303; Bot connected.
+- Fuel: clear leftover after screen-capture — `python -m cv2` / `opencv` / `picamera` / `picamera2` / `pygrabber` / `v4l2capture` / `simplecv` still started forever camera/webcam video-device capture loops Discord cannot drive (distinct from already-blocked mss/dxcam display framebuffer grabs and speech_recognition mic audio).
+- Shipped **v0.1.3303** — RUN_CMD rejects those camera/webcam leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 2bc51a04f; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-05 note + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through screen-capture-grab + camera-webcam-capture closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2 clone.
+
+## Overnight merge — v0.1.3303
+
+- RUN_CMD python -m cv2/opencv/picamera/picamera2/pygrabber/v4l2capture/simplecv reject after screen-capture hang-guards v0.1.3302 (closes forever camera/webcam video-device capture leftovers that slipped past already-blocked mss framebuffer grabs and speech_recognition mic). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2 clone.
 ## Overnight note 2026-12-04 ~21:40 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.95d; CPU window closed at tick).
