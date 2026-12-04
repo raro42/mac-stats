@@ -1,3 +1,18 @@
+## Overnight note 2026-12-04 ~02:00 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.13d; CPU window closed at tick).
+- Layout daily: due=false (Neon marked 2026-12-04; Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-websocket-socketio + Neon chat-kb-hint closed; **python -m zmq/pyzmq/nng/pynng/nanomsg hang reject shipped** (clear new ZeroMQ / nanomsg brokerless messaging hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3288; Bot connected.
+- Fuel: clear leftover after WebSocket / Socket.IO — `python -m zmq` / `pyzmq` / `nng` / `pynng` / `nanomsg` still started forever brokerless messaging socket event loops Discord cannot drive (distinct from already-blocked Redis/Kafka/AMQP/NATS broker-consumers and WebSocket/Socket.IO daemons).
+- Shipped **v0.1.3288** — RUN_CMD rejects those ZeroMQ/nanomsg leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 586b2d617; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Futuristic (still DUE; `.chat-kb-hint` missing from empty/composer remap group) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-websocket-socketio + zeromq-nanomsg closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq clone.
+
+## Overnight merge — v0.1.3288
+
+- RUN_CMD python -m zmq/pyzmq/nng/pynng/nanomsg reject after WebSocket hang-guards v0.1.3287 (closes forever ZeroMQ / nanomsg brokerless messaging leftovers that slipped past already-blocked WebSocket / Socket.IO and NATS/Pulsar). Design-review grace (TCC); layout-daily Neon already marked 2026-12-04. Next: layout Futuristic — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq clone.
 ## Overnight note 2026-12-04 ~01:40 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.12d; CPU window closed at tick).

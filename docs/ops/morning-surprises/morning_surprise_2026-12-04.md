@@ -4,6 +4,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 
 ## Shipped (keep)
 
+- **v0.1.3288** — reject `python -m zmq` / `pyzmq` / `nng` / `pynng` / `nanomsg` (ZeroMQ / nanomsg brokerless messaging leftovers that slipped past already-blocked WebSocket / Socket.IO and NATS/Pulsar; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3287** — reject `python -m websockets` / `websocket` / `socketio` / `python_socketio` / `engineio` / `python_engineio` (WebSocket / Socket.IO forever-listener leftovers that slipped past already-blocked HTTP ASGI/WSGI and NATS/Pulsar alt-messaging; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3286** — reject `python -m nats` / `pulsar` / `memcached` / `pymemcache` / `etcd3` / `consul` / `kazoo` (alt-messaging / memcache / coordination leftovers that slipped past already-blocked Redis / Kafka / AMQP broker-consumers; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3285** — reject `python -m pika` / `kombu` / `aio_pika` / `aiokafka` / `kafka` / `redis` / `aredis` / `aioredis` (AMQP / Kafka / Redis broker-consumer leftovers that slipped past already-blocked Celery task workers and RPC / remote-object remoting; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
@@ -23,12 +24,12 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 ## Tried / context
 
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
-- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.12d).
+- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.13d).
 - Layout-daily Neon marked 2026-12-04 (Futuristic still DUE next layout day — day quota used; `.chat-kb-hint` still missing from Futuristic empty/composer remap). Dark was 2026-12-03.
-- Install/kickstart v0.1.3287; Discord Bot connected after restart.
+- Install/kickstart v0.1.3288; Discord Bot connected after restart.
 
 ## Next
 
 - Layout-daily Futuristic (due; `.chat-kb-hint` missing from empty/composer remap + screen missing — when day quota opens). Capture `theme-neon.png` when TCC allows.
 - Mac feature-* window-only recapture when TCC allows.
-- Forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through alt-messaging-coord + websocket-socketio closed; not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets clones.
+- Forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through websocket-socketio + zeromq-nanomsg closed; not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq clones.
