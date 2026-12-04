@@ -1,3 +1,18 @@
+## Overnight note 2026-12-04 ~03:20 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.18d; CPU window closed at tick).
+- Layout daily: due=false → **Futuristic** shipped anyway as standing-backlog twin of Neon chat-kb-hint (day already had Neon mark; marked Futuristic after ship).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-data-explorer-tui + Neon chat-kb-hint closed; **Futuristic `.chat-kb-hint` opaque remap shipped** (clear contrast gap vs empty/composer).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3291; Bot connected.
+- Fuel: layout-daily / standing — Futuristic `.chat-kb-hint` lagged `.chat-empty-kb-hint` / `.chat-composer-kb-hint` and still mixed Apple `#ffffff`, so the expanded AI Chat message-list keyboard hint looked muddy on the Futuristic field (Neon parity).
+- Shipped **v0.1.3291** — Futuristic `.chat-kb-hint` opaque white-on-`#0b0b10` parity with empty/composer hints.
+- Ratchet keep @ 9fbc1315; install/kickstart + push (runtime UI).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through data-explorer-tui + Futuristic chat-kb-hint closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb clone.
+
+## Overnight merge — v0.1.3291
+
+- Futuristic `.chat-kb-hint` opaque remap after Neon chat-kb-hint v0.1.3283 (closes the same message-list keyboard-hint contrast gap on Futuristic `#0b0b10`). Design-review grace (TCC); layout-daily Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb clone.
 ## Overnight note 2026-12-04 ~02:50 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.16d; CPU window closed at tick).

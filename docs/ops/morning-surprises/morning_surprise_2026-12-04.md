@@ -4,6 +4,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 
 ## Shipped (keep)
 
+- **v0.1.3291** — Futuristic layout-daily: `.chat-kb-hint` opaque white-on-`#0b0b10` parity with empty/composer hints (shared Apple `#ffffff` mix left the expanded AI Chat message-list keyboard hint muddy on the Futuristic field — same gap Neon closed in v0.1.3283).
 - **v0.1.3290** — reject `python -m duckdb` / `harlequin` / `visidata` (interactive data-explorer / embedded-SQL TUI leftovers that slipped past already-blocked remote DB client shells (pgcli/…) and python REPL; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3289** — reject `python -m pgcli` / `mycli` / `litecli` / `iredis` / `mssql_cli` / `sqlcl` / `serial.tools.miniterm` (interactive DB / TTY client-shell leftovers that slipped past already-blocked python REPL and ZeroMQ / nanomsg; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3288** — reject `python -m zmq` / `pyzmq` / `nng` / `pynng` / `nanomsg` (ZeroMQ / nanomsg brokerless messaging leftovers that slipped past already-blocked WebSocket / Socket.IO and NATS/Pulsar; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
@@ -26,12 +27,12 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-03 20:00 → 2026-1
 ## Tried / context
 
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
-- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.16d).
-- Layout-daily Neon marked 2026-12-04 (Futuristic still DUE next layout day — day quota used; `.chat-kb-hint` still missing from Futuristic empty/composer remap). Dark was 2026-12-03.
-- Install/kickstart v0.1.3290; Discord Bot connected after restart.
+- Design-review grace (Screen Recording TCC / Display Shield; surfaces ~2.18d).
+- Layout-daily Futuristic marked 2026-12-04 (closes Neon twin `.chat-kb-hint` gap; Architect spot-check next). Neon was earlier same night; Dark was 2026-12-03.
+- Install/kickstart v0.1.3291; Discord Bot connected after restart.
 
 ## Next
 
-- Layout-daily Futuristic (due; `.chat-kb-hint` missing from empty/composer remap + screen missing — when day quota opens). Capture `theme-neon.png` when TCC allows.
+- Capture `theme-futuristic.png` / `theme-neon.png` when TCC allows.
 - Mac feature-* window-only recapture when TCC allows.
-- Forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through db-tty-shell + data-explorer-tui closed; not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb clones.
+- Forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through data-explorer-tui + Futuristic chat-kb-hint closed; not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb clones.
