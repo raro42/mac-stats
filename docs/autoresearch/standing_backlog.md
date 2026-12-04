@@ -1,3 +1,19 @@
+## Overnight note 2026-12-05 ~00:20 CET
+- Digester open: design-review candidate (stale feature-agent-ops.png ~3.1d); create-tool/time/prior Slowest filtered as shipped noise.
+- Design review due=true → **feature-agent-ops** (polish-without-capture; `screencapture -l` TCC / window buried under Discord).
+- Layout daily: due=true Neon (screen missing; remaps none) — deferred this tick (design-review priority).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through video-media-demux closed; design-review Live None yet polish shipped.
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3305; Bot connected.
+- Fuel: design-review Agent Ops — Live overview + Sessions tab empty source/session id still said cold **Unknown** after Runs meta already warmed to **None yet**.
+- Shipped **v0.1.3305** — Agent Ops Live empty source/session id show **None yet** (Runs meta parity).
+- Ratchet keep @ d790cfc13; install/kickstart + push (runtime UI); polish grace marked feature-agent-ops.
+- Morning surprise: refresh 2026-12-05 note + archive.
+- Next fuel: layout Neon (screen missing) when day quota / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through video-media-demux + Live None yet closed; not another Quiet/Empty/aiohttp/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
+## Overnight merge — v0.1.3305
+
+- Agent Ops Live empty source/session id → **None yet** after Runs meta warm (design-review feature-agent-ops polish-without-capture; TCC blocked window capture). Layout-daily Neon still DUE. Next: layout Neon / TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
 ## Overnight note 2026-12-04 ~22:30 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.98d; CPU window closed at tick).
