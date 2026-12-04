@@ -1648,7 +1648,10 @@ body.theme-futuristic .chat-empty.is-ready .chat-empty-copy {
   opacity: 1;
 }
 body.theme-futuristic .chat-empty-kb-hint,
-body.theme-futuristic .chat-composer-kb-hint {
+body.theme-futuristic .chat-composer-kb-hint,
+body.theme-futuristic .chat-kb-hint {
+  /* Message-list kb hint lagged empty/composer: shared rule mixed Apple #ffffff
+   * → muddy ink on Futuristic field. Opaque white-on-#0b0b10 parity with Neon. */
   color: color-mix(in srgb, #ffffff 63%, #0b0b10);
   opacity: 1;
 }

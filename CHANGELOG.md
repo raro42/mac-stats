@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3291] - 2026-12-04
+
+### Fixed
+- Futuristic theme: `.chat-kb-hint` now remaps opaque white-on-`#0b0b10` with empty/composer hints (same Neon parity gap — shared Apple `#ffffff` mix left the message-list keyboard hint muddy on the Futuristic field).
+
 ## [0.1.3290] - 2026-12-04
 
 ### Fixed
