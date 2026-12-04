@@ -1,3 +1,19 @@
+## Overnight note 2026-12-04 ~21:15 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.93d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through packet-capture-sniff closed; **python -m selenium/playwright/splinter/pyppeteer/seleniumwire/helium hang reject shipped** (clear new browser-automation forever hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3301; Bot connected.
+- Fuel: clear leftover after packet-capture — `python -m selenium` / `playwright` / `splinter` / `pyppeteer` / `seleniumwire` / `helium` still started forever browser/WebDriver/CDP sessions Discord cannot drive (distinct from already-blocked npx playwright/puppeteer and packet sniff).
+- Shipped **v0.1.3301** — RUN_CMD rejects those browser-automation leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 5aa611eea; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-05 note + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through packet-capture-sniff + browser-automation closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium clone.
+
+## Overnight merge — v0.1.3301
+
+- RUN_CMD python -m selenium/playwright/splinter/pyppeteer/seleniumwire/helium reject after packet-capture hang-guards v0.1.3300 (closes forever browser-automation leftovers that slipped past already-blocked packet sniff and npx Playwright/Puppeteer). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium clone.
+
 ## Overnight note 2026-12-04 ~20:50 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.92d; CPU window closed at tick).

@@ -4,6 +4,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-04 20:00 → 2026-1
 
 ## Shipped (keep)
 
+- **v0.1.3301** — reject `python -m selenium` / `playwright` / `splinter` / `pyppeteer` / `seleniumwire` / `helium` (browser-automation forever leftovers that slipped past already-blocked packet-capture / sniff and npx Playwright/Puppeteer; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3300** — reject `python -m scapy` / `pyshark` / `pcapy` / `pcapyplus` / `pypcap` / `netfilterqueue` / `nflog` (packet-capture / sniff forever leftovers that slipped past already-blocked USB / HID device-I/O listeners; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3299** — reject `python -m pyusb` / `usb` / `usb1` / `libusb1` / `hid` / `hidapi` / `easyhid` / `cython_hidapi` (USB / HID forever device-I/O leftovers that slipped past already-blocked BLE / mDNS device-discovery scanners; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
 - **v0.1.3298** — reject `python -m bleak` / `bluepy` / `pybluez` / `bleson` / `adafruit_ble` / `zeroconf` / `netdisco` / `pybonjour` (BLE / mDNS device-discovery forever-scanner leftovers that slipped past already-blocked voice/mic listeners; finite `python3 -c` / `python3 -m json.tool` / short scripts stay allowed).
@@ -11,11 +12,11 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-04 20:00 → 2026-1
 ## Tried / context
 
 - Digester open empty (create-tool/time/prior Slowest filtered as shipped noise).
-- Design-review grace (Screen Recording TCC / Display Shield; Agent Ops ~2.9d).
+- Design-review grace (Screen Recording TCC / Display Shield; Agent Ops ~2.93d).
 - Layout-daily Neon + Futuristic marked 2026-12-04 (Architect remaps already present — spot-check next layout day).
-- Install/kickstart v0.1.3300; Discord Bot connected after restart.
+- Install/kickstart v0.1.3301; Discord Bot connected after restart.
 
 ## Next
 
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through usb-hid-device + packet-capture-sniff closed; not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy clones.
+- Forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through packet-capture-sniff + browser-automation closed; not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium clones.
