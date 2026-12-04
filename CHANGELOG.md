@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3296] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m pyautogui` / `pydirectinput` / `mouseinfo` / `pywinauto` / `atomacos` / `atomac` / `autopy` so Discord / Instant cannot hang on desktop automation / screen-control leftovers that slipped past already-blocked global input listeners (pynput/keyboard/mouse) and native widget GUIs (tkinter/PyQt) (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3295] - 2026-12-04
 
 ### Fixed

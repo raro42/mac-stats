@@ -2676,6 +2676,18 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pynput"
             | "keyboard"
             | "mouse"
+            // Desktop automation / screen-control leftovers after pynput —
+            // Discord cannot drive pyautogui/pydirectinput/mouseinfo/atomacos
+            // loops that sit forever waiting on screen coords / accessibility
+            // (distinct from already-blocked pynput raw input listeners and
+            // tkinter/PyQt windows — these are GUI automation drivers).
+            | "pyautogui"
+            | "pydirectinput"
+            | "mouseinfo"
+            | "pywinauto"
+            | "atomacos"
+            | "atomac"
+            | "autopy"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2893,6 +2905,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pynput.")
         || full.starts_with("keyboard.")
         || full.starts_with("mouse.")
+        || full.starts_with("pyautogui.")
+        || full.starts_with("pydirectinput.")
+        || full.starts_with("mouseinfo.")
+        || full.starts_with("pywinauto.")
+        || full.starts_with("atomacos.")
+        || full.starts_with("atomac.")
+        || full.starts_with("autopy.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3413,7 +3432,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `harlequin`, `visidata`, `textual`, `urwid`, `asciimatics`, \
                  `npyscreen`, `jupyter_console`, `xonsh`, `pywebview`, \
                  `webview`, `eel`, `cefpython3`, `flaskwebgui`, `rumps`, \
-                 `pystray`, `pynput`, `keyboard`, `mouse`, \
+                 `pystray`, `pynput`, `keyboard`, `mouse`, `pyautogui`, \
+                 `pydirectinput`, `mouseinfo`, `pywinauto`, `atomacos`, \
+                 `atomac`, `autopy`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4776,6 +4797,34 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mpynput"
         ));
+        // Desktop automation / screen-control leftovers after pynput.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyautogui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyautogui.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pydirectinput"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mouseinfo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pywinauto"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m atomacos"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m atomac"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m autopy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpyautogui"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5609,6 +5658,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("mouse")
                 || err.contains("pynput")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Desktop automation / screen-control leftovers after pynput.
+        let err = super::run_local_command("python3 -m pyautogui")
+            .expect_err("hanging pyautogui");
+        assert!(
+            err.contains("pyautogui")
+                || err.contains("pydirectinput")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m mouseinfo")
+            .expect_err("hanging mouseinfo");
+        assert!(
+            err.contains("mouseinfo")
+                || err.contains("pyautogui")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m atomacos")
+            .expect_err("hanging atomacos");
+        assert!(
+            err.contains("atomacos")
+                || err.contains("pyautogui")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
