@@ -1,3 +1,19 @@
+## Overnight note 2026-12-04 ~01:15 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.1d; CPU window closed at tick).
+- Layout daily: due=false (Neon marked 2026-12-04; Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-broker-consumer + Neon chat-kb-hint closed; **python -m nats/pulsar/memcached/pymemcache/etcd3/consul/kazoo hang reject shipped** (clear new alt-messaging / memcache / coordination hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 1 noise line); install/kickstart v0.1.3286; Bot connected.
+- Fuel: clear leftover after AMQP/Kafka/Redis broker-consumers — `python -m nats` / `pulsar` / `memcached` / `pymemcache` / `etcd3` / `consul` / `kazoo` still started forever alt-messaging / memcache / coordination wait loops Discord cannot drive (distinct from already-blocked Redis/Kafka/AMQP brokers and Celery task workers).
+- Shipped **v0.1.3286** — RUN_CMD rejects those alt-messaging/memcache/coordination leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 15072c307; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Futuristic (still DUE; `.chat-kb-hint` missing from empty/composer remap group) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-broker-consumer + alt-messaging-coord closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats clone.
+
+## Overnight merge — v0.1.3286
+
+- RUN_CMD python -m nats/pulsar/memcached/pymemcache/etcd3/consul/kazoo reject after broker-consumer hang-guards v0.1.3285 (closes forever alt-messaging / memcache / coordination leftovers that slipped past already-blocked Redis/Kafka/AMQP). Design-review grace (TCC); layout-daily Neon already marked 2026-12-04. Next: layout Futuristic — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats clone.
+
 ## Overnight note 2026-12-04 ~00:50 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.08d; CPU window closed at tick).
