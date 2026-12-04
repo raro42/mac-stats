@@ -1,3 +1,19 @@
+## Overnight note 2026-12-04 ~20:30 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.9d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through device-discovery closed; **python -m pyusb/usb/usb1/libusb1/hid/hidapi/easyhid/cython_hidapi hang reject shipped** (clear new USB/HID forever device-I/O hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3299; Bot connected.
+- Fuel: clear leftover after BLE/mDNS discovery — `python -m pyusb` / `usb` / `usb1` / `libusb1` / `hid` / `hidapi` / `easyhid` / `cython_hidapi` still started forever USB/HID bus I/O listeners Discord cannot drive (distinct from already-blocked bleak/zeroconf radio scanners).
+- Shipped **v0.1.3299** — RUN_CMD rejects those USB/HID leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ f36da64bc; install/kickstart + push (runtime).
+- Morning surprise: refresh before ~05:50.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through device-discovery + usb-hid-device closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb clone.
+
+## Overnight merge — v0.1.3299
+
+- RUN_CMD python -m pyusb/usb/usb1/libusb1/hid/hidapi/easyhid/cython_hidapi reject after device-discovery hang-guards v0.1.3298 (closes forever USB/HID device-I/O leftovers that slipped past already-blocked BLE/mDNS radio scanners). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb clone.
+
 ## Overnight note 2026-12-04 ~20:05 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.88d; CPU window closed at tick).
