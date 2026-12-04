@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3289] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m pgcli` / `mycli` / `litecli` / `iredis` / `mssql_cli` / `sqlcl` / `serial.tools.miniterm` so Discord / Instant cannot hang on interactive DB / TTY client-shell leftovers that slipped past already-blocked python REPL and ZeroMQ / nanomsg guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3288] - 2026-12-04
 
 ### Fixed

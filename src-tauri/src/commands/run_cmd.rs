@@ -2620,6 +2620,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "nng"
             | "pynng"
             | "nanomsg"
+            // Interactive DB / TTY client shells leftover after ZeroMQ/nanomsg —
+            // Discord cannot drive pgcli/mycli/litecli/iredis/mssql_cli SQL/Redis
+            // TUIs (distinct from already-blocked python REPL code/ipython/bpython
+            // and Redis broker-consumer wait loops — these are interactive client
+            // shells waiting on keyboard input forever).
+            | "pgcli"
+            | "mycli"
+            | "litecli"
+            | "iredis"
+            | "mssql_cli"
+            | "sqlcl"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2808,6 +2819,16 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("nng.")
         || full.starts_with("pynng.")
         || full.starts_with("nanomsg.")
+        || full.starts_with("pgcli.")
+        || full.starts_with("mycli.")
+        || full.starts_with("litecli.")
+        || full.starts_with("iredis.")
+        || full.starts_with("mssql_cli.")
+        || full.starts_with("sqlcl.")
+        // pyserial miniterm: forever serial-port monitor leftover after DB TUIs —
+        // Discord cannot drive a TTY that waits on serial I/O forever.
+        || full == "serial.tools.miniterm"
+        || full.starts_with("serial.tools.miniterm.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3323,7 +3344,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `aiokafka`, `kafka`, `redis`, `aredis`, `aioredis`, `nats`, `pulsar`, \
                  `memcached`, `pymemcache`, `etcd3`, `consul`, `kazoo`, `websockets`, \
                  `websocket`, `socketio`, `python_socketio`, `engineio`, `python_engineio`, \
-                 `zmq`, `pyzmq`, `nng`, `pynng`, `nanomsg`, \
+                 `zmq`, `pyzmq`, `nng`, `pynng`, `nanomsg`, `pgcli`, `mycli`, `litecli`, \
+                 `iredis`, `mssql_cli`, `sqlcl`, `serial.tools.miniterm`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4572,6 +4594,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mzmq"
         ));
+        // Interactive DB / TTY client shells leftover after ZeroMQ / nanomsg.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pgcli"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mycli"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m litecli"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m iredis"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mssql_cli"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sqlcl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m serial.tools.miniterm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpgcli"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5254,6 +5301,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("nanomsg")
                 || err.contains("nng")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Interactive DB / TTY client shells leftover after ZeroMQ / nanomsg.
+        let err = super::run_local_command("python3 -m pgcli")
+            .expect_err("hanging pgcli");
+        assert!(
+            err.contains("pgcli")
+                || err.contains("mycli")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m iredis")
+            .expect_err("hanging iredis");
+        assert!(
+            err.contains("iredis")
+                || err.contains("pgcli")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m serial.tools.miniterm")
+            .expect_err("hanging miniterm");
+        assert!(
+            err.contains("serial.tools.miniterm")
+                || err.contains("miniterm")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
