@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3292] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m textual` / `urwid` / `asciimatics` / `npyscreen` / `jupyter_console` / `xonsh` so Discord / Instant cannot hang on general TUI app framework / interactive console-frontend leftovers that slipped past already-blocked data-explorer TUIs (duckdb/harlequin/visidata) and python REPL guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3291] - 2026-12-04
 
 ### Fixed

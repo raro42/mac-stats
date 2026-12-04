@@ -2639,6 +2639,18 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "duckdb"
             | "harlequin"
             | "visidata"
+            // General TUI app frameworks / interactive console frontends leftover
+            // after data-explorer TUIs — Discord cannot drive Textual/Urwid/
+            // Asciimatics/npyscreen event loops, Jupyter Console, or xonsh
+            // (distinct from already-blocked duckdb/harlequin/visidata data
+            // explorers and python REPL code/ipython/bpython — these are
+            // general TUI frameworks / shell frontends that wait forever).
+            | "textual"
+            | "urwid"
+            | "asciimatics"
+            | "npyscreen"
+            | "jupyter_console"
+            | "xonsh"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2840,6 +2852,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("duckdb.")
         || full.starts_with("harlequin.")
         || full.starts_with("visidata.")
+        || full.starts_with("textual.")
+        || full.starts_with("urwid.")
+        || full.starts_with("asciimatics.")
+        || full.starts_with("npyscreen.")
+        || full.starts_with("jupyter_console.")
+        || full.starts_with("xonsh.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3357,7 +3375,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `websocket`, `socketio`, `python_socketio`, `engineio`, `python_engineio`, \
                  `zmq`, `pyzmq`, `nng`, `pynng`, `nanomsg`, `pgcli`, `mycli`, `litecli`, \
                  `iredis`, `mssql_cli`, `sqlcl`, `serial.tools.miniterm`, `duckdb`, \
-                 `harlequin`, `visidata`, \
+                 `harlequin`, `visidata`, `textual`, `urwid`, `asciimatics`, \
+                 `npyscreen`, `jupyter_console`, `xonsh`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4644,6 +4663,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mduckdb"
         ));
+        // General TUI / console-frontend leftovers after data-explorer TUIs.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m textual"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m textual.app"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m urwid"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m asciimatics"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m npyscreen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jupyter_console"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m xonsh"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mtextual"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5373,6 +5417,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("visidata")
                 || err.contains("duckdb")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // General TUI / console-frontend leftovers after data-explorer TUIs.
+        let err = super::run_local_command("python3 -m textual")
+            .expect_err("hanging textual");
+        assert!(
+            err.contains("textual")
+                || err.contains("urwid")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m jupyter_console")
+            .expect_err("hanging jupyter_console");
+        assert!(
+            err.contains("jupyter_console")
+                || err.contains("textual")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m xonsh")
+            .expect_err("hanging xonsh");
+        assert!(
+            err.contains("xonsh")
+                || err.contains("textual")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
