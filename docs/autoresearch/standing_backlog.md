@@ -1,3 +1,18 @@
+## Overnight note 2026-12-04 ~02:50 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.16d; CPU window closed at tick).
+- Layout daily: due=false (Neon marked 2026-12-04; Futuristic still DUE next layout day — day quota already used; `.chat-kb-hint` still missing from Futuristic empty/composer remap group).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-db-tty-shell + Neon chat-kb-hint closed; **python -m duckdb/harlequin/visidata hang reject shipped** (clear new interactive data-explorer / embedded-SQL TUI hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3290; Bot connected.
+- Fuel: clear leftover after remote DB / TTY client shells — `python -m duckdb` / `harlequin` / `visidata` still opened forever local data-explorer / embedded-SQL TUIs Discord cannot drive (distinct from already-blocked pgcli/mycli remote DB client shells and python REPL).
+- Shipped **v0.1.3290** — RUN_CMD rejects those data-explorer/embedded-SQL TUI leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 2f939323a; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Futuristic (still DUE; `.chat-kb-hint` missing from empty/composer remap group) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-db-tty-shell + data-explorer-tui closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb clone.
+
+## Overnight merge — v0.1.3290
+
+- RUN_CMD python -m duckdb/harlequin/visidata reject after DB/TTY hang-guards v0.1.3289 (closes forever interactive data-explorer / embedded-SQL TUI leftovers that slipped past already-blocked remote DB client shells). Design-review grace (TCC); layout-daily Neon already marked 2026-12-04. Next: layout Futuristic — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb clone.
 ## Overnight note 2026-12-04 ~02:25 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.15d; CPU window closed at tick).
