@@ -2610,6 +2610,16 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "python_socketio"
             | "engineio"
             | "python_engineio"
+            // ZeroMQ / nanomsg brokerless messaging leftovers after WebSocket /
+            // Socket.IO — Discord cannot drive `zmq` / `pyzmq` / `nng` / `pynng`
+            // / `nanomsg` socket event loops (distinct from already-blocked
+            // Redis/Kafka/AMQP/NATS broker-consumers and WebSocket/Socket.IO
+            // daemons — these are brokerless messaging sockets that wait forever).
+            | "zmq"
+            | "pyzmq"
+            | "nng"
+            | "pynng"
+            | "nanomsg"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2793,6 +2803,11 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("python_socketio.")
         || full.starts_with("engineio.")
         || full.starts_with("python_engineio.")
+        || full.starts_with("zmq.")
+        || full.starts_with("pyzmq.")
+        || full.starts_with("nng.")
+        || full.starts_with("pynng.")
+        || full.starts_with("nanomsg.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3308,6 +3323,7 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `aiokafka`, `kafka`, `redis`, `aredis`, `aioredis`, `nats`, `pulsar`, \
                  `memcached`, `pymemcache`, `etcd3`, `consul`, `kazoo`, `websockets`, \
                  `websocket`, `socketio`, `python_socketio`, `engineio`, `python_engineio`, \
+                 `zmq`, `pyzmq`, `nng`, `pynng`, `nanomsg`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4534,6 +4550,28 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mwebsockets"
         ));
+        // ZeroMQ / nanomsg leftovers after WebSocket / Socket.IO.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zmq"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zmq.devices"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyzmq"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nng"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pynng"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nanomsg"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mzmq"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5179,6 +5217,43 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("engineio")
                 || err.contains("socketio")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // ZeroMQ / nanomsg leftovers after WebSocket / Socket.IO.
+        let err = super::run_local_command("python3 -m zmq")
+            .expect_err("hanging zmq");
+        assert!(
+            err.contains("zmq")
+                || err.contains("pyzmq")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m zmq.devices")
+            .expect_err("hanging zmq.devices");
+        assert!(
+            err.contains("zmq")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pynng")
+            .expect_err("hanging pynng");
+        assert!(
+            err.contains("pynng")
+                || err.contains("nng")
+                || err.contains("nanomsg")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m nanomsg")
+            .expect_err("hanging nanomsg");
+        assert!(
+            err.contains("nanomsg")
+                || err.contains("nng")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
