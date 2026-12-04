@@ -2631,6 +2631,14 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "iredis"
             | "mssql_cli"
             | "sqlcl"
+            // Interactive data-explorer / embedded-SQL TUI leftovers after remote
+            // DB client shells (pgcli/…) — Discord cannot drive duckdb's embedded
+            // SQL REPL, Harlequin's SQL IDE TUI, or VisiData's spreadsheet TUI
+            // (distinct from already-blocked remote DB client shells and python
+            // REPL — these explore local data / embedded engines forever).
+            | "duckdb"
+            | "harlequin"
+            | "visidata"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2829,6 +2837,9 @@ fn is_hanging_python_module(module: &str) -> bool {
         // Discord cannot drive a TTY that waits on serial I/O forever.
         || full == "serial.tools.miniterm"
         || full.starts_with("serial.tools.miniterm.")
+        || full.starts_with("duckdb.")
+        || full.starts_with("harlequin.")
+        || full.starts_with("visidata.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3345,7 +3356,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `memcached`, `pymemcache`, `etcd3`, `consul`, `kazoo`, `websockets`, \
                  `websocket`, `socketio`, `python_socketio`, `engineio`, `python_engineio`, \
                  `zmq`, `pyzmq`, `nng`, `pynng`, `nanomsg`, `pgcli`, `mycli`, `litecli`, \
-                 `iredis`, `mssql_cli`, `sqlcl`, `serial.tools.miniterm`, \
+                 `iredis`, `mssql_cli`, `sqlcl`, `serial.tools.miniterm`, `duckdb`, \
+                 `harlequin`, `visidata`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4619,6 +4631,19 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mpgcli"
         ));
+        // Interactive data-explorer / embedded-SQL TUI leftovers after remote DB shells.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m duckdb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m harlequin"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m visidata"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mduckdb"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5329,6 +5354,25 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("serial.tools.miniterm")
                 || err.contains("miniterm")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Interactive data-explorer / embedded-SQL TUI leftovers after remote DB shells.
+        let err = super::run_local_command("python3 -m duckdb")
+            .expect_err("hanging duckdb");
+        assert!(
+            err.contains("duckdb")
+                || err.contains("harlequin")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m visidata")
+            .expect_err("hanging visidata");
+        assert!(
+            err.contains("visidata")
+                || err.contains("duckdb")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

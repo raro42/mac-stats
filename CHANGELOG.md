@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3290] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m duckdb` / `harlequin` / `visidata` so Discord / Instant cannot hang on interactive data-explorer / embedded-SQL TUI leftovers that slipped past already-blocked remote DB client shells (pgcli/…) and python REPL guards (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3289] - 2026-12-04
 
 ### Fixed
