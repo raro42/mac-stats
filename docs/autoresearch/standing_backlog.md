@@ -1,3 +1,18 @@
+## Overnight note 2026-12-04 ~03:45 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.2d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-data-explorer-tui + Futuristic chat-kb-hint closed; **python -m textual/urwid/asciimatics/npyscreen/jupyter_console/xonsh hang reject shipped** (clear new general TUI / console-frontend hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3292; Bot connected.
+- Fuel: clear leftover after data-explorer TUIs — `python -m textual` / `urwid` / `asciimatics` / `npyscreen` / `jupyter_console` / `xonsh` still started forever general TUI frameworks / interactive console frontends Discord cannot drive (distinct from already-blocked duckdb/harlequin/visidata data explorers and python REPL).
+- Shipped **v0.1.3292** — RUN_CMD rejects those TUI/console-frontend leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ f8e75ee31; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through data-explorer-tui + tui-console-frontend closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual clone.
+
+## Overnight merge — v0.1.3292
+
+- RUN_CMD python -m textual/urwid/asciimatics/npyscreen/jupyter_console/xonsh reject after data-explorer TUI hang-guards v0.1.3290 + Futuristic chat-kb-hint v0.1.3291 (closes forever general TUI / console-frontend leftovers that slipped past already-blocked data explorers). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual clone.
 ## Overnight note 2026-12-04 ~03:20 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.18d; CPU window closed at tick).
