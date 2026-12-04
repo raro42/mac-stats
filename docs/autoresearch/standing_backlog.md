@@ -1,3 +1,19 @@
+## Overnight note 2026-12-04 ~01:40 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.12d; CPU window closed at tick).
+- Layout daily: due=false (Neon marked 2026-12-04; Futuristic still DUE next layout day — day quota already used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through python-alt-messaging-coord + Neon chat-kb-hint closed; **python -m websockets/websocket/socketio/python_socketio/engineio/python_engineio hang reject shipped** (clear new WebSocket / Socket.IO hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3287; Bot connected.
+- Fuel: clear leftover after NATS/Pulsar / HTTP ASGI — `python -m websockets` / `websocket` / `socketio` / `python_socketio` / `engineio` / `python_engineio` still started forever bidirectional socket event loops Discord cannot drive (distinct from already-blocked aiohttp/uvicorn HTTP servers and NATS/Pulsar alt-messaging wait loops).
+- Shipped **v0.1.3287** — RUN_CMD rejects those WebSocket/Socket.IO leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ aa1e992d4; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: layout Futuristic (still DUE; `.chat-kb-hint` missing from empty/composer remap group) when day quota opens / Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through python-alt-messaging-coord + websocket-socketio closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets clone.
+
+## Overnight merge — v0.1.3287
+
+- RUN_CMD python -m websockets/websocket/socketio/python_socketio/engineio/python_engineio reject after alt-messaging hang-guards v0.1.3286 (closes forever WebSocket / Socket.IO leftovers that slipped past already-blocked HTTP ASGI/WSGI and NATS/Pulsar). Design-review grace (TCC); layout-daily Neon already marked 2026-12-04. Next: layout Futuristic — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets clone.
+
 ## Overnight note 2026-12-04 ~01:15 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.1d; CPU window closed at tick).
