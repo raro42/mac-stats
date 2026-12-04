@@ -7107,10 +7107,10 @@ function renderOverviewLive(rows, insights, pressure) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ops-row';
-        // Empty source / session id: match run meta "Unknown" (bare blank reads like missing data).
-        const source = String(r.source || '').trim() || 'Unknown';
-        const sessionId = String(r.session_id || '').trim() || 'Unknown';
-        // Empty message count: match size "Unknown" (bare undefined msgs reads like missing data).
+        // Empty source / session id: match Runs meta "None yet" (bare Unknown reads cold).
+        const source = String(r.source || '').trim() || 'None yet';
+        const sessionId = String(r.session_id || '').trim() || 'None yet';
+        // Empty message count: match size "None yet" (bare undefined msgs reads like missing data).
         const msgs = fmtCountLabel(r.message_count, 'msgs');
         const activityRaw = String(r.last_activity || '').trim();
         const activity = fmtActivityIsoAge(activityRaw);
@@ -9667,14 +9667,14 @@ function renderOpsLive(rows) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ops-row';
-        // Empty last activity / source / session id: match run meta "Unknown".
+        // Empty last activity / source / session id: match Runs meta "None yet".
         // Relative age (saved Files already use fmtAge) — raw RFC3339 stays on title for hover.
         const activityRaw = String(r.last_activity || '').trim();
         const activity = fmtActivityIsoAge(activityRaw);
         const idleBit = r.idle ? ' · idle' : '';
-        const source = String(r.source || '').trim() || 'Unknown';
-        const sessionId = String(r.session_id || '').trim() || 'Unknown';
-        // Empty message count: match size "Unknown" (bare undefined msgs reads like missing data).
+        const source = String(r.source || '').trim() || 'None yet';
+        const sessionId = String(r.session_id || '').trim() || 'None yet';
+        // Empty message count: match size "None yet" (bare undefined msgs reads like missing data).
         const msgs = fmtCountLabel(r.message_count, 'msgs');
         // Empty preview: match schedule task "None yet" (omit left thinner meta).
         const previewBit = fmtPreviewSnippet(r.preview);

@@ -1,3 +1,8 @@
+## [0.1.3305] - 2026-12-05
+
+### Changed
+- **Agent Ops Live** empty source / session id show **None yet** instead of cold Unknown (overview Live card + Sessions tab; Runs meta parity; design-review `feature-agent-ops` polish-without-capture).
+
 ## [Unreleased]
 
 ## [0.1.3304] - 2026-12-04
