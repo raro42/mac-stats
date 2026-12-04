@@ -1,3 +1,19 @@
+## Overnight note 2026-12-04 ~22:30 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.98d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through camera-webcam-capture closed; **python -m moviepy/imageio/imageio_ffmpeg/av/skvideo/vidgear/decord/ffmpeg/pyffmpeg hang reject shipped** (clear new video/media demux-encode forever hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3304; Bot connected.
+- Fuel: clear leftover after camera/webcam — `python -m moviepy` / `imageio` / `imageio_ffmpeg` / `av` / `skvideo` / `vidgear` / `decord` / `ffmpeg` / `pyffmpeg` still started forever A/V demux/encode/stream pipelines Discord cannot drive (distinct from already-blocked cv2/opencv device capture and speech_recognition mic audio).
+- Shipped **v0.1.3304** — RUN_CMD rejects those video/media demux-encode leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ d7a03d924; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-05 note + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through camera-webcam-capture + video-media-demux closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
+## Overnight merge — v0.1.3304
+
+- RUN_CMD python -m moviepy/imageio/imageio_ffmpeg/av/skvideo/vidgear/decord/ffmpeg/pyffmpeg reject after camera/webcam hang-guards v0.1.3303 (closes forever video/media demux-encode leftovers that slipped past already-blocked cv2 device capture). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
 ## Overnight note 2026-12-04 ~22:05 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.97d; CPU window closed at tick).
