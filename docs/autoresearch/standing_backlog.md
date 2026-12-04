@@ -1,3 +1,18 @@
+## Overnight note 2026-12-04 ~04:10 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.22d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through tui-console-frontend closed; **python -m pywebview/webview/eel/cefpython3/flaskwebgui hang reject shipped** (clear new embedded desktop webview / CEF hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3293; Bot connected.
+- Fuel: clear leftover after TUI/console-frontend — `python -m pywebview` / `webview` / `eel` / `cefpython3` / `flaskwebgui` still opened forever native windows hosting an embedded browser Discord cannot drive (distinct from already-blocked tkinter/PyQt native widget GUIs and classic-web HTTP servers).
+- Shipped **v0.1.3293** — RUN_CMD rejects those desktop-webview leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 6a4a47905; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through tui-console-frontend + desktop-webview closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview clone.
+
+## Overnight merge — v0.1.3293
+
+- RUN_CMD python -m pywebview/webview/eel/cefpython3/flaskwebgui reject after TUI hang-guards v0.1.3292 (closes forever embedded desktop webview / CEF leftovers that slipped past already-blocked TUI frameworks and native widget GUIs). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview clone.
 ## Overnight note 2026-12-04 ~03:45 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.2d; CPU window closed at tick).
