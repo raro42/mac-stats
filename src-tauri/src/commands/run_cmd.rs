@@ -2700,6 +2700,19 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pvporcupine"
             | "pvrecorder"
             | "pyttsx3"
+            // BLE / mDNS device-discovery forever-scanner leftovers after voice/mic —
+            // Discord cannot drive bleak/zeroconf/netdisco/… listeners that sit forever
+            // waiting on radio advertisements or service browse (distinct from already-
+            // blocked audio I/O event loops and WebSocket/broker consumers — these are
+            // local device-discovery scanners).
+            | "bleak"
+            | "bluepy"
+            | "pybluez"
+            | "bleson"
+            | "adafruit_ble"
+            | "zeroconf"
+            | "netdisco"
+            | "pybonjour"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2931,6 +2944,14 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pvporcupine.")
         || full.starts_with("pvrecorder.")
         || full.starts_with("pyttsx3.")
+        || full.starts_with("bleak.")
+        || full.starts_with("bluepy.")
+        || full.starts_with("pybluez.")
+        || full.starts_with("bleson.")
+        || full.starts_with("adafruit_ble.")
+        || full.starts_with("zeroconf.")
+        || full.starts_with("netdisco.")
+        || full.starts_with("pybonjour.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3455,7 +3476,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `pydirectinput`, `mouseinfo`, `pywinauto`, `atomacos`, \
                  `atomac`, `autopy`, `speech_recognition`, `vosk`, \
                  `sounddevice`, `pyaudio`, `pvporcupine`, `pvrecorder`, \
-                 `pyttsx3`, \
+                 `pyttsx3`, `bleak`, `bluepy`, `pybluez`, `bleson`, \
+                 `adafruit_ble`, `zeroconf`, `netdisco`, `pybonjour`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4874,6 +4896,37 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mspeech_recognition"
         ));
+        // BLE / mDNS device-discovery forever-scanner leftovers after voice/mic.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bleak"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bleak.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bluepy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pybluez"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bleson"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m adafruit_ble"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zeroconf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m netdisco"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pybonjour"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mbleak"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5763,6 +5816,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pyaudio")
                 || err.contains("sounddevice")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // BLE / mDNS device-discovery forever-scanner leftovers after voice/mic.
+        let err = super::run_local_command("python3 -m bleak")
+            .expect_err("hanging bleak");
+        assert!(
+            err.contains("bleak")
+                || err.contains("zeroconf")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m zeroconf")
+            .expect_err("hanging zeroconf");
+        assert!(
+            err.contains("zeroconf")
+                || err.contains("bleak")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m netdisco")
+            .expect_err("hanging netdisco");
+        assert!(
+            err.contains("netdisco")
+                || err.contains("zeroconf")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
