@@ -2588,6 +2588,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "redis"
             | "aredis"
             | "aioredis"
+            // Alt-messaging / memcache / coordination leftovers after Redis/Kafka/AMQP —
+            // Discord cannot drive NATS/Pulsar wait loops, Memcached clients, or
+            // etcd/Consul/ZooKeeper (kazoo) coordination watches (distinct from
+            // already-blocked Redis/Kafka/AMQP brokers and Celery task workers).
+            | "nats"
+            | "pulsar"
+            | "memcached"
+            | "pymemcache"
+            | "etcd3"
+            | "consul"
+            | "kazoo"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2758,6 +2769,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("redis.")
         || full.starts_with("aredis.")
         || full.starts_with("aioredis.")
+        || full.starts_with("nats.")
+        || full.starts_with("pulsar.")
+        || full.starts_with("memcached.")
+        || full.starts_with("pymemcache.")
+        || full.starts_with("etcd3.")
+        || full.starts_with("consul.")
+        || full.starts_with("kazoo.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3270,7 +3288,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `amqtt`, `hbmqtt`, `gmqtt`, `dnslib`, `rpyc`, `pyro4`, `pyro5`, \
                  `zerorpc`, `nameko`, `grpclib`, `aiogrpc`, `grpc_tools`, `thriftpy2`, \
                  `jsonrpclib`, `jsonrpclib_pelix`, `pika`, `kombu`, `aio_pika`, \
-                 `aiokafka`, `kafka`, `redis`, `aredis`, `aioredis`, `code`, `asyncio`, \
+                 `aiokafka`, `kafka`, `redis`, `aredis`, `aioredis`, `nats`, `pulsar`, \
+                 `memcached`, `pymemcache`, `etcd3`, `consul`, `kazoo`, `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
                  `python3 -c 'print(1)'`, `python3 -m json.tool`, or a short script path."
@@ -4443,6 +4462,34 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mpika"
         ));
+        // Alt-messaging / memcache / coordination leftovers after Redis/Kafka/AMQP.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nats"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nats.aio.client"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pulsar"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m memcached"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymemcache"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m etcd3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m consul"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kazoo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mnats"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5005,6 +5052,52 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("redis")
                 || err.contains("aioredis")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Alt-messaging / memcache / coordination leftovers after Redis/Kafka/AMQP.
+        let err = super::run_local_command("python3 -m nats")
+            .expect_err("hanging nats");
+        assert!(
+            err.contains("nats")
+                || err.contains("pulsar")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m nats.aio.client")
+            .expect_err("hanging nats.aio");
+        assert!(
+            err.contains("nats")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m memcached")
+            .expect_err("hanging memcached");
+        assert!(
+            err.contains("memcached")
+                || err.contains("pymemcache")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m etcd3")
+            .expect_err("hanging etcd3");
+        assert!(
+            err.contains("etcd3")
+                || err.contains("consul")
+                || err.contains("kazoo")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m kazoo")
+            .expect_err("hanging kazoo");
+        assert!(
+            err.contains("kazoo")
+                || err.contains("consul")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
