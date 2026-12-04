@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3301] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m selenium` / `playwright` / `splinter` / `pyppeteer` / `seleniumwire` / `helium` so Discord / Instant cannot hang on browser-automation forever leftovers that slipped past already-blocked packet-capture / sniff and npx Playwright/Puppeteer (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3300] - 2026-12-04
 
 ### Fixed

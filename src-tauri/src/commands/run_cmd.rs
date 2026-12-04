@@ -2737,6 +2737,18 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pypcap"
             | "netfilterqueue"
             | "nflog"
+            // Browser-automation forever leftovers after packet-capture —
+            // Discord cannot drive selenium/playwright/… that sit forever
+            // waiting on a headed browser / WebDriver / CDP session
+            // (distinct from already-blocked npx playwright/puppeteer,
+            // pywebview/CEF desktop shells, and packet sniff — these are
+            // remote browser-control event loops).
+            | "selenium"
+            | "playwright"
+            | "splinter"
+            | "pyppeteer"
+            | "seleniumwire"
+            | "helium"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2991,6 +3003,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pypcap.")
         || full.starts_with("netfilterqueue.")
         || full.starts_with("nflog.")
+        || full.starts_with("selenium.")
+        || full.starts_with("playwright.")
+        || full.starts_with("splinter.")
+        || full.starts_with("pyppeteer.")
+        || full.starts_with("seleniumwire.")
+        || full.starts_with("helium.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3520,6 +3538,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `pyusb`, `usb`, `usb1`, `libusb1`, `hid`, `hidapi`, \
                  `easyhid`, `cython_hidapi`, `scapy`, `pyshark`, `pcapy`, \
                  `pcapyplus`, `pypcap`, `netfilterqueue`, `nflog`, \
+                 `selenium`, `playwright`, `splinter`, `pyppeteer`, \
+                 `seleniumwire`, `helium`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5028,6 +5048,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mscapy"
         ));
+        // Browser-automation forever leftovers after packet-capture.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m selenium"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m selenium.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m playwright"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m splinter"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyppeteer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m seleniumwire"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m helium"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mselenium"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6001,6 +6046,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pcapy")
                 || err.contains("scapy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Browser-automation forever leftovers after packet-capture.
+        let err = super::run_local_command("python3 -m selenium")
+            .expect_err("hanging selenium");
+        assert!(
+            err.contains("selenium")
+                || err.contains("playwright")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m playwright")
+            .expect_err("hanging playwright");
+        assert!(
+            err.contains("playwright")
+                || err.contains("selenium")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pyppeteer")
+            .expect_err("hanging pyppeteer");
+        assert!(
+            err.contains("pyppeteer")
+                || err.contains("selenium")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
