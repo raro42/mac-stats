@@ -2760,6 +2760,18 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pyscreenshot"
             | "desktopmagic"
             | "python_mss"
+            // Camera / webcam capture forever leftovers after screen-capture —
+            // Discord cannot drive cv2/opencv/picamera/… that sit forever
+            // pumping camera device frames (distinct from already-blocked
+            // mss/dxcam display framebuffer grabs and speech_recognition mic
+            // audio — these are continuous video-device capture loops).
+            | "cv2"
+            | "opencv"
+            | "picamera"
+            | "picamera2"
+            | "pygrabber"
+            | "v4l2capture"
+            | "simplecv"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3026,6 +3038,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pyscreenshot.")
         || full.starts_with("desktopmagic.")
         || full.starts_with("python_mss.")
+        || full.starts_with("cv2.")
+        || full.starts_with("opencv.")
+        || full.starts_with("picamera.")
+        || full.starts_with("picamera2.")
+        || full.starts_with("pygrabber.")
+        || full.starts_with("v4l2capture.")
+        || full.starts_with("simplecv.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3557,7 +3576,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `pcapyplus`, `pypcap`, `netfilterqueue`, `nflog`, \
                  `selenium`, `playwright`, `splinter`, `pyppeteer`, \
                  `seleniumwire`, `helium`, `mss`, `dxcam`, `bettercam`, \
-                 `pyscreenshot`, `desktopmagic`, `python_mss`, \
+                 `pyscreenshot`, `desktopmagic`, `python_mss`, `cv2`, \
+                 `opencv`, `picamera`, `picamera2`, `pygrabber`, \
+                 `v4l2capture`, `simplecv`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5116,6 +5137,34 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mmss"
         ));
+        // Camera / webcam capture forever leftovers after screen-capture.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cv2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cv2.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opencv"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m picamera"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m picamera2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pygrabber"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m v4l2capture"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m simplecv"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mcv2"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6145,6 +6194,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pyscreenshot")
                 || err.contains("mss")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Camera / webcam capture forever leftovers after screen-capture.
+        let err = super::run_local_command("python3 -m cv2")
+            .expect_err("hanging cv2");
+        assert!(
+            err.contains("cv2")
+                || err.contains("opencv")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m picamera2")
+            .expect_err("hanging picamera2");
+        assert!(
+            err.contains("picamera2")
+                || err.contains("cv2")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pygrabber")
+            .expect_err("hanging pygrabber");
+        assert!(
+            err.contains("pygrabber")
+                || err.contains("cv2")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3303] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m cv2` / `opencv` / `picamera` / `picamera2` / `pygrabber` / `v4l2capture` / `simplecv` so Discord / Instant cannot hang on camera / webcam capture forever leftovers that slipped past already-blocked screen-capture (mss/…) and voice/mic listeners (speech_recognition/…) (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3302] - 2026-12-04
 
 ### Fixed
