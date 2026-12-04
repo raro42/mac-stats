@@ -1,3 +1,18 @@
+## Overnight note 2026-12-04 ~05:45 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.29d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through desktop-automation closed; **python -m speech_recognition/vosk/sounddevice/pyaudio/pvporcupine/pvrecorder/pyttsx3 hang reject shipped** (clear new voice/mic forever-listener hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3297; Bot connected.
+- Fuel: clear leftover after desktop automation — `python -m speech_recognition` / `vosk` / `sounddevice` / `pyaudio` / `pvporcupine` / `pvrecorder` / `pyttsx3` still started forever mic/wake-word/TTS audio loops Discord cannot drive (distinct from already-blocked pyautogui screen-control and pynput raw input hooks).
+- Shipped **v0.1.3297** — RUN_CMD rejects those voice/mic leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ a0c157b00; install/kickstart + push (runtime).
+- Morning surprise: refresh 2026-12-04 note + archive.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through desktop-automation + voice-mic-listener closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition clone.
+
+## Overnight merge — v0.1.3297
+
+- RUN_CMD python -m speech_recognition/vosk/sounddevice/pyaudio/pvporcupine/pvrecorder/pyttsx3 reject after desktop-automation hang-guards v0.1.3296 (closes forever voice/mic listener leftovers that slipped past already-blocked pyautogui screen-control). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition clone.
 ## Overnight note 2026-12-04 ~05:20 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.27d; CPU window closed at tick).
