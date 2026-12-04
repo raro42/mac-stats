@@ -2713,6 +2713,19 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "zeroconf"
             | "netdisco"
             | "pybonjour"
+            // USB / HID forever device-I/O leftovers after BLE/mDNS discovery —
+            // Discord cannot drive pyusb/hidapi/… listeners that sit forever
+            // waiting on USB endpoints or HID reports (distinct from already-
+            // blocked radio device-discovery scanners — these are wired bus
+            // I/O event loops).
+            | "pyusb"
+            | "usb"
+            | "usb1"
+            | "libusb1"
+            | "hid"
+            | "hidapi"
+            | "easyhid"
+            | "cython_hidapi"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2952,6 +2965,14 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("zeroconf.")
         || full.starts_with("netdisco.")
         || full.starts_with("pybonjour.")
+        || full.starts_with("pyusb.")
+        || full.starts_with("usb.")
+        || full.starts_with("usb1.")
+        || full.starts_with("libusb1.")
+        || full.starts_with("hid.")
+        || full.starts_with("hidapi.")
+        || full.starts_with("easyhid.")
+        || full.starts_with("cython_hidapi.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3478,6 +3499,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `sounddevice`, `pyaudio`, `pvporcupine`, `pvrecorder`, \
                  `pyttsx3`, `bleak`, `bluepy`, `pybluez`, `bleson`, \
                  `adafruit_ble`, `zeroconf`, `netdisco`, `pybonjour`, \
+                 `pyusb`, `usb`, `usb1`, `libusb1`, `hid`, `hidapi`, \
+                 `easyhid`, `cython_hidapi`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4927,6 +4950,37 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mbleak"
         ));
+        // USB / HID forever device-I/O leftovers after BLE/mDNS discovery.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyusb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyusb.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m usb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m usb1"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m libusb1"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hid"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hidapi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m easyhid"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cython_hidapi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpyusb"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5844,6 +5898,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("netdisco")
                 || err.contains("zeroconf")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // USB / HID forever device-I/O leftovers after BLE/mDNS discovery.
+        let err = super::run_local_command("python3 -m pyusb")
+            .expect_err("hanging pyusb");
+        assert!(
+            err.contains("pyusb")
+                || err.contains("hidapi")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m hid")
+            .expect_err("hanging hid");
+        assert!(
+            err.contains("hid")
+                || err.contains("pyusb")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m usb1")
+            .expect_err("hanging usb1");
+        assert!(
+            err.contains("usb1")
+                || err.contains("pyusb")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

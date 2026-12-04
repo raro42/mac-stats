@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3299] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m pyusb` / `usb` / `usb1` / `libusb1` / `hid` / `hidapi` / `easyhid` / `cython_hidapi` so Discord / Instant cannot hang on USB / HID forever device-I/O leftovers that slipped past already-blocked BLE / mDNS device-discovery scanners (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3298] - 2026-12-04
 
 ### Fixed
