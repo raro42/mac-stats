@@ -1,3 +1,19 @@
+## Overnight note 2026-12-04 ~20:05 CET
+- Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
+- Design review due=false (grace; Agent Ops ~2.88d; CPU window closed at tick).
+- Layout daily: due=false (Neon + Futuristic marked 2026-12-04; Architect remaps already present — spot-check next layout day).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through voice-mic-listener closed; **python -m bleak/bluepy/pybluez/bleson/adafruit_ble/zeroconf/netdisco/pybonjour hang reject shipped** (clear new BLE/mDNS device-discovery forever-scanner hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting); install/kickstart v0.1.3298; Bot connected.
+- Fuel: clear leftover after voice/mic — `python -m bleak` / `bluepy` / `pybluez` / `bleson` / `adafruit_ble` / `zeroconf` / `netdisco` / `pybonjour` still started forever BLE/mDNS device-discovery scanners Discord cannot drive (distinct from already-blocked speech_recognition audio I/O and WebSocket/broker consumers).
+- Shipped **v0.1.3298** — RUN_CMD rejects those device-discovery leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 1dfccc47; install/kickstart + push (runtime).
+- Morning surprise: refresh before ~05:50.
+- Next fuel: Mac feature-* window-only recapture when Screen Recording TCC allows / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through voice-mic-listener + device-discovery closed; not another Quiet/Empty/aiohttp/streamlit/node-run/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak clone.
+
+## Overnight merge — v0.1.3298
+
+- RUN_CMD python -m bleak/bluepy/pybluez/bleson/adafruit_ble/zeroconf/netdisco/pybonjour reject after voice-mic hang-guards v0.1.3297 (closes forever BLE/mDNS device-discovery scanner leftovers that slipped past already-blocked speech_recognition audio listeners). Design-review grace (TCC); layout-daily Neon+Futuristic marked 2026-12-04. Next: TCC screenshots / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak clone.
+
 ## Overnight note 2026-12-04 ~05:45 CET
 - Digester open: empty (create-tool/time/prior/tool-nudge Slowest filtered as shipped noise).
 - Design review due=false (grace; Agent Ops ~2.29d; CPU window closed at tick).
