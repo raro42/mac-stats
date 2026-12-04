@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3304] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m moviepy` / `imageio` / `imageio_ffmpeg` / `av` / `skvideo` / `vidgear` / `decord` / `ffmpeg` / `pyffmpeg` so Discord / Instant cannot hang on video / media demux-encode forever leftovers that slipped past already-blocked camera / webcam capture (cv2/…) (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3303] - 2026-12-04
 
 ### Fixed

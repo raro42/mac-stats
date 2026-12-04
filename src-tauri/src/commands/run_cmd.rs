@@ -2772,6 +2772,20 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pygrabber"
             | "v4l2capture"
             | "simplecv"
+            // Video / media demux-encode forever leftovers after camera/webcam —
+            // Discord cannot drive moviepy/imageio/av/… that sit forever on
+            // decode/encode/pipe pipelines (distinct from already-blocked
+            // cv2/opencv device capture and speech_recognition mic audio —
+            // these are continuous A/V demux/encode/stream loops).
+            | "moviepy"
+            | "imageio"
+            | "imageio_ffmpeg"
+            | "av"
+            | "skvideo"
+            | "vidgear"
+            | "decord"
+            | "ffmpeg"
+            | "pyffmpeg"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3045,6 +3059,15 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pygrabber.")
         || full.starts_with("v4l2capture.")
         || full.starts_with("simplecv.")
+        || full.starts_with("moviepy.")
+        || full.starts_with("imageio.")
+        || full.starts_with("imageio_ffmpeg.")
+        || full.starts_with("av.")
+        || full.starts_with("skvideo.")
+        || full.starts_with("vidgear.")
+        || full.starts_with("decord.")
+        || full.starts_with("ffmpeg.")
+        || full.starts_with("pyffmpeg.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3578,7 +3601,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `seleniumwire`, `helium`, `mss`, `dxcam`, `bettercam`, \
                  `pyscreenshot`, `desktopmagic`, `python_mss`, `cv2`, \
                  `opencv`, `picamera`, `picamera2`, `pygrabber`, \
-                 `v4l2capture`, `simplecv`, \
+                 `v4l2capture`, `simplecv`, `moviepy`, `imageio`, \
+                 `imageio_ffmpeg`, `av`, `skvideo`, `vidgear`, `decord`, \
+                 `ffmpeg`, `pyffmpeg`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5165,6 +5190,40 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mcv2"
         ));
+        // Video / media demux-encode forever leftovers after camera/webcam.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moviepy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moviepy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m imageio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m imageio_ffmpeg"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m av"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m skvideo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vidgear"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m decord"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ffmpeg"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyffmpeg"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mmoviepy"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6222,6 +6281,43 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pygrabber")
                 || err.contains("cv2")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Video / media demux-encode forever leftovers after camera/webcam.
+        let err = super::run_local_command("python3 -m moviepy")
+            .expect_err("hanging moviepy");
+        assert!(
+            err.contains("moviepy")
+                || err.contains("imageio")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m imageio")
+            .expect_err("hanging imageio");
+        assert!(
+            err.contains("imageio")
+                || err.contains("moviepy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m av")
+            .expect_err("hanging av");
+        assert!(
+            err.contains("av")
+                || err.contains("moviepy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m vidgear")
+            .expect_err("hanging vidgear");
+        assert!(
+            err.contains("vidgear")
+                || err.contains("moviepy")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
