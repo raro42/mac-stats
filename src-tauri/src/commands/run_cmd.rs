@@ -2651,6 +2651,16 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "npyscreen"
             | "jupyter_console"
             | "xonsh"
+            // Embedded desktop webview / CEF wrappers leftover after TUI
+            // frameworks — Discord cannot drive native windows that host an
+            // embedded browser (distinct from already-blocked tkinter/PyQt
+            // native widget GUIs and from classic-web HTTP servers — these
+            // open a desktop webview / CEF chrome Discord cannot click).
+            | "pywebview"
+            | "webview"
+            | "eel"
+            | "cefpython3"
+            | "flaskwebgui"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2858,6 +2868,11 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("npyscreen.")
         || full.starts_with("jupyter_console.")
         || full.starts_with("xonsh.")
+        || full.starts_with("pywebview.")
+        || full.starts_with("webview.")
+        || full.starts_with("eel.")
+        || full.starts_with("cefpython3.")
+        || full.starts_with("flaskwebgui.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3376,7 +3391,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `zmq`, `pyzmq`, `nng`, `pynng`, `nanomsg`, `pgcli`, `mycli`, `litecli`, \
                  `iredis`, `mssql_cli`, `sqlcl`, `serial.tools.miniterm`, `duckdb`, \
                  `harlequin`, `visidata`, `textual`, `urwid`, `asciimatics`, \
-                 `npyscreen`, `jupyter_console`, `xonsh`, \
+                 `npyscreen`, `jupyter_console`, `xonsh`, `pywebview`, \
+                 `webview`, `eel`, `cefpython3`, `flaskwebgui`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4688,6 +4704,28 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mtextual"
         ));
+        // Embedded desktop webview / CEF leftovers after TUI frameworks.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pywebview"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m webview"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m webview.start"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m eel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cefpython3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flaskwebgui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpywebview"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5445,6 +5483,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("xonsh")
                 || err.contains("textual")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Embedded desktop webview / CEF leftovers after TUI frameworks.
+        let err = super::run_local_command("python3 -m pywebview")
+            .expect_err("hanging pywebview");
+        assert!(
+            err.contains("pywebview")
+                || err.contains("webview")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m eel")
+            .expect_err("hanging eel");
+        assert!(
+            err.contains("eel")
+                || err.contains("pywebview")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m flaskwebgui")
+            .expect_err("hanging flaskwebgui");
+        assert!(
+            err.contains("flaskwebgui")
+                || err.contains("pywebview")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## [0.1.3293] - 2026-12-04
+
+### Fixed
+- RUN_CMD rejects `python -m pywebview` / `webview` / `eel` / `cefpython3` / `flaskwebgui` so Discord / Instant cannot hang on embedded desktop webview / CEF leftovers that slipped past already-blocked TUI frameworks (textual/…) and native widget GUIs (tkinter/PyQt) (finite `python3 -c` / `python3 -m json.tool` stay allowed).
+
 ## [0.1.3292] - 2026-12-04
 
 ### Fixed
