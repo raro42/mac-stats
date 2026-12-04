@@ -2661,6 +2661,13 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "eel"
             | "cefpython3"
             | "flaskwebgui"
+            // Menu-bar / status-item tray leftovers after desktop webview —
+            // Discord cannot drive rumps/pystray menu-bar apps that sit in the
+            // status item with no window Discord can click (distinct from
+            // already-blocked tkinter/PyQt windows and pywebview/CEF chrome —
+            // these are tray-only event loops that wait forever).
+            | "rumps"
+            | "pystray"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -2873,6 +2880,8 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("eel.")
         || full.starts_with("cefpython3.")
         || full.starts_with("flaskwebgui.")
+        || full.starts_with("rumps.")
+        || full.starts_with("pystray.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3392,7 +3401,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `iredis`, `mssql_cli`, `sqlcl`, `serial.tools.miniterm`, `duckdb`, \
                  `harlequin`, `visidata`, `textual`, `urwid`, `asciimatics`, \
                  `npyscreen`, `jupyter_console`, `xonsh`, `pywebview`, \
-                 `webview`, `eel`, `cefpython3`, `flaskwebgui`, \
+                 `webview`, `eel`, `cefpython3`, `flaskwebgui`, `rumps`, \
+                 `pystray`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -4726,6 +4736,19 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mpywebview"
         ));
+        // Menu-bar / status-item tray leftovers after desktop webview.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rumps"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rumps.events"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pystray"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mrumps"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -5511,6 +5534,25 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("flaskwebgui")
                 || err.contains("pywebview")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Menu-bar / status-item tray leftovers after desktop webview.
+        let err = super::run_local_command("python3 -m rumps")
+            .expect_err("hanging rumps");
+        assert!(
+            err.contains("rumps")
+                || err.contains("pystray")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pystray")
+            .expect_err("hanging pystray");
+        assert!(
+            err.contains("pystray")
+                || err.contains("rumps")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
