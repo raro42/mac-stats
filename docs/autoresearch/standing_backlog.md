@@ -10,6 +10,11 @@
 - Morning surprise: refresh 2026-12-16 + archive.
 - X: ensure-loops pids live; draft-only, no send.
 - Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through chat-im-protocol + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/irc clone.
+
+## Overnight merge — v0.1.3317
+
+- Data Poster Monitors add-form URL rests on CRT `#0b0b10` after chat-input CRT v0.1.3312 (layout-daily data-poster; drop 5% white lift; focus accent wash matches composer). Design-review grace; layout-daily marked data-poster 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc clone.
+
 ## Overnight note 2026-12-15 ~23:57 CET
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-monitors and kin).
@@ -21,10 +26,6 @@
 - Ratchet keep @ f78d56ed8; push (runtime; Linux rack no /Applications install/kickstart).
 - Morning surprise: refresh 2026-12-16 note + archive.
 - Next fuel: layout dark when day quota / design-review next stale when grace holds / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through usenet-nzb-download + chat-im-protocol + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed; not another Quiet/Empty/aiohttp/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc clone.
-
-## Overnight merge — v0.1.3317
-
-- Data Poster Monitors add-form URL rests on CRT `#0b0b10` after chat-input CRT v0.1.3312 (layout-daily data-poster; drop 5% white lift; focus accent wash matches composer). Design-review grace; layout-daily marked data-poster 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc clone.
 
 ## Overnight merge — v0.1.3316
 
