@@ -967,3 +967,13 @@ Open tasks for this plan are tracked in **agents/006-feature-coder/FEATURE-CODER
 - [x] `cargo test --offline --lib` — **1466** passed, **5** failed (same host-class fast_lane / harness_ops failures noted on #29; unrelated to #30). Focused `post_visit_campaign_send_is_refused` — pass.
 - [x] `cargo build --release` succeeds (**v0.1.3305**). Did not start a second process.
 - [x] GitHub issue **#30** left **OPEN** (mac-stats refuses campaign sends; does not implement post-visit transport).
+
+### Closing reviewer smoke test 2026-12-15 (`agents/004-closing-reviewer/CLOSING-REVIEWER-PROMPT.md` — GitHub #31 kitchen SLAs)
+
+- [x] Entry: **`agents/004-closing-reviewer/CLOSING-REVIEWER-PROMPT.md`** — §9 integration checklist consulted (`src/ollama.js` vs `src-tauri/dist/ollama.js` identical; `toggle_cpu_window` / `set_chat_verbosity` in `generate_handler!`; `run_due_monitor_checks` still on the 30s thread). No **FEAT-D\*** for this GitHub issue. No **`pkill -f mac_stats`** (none running on this Linux host).
+- [x] Product change already on `main` as `8c713940b`: `is_kitchen_sla_ops` refuses kitchen SLA / station board schedule ops before FETCH_URL / Ollama. Website uptime SLA, docking-station checks, and draft/docs/roadmap wording do not match. Changelog **[Unreleased] Changed** already names the refuse (order above **[0.1.3305]** intact from #30). Tree at **v0.1.3305**.
+- [x] `cargo check` — pass (dev profile). Linux-only unused IOReport / status-bar warnings; none from the #31 scheduler refuse.
+- [x] `cargo clippy --all-targets -- -D warnings` — **fail, pre-existing** (hundreds of lints such as `assertions_on_constants`, `manual_is_multiple_of`, `items_after_test_module`). Not caused by #31.
+- [x] `cargo test --offline --lib` — **1467** passed, **5** failed (same host-class fast_lane / harness_ops failures noted on #29/#30; unrelated to #31). Focused `kitchen_sla_ops_is_refused` — pass.
+- [x] `cargo build --release` succeeds (**v0.1.3305**). Did not start a second process.
+- [x] GitHub issue **#31** left **OPEN** (mac-stats refuses kitchen board ops; does not implement station / SLA boards).
