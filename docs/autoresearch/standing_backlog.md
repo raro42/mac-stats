@@ -1,3 +1,18 @@
+## Overnight note 2026-12-15 ~22:30 CET
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-monitors and kin).
+- Layout daily: due=true data-poster (missing_remaps=none) → shipped composer CRT.
+- Sibling/standing: SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet closed; Data Poster #chat-input early #12121a lift warmed.
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting).
+- Fuel: layout-daily Data Poster — AI Chat composer still rested on early lifted **#12121a** while focus / empty shell / kb-hints already CRT on opaque **#0b0b10** (Neon solid-field parity).
+- Shipped **v0.1.3312** — Data Poster `#chat-input` rests on CRT `#0b0b10`; focus accent wash on the same shell.
+- Ratchet keep @ 65d538587; push (runtime UI; Linux rack no /Applications install/kickstart); layout-daily marked data-poster 2026-12-15.
+- Morning surprise: refresh 2026-12-16 note + archive.
+- Next fuel: layout dark when day quota / design-review next stale when grace holds / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed; not another Quiet/Empty/aiohttp/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
+## Overnight merge — v0.1.3312
+
+- Data Poster `#chat-input` rests on CRT `#0b0b10` after Monitors fail-reason None yet (layout-daily data-poster; drop early #12121a lift; Neon solid-field parity). Design-review grace. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
 ## Overnight note 2026-12-15 ~22:00 CET
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true → **feature-monitors** (polish-without-capture; Linux rack / no Mac window capture).
