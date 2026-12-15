@@ -7548,7 +7548,8 @@ function populateProcessDetailsBody(body, details, pid) {
     const virtualMemoryFormatted = formatBytes(details.virtual_memory);
     const diskReadFormatted = formatBytes(details.disk_read);
     const diskWrittenFormatted = formatBytes(details.disk_written);
-    // Empty name / parent / user: match Agents / Live "Unknown" (bare em dash reads like missing data).
+    // Empty name stays Unknown (identity). Empty parent / user: match Live source / GPU "None yet"
+    // (bare Unknown reads cold after Agent Ops Sessions files warm).
     const nameRaw = String(details.name || "").trim() || "Unknown";
     const name = escapeProcessHtml(nameRaw);
     const parentName = details.parent_name ? escapeProcessHtml(details.parent_name) : "";
@@ -7556,6 +7557,19 @@ function populateProcessDetailsBody(body, details, pid) {
     const effectiveUserName = details.effective_user_name
       ? escapeProcessHtml(details.effective_user_name)
       : "";
+    const parentDisplay = parentName
+      ? `${parentName} (PID: ${details.parent_pid})`
+      : "None yet";
+    const userDisplay = userName
+      ? `${userName} (${details.user_id})`
+      : details.user_id != null && details.user_id !== ""
+        ? String(details.user_id)
+        : "None yet";
+    const effectiveUserDisplay = effectiveUserName
+      ? `${effectiveUserName} (${details.effective_user_id})`
+      : details.effective_user_id != null && details.effective_user_id !== ""
+        ? String(details.effective_user_id)
+        : "None yet";
 
     // Live refresh replaces innerHTML — keep Advanced open + Force Quit confirm UI.
     const prevAdvanced = body.querySelector(".force-quit-advanced");
@@ -7602,15 +7616,15 @@ function populateProcessDetailsBody(body, details, pid) {
       <div class="process-detail-section">
         <div class="process-detail-row">
           <span class="process-detail-label">Parent Process</span>
-          <span class="process-detail-value">${parentName ? `${parentName} (PID: ${details.parent_pid})` : "Unknown"}</span>
+          <span class="process-detail-value">${parentDisplay}</span>
         </div>
         <div class="process-detail-row">
           <span class="process-detail-label">User</span>
-          <span class="process-detail-value">${userName ? `${userName} (${details.user_id})` : (details.user_id != null && details.user_id !== "" ? String(details.user_id) : "Unknown")}</span>
+          <span class="process-detail-value">${userDisplay}</span>
         </div>
         <div class="process-detail-row">
           <span class="process-detail-label">Effective User</span>
-          <span class="process-detail-value">${effectiveUserName ? `${effectiveUserName} (${details.effective_user_id})` : (details.effective_user_id != null && details.effective_user_id !== "" ? String(details.effective_user_id) : "Unknown")}</span>
+          <span class="process-detail-value">${effectiveUserDisplay}</span>
         </div>
       </div>
       <div class="process-detail-section">

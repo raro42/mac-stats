@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3308] - 2026-12-15
+
+### Changed
+- **Process Details** empty Parent / User / Effective User show **None yet** instead of cold Unknown (GPU + Agent Ops Live source parity; name stays Unknown as identity; design-review `feature-processes` polish-without-capture).
+
 ## [0.1.3307] - 2026-12-15
 
 ### Changed
