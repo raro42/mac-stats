@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3307] - 2026-12-15
+
+### Changed
+- **AI Chat** message-list kb-hint names **Errors** with All · You · Assistant (chip-bar parity; design-review `feature-ai-chat` polish-without-capture).
+
 ## [0.1.3306] - 2026-12-15
 
 ### Changed

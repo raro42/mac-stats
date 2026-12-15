@@ -1674,7 +1674,7 @@ window.focusChatMessagesLast = focusChatMessagesLast;
 /* Design-review feature-ai-chat: shorter, warmer message-list tip (KISS; metrics kb-hint parity). */
 /** How to move across chat messages when the list has turns. */
 const CHAT_MESSAGES_KB_HINT =
-  'Filter All · You · Assistant · ↑↓ / j k · Home/End · Enter / c copies · ↓ to composer · Esc clears';
+  'Filter All · You · Assistant · Errors · ↑↓ / j k · Home/End · Enter / c copies · ↓ to composer · Esc clears';
 
 /** Theme HTML ships the hint above the message list. It stays hidden until turns exist. Create it only on older shells. */
 function ensureChatMessagesKbHint(container, show) {
