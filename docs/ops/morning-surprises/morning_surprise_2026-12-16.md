@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-16
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-12-16 06:00) shipped design-review Agent Ops + AI Chat + Process Details + CPU metrics + Disk Cleanup + Monitors polish, then layout-daily Data Poster composer CRT.
+Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-12-16 06:00) shipped design-review Agent Ops + AI Chat + Process Details + CPU metrics + Disk Cleanup + Monitors polish, layout-daily Data Poster composer CRT, then media-download / live-stream hang-guards.
 
 ## Shipped (keep)
 
+- **v0.1.3313** — RUN_CMD rejects `python -m yt_dlp` / `youtube_dl` / `pytube` / `you_get` / `streamlink` / `gallery_dl` (media download / live-stream capture forever leftovers after video demux-encode hang-guards).
 - **v0.1.3312** — Data Poster AI Chat composer (`#chat-input`) rests on opaque CRT `#0b0b10` instead of early lifted `#12121a` (Neon solid-field parity; focus uses accent wash on the same shell). Layout-daily data-poster (Linux rack / no Mac window capture this tick).
 - **v0.1.3311** — Monitors empty DOWN fail reason (list meta · detail Failure · summary · tooltip) and Settings rows without cached status show **None yet** (latency + last-check parity; URL / host stay Unknown as identity). Design-review `feature-monitors` polish-without-capture (Linux rack / no Mac window capture this tick).
 - **v0.1.3310** — Disk Cleanup empty scope kind / last-run trigger and category labels show **None yet** (Live source + Process Details meta parity; scope label stays Unknown as identity; path copy skips the placeholder). Design-review `feature-disk-cleanup` polish-without-capture (Linux rack / no Mac window capture this tick).
@@ -16,7 +17,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-1
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: grace after feature-monitors (Agent Ops / AI Chat / Processes / CPU metrics / Disk Cleanup / Monitors).
-- Layout daily: data-poster marked 2026-12-15 after composer CRT ship (dark still DUE next layout day).
+- Layout daily: data-poster marked 2026-12-15 (dark/neon/futuristic still DUE next layout day).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -25,4 +26,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed. Not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through video-media-demux + media-download-livestream + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed. Not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp clones.

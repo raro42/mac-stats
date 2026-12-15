@@ -1,3 +1,19 @@
+## Overnight note 2026-12-15 ~22:50 CET
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-monitors and kin).
+- Layout daily: due=false (data-poster marked 2026-12-15; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed; **python -m yt_dlp/youtube_dl/pytube/you_get/streamlink/gallery_dl hang reject shipped** (clear new media-download / live-stream-capture forever hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting).
+- Fuel: clear leftover after video demux-encode — `python -m yt_dlp` / `youtube_dl` / `pytube` / `you_get` / `streamlink` / `gallery_dl` still started forever remote fetch / live-record pipes Discord cannot drive (distinct from already-blocked moviepy/imageio local demux and cv2 device capture).
+- Shipped **v0.1.3313** — RUN_CMD rejects those media-download / live-stream leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ 9e73f8a2e; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-16 note + archive.
+- Next fuel: layout dark when day quota / design-review next stale when grace holds / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through video-media-demux + media-download-livestream + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed; not another Quiet/Empty/aiohttp/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp clone.
+
+## Overnight merge — v0.1.3313
+
+- RUN_CMD python -m yt_dlp/youtube_dl/pytube/you_get/streamlink/gallery_dl reject after video demux-encode hang-guards v0.1.3304 (closes forever media-download / live-stream-capture leftovers that slipped past already-blocked moviepy demux). Design-review grace; layout-daily data-poster marked 2026-12-15. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp clone.
+
 ## Overnight note 2026-12-15 ~22:30 CET
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-monitors and kin).
