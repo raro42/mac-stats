@@ -53,3 +53,28 @@ gh issue view 30 --repo raro42/mac-stats --json state --jq .state
 Pass: the function is present, and `state` is `OPEN`.
 
 Do not treat Sudden Motion Sensor `/sms` as a campaign channel. That status command stays.
+
+## Test report
+
+- **Date:** 2026-12-15 (local, UTC+1)
+- **Result:** PASS
+- **Commands:**
+  - `cd src-tauri && cargo test --lib post_visit_campaign_send_is_refused -- --nocapture` → exit 0 (1 passed: `scheduler::tests::post_visit_campaign_send_is_refused`)
+  - `cd src-tauri && cargo check` → exit 0
+  - `rg -n "fn is_post_visit_campaign_send" src-tauri/src/scheduler/mod.rs` → present at line 442
+  - `gh issue view 30 --repo raro42/mac-stats --json state --jq .state` → `OPEN`
+- **Notes:** Acceptance criteria 1–4 met. No campaign-related errors in `~/.mac-stats/debug.log`. Issue #30 left open.
+
+## Closing review (004)
+
+- Date: 2026-12-15 (14:15 CET / 13:15 UTC)
+- Ship: `e2a25b5a1` already on `main` (`is_post_visit_campaign_send` refuse before Ollama).
+- `cargo check` pass. `cargo build --release` pass (**v0.1.3305**).
+- `cargo clippy --all-targets -- -D warnings` fail (pre-existing lints; not this fix).
+- `cargo test --offline --lib`: **1466** passed, **5** failed (unrelated fast_lane / harness_ops host class, same as #29). Focused `post_visit_campaign_send_is_refused` pass.
+- `CHANGELOG.md` **[Unreleased] Changed** already names the refuse. 004 moved `## [Unreleased]` above **[0.1.3305]** so Keep a Changelog order is correct.
+- §9: `ollama.js` sync OK; handlers + `run_due_monitor_checks` still wired. No FEAT-D* row. No `pkill`.
+- Smoke block appended in `docs/design/022_feature_review_plan.md`.
+- GitHub issue **#30** left **OPEN** (refuse only; no campaign transport in mac-stats).
+
+Handoff: complete

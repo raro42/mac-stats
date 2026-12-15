@@ -957,3 +957,13 @@ Open tasks for this plan are tracked in **agents/006-feature-coder/FEATURE-CODER
 - [x] `cargo clippy --all-targets -- -D warnings` — **fail, pre-existing** (dozens of lints such as `unnecessary_get_then_check`, `assertions_on_constants`, `items_after_test_module`). Not caused by #25.
 - [x] `cargo test --offline` — **1398** passed, **0** failed; 1 doc-test ignored.
 - [x] `cargo build --release` succeeds (**v0.1.2568**). Did not start a second process.
+
+### Closing reviewer smoke test 2026-12-15 (`agents/004-closing-reviewer/CLOSING-REVIEWER-PROMPT.md` — GitHub #30 post-visit campaigns)
+
+- [x] Entry: **`agents/004-closing-reviewer/CLOSING-REVIEWER-PROMPT.md`** — §9 integration checklist consulted (`src/ollama.js` vs `src-tauri/dist/ollama.js` identical; `toggle_cpu_window` / `set_chat_verbosity` in `generate_handler!`; `run_due_monitor_checks` still on the 30s thread). No **FEAT-D\*** for this GitHub issue. No **`pkill -f mac_stats`** (none running on this Linux host).
+- [x] Product change already on `main` as `e2a25b5a1`: `is_post_visit_campaign_send` refuses post-visit SMS/email campaign schedule sends before FETCH_URL / Ollama. Sudden Motion Sensor `sms` status, hot-cpu mail reminders, and draft-only copy do not match. Changelog **[Unreleased] Changed** names the refuse (004 moved `## [Unreleased]` above **[0.1.3305]** for Keep a Changelog order). Tree at **v0.1.3305**.
+- [x] `cargo check` — pass (dev profile). Linux-only unused IOReport / status-bar warnings; none from the #30 scheduler refuse.
+- [x] `cargo clippy --all-targets -- -D warnings` — **fail, pre-existing** (hundreds of lints such as `assertions_on_constants`, `manual_is_multiple_of`, `items_after_test_module`). Not caused by #30.
+- [x] `cargo test --offline --lib` — **1466** passed, **5** failed (same host-class fast_lane / harness_ops failures noted on #29; unrelated to #30). Focused `post_visit_campaign_send_is_refused` — pass.
+- [x] `cargo build --release` succeeds (**v0.1.3305**). Did not start a second process.
+- [x] GitHub issue **#30** left **OPEN** (mac-stats refuses campaign sends; does not implement post-visit transport).
