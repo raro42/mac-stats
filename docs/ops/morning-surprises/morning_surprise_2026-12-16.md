@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-16
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-12-16 06:00) shipped design-review Agent Ops + AI Chat + Process Details + CPU metrics + Disk Cleanup + Monitors polish, layout-daily Data Poster composer CRT, media-download / live-stream hang-guards, torrent / P2P swarm hang-guards, then Usenet / NZB download hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-12-16 06:00) shipped design-review Agent Ops + AI Chat + Process Details + CPU metrics + Disk Cleanup + Monitors polish, layout-daily Data Poster composer CRT, media-download / live-stream hang-guards, torrent / P2P swarm hang-guards, Usenet / NZB download hang-guards, then chat / IM protocol hang-guards.
 
 ## Shipped (keep)
 
+- **v0.1.3316** — RUN_CMD rejects `python -m irc` / `pydle` / `sopel` / `limnoria` / `slixmpp` / `sleekxmpp` (chat / IM protocol forever leftovers after Usenet/NZB hang-guards).
 - **v0.1.3315** — RUN_CMD rejects `python -m sabnzbd` / `nzbget` / `nzbhydra` / `nzbhydra2` / `pynewsreader` / `sabnzbdapi` (Usenet / NZB download forever leftovers after torrent/P2P swarm hang-guards).
 - **v0.1.3314** — RUN_CMD rejects `python -m libtorrent` / `python_libtorrent` / `aria2p` / `transmission_rpc` / `transmissionrpc` / `qbittorrentapi` / `deluge` / `deluge_client` (torrent / P2P swarm forever leftovers after media-download hang-guards).
 - **v0.1.3313** — RUN_CMD rejects `python -m yt_dlp` / `youtube_dl` / `pytube` / `you_get` / `streamlink` / `gallery_dl` (media download / live-stream capture forever leftovers after video demux-encode hang-guards).
@@ -28,4 +29,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through video-media-demux + media-download-livestream + torrent-p2p-swarm + usenet-nzb-download + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed. Not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through video-media-demux + media-download-livestream + torrent-p2p-swarm + usenet-nzb-download + chat-im-protocol + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed. Not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc clones.
