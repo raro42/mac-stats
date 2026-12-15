@@ -2811,6 +2811,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "qbittorrentapi"
             | "deluge"
             | "deluge_client"
+            // Usenet / NZB download forever leftovers after torrent/P2P swarm —
+            // Discord cannot drive sabnzbd/nzbhydra/… that sit forever on NNTP
+            // article fetch / queue / indexer web loops (distinct from already-
+            // blocked BitTorrent magnet/swarm clients — these are continuous
+            // Usenet / NZB client loops).
+            | "sabnzbd"
+            | "nzbget"
+            | "nzbhydra"
+            | "nzbhydra2"
+            | "pynewsreader"
+            | "sabnzbdapi"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3107,6 +3118,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("qbittorrentapi.")
         || full.starts_with("deluge.")
         || full.starts_with("deluge_client.")
+        || full.starts_with("sabnzbd.")
+        || full.starts_with("nzbget.")
+        || full.starts_with("nzbhydra.")
+        || full.starts_with("nzbhydra2.")
+        || full.starts_with("pynewsreader.")
+        || full.starts_with("sabnzbdapi.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3646,7 +3663,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `you_get`, `streamlink`, `gallery_dl`, `libtorrent`, \
                  `python_libtorrent`, `aria2p`, `transmission_rpc`, \
                  `transmissionrpc`, `qbittorrentapi`, `deluge`, \
-                 `deluge_client`, \
+                 `deluge_client`, `sabnzbd`, `nzbget`, `nzbhydra`, \
+                 `nzbhydra2`, `pynewsreader`, `sabnzbdapi`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5314,6 +5332,28 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mlibtorrent"
         ));
+        // Usenet / NZB download forever leftovers after torrent/P2P swarm.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sabnzbd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sabnzbd.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nzbget"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nzbhydra"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nzbhydra2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pynewsreader"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -msabnzbd"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6464,6 +6504,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("deluge")
                 || err.contains("libtorrent")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Usenet / NZB download forever leftovers after torrent/P2P swarm.
+        let err = super::run_local_command("python3 -m sabnzbd")
+            .expect_err("hanging sabnzbd");
+        assert!(
+            err.contains("sabnzbd")
+                || err.contains("nzbhydra")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m nzbhydra2")
+            .expect_err("hanging nzbhydra2");
+        assert!(
+            err.contains("nzbhydra")
+                || err.contains("sabnzbd")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pynewsreader")
+            .expect_err("hanging pynewsreader");
+        assert!(
+            err.contains("pynewsreader")
+                || err.contains("sabnzbd")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
