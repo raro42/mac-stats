@@ -1,11 +1,11 @@
-# Overnight tick 2026-12-15 ~22:00
+# Overnight tick 2026-12-15 ~22:30
 
 - [x] Digester / sibling / design / layout / debug scan
-- [x] Fuel: design-review feature-monitors (STALE)
-- [x] Ship v0.1.3311 Monitors empty fail reason → None yet
-- [x] verify + keep + push
+- [x] Fuel: layout-daily data-poster (due; remaps none; composer #12121a lift)
+- [x] Ship v0.1.3312 Data Poster #chat-input CRT #0b0b10
+- [x] verify + keep + mark layout + push
 - [x] loop_backlog / standing_backlog / morning surprise archive
 
 ## Review
 
-Keep @ 4f0f3c478. Layout data-poster still DUE next tick.
+Keep @ 65d538587. Layout dark still DUE next layout day. Design-review grace.
