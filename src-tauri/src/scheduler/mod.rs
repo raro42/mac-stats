@@ -448,6 +448,28 @@ fn is_post_visit_campaign_send(task: &str) -> bool {
     post_visit && campaign && channel && action
 }
 
+/// Kitchen SLA / station boards are not a mac-stats job.
+///
+/// Matches when the text names kitchen SLAs or kitchen stations as board ops.
+/// Website uptime SLA, docking-station checks, and draft/docs/roadmap wording
+/// do not match.
+fn is_kitchen_sla_ops(task: &str) -> bool {
+    let l = task.to_lowercase();
+    let kitchen = l.contains("kitchen") || l.contains("kitch sla") || l.contains("kitch-sla");
+    let board = l.contains("sla") || l.contains("station");
+    if !(kitchen && board) {
+        return false;
+    }
+    let docs_or_close = l.contains("draft")
+        || l.contains("documentation")
+        || l.contains("user manual")
+        || l.contains("screenshot")
+        || l.contains("feature list")
+        || l.contains("roadmap")
+        || l.contains("can we close");
+    !docs_or_close
+}
+
 /// Result of running a scheduled task.
 /// - Ok(Some(success)): success with optional reply to send from the scheduler loop.
 /// - Ok(None): task ran but produced no user-visible Discord outcome (e.g. FETCH_URL/BRAVE_SEARCH internal-only).
@@ -467,6 +489,11 @@ async fn execute_task(
             id_info
         );
         return Err("mac-stats does not send post-visit SMS or email campaigns.".to_string());
+    }
+
+    if is_kitchen_sla_ops(task) {
+        warn!("Scheduler: refused kitchen SLA / station ops (id={})", id_info);
+        return Err("mac-stats does not run kitchen SLA or station boards.".to_string());
     }
 
     if task.to_uppercase().starts_with("FETCH_URL:") {
@@ -1221,6 +1248,24 @@ mod tests {
         assert!(!is_post_visit_campaign_send("email me when the cpu is hot"));
         assert!(!is_post_visit_campaign_send(
             "Draft the post-visit campaign copy"
+        ));
+    }
+
+    #[test]
+    fn kitchen_sla_ops_is_refused() {
+        assert!(is_kitchen_sla_ops(
+            "Show kitchen SLA board with stations and urgent toggle"
+        ));
+        assert!(is_kitchen_sla_ops(
+            "Update kitchen station expected prep times"
+        ));
+        assert!(is_kitchen_sla_ops("Kitch SLAs: open the stations view"));
+        assert!(!is_kitchen_sla_ops("Check CPU temperature"));
+        assert!(!is_kitchen_sla_ops("Monitor website SLA for uptime"));
+        assert!(!is_kitchen_sla_ops("Check docking station battery"));
+        assert!(!is_kitchen_sla_ops("Draft kitchen SLA documentation"));
+        assert!(!is_kitchen_sla_ops(
+            "Can we close kitchen SLA and move from roadmap to shipped?"
         ));
     }
 
