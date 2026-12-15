@@ -8766,6 +8766,9 @@ async function refreshMonitorsSettingsList() {
             ? ` · ${cachedStatus.response_time_ms}ms`
             : ' · None yet';
           statusInfo = ` · ${statusText}${timeText}`;
+        } else {
+          // Empty status: None yet (list latency parity; bare URL-only reads cold).
+          statusInfo = ' · None yet';
         }
         
         const item = document.createElement('div');
@@ -9730,7 +9733,8 @@ function buildMonitorRowTooltip(monitorUrl, status, monitorId) {
       lines.push(`Last check: ${new Date(status.checked_at).toLocaleString()}`);
     }
   } else {
-    const reason = shortMonitorFailReason(status.error) || 'Unknown';
+    // Empty failure: None yet (latency / last-check parity; URL stays Unknown).
+    const reason = shortMonitorFailReason(status.error) || 'None yet';
     lines.push(`DOWN · ${reason}`);
     const downInfo = resolveMonitorDownSince(monitorId, status);
     const downLabel = formatMonitorDownSinceLabel(downInfo);
@@ -10678,10 +10682,11 @@ function fillMonitorDetail(detail, monitorId, monitorUrl, status) {
     );
   } else {
     addRow('Status', 'DOWN');
+    // Empty failure: None yet (list/latency parity; URL stays Unknown).
     addRow(
       'Failure',
       shortMonitorFailReason(status.error) ||
-        (status.error ? String(status.error) : 'Unknown')
+        (status.error ? String(status.error) : 'None yet')
     );
     const downInfo = resolveMonitorDownSince(monitorId, status);
     if (downInfo) {
@@ -10871,8 +10876,8 @@ async function updateMonitorsSummary() {
             !status.response_time_ms || String(status.error || '').includes('Waiting');
           if (!pending) {
             const host = shortMonitorHostLabel(name, url);
-            // Empty failure: match list/detail "Unknown".
-            const reason = shortMonitorFailReason(status.error) || 'Unknown';
+            // Empty failure: None yet (list/detail latency parity; URL stays Unknown).
+            const reason = shortMonitorFailReason(status.error) || 'None yet';
             const ago = formatMonitorCheckedAgo(status);
             const downInfo = resolveMonitorDownSince(monitorId, status);
             const downLabel = formatMonitorDownSinceLabel(downInfo);
@@ -11570,7 +11575,8 @@ function fillMonitorInfo(info, monitorUrl, status, monitorId) {
   info.appendChild(primary);
 
   if (!status.is_up && !pending) {
-    const reason = shortMonitorFailReason(status.error) || 'Unknown';
+    // Empty failure: None yet (latency / last-check parity; URL stays Unknown).
+    const reason = shortMonitorFailReason(status.error) || 'None yet';
     const downInfo = resolveMonitorDownSince(monitorId, status);
     const downLabel = formatMonitorDownSinceLabel(downInfo);
     const meta = document.createElement('div');

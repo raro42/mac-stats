@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3311] - 2026-12-15
+
+### Changed
+- **Monitors** empty DOWN fail reason (list meta · detail Failure · summary · tooltip) and Settings rows without cached status show **None yet** instead of cold Unknown / bare URL (latency + last-check parity; URL / host stay Unknown as identity; design-review `feature-monitors` polish-without-capture).
+
 ## [0.1.3310] - 2026-12-15
 
 ### Changed
