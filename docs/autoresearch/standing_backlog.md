@@ -1,3 +1,19 @@
+## Overnight note 2026-12-15 ~22:00 CET
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true → **feature-monitors** (polish-without-capture; Linux rack / no Mac window capture).
+- Layout daily: due=true data-poster (missing_remaps=none) — deferred this tick (design-review priority).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet closed; Monitors empty DOWN fail Unknown leftover warmed.
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting).
+- Fuel: design-review Monitors — empty DOWN fail reason (list meta · detail Failure · summary · tooltip) + Settings rows without cached status still said cold **Unknown** / bare URL after Disk Cleanup kind/trigger already warmed to **None yet**.
+- Shipped **v0.1.3311** — Monitors empty DOWN fail reason and Settings no-cache status show **None yet** (URL / host stay Unknown as identity).
+- Ratchet keep @ 4f0f3c478; push (runtime UI; Linux rack no /Applications install/kickstart); polish grace marked feature-monitors.
+- Morning surprise: refresh 2026-12-16 note + archive.
+- Next fuel: layout data-poster when day quota / design-review next stale surface when grace holds / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet closed; not another Quiet/Empty/aiohttp/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
+## Overnight merge — v0.1.3311
+
+- Monitors empty DOWN fail reason + Settings no-cache status → **None yet** after Disk Cleanup warm (design-review feature-monitors polish-without-capture). Layout-daily data-poster still DUE. Next: layout data-poster / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
 ## Overnight note 2026-12-15 ~21:40 CET
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true → **feature-disk-cleanup** (polish-without-capture; Linux rack / no Mac window capture).

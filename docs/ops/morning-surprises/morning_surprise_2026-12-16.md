@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-16
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-12-16 06:00) shipped design-review Agent Ops + AI Chat + Process Details + CPU metrics + Disk Cleanup polish.
+Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-12-16 06:00) shipped design-review Agent Ops + AI Chat + Process Details + CPU metrics + Disk Cleanup + Monitors polish.
 
 ## Shipped (keep)
 
+- **v0.1.3311** — Monitors empty DOWN fail reason (list meta · detail Failure · summary · tooltip) and Settings rows without cached status show **None yet** (latency + last-check parity; URL / host stay Unknown as identity). Design-review `feature-monitors` polish-without-capture (Linux rack / no Mac window capture this tick).
 - **v0.1.3310** — Disk Cleanup empty scope kind / last-run trigger and category labels show **None yet** (Live source + Process Details meta parity; scope label stays Unknown as identity; path copy skips the placeholder). Design-review `feature-disk-cleanup` polish-without-capture (Linux rack / no Mac window capture this tick).
 - **v0.1.3309** — Details CPU / GPU Power keep last watts or show **None yet** when power cannot be read (drop cold `--:--` clock-like placeholder). Design-review `feature-cpu-metrics` polish-without-capture.
 - **v0.1.3308** — Process Details empty Parent / User / Effective User show **None yet** (GPU + Agent Ops Live source parity; name stays Unknown as identity). Design-review `feature-processes` polish-without-capture.
@@ -13,7 +14,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-1
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review due → feature-disk-cleanup (~124d screen; polish grace marked after ship). Agent Ops / AI Chat / Processes / CPU metrics already in grace.
+- Design review due → feature-monitors (~123d screen; polish grace marked after ship). Agent Ops / AI Chat / Processes / CPU metrics / Disk Cleanup already in grace.
 - Layout daily: data-poster still DUE (missing_remaps=none; deferred behind design-review this tick).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
@@ -22,6 +23,5 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-15 20:00 → 2026-1
 ## Next
 
 - Layout data-poster (or next due dark theme) when day quota opens.
-- Design-review feature-monitors when disk-cleanup grace holds.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet closed. Not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet closed. Not Quiet/Empty/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clones.
