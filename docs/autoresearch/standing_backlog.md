@@ -1,3 +1,19 @@
+## Overnight note 2026-12-15 ~23:40 CET
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-monitors and kin).
+- Layout daily: due=false (data-poster marked 2026-12-15; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through torrent-p2p-swarm + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed; **python -m sabnzbd/nzbget/nzbhydra/nzbhydra2/pynewsreader/sabnzbdapi hang reject shipped** (clear new Usenet / NZB download forever hang class).
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting).
+- Fuel: clear leftover after torrent/P2P — `python -m sabnzbd` / `nzbget` / `nzbhydra` / `nzbhydra2` / `pynewsreader` / `sabnzbdapi` still started forever NNTP article fetch / queue / indexer web loops Discord cannot drive (distinct from already-blocked BitTorrent magnet/swarm).
+- Shipped **v0.1.3315** — RUN_CMD rejects those Usenet / NZB leftovers; tip `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path.
+- Ratchet keep @ f2fdd7cd9; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-16 note + archive.
+- Next fuel: layout dark when day quota / design-review next stale when grace holds / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through torrent-p2p-swarm + usenet-nzb-download + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet + Monitors fail-reason None yet + Data Poster chat-input CRT closed; not another Quiet/Empty/aiohttp/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd clone.
+
+## Overnight merge — v0.1.3315
+
+- RUN_CMD python -m sabnzbd/nzbget/nzbhydra/nzbhydra2/pynewsreader/sabnzbdapi reject after torrent/P2P hang-guards v0.1.3314 (closes forever Usenet / NZB download leftovers that slipped past already-blocked BitTorrent swarm). Design-review grace; layout-daily data-poster marked 2026-12-15. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd clone.
+
 ## Overnight note 2026-12-15 ~23:15 CET
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-monitors and kin).
