@@ -1,3 +1,18 @@
+## Overnight note 2026-12-15 ~20:30 CET
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true → **feature-ai-chat** (polish-without-capture; Linux rack / no Mac window capture).
+- Layout daily: due=true data-poster (missing_remaps=none) — deferred this tick (design-review priority).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet closed; chat-kb-hint Errors leftover warmed.
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting).
+- Fuel: design-review AI Chat — message-list tip still said All · You · Assistant after Errors chip already shipped.
+- Shipped **v0.1.3307** — AI Chat message-list kb-hint names Errors (chip-bar parity).
+- Ratchet keep @ 7c65ac4b4; push (runtime UI; Linux rack no /Applications install/kickstart); polish grace marked feature-ai-chat.
+- Morning surprise: refresh 2026-12-16 note + archive.
+- Next fuel: layout data-poster when day quota / design-review feature-processes when grace holds / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors closed; not another Quiet/Empty/aiohttp/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
+## Overnight merge — v0.1.3307
+
+- AI Chat message-list kb-hint → All · You · Assistant · Errors after chip-bar Errors (design-review feature-ai-chat polish-without-capture). Layout-daily data-poster still DUE. Next: layout data-poster / feature-processes / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
 ## Overnight note 2026-12-15 ~20:05 CET
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true → **feature-agent-ops** (polish-without-capture; Linux rack / no Mac window capture).
