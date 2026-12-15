@@ -2786,6 +2786,18 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "decord"
             | "ffmpeg"
             | "pyffmpeg"
+            // Media download / live-stream capture forever leftovers after
+            // video demux-encode — Discord cannot drive yt_dlp/streamlink/…
+            // that sit forever on network download or live-record pipes
+            // (distinct from already-blocked moviepy/imageio local demux
+            // and cv2 device capture — these are continuous remote fetch /
+            // live-stream capture loops).
+            | "yt_dlp"
+            | "youtube_dl"
+            | "pytube"
+            | "you_get"
+            | "streamlink"
+            | "gallery_dl"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3068,6 +3080,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("decord.")
         || full.starts_with("ffmpeg.")
         || full.starts_with("pyffmpeg.")
+        || full.starts_with("yt_dlp.")
+        || full.starts_with("youtube_dl.")
+        || full.starts_with("pytube.")
+        || full.starts_with("you_get.")
+        || full.starts_with("streamlink.")
+        || full.starts_with("gallery_dl.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3603,7 +3621,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `opencv`, `picamera`, `picamera2`, `pygrabber`, \
                  `v4l2capture`, `simplecv`, `moviepy`, `imageio`, \
                  `imageio_ffmpeg`, `av`, `skvideo`, `vidgear`, `decord`, \
-                 `ffmpeg`, `pyffmpeg`, \
+                 `ffmpeg`, `pyffmpeg`, `yt_dlp`, `youtube_dl`, `pytube`, \
+                 `you_get`, `streamlink`, `gallery_dl`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5224,6 +5243,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mmoviepy"
         ));
+        // Media download / live-stream capture forever leftovers after demux.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yt_dlp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yt_dlp.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m youtube_dl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytube"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m you_get"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m streamlink"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gallery_dl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -myt_dlp"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6318,6 +6362,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("vidgear")
                 || err.contains("moviepy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Media download / live-stream capture forever leftovers after demux.
+        let err = super::run_local_command("python3 -m yt_dlp")
+            .expect_err("hanging yt_dlp");
+        assert!(
+            err.contains("yt_dlp")
+                || err.contains("streamlink")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m streamlink")
+            .expect_err("hanging streamlink");
+        assert!(
+            err.contains("streamlink")
+                || err.contains("yt_dlp")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m gallery_dl")
+            .expect_err("hanging gallery_dl");
+        assert!(
+            err.contains("gallery_dl")
+                || err.contains("yt_dlp")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
