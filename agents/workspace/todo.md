@@ -1,15 +1,13 @@
-# WIP-28 Layout problems
+# WIP-29 Discord schedule untrusted refusal
 
 ## Plan
-- [x] Locate time-range selector markup/CSS/JS across themes
-- [x] Remove time selector UI from all themes (keep default history window)
-- [x] Fix neon theme: scroll + widen with window
-- [x] Rename top "CPU" label/title to "mac-stats" (warm title rule)
-- [x] cargo check in src-tauri/
-- [x] CHANGELOG under [Unreleased]
-- [x] Rename WIP-28 → UNTESTED-28; commit + push; do not close issue
+- [x] Confirm schedule Ollama question is not wrapped in MS_UNTRUSTED
+- [x] Lock that in `scheduler_prompt_question` plus a unit test
+- [x] `cargo check` and the new test in `src-tauri/`
+- [x] Rename WIP-29 to UNTESTED-29
+- [x] Commit and push `origin/main`. Leave GitHub issue #29 open
 
 ## Review
-- Root cause: `#history-controls` sat inside the 5-col `.history-section` grid; when shown (`display:flex` after >24h history), it stole a column and misaligned sparklines under gauges.
-- Neon: `.neon-panel` had `max-width: 520px` and no `overflow-y: auto` (scroll lived on decorative `.neon-frame` with `pointer-events: none`).
-- Removed 24h history availability poll (only existed to show the dropdown).
+- Cause was already fixed: schedule, heartbeat, task-file, and CLI prompts are plain operator text. External blobs still use the envelope.
+- Gap: the scheduler question had no test, and the task file stayed `WIP-`, so the loop kept reopening #29.
+- `scheduler_prompt_question` returns the task body unchanged. `execute_task` sends that string to Ollama.

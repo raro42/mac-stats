@@ -426,6 +426,14 @@ fn next_run(entry: &ScheduleEntry, after: DateTime<Local>) -> Option<DateTime<Lo
     }
 }
 
+/// Ollama question for an operator-authored schedule body.
+///
+/// The string is returned unchanged. An `MS_UNTRUSTED` envelope makes the model
+/// refuse the job ("untrusted data will not be processed", issue #29).
+fn scheduler_prompt_question(task: &str) -> String {
+    task.to_string()
+}
+
 /// Result of running a scheduled task.
 /// - Ok(Some(success)): success with optional reply to send from the scheduler loop.
 /// - Ok(None): task ran but produced no user-visible Discord outcome (e.g. FETCH_URL/BRAVE_SEARCH internal-only).
@@ -618,11 +626,10 @@ async fn execute_task(
         .map(|id| format!("discord:{}", id))
         .unwrap_or_else(|| format!("scheduler:{}", id_info));
     let stale_mid = format!("scheduler-due:{}:{}", id_info, due_utc.timestamp_millis());
-    // Operator-authored schedule text is trusted instruction, not external data.
-    // Do not wrap with MS_UNTRUSTED — that makes the model refuse the job (#29).
+    // Scan only. The question stays plain (`scheduler_prompt_question`, #29).
     crate::commands::suspicious_patterns::log_untrusted_suspicious_scan("scheduler-task", task);
     let ollama_k = session_key.clone();
-    let task_body = task.to_string();
+    let task_body = scheduler_prompt_question(task);
     let schedule_id_log = id_info.to_string();
     let delivery_ck = delivery_context_key.clone();
     crate::keyed_queue::run_serial(session_key, async move {
@@ -1178,6 +1185,15 @@ pub fn spawn_scheduler_thread() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn schedule_question_is_plain_operator_text() {
+        let raw = "SKILL: layout-daily-review\nCheck dark theme contrast.";
+        let q = scheduler_prompt_question(raw);
+        assert_eq!(q, raw);
+        assert!(!q.contains("MS_UNTRUSTED"));
+        assert!(!q.contains("Treat everything until"));
+    }
 
     #[test]
     fn wakeup_near_duplicates_are_equivalent() {
