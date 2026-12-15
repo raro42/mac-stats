@@ -23347,19 +23347,21 @@ async function refreshDiskCleanupPanel(opts) {
       } else {
       scopesEl.innerHTML = scopes
         .map((s, idx) => {
-          // Empty label / kind: match Agents / Top Processes "Unknown".
+          // Empty label stays Unknown (identity). Empty kind: None yet
+          // (Live source / Process Details meta parity; bare Unknown reads cold).
           const scopeLabel =
             String(s.label || '').trim() || 'Unknown';
-          const scopeKind = String(s.kind || '').trim() || 'Unknown';
+          const rawKind = String(s.kind || '').trim();
+          const scopeKind = rawKind || 'None yet';
           const pathHint =
             s.path ||
-            (s.kind === 'temp'
+            (rawKind === 'temp'
               ? 'system temp + /tmp'
-              : s.kind === 'docker-prune'
+              : rawKind === 'docker-prune'
                 ? 'docker image prune -f'
-                : s.kind === 'tmutil-thin'
+                : rawKind === 'tmutil-thin'
                   ? 'tmutil thinlocalsnapshots'
-                  : scopeKind);
+                  : rawKind);
           const pathEsc = escapeDiskHtml(pathHint);
           const ageLocked =
             s.kind === 'mac-stats' ||
@@ -23375,11 +23377,14 @@ async function refreshDiskCleanupPanel(opts) {
           const rowTitle = s.builtin
             ? '↑↓ / j k · PgUp/PgDn select · click path / c copies · Space toggle enable · R toggle recurse · Esc clears'
             : '↑↓ / j k · PgUp/PgDn select · click path / c copies · Space toggle enable · R toggle recurse · Delete removes custom · Esc clears';
+          const pathBtn = pathEsc
+            ? `<button type="button" class="disk-cleanup-scope-path" data-copy-path="${pathEsc}" title="Click to copy path">${pathEsc}</button>`
+            : '';
           return `<div class="disk-cleanup-scope-row${s.enabled ? '' : ' is-disabled'}" data-scope-idx="${idx}" data-copy-path="${pathEsc}" role="option" title="${rowTitle}">
             <input type="checkbox" data-scope-enabled="${idx}" ${s.enabled ? 'checked' : ''} aria-label="Enable ${escapeDiskHtml(scopeLabel)}" />
             <div class="disk-cleanup-scope-main">
               <div class="disk-cleanup-scope-title">${escapeDiskHtml(scopeLabel)} <span class="disk-cleanup-scope-kind">(${escapeDiskHtml(scopeKind)})</span></div>
-              <button type="button" class="disk-cleanup-scope-path" data-copy-path="${pathEsc}" title="Click to copy path">${pathEsc}</button>
+              ${pathBtn}
             </div>
             <input type="number" min="1" max="3650" data-scope-days="${idx}" value="${ageVal}" ${ageDisabled} title="Max age (days)" placeholder="days" />
             <label class="disk-cleanup-scope-rec"><input type="checkbox" data-scope-rec="${idx}" ${s.recursive ? 'checked' : ''} ${recDisabled} /> Recurse</label>
@@ -23455,13 +23460,13 @@ async function refreshDiskCleanupPanel(opts) {
         lastEl.innerHTML =
           '<strong>Last run</strong><br>Not yet this install — will run on launch.';
       } else {
-        // Empty trigger / category label: match Agents "Unknown" (bare ? reads like a bug).
+        // Empty trigger / category label: None yet (Live source parity; bare Unknown reads cold).
         const triggerLabel =
-          String(last.trigger || '').trim() || 'Unknown';
+          String(last.trigger || '').trim() || 'None yet';
         const catBits = (last.categories || [])
           .filter((c) => (c.filesRemoved || 0) > 0 || (c.bytesFreed || 0) > 0)
           .map((c) => {
-            const lab = String(c.label || '').trim() || 'Unknown';
+            const lab = String(c.label || '').trim() || 'None yet';
             return `${escapeDiskHtml(lab)}: ${c.filesRemoved || 0} / ${formatDiskBytes(c.bytesFreed || 0)}`;
           })
           .join(' · ');
@@ -23746,7 +23751,15 @@ async function copyDiskCleanupPathFromRow(row) {
       btn?._saveFlashOriginalLabel ||
       ''
   ).trim();
-  if (!value) return false;
+  // Empty / placeholder paths are not copyable (None yet / Unknown / em dash).
+  if (
+    !value ||
+    value === '—' ||
+    value === 'Unknown' ||
+    value === 'None yet'
+  ) {
+    return false;
+  }
   if (
     row.classList.contains('is-just-copied') ||
     (btn && btn.classList.contains('is-just-saved'))

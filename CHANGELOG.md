@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3310] - 2026-12-15
+
+### Changed
+- **Disk Cleanup** empty scope kind / last-run trigger and category labels show **None yet** instead of cold Unknown (Live source + Process Details meta parity; scope label stays Unknown as identity; path copy skips the placeholder; design-review `feature-disk-cleanup` polish-without-capture).
+
 ## [0.1.3309] - 2026-12-15
 
 ### Changed
