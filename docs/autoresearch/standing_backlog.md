@@ -1,3 +1,19 @@
+## Overnight note 2026-12-15 ~21:40 CET
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true → **feature-disk-cleanup** (polish-without-capture; Linux rack / no Mac window capture).
+- Layout daily: due=true data-poster (missing_remaps=none) — deferred this tick (design-review priority).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet closed; Disk Cleanup kind/trigger Unknown leftover warmed.
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting).
+- Fuel: design-review Disk Cleanup — empty scope kind / last-run trigger + category labels still said cold **Unknown** after CPU/GPU Power already warmed to **None yet**.
+- Shipped **v0.1.3310** — Disk Cleanup empty scope kind / last-run trigger and category labels show **None yet** (scope label stays Unknown as identity; path copy skips placeholder).
+- Ratchet keep @ a3da13c9d; push (runtime UI; Linux rack no /Applications install/kickstart); polish grace marked feature-disk-cleanup.
+- Morning surprise: refresh 2026-12-16 note + archive.
+- Next fuel: layout data-poster when day quota / design-review feature-monitors when grace holds / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet + chat-kb-hint Errors + Process Details parent/user None yet + Details CPU/GPU Power None yet + Disk Cleanup kind/trigger None yet closed; not another Quiet/Empty/aiohttp/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
+## Overnight merge — v0.1.3310
+
+- Disk Cleanup empty scope kind / last-run trigger+category labels → **None yet** after CPU Power warm (design-review feature-disk-cleanup polish-without-capture). Layout-daily data-poster still DUE. Next: layout data-poster / feature-monitors / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
 ## Overnight note 2026-12-15 ~21:15 CET
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true → **feature-cpu-metrics** (polish-without-capture; Linux rack / no Mac window capture).
