@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3312] - 2026-12-15
+
+### Changed
+- **Data Poster** AI Chat composer (`#chat-input`) rests on opaque CRT `#0b0b10` instead of early lifted `#12121a` (Neon solid-field parity; focus uses accent wash on the same shell; layout-daily data-poster).
+
 ## [0.1.3311] - 2026-12-15
 
 ### Changed

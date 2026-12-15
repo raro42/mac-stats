@@ -2539,11 +2539,12 @@ body {
 }
 
 /* Opaque wash — glass alpha stays in Graphics and Media (#14). */
-/* Field was rgba(14, 14, 20, 0.94); hairline and type were white glass. Mix on #0b0b10. */
+/* Field was early lifted #12121a / rgba(14,14,20,0.94) on the poster — Neon already
+ * sits on solid CRT ink; resting composer must match opaque shell #0b0b10 (#14 / layout-daily). */
 #chat-input {
   flex: 1;
-  /* Opaque dark panel — mix against poster shell #0b0b10 (not early #0e0e14). */
-  background: color-mix(in srgb, #12121a 94%, #0b0b10);
+  /* Opaque CRT shell — drop early #12121a lift (Neon #08120c field parity). */
+  background: #0b0b10;
   border: 1px solid color-mix(in srgb, #ffffff 12%, #0b0b10);
   border-radius: 8px;
   padding: 8px 12px;
@@ -2554,9 +2555,9 @@ body {
 
 #chat-input:focus {
   outline: none;
-  /* Opaque poster accent — was bare #55c7ff hairline over the poster field (#14 / layout-daily). */
+  /* Opaque poster accent — was bare #55c7ff / early #12121a lift (#14 / layout-daily). */
   border-color: color-mix(in srgb, var(--accent, #55c7ff) 70%, #0b0b10);
-  background: color-mix(in srgb, #12121a 96%, #0b0b10);
+  background: color-mix(in srgb, var(--accent, #55c7ff) 8%, #0b0b10);
 }
 
 #chat-input::placeholder {

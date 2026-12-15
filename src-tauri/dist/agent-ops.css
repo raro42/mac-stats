@@ -1315,10 +1315,21 @@ body.theme-futuristic .perplexity-filter-chip[data-perplexity-filter='snippet'].
   background: color-mix(in srgb, #34c759 20%, #0b0b10);
   border-color: color-mix(in srgb, #34c759 40%, #0b0b10);
 }
+/*
+ * Data Poster: AI Chat composer resting (`#chat-input`) still sat on early lifted
+ * `#12121a` while focus / empty shell / kb-hints already CRT on opaque `#0b0b10`
+ * → muddy lifted slab in the composer (Neon solid-field parity). Layout-daily
+ * data-poster + standing P2 #14.
+ */
+body.theme-data-poster #chat-input {
+  background: #0b0b10;
+  border-color: color-mix(in srgb, #ffffff 12%, #0b0b10);
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-data-poster #chat-input:focus {
   border-color: color-mix(in srgb, #55c7ff 55%, #0b0b10);
   box-shadow: 0 0 0 3px color-mix(in srgb, #55c7ff 22%, #0b0b10);
-  background: color-mix(in srgb, currentColor 6%, #0b0b10);
+  background: color-mix(in srgb, var(--accent, #55c7ff) 8%, #0b0b10);
   /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
   color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
 }
@@ -17271,15 +17282,19 @@ body.theme-data-poster .chat-filter-miss-cta:focus-visible {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #55c7ff) 22%, #0b0b10);
 }
 /*
- * Data Poster: AI Chat composer focus (`#chat-input:focus`) still mixed against
- * early `#0e0e14` → wrong dark slab / ring on the opaque shell `#0b0b10`.
- * Catch up to filter-miss opaque remaps. Design-review fuel (feature-ai-chat) +
- * standing P2 #14.
+ * Data Poster: AI Chat composer focus (`#chat-input:focus`) + resting field —
+ * early `#12121a` / `#0e0e14` lift → CRT `#0b0b10` (Neon solid-field parity).
+ * Layout-daily data-poster + standing P2 #14.
  */
+body.theme-data-poster #chat-input {
+  background: #0b0b10;
+  border-color: color-mix(in srgb, #ffffff 12%, #0b0b10);
+  color: color-mix(in srgb, #ffffff 92%, #0b0b10);
+}
 body.theme-data-poster #chat-input:focus {
   border-color: color-mix(in srgb, #55c7ff 55%, #0b0b10);
   box-shadow: 0 0 0 3px color-mix(in srgb, #55c7ff 22%, #0b0b10);
-  background: color-mix(in srgb, currentColor 6%, #0b0b10);
+  background: color-mix(in srgb, var(--accent, #55c7ff) 8%, #0b0b10);
   color: color-mix(in srgb, #ffffff 92%, #0b0b10);
 }
 /*
