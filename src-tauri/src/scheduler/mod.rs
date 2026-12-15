@@ -434,6 +434,20 @@ fn scheduler_prompt_question(task: &str) -> String {
     task.to_string()
 }
 
+/// Guest post-visit SMS or email campaign sends are not a mac-stats job.
+///
+/// Matches only when the text names a post-visit campaign and a send-style
+/// SMS or email action. Sudden Motion Sensor status and ordinary "email me"
+/// reminders do not match.
+fn is_post_visit_campaign_send(task: &str) -> bool {
+    let l = task.to_lowercase();
+    let post_visit = l.contains("post-visit") || l.contains("post visit");
+    let campaign = l.contains("campaign");
+    let channel = l.contains("sms") || l.contains("e-mail") || l.contains("email");
+    let action = l.contains("trigger") || l.contains("automat") || l.contains("send");
+    post_visit && campaign && channel && action
+}
+
 /// Result of running a scheduled task.
 /// - Ok(Some(success)): success with optional reply to send from the scheduler loop.
 /// - Ok(None): task ran but produced no user-visible Discord outcome (e.g. FETCH_URL/BRAVE_SEARCH internal-only).
@@ -446,6 +460,14 @@ async fn execute_task(
     let id_info = entry.id.as_deref().unwrap_or("(no id)");
     let delivery_context_key = delivery_awareness::new_context_key_for_schedule(id_info);
     let task = entry.task.trim();
+
+    if is_post_visit_campaign_send(task) {
+        warn!(
+            "Scheduler: refused post-visit campaign send (id={})",
+            id_info
+        );
+        return Err("mac-stats does not send post-visit SMS or email campaigns.".to_string());
+    }
 
     if task.to_uppercase().starts_with("FETCH_URL:") {
         let arg = task["FETCH_URL:".len()..].trim();
@@ -1185,6 +1207,22 @@ pub fn spawn_scheduler_thread() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn post_visit_campaign_send_is_refused() {
+        assert!(is_post_visit_campaign_send(
+            "Post-visit campaigns. trigger-based SMS/email automation still open"
+        ));
+        assert!(is_post_visit_campaign_send(
+            "Send the post-visit campaign email to guests"
+        ));
+        assert!(!is_post_visit_campaign_send("Check CPU temperature"));
+        assert!(!is_post_visit_campaign_send("show sms status"));
+        assert!(!is_post_visit_campaign_send("email me when the cpu is hot"));
+        assert!(!is_post_visit_campaign_send(
+            "Draft the post-visit campaign copy"
+        ));
+    }
 
     #[test]
     fn schedule_question_is_plain_operator_text() {

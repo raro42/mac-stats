@@ -1,13 +1,15 @@
-# WIP-29 Discord schedule untrusted refusal
+# WIP-30 Post-visit campaigns
 
 ## Plan
-- [x] Confirm schedule Ollama question is not wrapped in MS_UNTRUSTED
-- [x] Lock that in `scheduler_prompt_question` plus a unit test
-- [x] `cargo check` and the new test in `src-tauri/`
-- [x] Rename WIP-29 to UNTESTED-29
-- [x] Commit and push `origin/main`. Leave GitHub issue #29 open
+- [x] Read issue #30 from the public title and the task summary
+- [x] Confirm mac-stats has no guest visit, consent list, or SMS/email campaign transport
+- [x] Do not add a campaign sender
+- [x] `cargo check` in `src-tauri/`
+- [x] Rename `WIP-30-…` to `UNTESTED-30-…` with tester steps
+- [x] Comment on issue #30 via `./scripts/gh-safe.sh` (leave it open)
+- [x] Commit and push `origin/main`
 
 ## Review
-- Cause was already fixed: schedule, heartbeat, task-file, and CLI prompts are plain operator text. External blobs still use the envelope.
-- Gap: the scheduler question had no test, and the task file stayed `WIP-`, so the loop kept reopening #29.
-- `scheduler_prompt_question` returns the task body unchanged. `execute_task` sends that string to Ollama.
+- #30 asks to work on post-visit campaigns. Guest feedback, the Google review link, and newsletter compose/send are already marked shipped on the other product.
+- The open slice is trigger-based SMS/email automation. No sender was added.
+- A matching schedule is refused before Ollama. `cargo test post_visit_campaign_send_is_refused` passed. `cargo check` passed. Issue stays open for 004.

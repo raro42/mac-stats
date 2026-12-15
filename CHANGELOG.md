@@ -5,6 +5,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
+
 ## [0.1.3304] - 2026-12-04
 
 ### Fixed
