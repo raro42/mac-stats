@@ -2833,6 +2833,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "limnoria"
             | "slixmpp"
             | "sleekxmpp"
+            // Email sync / IMAP forever leftovers after chat/IM protocol —
+            // Discord cannot drive offlineimap/getmail/mailpile/… that sit forever
+            // on IMAP IDLE / mailbox poll / webmail loops (distinct from already-
+            // blocked IRC/XMPP chat bots and aiosmtpd/smtpd SMTP listeners —
+            // these are continuous mailbox sync / email-client loops).
+            | "offlineimap"
+            | "getmail"
+            | "mailpile"
+            | "imapclient"
+            | "imapfw"
+            | "alot"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3141,6 +3152,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("limnoria.")
         || full.starts_with("slixmpp.")
         || full.starts_with("sleekxmpp.")
+        || full.starts_with("offlineimap.")
+        || full.starts_with("getmail.")
+        || full.starts_with("mailpile.")
+        || full.starts_with("imapclient.")
+        || full.starts_with("imapfw.")
+        || full.starts_with("alot.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3683,6 +3700,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `deluge_client`, `sabnzbd`, `nzbget`, `nzbhydra`, \
                  `nzbhydra2`, `pynewsreader`, `sabnzbdapi`, `irc`, \
                  `pydle`, `sopel`, `limnoria`, `slixmpp`, `sleekxmpp`, \
+                 `offlineimap`, `getmail`, `mailpile`, `imapclient`, \
+                 `imapfw`, `alot`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5397,6 +5416,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mirc"
         ));
+        // Email sync / IMAP forever leftovers after chat/IM protocol.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m offlineimap"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m offlineimap.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m getmail"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mailpile"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m imapclient"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m imapfw"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m alot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mofflineimap"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6603,6 +6647,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("slixmpp")
                 || err.contains("irc")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Email sync / IMAP forever leftovers after chat/IM protocol.
+        let err = super::run_local_command("python3 -m offlineimap")
+            .expect_err("hanging offlineimap");
+        assert!(
+            err.contains("offlineimap")
+                || err.contains("getmail")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m getmail")
+            .expect_err("hanging getmail");
+        assert!(
+            err.contains("getmail")
+                || err.contains("offlineimap")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m mailpile")
+            .expect_err("hanging mailpile");
+        assert!(
+            err.contains("mailpile")
+                || err.contains("offlineimap")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
