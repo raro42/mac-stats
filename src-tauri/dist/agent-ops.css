@@ -1333,6 +1333,17 @@ body.theme-data-poster #chat-input:focus {
   /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
   color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
 }
+body.theme-data-poster .add-monitor-form input {
+  background: #0b0b10;
+  border-color: color-mix(in srgb, #ffffff 14%, #0b0b10);
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
+body.theme-data-poster .add-monitor-form input:focus {
+  border-color: color-mix(in srgb, #55c7ff 55%, #0b0b10);
+  box-shadow: 0 0 0 3px color-mix(in srgb, #55c7ff 18%, #0b0b10);
+  background: color-mix(in srgb, var(--accent, #55c7ff) 8%, #0b0b10);
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-dark #chat-input:focus {
   /* Opaque Matrix accent — shared poster cyan #55c7ff lagged --accent / cpu.css + chat-input-container (#14 / P2; design-review AI Chat). */
   border-color: color-mix(in srgb, var(--accent, #00cc66) 55%, #0a0a0a);
@@ -17296,6 +17307,22 @@ body.theme-data-poster #chat-input:focus {
   box-shadow: 0 0 0 3px color-mix(in srgb, #55c7ff 22%, #0b0b10);
   background: color-mix(in srgb, var(--accent, #55c7ff) 8%, #0b0b10);
   color: color-mix(in srgb, #ffffff 92%, #0b0b10);
+}
+/*
+ * Data Poster: Monitors add-form URL input still rested on 5% white lift while
+ * `#chat-input` already CRT on opaque `#0b0b10` → muddy slab next to Add host.
+ * Focus accent wash on the same shell (composer parity). Layout-daily data-poster + standing P2 #14.
+ */
+body.theme-data-poster .add-monitor-form input {
+  background: #0b0b10;
+  border-color: color-mix(in srgb, #ffffff 14%, #0b0b10);
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
+body.theme-data-poster .add-monitor-form input:focus {
+  border-color: color-mix(in srgb, #55c7ff 55%, #0b0b10);
+  box-shadow: 0 0 0 3px color-mix(in srgb, #55c7ff 18%, #0b0b10);
+  background: color-mix(in srgb, var(--accent, #55c7ff) 8%, #0b0b10);
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
 }
 /*
  * Data Poster: Monitors filter-miss shell / empty CTA still mixed against early

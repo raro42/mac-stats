@@ -1730,6 +1730,8 @@ body {
 }
 
 /* Opaque wash — glass alpha stays in Graphics and Media (#14). */
+/* Resting field was 5% white lift on the poster while #chat-input already sits on
+ * solid CRT #0b0b10 — Monitors add URL must match composer / Neon solid-field (#14 / layout-daily). */
 .add-monitor-form input {
   width: 100%;
   padding: 10px;
@@ -1738,7 +1740,7 @@ body {
   font-size: 13px;
   font-family: inherit;
   color: var(--text, var(--ink, inherit));
-  background: color-mix(in srgb, #ffffff 5%, #0b0b10);
+  background: #0b0b10;
   box-sizing: border-box;
   margin-bottom: 16px;
   transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
@@ -1747,7 +1749,7 @@ body {
 .add-monitor-form input:focus {
   outline: none;
   border-color: color-mix(in srgb, #55c7ff 55%, #0b0b10);
-  background: #0b0b10;
+  background: color-mix(in srgb, var(--accent, #55c7ff) 8%, #0b0b10);
   box-shadow: 0 0 0 3px color-mix(in srgb, #55c7ff 18%, #0b0b10);
 }
 
