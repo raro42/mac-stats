@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3306] - 2026-12-15
+
+### Changed
+- **Agent Ops Sessions files** empty source hint / title show **None yet** instead of cold Unknown (overview Recent + Sessions tab; Live source parity; copy chips skip the placeholder; design-review `feature-agent-ops` polish-without-capture).
+
 ## [0.1.3305] - 2026-12-05
 
 ### Changed

@@ -7338,16 +7338,16 @@ function renderOverviewRecent(files) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ops-row';
-        // Empty source / age / title: match run meta "Unknown".
-        const sourceHint = String(f.source_hint || '').trim() || 'Unknown';
-        const fileTitle = String(f.slug || f.name || '').trim() || 'Unknown';
+        // Empty source / age / title: match Live source "None yet" (bare Unknown reads cold).
+        const sourceHint = String(f.source_hint || '').trim() || 'None yet';
+        const fileTitle = String(f.slug || f.name || '').trim() || 'None yet';
         btn.innerHTML = `<div><div class="ops-row-title">${escapeHtml(fileTitle)}</div><div class="ops-row-meta">${escapeHtml(sourceHint)} · ${fmtAge(f.modified_ms)}</div></div>`;
         btn.addEventListener('click', async () => {
             body.querySelectorAll('.ops-row.is-selected').forEach((el) => el.classList.remove('is-selected'));
             btn.classList.add('is-selected');
             selectOpsTab('sessions');
             setOpsSessionKindFilter('files');
-            const matchTitle = fileTitle === 'Unknown' ? '' : fileTitle;
+            const matchTitle = fileTitle === 'None yet' ? '' : fileTitle;
             const list = document.getElementById('ops-session-files');
             const liveList = document.getElementById('ops-live-sessions');
             liveList?.querySelectorAll('.ops-row.is-selected').forEach((el) => el.classList.remove('is-selected'));
@@ -7365,10 +7365,10 @@ function renderOverviewRecent(files) {
                 const msgs = await invoke('read_session_file_messages', { path: f.path });
                 // Alt-tab during session-file read: drop preview paint (#14).
                 if (agentOpsWorkPaused()) return;
-                const copyId = fileTitle === 'Unknown' ? '' : fileTitle;
+                const copyId = fileTitle === 'None yet' ? '' : fileTitle;
                 if (msgs && msgs.length) {
                     if (matchedRow) markOpsSessionRowSelected(matchedRow);
-                    showOpsSessionPreview(msgs, fileTitle === 'Unknown' ? '' : f.name, copyId);
+                    showOpsSessionPreview(msgs, fileTitle === 'None yet' ? '' : f.name, copyId);
                     showOpsSessionStatus(
                         'Preview ready — Enter or “Load into AI Chat” · double-click also loads.',
                         true
@@ -8948,8 +8948,8 @@ const OPS_COPY_CHIP_BY_TAB = {
 function setOpsRowCopyValue(btn, value) {
     if (!btn) return;
     const v = String(value || '').trim();
-    // Empty / placeholder ids are not copyable (Unknown / (no id) / em dash).
-    if (!v || v === '—' || v === '(no id)' || v === 'Unknown') {
+    // Empty / placeholder ids are not copyable (Unknown / None yet / (no id) / em dash).
+    if (!v || v === '—' || v === '(no id)' || v === 'Unknown' || v === 'None yet') {
         delete btn.dataset.copyValue;
         return;
     }
@@ -9522,7 +9522,8 @@ function setOpsSessionCopyChip(copyValue) {
     const el = ensureOpsSessionCopyChip();
     if (!el) return;
     const value = String(copyValue || '').trim();
-    if (!value) {
+    // Empty / placeholder ids are not copyable (None yet / Unknown / em dash).
+    if (!value || value === '—' || value === 'Unknown' || value === 'None yet') {
         el.hidden = true;
         el.dataset.copyValue = '';
         el.classList.remove('is-just-saved');
@@ -9755,22 +9756,22 @@ function renderOpsSessionFiles(files) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ops-row';
-        // Empty source / age / title: match run meta "Unknown".
-        const sourceHint = String(f.source_hint || '').trim() || 'Unknown';
-        const fileTitle = String(f.slug || f.name || '').trim() || 'Unknown';
+        // Empty source / age / title: match Live source "None yet" (bare Unknown reads cold).
+        const sourceHint = String(f.source_hint || '').trim() || 'None yet';
+        const fileTitle = String(f.slug || f.name || '').trim() || 'None yet';
         // Empty preview: match schedule task "None yet" (omit left thinner meta).
         const previewBit = fmtPreviewSnippet(f.preview);
         btn.innerHTML = `<div><div class="ops-row-title">${escapeHtml(fileTitle)}</div><div class="ops-row-meta">${escapeHtml(sourceHint)} · ${escapeHtml(fmtBytes(f.size_bytes))} · ${escapeHtml(fmtAge(f.modified_ms))} · ${escapeHtml(previewBit)}</div></div>`;
-        setOpsRowCopyValue(btn, fileTitle === 'Unknown' ? '' : fileTitle);
+        setOpsRowCopyValue(btn, fileTitle === 'None yet' ? '' : fileTitle);
         const openFile = async () => {
             try {
-                const copyId = fileTitle === 'Unknown' ? '' : fileTitle;
+                const copyId = fileTitle === 'None yet' ? '' : fileTitle;
                 const msgs = await invoke('read_session_file_messages', { path: f.path });
                 // Alt-tab during session-file read: drop preview paint (#14).
                 if (agentOpsWorkPaused()) return;
                 if (msgs && msgs.length) {
                     markOpsSessionRowSelected(btn);
-                    showOpsSessionPreview(msgs, fileTitle === 'Unknown' ? '' : f.name, copyId);
+                    showOpsSessionPreview(msgs, fileTitle === 'None yet' ? '' : f.name, copyId);
                     showOpsSessionStatus('Preview ready — Enter or “Load into AI Chat” · double-click also loads.', true);
                 } else {
                     markOpsSessionRowSelected(btn);
