@@ -1,3 +1,19 @@
+## Overnight note 2026-12-15 ~20:05 CET
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true → **feature-agent-ops** (polish-without-capture; Linux rack / no Mac window capture).
+- Layout daily: due=true data-poster (missing_remaps=none) — deferred this tick (design-review priority).
+- Sibling/standing: SoftDisabled/host-env/hang-guards through video-media-demux + Live None yet closed; Sessions files empty source/title leftover warmed.
+- Debug.log: no ERROR/WARN/panic clusters in window (scan_debug_log_errors: 0 interesting).
+- Fuel: design-review Agent Ops — overview Recent + Sessions tab files still said cold **Unknown** after Live source already warmed to **None yet**.
+- Shipped **v0.1.3306** — Agent Ops Sessions files empty source hint / title show **None yet** (Live source parity; copy chips skip placeholder).
+- Ratchet keep @ 3e7c9f1be; push (runtime UI; Linux rack no /Applications install/kickstart); polish grace marked feature-agent-ops.
+- Morning surprise: write 2026-12-16 note + archive.
+- Next fuel: layout data-poster when day quota / design-review feature-ai-chat when grace holds / forever leftovers only if a clear new hang class appears — SoftDisabled/host-env/hang-guards through video-media-demux + Live/Sessions-files None yet closed; not another Quiet/Empty/aiohttp/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
+## Overnight merge — v0.1.3306
+
+- Agent Ops Sessions files empty source hint / title → **None yet** after Live source None yet v0.1.3305 (design-review feature-agent-ops polish-without-capture). Layout-daily data-poster still DUE. Next: layout data-poster / feature-ai-chat / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy clone.
+
 ## Overnight note 2026-12-05 ~00:20 CET
 - Digester open: design-review candidate (stale feature-agent-ops.png ~3.1d); create-tool/time/prior Slowest filtered as shipped noise.
 - Design review due=true → **feature-agent-ops** (polish-without-capture; `screencapture -l` TCC / window buried under Discord).
