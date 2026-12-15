@@ -2822,6 +2822,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "nzbhydra2"
             | "pynewsreader"
             | "sabnzbdapi"
+            // Chat / IM protocol forever leftovers after Usenet/NZB —
+            // Discord cannot drive irc/pydle/sopel/slixmpp/… that sit forever on
+            // IRC/XMPP connect / bot event loops (distinct from already-blocked
+            // Usenet NNTP download queues and WebSocket/Socket.IO listeners —
+            // these are continuous chat-protocol client / bot loops).
+            | "irc"
+            | "pydle"
+            | "sopel"
+            | "limnoria"
+            | "slixmpp"
+            | "sleekxmpp"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3124,6 +3135,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("nzbhydra2.")
         || full.starts_with("pynewsreader.")
         || full.starts_with("sabnzbdapi.")
+        || full.starts_with("irc.")
+        || full.starts_with("pydle.")
+        || full.starts_with("sopel.")
+        || full.starts_with("limnoria.")
+        || full.starts_with("slixmpp.")
+        || full.starts_with("sleekxmpp.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3664,7 +3681,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `python_libtorrent`, `aria2p`, `transmission_rpc`, \
                  `transmissionrpc`, `qbittorrentapi`, `deluge`, \
                  `deluge_client`, `sabnzbd`, `nzbget`, `nzbhydra`, \
-                 `nzbhydra2`, `pynewsreader`, `sabnzbdapi`, \
+                 `nzbhydra2`, `pynewsreader`, `sabnzbdapi`, `irc`, \
+                 `pydle`, `sopel`, `limnoria`, `slixmpp`, `sleekxmpp`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5354,6 +5372,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -msabnzbd"
         ));
+        // Chat / IM protocol forever leftovers after Usenet/NZB.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m irc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m irc.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pydle"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sopel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m limnoria"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m slixmpp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sleekxmpp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mirc"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6532,6 +6575,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pynewsreader")
                 || err.contains("sabnzbd")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Chat / IM protocol forever leftovers after Usenet/NZB.
+        let err = super::run_local_command("python3 -m irc")
+            .expect_err("hanging irc");
+        assert!(
+            err.contains("irc")
+                || err.contains("sopel")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m sopel")
+            .expect_err("hanging sopel");
+        assert!(
+            err.contains("sopel")
+                || err.contains("irc")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m slixmpp")
+            .expect_err("hanging slixmpp");
+        assert!(
+            err.contains("slixmpp")
+                || err.contains("irc")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
