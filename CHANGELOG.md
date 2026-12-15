@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3309] - 2026-12-15
+
+### Changed
+- **Details** CPU / GPU Power keep last watts or show **None yet** when power cannot be read (drop cold `--:--` clock-like placeholder; design-review `feature-cpu-metrics` polish-without-capture).
+
 ## [0.1.3308] - 2026-12-15
 
 ### Changed

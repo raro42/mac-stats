@@ -2417,12 +2417,10 @@ async function refresh() {
     const cpuPowerEl = document.getElementById("cpu-power");
     if (!data.can_read_cpu_power) {
       failedAttempts.cpuPower++;
-      // Only show hint after multiple failed attempts
-      const shouldShowHint = failedAttempts.cpuPower >= FAILED_ATTEMPTS_THRESHOLD;
-      // Empty CPU Power: match RAM / Up "None yet" (bare 0 / 0.0 W reads like real watts).
-      const displayText = shouldShowHint
-        ? "--:--"
-        : previousValues.cpuPower > 0
+      // Design-review feature-cpu-metrics: keep last watts or None yet.
+      // Bare "--:--" after retries looked like a clock, not power (RAM / Up parity).
+      const displayText =
+        previousValues.cpuPower > 0
           ? `${previousValues.cpuPower.toFixed(1)} W`
           : "None yet";
       if (cpuPowerEl.textContent !== displayText) {
@@ -2473,12 +2471,10 @@ async function refresh() {
     const gpuPowerEl = document.getElementById("gpu-power");
     if (!data.can_read_gpu_power) {
       failedAttempts.gpuPower++;
-      // Only show hint after multiple failed attempts
-      const shouldShowHint = failedAttempts.gpuPower >= FAILED_ATTEMPTS_THRESHOLD;
-      // Empty GPU Power: match CPU Power / RAM "None yet" (bare 0 W reads like real watts).
-      const displayText = shouldShowHint
-        ? "--:--"
-        : previousValues.gpuPower > 0
+      // Design-review feature-cpu-metrics: keep last watts or None yet.
+      // Bare "--:--" after retries looked like a clock, not power (CPU Power parity).
+      const displayText =
+        previousValues.gpuPower > 0
           ? `${previousValues.gpuPower.toFixed(1)} W`
           : "None yet";
       if (gpuPowerEl.textContent !== displayText) {
@@ -3584,7 +3580,7 @@ function metricValueCopyText(el) {
   if (!el) return '';
   let raw = (el.textContent || '').replace(/\s+/g, ' ').trim();
   if (!raw || raw === '—' || raw.startsWith('—')) return '';
-  if (/^(N\/A|--|–|None yet)$/i.test(raw)) return '';
+  if (/^(N\/A|--|–|--:--|None yet)$/i.test(raw)) return '';
   if (/^--\s*W$/i.test(raw) || /^–\s*W$/i.test(raw)) return '';
   // Prefer a space before unit when the unit is a sibling span (GHz / % / °C).
   const unit = el.querySelector?.('.metric-unit');
