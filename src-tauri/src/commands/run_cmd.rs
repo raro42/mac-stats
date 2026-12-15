@@ -2798,6 +2798,19 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "you_get"
             | "streamlink"
             | "gallery_dl"
+            // Torrent / P2P swarm forever leftovers after media-download —
+            // Discord cannot drive libtorrent/aria2p/… that sit forever on
+            // magnet leech/seed or swarm wait loops (distinct from already-
+            // blocked yt_dlp/streamlink HTTP/live fetch — these are continuous
+            // BitTorrent / P2P client loops).
+            | "libtorrent"
+            | "python_libtorrent"
+            | "aria2p"
+            | "transmission_rpc"
+            | "transmissionrpc"
+            | "qbittorrentapi"
+            | "deluge"
+            | "deluge_client"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3086,6 +3099,14 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("you_get.")
         || full.starts_with("streamlink.")
         || full.starts_with("gallery_dl.")
+        || full.starts_with("libtorrent.")
+        || full.starts_with("python_libtorrent.")
+        || full.starts_with("aria2p.")
+        || full.starts_with("transmission_rpc.")
+        || full.starts_with("transmissionrpc.")
+        || full.starts_with("qbittorrentapi.")
+        || full.starts_with("deluge.")
+        || full.starts_with("deluge_client.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3622,7 +3643,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `v4l2capture`, `simplecv`, `moviepy`, `imageio`, \
                  `imageio_ffmpeg`, `av`, `skvideo`, `vidgear`, `decord`, \
                  `ffmpeg`, `pyffmpeg`, `yt_dlp`, `youtube_dl`, `pytube`, \
-                 `you_get`, `streamlink`, `gallery_dl`, \
+                 `you_get`, `streamlink`, `gallery_dl`, `libtorrent`, \
+                 `python_libtorrent`, `aria2p`, `transmission_rpc`, \
+                 `transmissionrpc`, `qbittorrentapi`, `deluge`, \
+                 `deluge_client`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5268,6 +5292,28 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -myt_dlp"
         ));
+        // Torrent / P2P swarm forever leftovers after media-download.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m libtorrent"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m libtorrent.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aria2p"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m transmission_rpc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qbittorrentapi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deluge"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mlibtorrent"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6390,6 +6436,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("gallery_dl")
                 || err.contains("yt_dlp")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Torrent / P2P swarm forever leftovers after media-download.
+        let err = super::run_local_command("python3 -m libtorrent")
+            .expect_err("hanging libtorrent");
+        assert!(
+            err.contains("libtorrent")
+                || err.contains("aria2p")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m aria2p")
+            .expect_err("hanging aria2p");
+        assert!(
+            err.contains("aria2p")
+                || err.contains("libtorrent")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m deluge")
+            .expect_err("hanging deluge");
+        assert!(
+            err.contains("deluge")
+                || err.contains("libtorrent")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
