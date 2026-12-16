@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3332] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m snakemake` / `nextflow` / `cromwell` / `flyte` / `flytekit` / `kedro` / `cwltool` / `toil` / `pegasus` / `bpipe` (scientific workflow / pipeline engine forever leftovers after HPC / batch cluster scheduler hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3331] - 2026-12-16
 
 ### Changed

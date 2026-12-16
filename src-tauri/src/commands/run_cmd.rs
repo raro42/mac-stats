@@ -3032,6 +3032,22 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "drmaa"
             | "lsf"
             | "openlava"
+            // Scientific workflow / pipeline engine forever leftovers after HPC /
+            // batch cluster schedulers — Discord cannot drive snakemake/nextflow/
+            // cromwell/flyte/… that sit forever on DAG watch / executor daemon
+            // loops (distinct from already-blocked htcondor/slurm batch queues
+            // and prefect/airflow/dagster/luigi Python orchestrators — these are
+            // continuous scientific-pipeline hold loops).
+            | "snakemake"
+            | "nextflow"
+            | "cromwell"
+            | "flyte"
+            | "flytekit"
+            | "kedro"
+            | "cwltool"
+            | "toil"
+            | "pegasus"
+            | "bpipe"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3461,6 +3477,16 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("drmaa.")
         || full.starts_with("lsf.")
         || full.starts_with("openlava.")
+        || full.starts_with("snakemake.")
+        || full.starts_with("nextflow.")
+        || full.starts_with("cromwell.")
+        || full.starts_with("flyte.")
+        || full.starts_with("flytekit.")
+        || full.starts_with("kedro.")
+        || full.starts_with("cwltool.")
+        || full.starts_with("toil.")
+        || full.starts_with("pegasus.")
+        || full.starts_with("bpipe.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4028,6 +4054,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `gridrepublic`, `charityengine`, `htcondor`, `condor`, \
                  `pyslurm`, `slurm`, `pbs`, `torque`, `pbspro`, `sge`, \
                  `gridscheduler`, `drmaa`, `lsf`, `openlava`, \
+                 `snakemake`, `nextflow`, `cromwell`, `flyte`, `flytekit`, \
+                 `kedro`, `cwltool`, `toil`, `pegasus`, `bpipe`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6197,6 +6225,43 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mhtcondor"
         ));
+        // Scientific workflow / pipeline engine forever leftovers after HPC/batch.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m snakemake"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nextflow"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cromwell"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flyte"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flytekit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kedro"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cwltool"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m toil"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pegasus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bpipe"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m snakemake.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -msnakemake"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7794,6 +7859,32 @@ mod run_cmd_stage_validate_tests {
             .expect_err("hanging pbs");
         assert!(
             err.contains("pbs")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Scientific workflow / pipeline engine forever leftovers after HPC/batch.
+        let err = super::run_local_command("python3 -m snakemake")
+            .expect_err("hanging snakemake");
+        assert!(
+            err.contains("snakemake")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m nextflow")
+            .expect_err("hanging nextflow");
+        assert!(
+            err.contains("nextflow")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m flytekit")
+            .expect_err("hanging flytekit");
+        assert!(
+            err.contains("flytekit")
+                || err.contains("flyte")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
