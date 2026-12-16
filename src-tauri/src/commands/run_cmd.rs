@@ -3068,6 +3068,24 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "optuna_dashboard"
             | "guildai"
             | "determined"
+            // AutoML / neural-architecture-search forever leftovers after ML
+            // experiment trackers — Discord cannot drive autosklearn/tpot/nni/
+            // autogluon/… that sit forever on search / trial / dashboard loops
+            // (distinct from already-blocked wandb/optuna experiment trackers
+            // and ray/vllm training/serving daemons — these are continuous
+            // AutoML hold loops).
+            | "autosklearn"
+            | "tpot"
+            | "nni"
+            | "nnictl"
+            | "flaml"
+            | "autogluon"
+            | "hyperopt"
+            | "h2o"
+            | "pycaret"
+            | "ludwig"
+            | "keras_tuner"
+            | "kerastuner"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3521,6 +3539,18 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("optuna_dashboard.")
         || full.starts_with("guildai.")
         || full.starts_with("determined.")
+        || full.starts_with("autosklearn.")
+        || full.starts_with("tpot.")
+        || full.starts_with("nni.")
+        || full.starts_with("nnictl.")
+        || full.starts_with("flaml.")
+        || full.starts_with("autogluon.")
+        || full.starts_with("hyperopt.")
+        || full.starts_with("h2o.")
+        || full.starts_with("pycaret.")
+        || full.starts_with("ludwig.")
+        || full.starts_with("keras_tuner.")
+        || full.starts_with("kerastuner.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4093,7 +4123,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `wandb`, `neptune`, `neptune_client`, `aim`, `sacred`, \
                  `sacredboard`, `clearml`, `clearml_agent`, `comet_ml`, \
                  `comet`, `optuna`, `optuna_dashboard`, `guildai`, \
-                 `determined`, \
+                 `determined`, `autosklearn`, `tpot`, `nni`, `nnictl`, \
+                 `flaml`, `autogluon`, `hyperopt`, `h2o`, `pycaret`, \
+                 `ludwig`, `keras_tuner`, `kerastuner`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6350,6 +6382,49 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mwandb"
         ));
+        // AutoML / NAS forever leftovers after ML experiment trackers.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m autosklearn"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tpot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nni"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nnictl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flaml"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m autogluon"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hyperopt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m h2o"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pycaret"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ludwig"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m keras_tuner"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kerastuner"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m autosklearn.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mautosklearn"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7999,6 +8074,32 @@ mod run_cmd_stage_validate_tests {
             .expect_err("hanging clearml_agent");
         assert!(
             err.contains("clearml")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // AutoML / NAS forever leftovers after ML experiment trackers.
+        let err = super::run_local_command("python3 -m autosklearn")
+            .expect_err("hanging autosklearn");
+        assert!(
+            err.contains("autosklearn")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m nnictl")
+            .expect_err("hanging nnictl");
+        assert!(
+            err.contains("nnictl")
+                || err.contains("nni")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m autogluon")
+            .expect_err("hanging autogluon");
+        assert!(
+            err.contains("autogluon")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
