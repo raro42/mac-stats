@@ -2999,6 +2999,21 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "nicehash"
             | "mining"
             | "pyminers"
+            // Volunteer / distributed scientific compute forever leftovers after
+            // crypto mining — Discord cannot drive boinc/fahclient/… that sit
+            // forever on work-unit fetch / slot worker loops (distinct from
+            // already-blocked xmrig/ethminer hashrate mining and blockchain
+            // P2P nodes — these are continuous volunteer-compute hold loops).
+            | "boinc"
+            | "pyboinc"
+            | "boinc_client"
+            | "boinccmd"
+            | "foldingathome"
+            | "fahclient"
+            | "fah"
+            | "worldcommunitygrid"
+            | "gridrepublic"
+            | "charityengine"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3406,6 +3421,16 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("nicehash.")
         || full.starts_with("mining.")
         || full.starts_with("pyminers.")
+        || full.starts_with("boinc.")
+        || full.starts_with("pyboinc.")
+        || full.starts_with("boinc_client.")
+        || full.starts_with("boinccmd.")
+        || full.starts_with("foldingathome.")
+        || full.starts_with("fahclient.")
+        || full.starts_with("fah.")
+        || full.starts_with("worldcommunitygrid.")
+        || full.starts_with("gridrepublic.")
+        || full.starts_with("charityengine.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3968,6 +3993,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `ganache_cli`, `brownie`, `solana`, `substrate`, \
                  `xmrig`, `ethminer`, `minerd`, `cpuminer`, `cgminer`, \
                  `bfgminer`, `nbminer`, `nicehash`, `mining`, `pyminers`, \
+                 `boinc`, `pyboinc`, `boinc_client`, `boinccmd`, \
+                 `foldingathome`, `fahclient`, `fah`, `worldcommunitygrid`, \
+                 `gridrepublic`, `charityengine`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6057,6 +6085,43 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mxmrig"
         ));
+        // Volunteer / distributed scientific compute forever leftovers after mining.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m boinc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyboinc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m boinc_client"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m boinccmd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m foldingathome"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fahclient"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fah"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fah.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m worldcommunitygrid"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gridrepublic"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m charityengine"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mboinc"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7602,6 +7667,33 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("nicehash")
                 || err.contains("mining")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Volunteer / distributed scientific compute forever leftovers after mining.
+        let err = super::run_local_command("python3 -m boinc")
+            .expect_err("hanging boinc");
+        assert!(
+            err.contains("boinc")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m fahclient")
+            .expect_err("hanging fahclient");
+        assert!(
+            err.contains("fahclient")
+                || err.contains("fah")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m worldcommunitygrid")
+            .expect_err("hanging worldcommunitygrid");
+        assert!(
+            err.contains("worldcommunitygrid")
+                || err.contains("boinc")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
