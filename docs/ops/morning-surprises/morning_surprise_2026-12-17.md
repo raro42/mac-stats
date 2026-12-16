@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-17
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after LLM fine-tune/SFT with local LLM chat UI / GGUF runner hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after local LLM chat/GGUF with local image / diffusion UI hang-guards.
 
 ## Shipped (keep)
 
@@ -9,6 +9,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - **v0.1.3335** — RUN_CMD rejects `python -m deepspeed` / `horovod` / `lightning` / `pytorch_lightning` / `accelerate` / `fairscale` / `megatron` / `megatron_lm` / `colossalai` / `composer` / `torchelastic` (distributed deep-learning trainer / launcher forever leftovers after AutoML / neural-architecture-search hang-guards).
 - **v0.1.3336** — RUN_CMD rejects `python -m axolotl` / `unsloth` / `trl` / `peft` / `llamafactory` / `llama_factory` / `torchtune` / `litgpt` / `openrlhf` / `lmflow` / `skypilot` (LLM fine-tuning / SFT forever leftovers after distributed deep-learning trainer / launcher hang-guards).
 - **v0.1.3337** — RUN_CMD rejects `python -m ollama` / `gpt4all` / `koboldai` / `koboldcpp` / `exllama` / `exllamav2` / `ctransformers` / `text_generation_webui` / `textgen` / `fastchat` / `fschat` (local LLM chat UI / GGUF runner forever leftovers after LLM fine-tuning / SFT hang-guards).
+- **v0.1.3338** — RUN_CMD rejects `python -m comfyui` / `comfy_ui` / `comfy` / `invokeai` / `fooocus` / `stable_diffusion_webui` / `sd_webui` / `sdwebui` / `a1111` / `automatic1111` / `webui` (local image / diffusion UI forever leftovers after local LLM chat UI / GGUF runner hang-guards).
 
 ## Tried / context
 
@@ -23,4 +24,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through llm-finetune-sft + local-llm-chat-gguf + Data Poster chat-input CRT + Monitors add URL CRT closed. Not Quiet/Empty/axolotl/ollama clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through local-llm-chat-gguf + local-image-diffusion-ui + Data Poster chat-input CRT + Monitors add URL CRT closed. Not Quiet/Empty/ollama/comfyui clones.
