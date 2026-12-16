@@ -3226,6 +3226,24 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "harmonai"
             | "dance_diffusion"
             | "moshi"
+            // ASR / speech-to-text / Whisper transcription forever leftovers after
+            // music generation — Discord cannot drive Whisper / faster-whisper /
+            // WhisperX / pyannote / … that sit forever on transcribe/diarize or
+            // model-download loops (distinct from already-blocked speech_recognition
+            // / vosk mic listeners and MusicGen synth — these are continuous local
+            // ASR / transcription hold loops).
+            | "whisper"
+            | "openai_whisper"
+            | "faster_whisper"
+            | "whisperx"
+            | "insanely_fast_whisper"
+            | "whisper_timestamped"
+            | "stable_whisper"
+            | "whisper_ctranslate2"
+            | "whisper_cpp"
+            | "whispercpp"
+            | "pyannote"
+            | "deepspeech"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3784,6 +3802,18 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("harmonai.")
         || full.starts_with("dance_diffusion.")
         || full.starts_with("moshi.")
+        || full.starts_with("whisper.")
+        || full.starts_with("openai_whisper.")
+        || full.starts_with("faster_whisper.")
+        || full.starts_with("whisperx.")
+        || full.starts_with("insanely_fast_whisper.")
+        || full.starts_with("whisper_timestamped.")
+        || full.starts_with("stable_whisper.")
+        || full.starts_with("whisper_ctranslate2.")
+        || full.starts_with("whisper_cpp.")
+        || full.starts_with("whispercpp.")
+        || full.starts_with("pyannote.")
+        || full.starts_with("deepspeech.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4383,6 +4413,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `musicgen`, `audiocraft`, `stable_audio`, `stable_audio_tools`, \
                  `riffusion`, `audioldm`, `audioldm2`, `musiclm`, `jukebox`, \
                  `harmonai`, `dance_diffusion`, `moshi`, \
+                 `whisper`, `openai_whisper`, `faster_whisper`, `whisperx`, \
+                 `insanely_fast_whisper`, `whisper_timestamped`, `stable_whisper`, \
+                 `whisper_ctranslate2`, `whisper_cpp`, `whispercpp`, `pyannote`, \
+                 `deepspeech`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7016,6 +7050,49 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mmusicgen"
+        ));
+        // ASR / speech-to-text / Whisper transcription forever leftovers after musicgen.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m whisper"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openai_whisper"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m faster_whisper"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m whisperx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m insanely_fast_whisper"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m whisper_timestamped"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stable_whisper"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m whisper_ctranslate2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m whisper_cpp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m whispercpp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyannote"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deepspeech"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m whisper.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mwhisper"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"

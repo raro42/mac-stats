@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3344] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m whisper` / `openai_whisper` / `faster_whisper` / `whisperx` / `insanely_fast_whisper` / `whisper_timestamped` / `stable_whisper` / `whisper_ctranslate2` / `whisper_cpp` / `whispercpp` / `pyannote` / `deepspeech` (ASR / speech-to-text / Whisper transcription forever leftovers after music generation / generative-audio hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3343] - 2026-12-17
 
 ### Changed
