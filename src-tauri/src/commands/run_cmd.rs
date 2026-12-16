@@ -2948,6 +2948,24 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "torsocks"
             | "torpy"
             | "pytor"
+            // I2P / Freenet / IPFS / Hypercore overlay forever leftovers after Tor /
+            // onion routing — Discord cannot drive i2plib/ipfshttpclient/aioipfs/…
+            // that sit forever on anonymous-network routers, content-addressed
+            // daemons, or hypercore swarm loops (distinct from already-blocked
+            // Tor/stem onion clients and from openvpn/sshuttle VPN tunnels —
+            // these are continuous distributed-overlay hold loops).
+            | "i2p"
+            | "i2plib"
+            | "pyi2p"
+            | "freenet"
+            | "ipfs"
+            | "ipfshttpclient"
+            | "ipfsapi"
+            | "aioipfs"
+            | "kubo"
+            | "hypercore"
+            | "hyperdrive"
+            | "dat"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3321,6 +3339,18 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("torsocks.")
         || full.starts_with("torpy.")
         || full.starts_with("pytor.")
+        || full.starts_with("i2p.")
+        || full.starts_with("i2plib.")
+        || full.starts_with("pyi2p.")
+        || full.starts_with("freenet.")
+        || full.starts_with("ipfs.")
+        || full.starts_with("ipfshttpclient.")
+        || full.starts_with("ipfsapi.")
+        || full.starts_with("aioipfs.")
+        || full.starts_with("kubo.")
+        || full.starts_with("hypercore.")
+        || full.starts_with("hyperdrive.")
+        || full.starts_with("dat.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3876,7 +3906,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `xpra`, `openvpn`, `openvpn3`, `openconnect`, `sshuttle`, \
                  `softether`, `softether_vpn`, `pritunl`, `outline_vpn`, \
                  `tor`, `stem`, `txtorcon`, `nyx`, `onionbalance`, `torsocks`, \
-                 `torpy`, `pytor`, \
+                 `torpy`, `pytor`, `i2p`, `i2plib`, `pyi2p`, `freenet`, `ipfs`, \
+                 `ipfshttpclient`, `ipfsapi`, `aioipfs`, `kubo`, `hypercore`, \
+                 `hyperdrive`, `dat`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5843,6 +5875,49 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mtor"
         ));
+        // I2P / Freenet / IPFS / Hypercore overlay forever leftovers after Tor.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m i2p"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m i2plib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m i2plib.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyi2p"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m freenet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ipfs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ipfshttpclient"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ipfsapi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aioipfs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kubo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hypercore"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hyperdrive"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mipfs"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7304,6 +7379,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("torpy")
                 || err.contains("tor")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // I2P / Freenet / IPFS / Hypercore overlay forever leftovers after Tor.
+        let err = super::run_local_command("python3 -m i2plib")
+            .expect_err("hanging i2plib");
+        assert!(
+            err.contains("i2plib")
+                || err.contains("i2p")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m ipfshttpclient")
+            .expect_err("hanging ipfshttpclient");
+        assert!(
+            err.contains("ipfshttpclient")
+                || err.contains("ipfs")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m hypercore")
+            .expect_err("hanging hypercore");
+        assert!(
+            err.contains("hypercore")
+                || err.contains("ipfs")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
