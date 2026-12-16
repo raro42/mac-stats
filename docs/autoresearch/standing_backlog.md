@@ -1,3 +1,19 @@
+## 2026-12-16 ~02:42 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-monitors and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after peer file-mirror — FUSE / remote network mount forever hang class (not Quiet; not syncthing clone).
+- Shipped **v0.1.3323** — RUN_CMD rejects `python -m fusepy` / `pyfuse3` / `llfuse` / `fuse` / `s3fs` / `gcsfs` / `sshfs`.
+- Ratchet keep @ 4775275df; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-16 + archive.
+- X: ensure-loops pids live; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through peer-file-mirror + fuse-remote-mount + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/syncthing/fusepy clone.
+
+## Overnight merge — v0.1.3323
+
+- RUN_CMD python -m fusepy/pyfuse3/llfuse/fuse/s3fs/gcsfs/sshfs reject after peer continuous file mirror hang-guards v0.1.3322 (closes forever FUSE / remote network mount leftovers that slipped past already-blocked syncthing/dirsync peer fold sync and Dropbox/Nextcloud cloud API sync). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing/fusepy clone.
 ## 2026-12-16 ~02:22 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-monitors and kin).
