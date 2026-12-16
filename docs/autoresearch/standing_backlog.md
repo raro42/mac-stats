@@ -1,3 +1,20 @@
+## 2026-12-16 ~20:00 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after HPC / batch cluster scheduler — scientific workflow / pipeline engine forever hang class (not Quiet; not htcondor clone).
+- Shipped **v0.1.3332** — RUN_CMD rejects `python -m snakemake` / `nextflow` / `cromwell` / `flyte` / `flytekit` / `kedro` / `cwltool` / `toil` / `pegasus` / `bpipe`.
+- Ratchet keep @ 67026e23e; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-16 + archive.
+- X: ensure-loops pids live; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through hpc-batch-scheduler + scientific-workflow-pipeline + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/htcondor/snakemake clone.
+
+## Overnight merge — v0.1.3332
+
+- RUN_CMD python -m snakemake/nextflow/cromwell/flyte/flytekit/kedro/cwltool/toil/pegasus/bpipe reject after HPC/batch cluster scheduler hang-guards v0.1.3331 (closes forever scientific workflow / pipeline engine leftovers that slipped past already-blocked htcondor/slurm batch queues and prefect/airflow/dagster/luigi Python orchestrators). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing/fusepy/rdpy/openvpn/tor/i2p/bitcoin/xmrig/boinc/htcondor/snakemake clone.
+
 ## 2026-12-16 ~05:45 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
