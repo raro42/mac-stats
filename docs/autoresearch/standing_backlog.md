@@ -1,3 +1,20 @@
+## 2026-12-16 ~23:07 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after local neural TTS / speech-synthesis — voice conversion / singing-VC forever hang class (not Quiet; not tts clone).
+- Shipped **v0.1.3340** — RUN_CMD rejects `python -m rvc` / `rvc_python` / `so_vits_svc` / `so_vits` / `sovits` / `softvc` / `ddsp_svc` / `retrieval_based_vc` / `voice_conversion` / `seed_vc` / `openvpi`.
+- Ratchet keep @ 79e14ce058; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- ~23:00 backstop: overnight_git_flush clean; maybe_run_ci skip (already today); maybe_cut_github_release skip (already today).
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through local-neural-tts + voice-conversion-svc + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/tts/rvc clone.
+
+## Overnight merge — v0.1.3340
+
+- RUN_CMD python -m rvc/rvc_python/so_vits_svc/so_vits/sovits/softvc/ddsp_svc/retrieval_based_vc/voice_conversion/seed_vc/openvpi reject after local neural TTS hang-guards v0.1.3339 (closes forever voice conversion / singing-VC leftovers that slipped past already-blocked coqui/piper neural TTS and speech_recognition mic listeners). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing/fusepy/rdpy/openvpn/tor/i2p/bitcoin/xmrig/boinc/htcondor/snakemake/wandb/autosklearn/deepspeed/axolotl/ollama/comfyui/tts/rvc clone.
 ## 2026-12-16 ~22:46 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).

@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-17
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after local image / diffusion UI with local neural TTS / speech-synthesis hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after local neural TTS with voice conversion / singing-VC hang-guards.
 
 ## Shipped (keep)
 
@@ -11,6 +11,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - **v0.1.3337** — RUN_CMD rejects `python -m ollama` / `gpt4all` / `koboldai` / `koboldcpp` / `exllama` / `exllamav2` / `ctransformers` / `text_generation_webui` / `textgen` / `fastchat` / `fschat` (local LLM chat UI / GGUF runner forever leftovers after LLM fine-tuning / SFT hang-guards).
 - **v0.1.3338** — RUN_CMD rejects `python -m comfyui` / `comfy_ui` / `comfy` / `invokeai` / `fooocus` / `stable_diffusion_webui` / `sd_webui` / `sdwebui` / `a1111` / `automatic1111` / `webui` (local image / diffusion UI forever leftovers after local LLM chat UI / GGUF runner hang-guards).
 - **v0.1.3339** — RUN_CMD rejects `python -m tts` / `coqui` / `coqui_tts` / `piper` / `bark` / `tortoise` / `tortoise_tts` / `melotts` / `melo` / `styletts` / `styletts2` / `openvoice` / `xtts` / `silero` / `silero_tts` (local neural TTS / speech-synthesis forever leftovers after local image / diffusion UI hang-guards).
+- **v0.1.3340** — RUN_CMD rejects `python -m rvc` / `rvc_python` / `so_vits_svc` / `so_vits` / `sovits` / `softvc` / `ddsp_svc` / `retrieval_based_vc` / `voice_conversion` / `seed_vc` / `openvpi` (voice conversion / singing-voice conversion forever leftovers after local neural TTS / speech-synthesis hang-guards).
 
 ## Tried / context
 
@@ -20,9 +21,10 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
+- ~23:00 backstop: overnight_git_flush clean; maybe_run_ci skip (already today); maybe_cut_github_release skip (already today).
 
 ## Next
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through local-image-diffusion-ui + local-neural-tts + Data Poster chat-input CRT + Monitors add URL CRT closed. Not Quiet/Empty/comfyui/tts clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through local-neural-tts + voice-conversion-svc + Data Poster chat-input CRT + Monitors add URL CRT closed. Not Quiet/Empty/tts/rvc clones.
