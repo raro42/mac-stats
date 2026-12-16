@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3326] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m tor` / `stem` / `txtorcon` / `nyx` / `onionbalance` / `torsocks` / `torpy` / `pytor` (Tor / onion routing forever leftovers after VPN / network tunnel hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3325] - 2026-12-16
 
 ### Changed

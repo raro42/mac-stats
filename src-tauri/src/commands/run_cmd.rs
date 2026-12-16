@@ -2934,6 +2934,20 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "softether_vpn"
             | "pritunl"
             | "outline_vpn"
+            // Tor / onion routing forever leftovers after VPN / network tunnel —
+            // Discord cannot drive stem/txtorcon/nyx/torpy/… that sit forever on
+            // Tor control, circuit build, or onion-proxy loops (distinct from
+            // already-blocked openvpn/sshuttle VPN tunnels and from
+            // shadowsocks/proxy.py local SOCKS listeners — these are continuous
+            // Tor / onion-routing hold loops).
+            | "tor"
+            | "stem"
+            | "txtorcon"
+            | "nyx"
+            | "onionbalance"
+            | "torsocks"
+            | "torpy"
+            | "pytor"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3299,6 +3313,14 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("softether_vpn.")
         || full.starts_with("pritunl.")
         || full.starts_with("outline_vpn.")
+        || full.starts_with("tor.")
+        || full.starts_with("stem.")
+        || full.starts_with("txtorcon.")
+        || full.starts_with("nyx.")
+        || full.starts_with("onionbalance.")
+        || full.starts_with("torsocks.")
+        || full.starts_with("torpy.")
+        || full.starts_with("pytor.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3853,6 +3875,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `rdpy`, `pyrdp`, `vncdotool`, `pyvnc`, `pyvnc2swf`, `novnc`, \
                  `xpra`, `openvpn`, `openvpn3`, `openconnect`, `sshuttle`, \
                  `softether`, `softether_vpn`, `pritunl`, `outline_vpn`, \
+                 `tor`, `stem`, `txtorcon`, `nyx`, `onionbalance`, `torsocks`, \
+                 `torpy`, `pytor`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5788,6 +5812,37 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mopenvpn"
         ));
+        // Tor / onion routing forever leftovers after VPN / network tunnel.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tor"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stem"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stem.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m txtorcon"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nyx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m onionbalance"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m torsocks"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m torpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytor"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mtor"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7221,6 +7276,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("openconnect")
                 || err.contains("openvpn")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Tor / onion routing forever leftovers after VPN / network tunnel.
+        let err = super::run_local_command("python3 -m stem")
+            .expect_err("hanging stem");
+        assert!(
+            err.contains("stem")
+                || err.contains("tor")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m nyx")
+            .expect_err("hanging nyx");
+        assert!(
+            err.contains("nyx")
+                || err.contains("stem")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m torpy")
+            .expect_err("hanging torpy");
+        assert!(
+            err.contains("torpy")
+                || err.contains("tor")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
