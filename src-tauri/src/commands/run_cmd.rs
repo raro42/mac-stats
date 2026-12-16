@@ -2984,6 +2984,21 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "brownie"
             | "solana"
             | "substrate"
+            // Crypto mining / hashrate worker forever leftovers after blockchain /
+            // crypto P2P node — Discord cannot drive xmrig/ethminer/minerd/… that
+            // sit forever on hashrate loops or pool stratum sessions (distinct from
+            // already-blocked bitcoin/web3/geth ledger sync and JSON-RPC chain
+            // daemons — these are continuous mining-worker hold loops).
+            | "xmrig"
+            | "ethminer"
+            | "minerd"
+            | "cpuminer"
+            | "cgminer"
+            | "bfgminer"
+            | "nbminer"
+            | "nicehash"
+            | "mining"
+            | "pyminers"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3381,6 +3396,16 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("brownie.")
         || full.starts_with("solana.")
         || full.starts_with("substrate.")
+        || full.starts_with("xmrig.")
+        || full.starts_with("ethminer.")
+        || full.starts_with("minerd.")
+        || full.starts_with("cpuminer.")
+        || full.starts_with("cgminer.")
+        || full.starts_with("bfgminer.")
+        || full.starts_with("nbminer.")
+        || full.starts_with("nicehash.")
+        || full.starts_with("mining.")
+        || full.starts_with("pyminers.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3941,6 +3966,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `hyperdrive`, `dat`, `bitcoin`, `bitcoinrpc`, `bitcoinlib`, \
                  `bitcoind`, `ethereum`, `web3`, `geth`, `ganache`, \
                  `ganache_cli`, `brownie`, `solana`, `substrate`, \
+                 `xmrig`, `ethminer`, `minerd`, `cpuminer`, `cgminer`, \
+                 `bfgminer`, `nbminer`, `nicehash`, `mining`, `pyminers`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5993,6 +6020,43 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mweb3"
         ));
+        // Crypto mining / hashrate worker forever leftovers after blockchain nodes.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m xmrig"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ethminer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m minerd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cpuminer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cgminer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bfgminer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nbminer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nicehash"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mining"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mining.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyminers"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mxmrig"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7510,6 +7574,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("ganache")
                 || err.contains("web3")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Crypto mining / hashrate worker forever leftovers after blockchain nodes.
+        let err = super::run_local_command("python3 -m xmrig")
+            .expect_err("hanging xmrig");
+        assert!(
+            err.contains("xmrig")
+                || err.contains("mining")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m ethminer")
+            .expect_err("hanging ethminer");
+        assert!(
+            err.contains("ethminer")
+                || err.contains("mining")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m nicehash")
+            .expect_err("hanging nicehash");
+        assert!(
+            err.contains("nicehash")
+                || err.contains("mining")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
