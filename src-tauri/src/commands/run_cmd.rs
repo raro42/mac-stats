@@ -3137,6 +3137,22 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "textgen"
             | "fastchat"
             | "fschat"
+            // Local image / diffusion UI forever leftovers after local LLM chat/GGUF —
+            // Discord cannot drive comfyui/invokeai/fooocus/a1111/… that sit forever
+            // on Stable Diffusion / Comfy web UIs (distinct from already-blocked
+            // ollama/textgen text-chat runners and gradio/streamlit generic UIs —
+            // these are continuous local image-gen hold loops).
+            | "comfyui"
+            | "comfy_ui"
+            | "comfy"
+            | "invokeai"
+            | "fooocus"
+            | "stable_diffusion_webui"
+            | "sd_webui"
+            | "sdwebui"
+            | "a1111"
+            | "automatic1111"
+            | "webui"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3635,6 +3651,17 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("textgen.")
         || full.starts_with("fastchat.")
         || full.starts_with("fschat.")
+        || full.starts_with("comfyui.")
+        || full.starts_with("comfy_ui.")
+        || full.starts_with("comfy.")
+        || full.starts_with("invokeai.")
+        || full.starts_with("fooocus.")
+        || full.starts_with("stable_diffusion_webui.")
+        || full.starts_with("sd_webui.")
+        || full.starts_with("sdwebui.")
+        || full.starts_with("a1111.")
+        || full.starts_with("automatic1111.")
+        || full.starts_with("webui.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4219,6 +4246,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `ollama`, `gpt4all`, `koboldai`, `koboldcpp`, `exllama`, \
                  `exllamav2`, `ctransformers`, `text_generation_webui`, \
                  `textgen`, `fastchat`, `fschat`, \
+                 `comfyui`, `comfy_ui`, `comfy`, `invokeai`, `fooocus`, \
+                 `stable_diffusion_webui`, `sd_webui`, `sdwebui`, `a1111`, \
+                 `automatic1111`, `webui`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6638,6 +6668,46 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mollama"
         ));
+        // Local image / diffusion UI forever leftovers after local LLM chat/GGUF.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m comfyui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m comfy_ui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m comfy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m invokeai"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fooocus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stable_diffusion_webui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sd_webui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sdwebui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m a1111"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m automatic1111"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m webui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m comfyui.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mcomfyui"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -8389,6 +8459,31 @@ mod run_cmd_stage_validate_tests {
             .expect_err("hanging fastchat");
         assert!(
             err.contains("fastchat")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Local image / diffusion UI forever leftovers after local LLM chat/GGUF.
+        let err = super::run_local_command("python3 -m comfyui")
+            .expect_err("hanging comfyui");
+        assert!(
+            err.contains("comfyui")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m invokeai")
+            .expect_err("hanging invokeai");
+        assert!(
+            err.contains("invokeai")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m automatic1111")
+            .expect_err("hanging automatic1111");
+        assert!(
+            err.contains("automatic1111")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
