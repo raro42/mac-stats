@@ -1,3 +1,19 @@
+## 2026-12-17 ~00:42 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after music generation / generative-audio — ASR / speech-to-text / Whisper transcription forever hang class (not Quiet; not musicgen clone).
+- Shipped **v0.1.3344** — RUN_CMD rejects `python -m whisper` / `openai_whisper` / `faster_whisper` / `whisperx` / `insanely_fast_whisper` / `whisper_timestamped` / `stable_whisper` / `whisper_ctranslate2` / `whisper_cpp` / `whispercpp` / `pyannote` / `deepspeech`.
+- Ratchet keep @ 88cb669b4; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through music-generation-audio + asr-whisper-transcription + Data Poster Ollama textarea CRT closed; not another Quiet/musicgen/whisper clone.
+
+## Overnight merge — v0.1.3344
+
+- RUN_CMD python -m whisper/openai_whisper/faster_whisper/whisperx/insanely_fast_whisper/whisper_timestamped/stable_whisper/whisper_ctranslate2/whisper_cpp/whispercpp/pyannote/deepspeech reject after music-generation hang-guards v0.1.3342 / Data Poster CRT v0.1.3343 (closes forever ASR / speech-to-text / Whisper transcription leftovers that slipped past already-blocked MusicGen synth and speech_recognition/vosk mic listeners). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper clone.
 ## 2026-12-17 ~00:18 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).

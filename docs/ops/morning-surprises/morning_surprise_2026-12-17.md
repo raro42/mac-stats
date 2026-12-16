@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-17
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after music-generation hang-guards with layout-daily Data Poster CRT polish.
+Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after music-generation hang-guards + Data Poster CRT with ASR/Whisper transcription hang-guards.
 
 ## Shipped (keep)
 
@@ -15,12 +15,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - **v0.1.3341** — RUN_CMD rejects `python -m demucs` / `spleeter` / `uvr` / `uvr5` / `audio_separator` / `openunmix` / `sepformer` / `asteroid` / `lasaft` / `htdemucs` / `mdxnet` (audio source separation / stem-split forever leftovers after voice conversion / singing-VC hang-guards).
 - **v0.1.3342** — RUN_CMD rejects `python -m musicgen` / `audiocraft` / `stable_audio` / `stable_audio_tools` / `riffusion` / `audioldm` / `audioldm2` / `musiclm` / `jukebox` / `harmonai` / `dance_diffusion` / `moshi` (music generation / generative-audio forever leftovers after audio source-separation / stem-split hang-guards).
 - **v0.1.3343** — Data Poster AI Chat Ollama settings URL textarea rests on CRT `#0b0b10` (drop 5% white lift; focus accent wash matches composer / Monitors add URL; layout-daily data-poster).
+- **v0.1.3344** — RUN_CMD rejects `python -m whisper` / `openai_whisper` / `faster_whisper` / `whisperx` / `insanely_fast_whisper` / `whisper_timestamped` / `stable_whisper` / `whisper_ctranslate2` / `whisper_cpp` / `whispercpp` / `pyannote` / `deepspeech` (ASR / speech-to-text / Whisper transcription forever leftovers after music generation / generative-audio hang-guards).
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
-- Layout daily: due=true → shipped data-poster Ollama textarea CRT; marked 2026-12-17 (dark/neon/futuristic still DUE next layout day).
+- Layout daily: data-poster marked 2026-12-17 earlier; day quota used (dark/neon/futuristic still DUE next layout day).
+- Fuel this tick: ASR / Whisper transcription hang class after musicgen (not Quiet).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -29,4 +31,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through music-generation-audio + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through music-generation-audio + asr-whisper-transcription + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper clones.
