@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3323] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m fusepy` / `pyfuse3` / `llfuse` / `fuse` / `s3fs` / `gcsfs` / `sshfs` (FUSE / remote network mount forever leftovers after peer continuous file mirror hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3322] - 2026-12-16
 
 ### Changed

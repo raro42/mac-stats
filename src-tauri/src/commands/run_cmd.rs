@@ -2894,6 +2894,19 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "gitannex"
             | "git_annex"
             | "foldersync"
+            // FUSE / remote network mount forever leftovers after peer file
+            // mirror — Discord cannot drive fusepy/pyfuse3/s3fs/… that sit
+            // forever on a userspace filesystem mount or remote cloud FS
+            // attach (distinct from already-blocked syncthing/dirsync peer
+            // fold sync and Dropbox/Nextcloud cloud API sync — these are
+            // continuous FUSE / remote mount hold loops).
+            | "fusepy"
+            | "pyfuse3"
+            | "llfuse"
+            | "fuse"
+            | "s3fs"
+            | "gcsfs"
+            | "sshfs"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3237,6 +3250,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("gitannex.")
         || full.starts_with("git_annex.")
         || full.starts_with("foldersync.")
+        || full.starts_with("fusepy.")
+        || full.starts_with("pyfuse3.")
+        || full.starts_with("llfuse.")
+        || full.starts_with("fuse.")
+        || full.starts_with("s3fs.")
+        || full.starts_with("gcsfs.")
+        || full.starts_with("sshfs.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3786,7 +3806,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `nextcloud_client`, `owncloud`, `owncloud_client`, \
                  `dropbox`, `seafile`, `duplicity`, `borgbackup`, `borg`, \
                  `rdiff_backup`, `bup`, `attic`, `syncthing`, `pysyncthing`, \
-                 `dirsync`, `gitannex`, `git_annex`, `foldersync`, \
+                 `dirsync`, `gitannex`, `git_annex`, `foldersync`, `fusepy`, \
+                 `pyfuse3`, `llfuse`, `fuse`, `s3fs`, `gcsfs`, `sshfs`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5635,6 +5656,34 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -msyncthing"
         ));
+        // FUSE / remote network mount forever leftovers after peer file mirror.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fusepy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fusepy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyfuse3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m llfuse"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fuse"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m s3fs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gcsfs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sshfs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mfusepy"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6982,6 +7031,35 @@ mod run_cmd_stage_validate_tests {
             err.contains("git_annex")
                 || err.contains("gitannex")
                 || err.contains("syncthing")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // FUSE / remote network mount forever leftovers after peer file mirror.
+        let err = super::run_local_command("python3 -m fusepy")
+            .expect_err("hanging fusepy");
+        assert!(
+            err.contains("fusepy")
+                || err.contains("s3fs")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m s3fs")
+            .expect_err("hanging s3fs");
+        assert!(
+            err.contains("s3fs")
+                || err.contains("fusepy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m gcsfs")
+            .expect_err("hanging gcsfs");
+        assert!(
+            err.contains("gcsfs")
+                || err.contains("s3fs")
+                || err.contains("fusepy")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
