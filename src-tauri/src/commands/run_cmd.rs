@@ -2920,6 +2920,20 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pyvnc2swf"
             | "novnc"
             | "xpra"
+            // VPN / network tunnel forever leftovers after remote desktop —
+            // Discord cannot drive openvpn/sshuttle/openconnect/… that sit
+            // forever on a VPN session or poor-man's tunnel (distinct from
+            // already-blocked VNC/RDP display sessions and from shadowsocks/
+            // proxy.py local SOCKS listeners — these are continuous VPN /
+            // network-tunnel hold loops).
+            | "openvpn"
+            | "openvpn3"
+            | "openconnect"
+            | "sshuttle"
+            | "softether"
+            | "softether_vpn"
+            | "pritunl"
+            | "outline_vpn"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3277,6 +3291,14 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pyvnc2swf.")
         || full.starts_with("novnc.")
         || full.starts_with("xpra.")
+        || full.starts_with("openvpn.")
+        || full.starts_with("openvpn3.")
+        || full.starts_with("openconnect.")
+        || full.starts_with("sshuttle.")
+        || full.starts_with("softether.")
+        || full.starts_with("softether_vpn.")
+        || full.starts_with("pritunl.")
+        || full.starts_with("outline_vpn.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3829,7 +3851,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `dirsync`, `gitannex`, `git_annex`, `foldersync`, `fusepy`, \
                  `pyfuse3`, `llfuse`, `fuse`, `s3fs`, `gcsfs`, `sshfs`, \
                  `rdpy`, `pyrdp`, `vncdotool`, `pyvnc`, `pyvnc2swf`, `novnc`, \
-                 `xpra`, \
+                 `xpra`, `openvpn`, `openvpn3`, `openconnect`, `sshuttle`, \
+                 `softether`, `softether_vpn`, `pritunl`, `outline_vpn`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5734,6 +5757,37 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mrdpy"
         ));
+        // VPN / network tunnel forever leftovers after remote desktop.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openvpn"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openvpn.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openvpn3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openconnect"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sshuttle"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m softether"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m softether_vpn"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pritunl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m outline_vpn"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mopenvpn"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7139,6 +7193,34 @@ mod run_cmd_stage_validate_tests {
             err.contains("novnc")
                 || err.contains("xpra")
                 || err.contains("rdpy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // VPN / network tunnel forever leftovers after remote desktop.
+        let err = super::run_local_command("python3 -m openvpn")
+            .expect_err("hanging openvpn");
+        assert!(
+            err.contains("openvpn")
+                || err.contains("sshuttle")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m sshuttle")
+            .expect_err("hanging sshuttle");
+        assert!(
+            err.contains("sshuttle")
+                || err.contains("openvpn")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m openconnect")
+            .expect_err("hanging openconnect");
+        assert!(
+            err.contains("openconnect")
+                || err.contains("openvpn")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

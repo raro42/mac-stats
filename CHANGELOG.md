@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3325] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m openvpn` / `openvpn3` / `openconnect` / `sshuttle` / `softether` / `softether_vpn` / `pritunl` / `outline_vpn` (VPN / network tunnel forever leftovers after remote desktop / VNC / RDP hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3324] - 2026-12-16
 
 ### Changed
