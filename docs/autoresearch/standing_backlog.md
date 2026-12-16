@@ -1,3 +1,19 @@
+## 2026-12-16 ~02:22 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-monitors and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after backup/archive — peer continuous file mirror forever hang class (not Quiet; not duplicity clone).
+- Shipped **v0.1.3322** — RUN_CMD rejects `python -m syncthing` / `pysyncthing` / `dirsync` / `gitannex` / `git_annex` / `foldersync`.
+- Ratchet keep @ 20ac8240e; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-16 + archive.
+- X: ensure-loops pids live; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through backup-archive-sync + peer-file-mirror + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/duplicity/syncthing clone.
+
+## Overnight merge — v0.1.3322
+
+- RUN_CMD python -m syncthing/pysyncthing/dirsync/gitannex/git_annex/foldersync reject after backup/archive hang-guards v0.1.3321 (closes forever peer continuous file mirror leftovers that slipped past already-blocked duplicity/borg one-way archive and Dropbox/Nextcloud cloud API sync). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing clone.
 ## 2026-12-16 ~01:55 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-monitors and kin).
