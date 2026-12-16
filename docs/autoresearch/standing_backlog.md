@@ -1,3 +1,20 @@
+## 2026-12-16 ~05:22 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after crypto mining / hashrate — volunteer / distributed scientific compute forever hang class (not Quiet; not xmrig clone).
+- Shipped **v0.1.3330** — RUN_CMD rejects `python -m boinc` / `pyboinc` / `boinc_client` / `boinccmd` / `foldingathome` / `fahclient` / `fah` / `worldcommunitygrid` / `gridrepublic` / `charityengine`.
+- Ratchet keep @ 3d4a030a6; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-16 + archive.
+- X: ensure-loops pids live; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through crypto-mining-hashrate + volunteer-distributed-compute + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/xmrig/boinc clone.
+
+## Overnight merge — v0.1.3330
+
+- RUN_CMD python -m boinc/pyboinc/boinc_client/boinccmd/foldingathome/fahclient/fah/worldcommunitygrid/gridrepublic/charityengine reject after crypto mining/hashrate hang-guards v0.1.3329 (closes forever volunteer / distributed scientific compute leftovers that slipped past already-blocked xmrig/ethminer hashrate workers and bitcoin/web3 chain daemons). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing/fusepy/rdpy/openvpn/tor/i2p/bitcoin/xmrig/boinc clone.
+
 ## 2026-12-16 ~05:00 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
