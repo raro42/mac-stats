@@ -3208,6 +3208,24 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "lasaft"
             | "htdemucs"
             | "mdxnet"
+            // Music generation / generative-audio forever leftovers after audio
+            // source separation — Discord cannot drive MusicGen / AudioCraft /
+            // Stable Audio / Riffusion / … that sit forever on generate/serve
+            // or batch synth loops (distinct from already-blocked Demucs/UVR
+            // stem-split and coqui/piper neural TTS — these are continuous
+            // local music-generation hold loops).
+            | "musicgen"
+            | "audiocraft"
+            | "stable_audio"
+            | "stable_audio_tools"
+            | "riffusion"
+            | "audioldm"
+            | "audioldm2"
+            | "musiclm"
+            | "jukebox"
+            | "harmonai"
+            | "dance_diffusion"
+            | "moshi"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3754,6 +3772,18 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("lasaft.")
         || full.starts_with("htdemucs.")
         || full.starts_with("mdxnet.")
+        || full.starts_with("musicgen.")
+        || full.starts_with("audiocraft.")
+        || full.starts_with("stable_audio.")
+        || full.starts_with("stable_audio_tools.")
+        || full.starts_with("riffusion.")
+        || full.starts_with("audioldm.")
+        || full.starts_with("audioldm2.")
+        || full.starts_with("musiclm.")
+        || full.starts_with("jukebox.")
+        || full.starts_with("harmonai.")
+        || full.starts_with("dance_diffusion.")
+        || full.starts_with("moshi.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4350,6 +4380,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `demucs`, `spleeter`, `uvr`, `uvr5`, `audio_separator`, \
                  `openunmix`, `sepformer`, `asteroid`, `lasaft`, `htdemucs`, \
                  `mdxnet`, \
+                 `musicgen`, `audiocraft`, `stable_audio`, `stable_audio_tools`, \
+                 `riffusion`, `audioldm`, `audioldm2`, `musiclm`, `jukebox`, \
+                 `harmonai`, `dance_diffusion`, `moshi`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6940,6 +6973,49 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mdemucs"
+        ));
+        // Music generation / generative-audio forever leftovers after stem-split.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m musicgen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m audiocraft"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stable_audio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stable_audio_tools"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m riffusion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m audioldm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m audioldm2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m musiclm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jukebox"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m harmonai"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dance_diffusion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moshi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m musicgen.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mmusicgen"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
