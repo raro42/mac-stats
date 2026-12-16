@@ -1,3 +1,19 @@
+## 2026-12-16 ~22:46 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after local image / diffusion UI — local neural TTS / speech-synthesis forever hang class (not Quiet; not comfyui clone).
+- Shipped **v0.1.3339** — RUN_CMD rejects `python -m tts` / `coqui` / `coqui_tts` / `piper` / `bark` / `tortoise` / `tortoise_tts` / `melotts` / `melo` / `styletts` / `styletts2` / `openvoice` / `xtts` / `silero` / `silero_tts`.
+- Ratchet keep @ 72d307498; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through local-image-diffusion-ui + local-neural-tts + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/comfyui/tts clone.
+
+## Overnight merge — v0.1.3339
+
+- RUN_CMD python -m tts/coqui/coqui_tts/piper/bark/tortoise/tortoise_tts/melotts/melo/styletts/styletts2/openvoice/xtts/silero/silero_tts reject after local image/diffusion UI hang-guards v0.1.3338 (closes forever local neural TTS / speech-synthesis leftovers that slipped past already-blocked comfyui/a1111 image UIs and pyttsx3 OS TTS / speech_recognition mic listeners). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing/fusepy/rdpy/openvpn/tor/i2p/bitcoin/xmrig/boinc/htcondor/snakemake/wandb/autosklearn/deepspeed/axolotl/ollama/comfyui/tts clone.
 ## 2026-12-16 ~22:22 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
