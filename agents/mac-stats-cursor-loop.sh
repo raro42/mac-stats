@@ -11,7 +11,9 @@
 #   AGENT_LOOP_BUSY_SLEEP_SECONDS=15
 #   AGENT_USE_CURSOR=1|0
 #   AGENT_GIT_SYNC=1|0
+#   AGENT_CURSOR_MODEL=auto   (passed as --model; default auto)
 set -euo pipefail
+AGENT_CURSOR_MODEL="${AGENT_CURSOR_MODEL:-auto}"
 
 SCRIPTDIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPTDIR}/.." && pwd)"
@@ -145,8 +147,8 @@ run_cursor() {
   if ! acquire_cursor_lock; then
     return 0
   fi
-  echo "----- ${role}: starting cursor-agent"
-  cursor-agent -p --force --trust --workspace "$REPO_ROOT" "$prompt" || {
+  echo "----- ${role}: starting cursor-agent (model=${AGENT_CURSOR_MODEL})"
+  cursor-agent --model "${AGENT_CURSOR_MODEL}" -p --force --trust --workspace "$REPO_ROOT" "$prompt" || {
     echo "----- ${role}: cursor-agent exited $?" >&2
   }
   release_cursor_lock

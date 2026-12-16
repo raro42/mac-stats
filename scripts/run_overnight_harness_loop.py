@@ -378,8 +378,13 @@ def run_agent_tick(now: datetime) -> None:
     local_bin = str(Path.home() / ".local" / "bin")
     env["PATH"] = local_bin + os.pathsep + env.get("PATH", "")
 
+    model = os.environ.get("CURSOR_AGENT_MODEL") or os.environ.get(
+        "AGENT_CURSOR_MODEL", "auto"
+    )
     cmd = [
         agent_bin,
+        "--model",
+        model,
         "-p",
         "--force",
         "--trust",
@@ -390,7 +395,7 @@ def run_agent_tick(now: datetime) -> None:
         PROMPT,
     ]
     print(
-        f'{AGENT_NOTE} {{"start":"{now.isoformat(timespec="seconds")}","bin":"{agent_bin}"}}',
+        f'{AGENT_NOTE} {{"start":"{now.isoformat(timespec="seconds")}","bin":"{agent_bin}","model":"{model}"}}',
         flush=True,
     )
     with AGENT_LOG.open("a", encoding="utf-8") as log:
