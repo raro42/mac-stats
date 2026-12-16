@@ -3174,6 +3174,23 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "xtts"
             | "silero"
             | "silero_tts"
+            // Voice conversion / singing-voice conversion forever leftovers after
+            // local neural TTS — Discord cannot drive RVC / so-vits-svc / SoftVC /
+            // DDSP-SVC / … that sit forever on VC train or infer serve loops
+            // (distinct from already-blocked coqui/piper neural TTS and
+            // speech_recognition mic listeners — these are continuous local
+            // voice-conversion hold loops).
+            | "rvc"
+            | "rvc_python"
+            | "so_vits_svc"
+            | "so_vits"
+            | "sovits"
+            | "softvc"
+            | "ddsp_svc"
+            | "retrieval_based_vc"
+            | "voice_conversion"
+            | "seed_vc"
+            | "openvpi"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3698,6 +3715,17 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("xtts.")
         || full.starts_with("silero.")
         || full.starts_with("silero_tts.")
+        || full.starts_with("rvc.")
+        || full.starts_with("rvc_python.")
+        || full.starts_with("so_vits_svc.")
+        || full.starts_with("so_vits.")
+        || full.starts_with("sovits.")
+        || full.starts_with("softvc.")
+        || full.starts_with("ddsp_svc.")
+        || full.starts_with("retrieval_based_vc.")
+        || full.starts_with("voice_conversion.")
+        || full.starts_with("seed_vc.")
+        || full.starts_with("openvpi.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4288,6 +4316,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `tts`, `coqui`, `coqui_tts`, `piper`, `bark`, `tortoise`, \
                  `tortoise_tts`, `melotts`, `melo`, `styletts`, `styletts2`, \
                  `openvoice`, `xtts`, `silero`, `silero_tts`, \
+                 `rvc`, `rvc_python`, `so_vits_svc`, `so_vits`, `sovits`, \
+                 `softvc`, `ddsp_svc`, `retrieval_based_vc`, `voice_conversion`, \
+                 `seed_vc`, `openvpi`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6798,6 +6829,46 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mtts"
+        ));
+        // Voice conversion / singing-voice conversion forever leftovers after local neural TTS.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rvc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rvc_python"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m so_vits_svc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m so_vits"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sovits"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m softvc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ddsp_svc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m retrieval_based_vc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m voice_conversion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m seed_vc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openvpi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rvc.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mrvc"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"

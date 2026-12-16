@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3340] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m rvc` / `rvc_python` / `so_vits_svc` / `so_vits` / `sovits` / `softvc` / `ddsp_svc` / `retrieval_based_vc` / `voice_conversion` / `seed_vc` / `openvpi` (voice conversion / singing-voice conversion forever leftovers after local neural TTS / speech-synthesis hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3339] - 2026-12-16
 
 ### Changed
