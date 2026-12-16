@@ -3191,6 +3191,23 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "voice_conversion"
             | "seed_vc"
             | "openvpi"
+            // Audio source separation / stem-split forever leftovers after voice
+            // conversion — Discord cannot drive Demucs / Spleeter / UVR /
+            // audio-separator / … that sit forever on separate/serve or batch
+            // stem loops (distinct from already-blocked RVC/so-vits VC and
+            // coqui/piper neural TTS — these are continuous local source-
+            // separation hold loops).
+            | "demucs"
+            | "spleeter"
+            | "uvr"
+            | "uvr5"
+            | "audio_separator"
+            | "openunmix"
+            | "sepformer"
+            | "asteroid"
+            | "lasaft"
+            | "htdemucs"
+            | "mdxnet"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3726,6 +3743,17 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("voice_conversion.")
         || full.starts_with("seed_vc.")
         || full.starts_with("openvpi.")
+        || full.starts_with("demucs.")
+        || full.starts_with("spleeter.")
+        || full.starts_with("uvr.")
+        || full.starts_with("uvr5.")
+        || full.starts_with("audio_separator.")
+        || full.starts_with("openunmix.")
+        || full.starts_with("sepformer.")
+        || full.starts_with("asteroid.")
+        || full.starts_with("lasaft.")
+        || full.starts_with("htdemucs.")
+        || full.starts_with("mdxnet.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4319,6 +4347,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `rvc`, `rvc_python`, `so_vits_svc`, `so_vits`, `sovits`, \
                  `softvc`, `ddsp_svc`, `retrieval_based_vc`, `voice_conversion`, \
                  `seed_vc`, `openvpi`, \
+                 `demucs`, `spleeter`, `uvr`, `uvr5`, `audio_separator`, \
+                 `openunmix`, `sepformer`, `asteroid`, `lasaft`, `htdemucs`, \
+                 `mdxnet`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6869,6 +6900,46 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mrvc"
+        ));
+        // Audio source separation / stem-split forever leftovers after voice conversion.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m demucs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spleeter"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m uvr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m uvr5"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m audio_separator"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openunmix"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sepformer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m asteroid"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lasaft"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m htdemucs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mdxnet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m demucs.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mdemucs"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
