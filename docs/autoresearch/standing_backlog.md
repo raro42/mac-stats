@@ -1,3 +1,19 @@
+## 2026-12-16 ~22:00 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after LLM fine-tuning / SFT — local LLM chat UI / GGUF runner forever hang class (not Quiet; not axolotl clone).
+- Shipped **v0.1.3337** — RUN_CMD rejects `python -m ollama` / `gpt4all` / `koboldai` / `koboldcpp` / `exllama` / `exllamav2` / `ctransformers` / `text_generation_webui` / `textgen` / `fastchat` / `fschat`.
+- Ratchet keep @ 5662bc203; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops skipped (enabled flag absent) or left alone; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through llm-finetune-sft + local-llm-chat-gguf + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/axolotl/ollama clone.
+
+## Overnight merge — v0.1.3337
+
+- RUN_CMD python -m ollama/gpt4all/koboldai/koboldcpp/exllama/exllamav2/ctransformers/text_generation_webui/textgen/fastchat/fschat reject after LLM fine-tune/SFT hang-guards v0.1.3336 (closes forever local LLM chat UI / GGUF runner leftovers that slipped past already-blocked vllm/llama_cpp inference daemons and axolotl/SFT trainers). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing/fusepy/rdpy/openvpn/tor/i2p/bitcoin/xmrig/boinc/htcondor/snakemake/wandb/autosklearn/deepspeed/axolotl/ollama clone.
 ## 2026-12-16 ~21:38 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
