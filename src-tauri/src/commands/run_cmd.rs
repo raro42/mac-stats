@@ -2855,6 +2855,22 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "khal"
             | "todoman"
             | "radicale"
+            // Cloud file sync / WebDAV forever leftovers after calendar/contacts —
+            // Discord cannot drive wsgidav/nextcloud/dropbox/… that sit forever on
+            // file sync or WebDAV server/client loops (distinct from already-blocked
+            // CalDAV/CardDAV calendar sync — these are continuous cloud-file /
+            // WebDAV file sync loops).
+            | "wsgidav"
+            | "webdav3"
+            | "webdavclient3"
+            | "pywebdav"
+            | "pywebdav3"
+            | "nextcloud"
+            | "nextcloud_client"
+            | "owncloud"
+            | "owncloud_client"
+            | "dropbox"
+            | "seafile"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3175,6 +3191,17 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("khal.")
         || full.starts_with("todoman.")
         || full.starts_with("radicale.")
+        || full.starts_with("wsgidav.")
+        || full.starts_with("webdav3.")
+        || full.starts_with("webdavclient3.")
+        || full.starts_with("pywebdav.")
+        || full.starts_with("pywebdav3.")
+        || full.starts_with("nextcloud.")
+        || full.starts_with("nextcloud_client.")
+        || full.starts_with("owncloud.")
+        || full.starts_with("owncloud_client.")
+        || full.starts_with("dropbox.")
+        || full.starts_with("seafile.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3719,7 +3746,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `pydle`, `sopel`, `limnoria`, `slixmpp`, `sleekxmpp`, \
                  `offlineimap`, `getmail`, `mailpile`, `imapclient`, \
                  `imapfw`, `alot`, `vdirsyncer`, `caldav`, `carddav`, \
-                 `khal`, `todoman`, `radicale`, \
+                 `khal`, `todoman`, `radicale`, `wsgidav`, `webdav3`, \
+                 `webdavclient3`, `pywebdav`, `pywebdav3`, `nextcloud`, \
+                 `nextcloud_client`, `owncloud`, `owncloud_client`, \
+                 `dropbox`, `seafile`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5484,6 +5514,40 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mvdirsyncer"
         ));
+        // Cloud file sync / WebDAV forever leftovers after calendar/contacts.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wsgidav"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wsgidav.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m webdav3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m webdavclient3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pywebdav"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nextcloud"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nextcloud_client"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m owncloud"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dropbox"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m seafile"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mwsgidav"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6746,6 +6810,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("radicale")
                 || err.contains("vdirsyncer")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Cloud file sync / WebDAV forever leftovers after calendar/contacts.
+        let err = super::run_local_command("python3 -m wsgidav")
+            .expect_err("hanging wsgidav");
+        assert!(
+            err.contains("wsgidav")
+                || err.contains("webdav")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m nextcloud")
+            .expect_err("hanging nextcloud");
+        assert!(
+            err.contains("nextcloud")
+                || err.contains("wsgidav")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m dropbox")
+            .expect_err("hanging dropbox");
+        assert!(
+            err.contains("dropbox")
+                || err.contains("wsgidav")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3320] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m wsgidav` / `webdav3` / `webdavclient3` / `pywebdav` / `pywebdav3` / `nextcloud` / `nextcloud_client` / `owncloud` / `owncloud_client` / `dropbox` / `seafile` (cloud file sync / WebDAV forever leftovers after calendar / contacts CalDAV hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3319] - 2026-12-16
 
 ### Changed
