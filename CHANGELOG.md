@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3328] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m bitcoin` / `bitcoinrpc` / `bitcoinlib` / `bitcoind` / `ethereum` / `web3` / `geth` / `ganache` / `ganache_cli` / `brownie` / `solana` / `substrate` (blockchain / crypto P2P node forever leftovers after I2P / Freenet / IPFS / Hypercore overlay hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3327] - 2026-12-16
 
 ### Changed

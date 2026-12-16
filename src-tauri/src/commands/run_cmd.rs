@@ -2966,6 +2966,24 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "hypercore"
             | "hyperdrive"
             | "dat"
+            // Blockchain / crypto P2P node forever leftovers after I2P / Freenet /
+            // IPFS / Hypercore overlay — Discord cannot drive bitcoin/web3/geth/…
+            // that sit forever on ledger sync, JSON-RPC node loops, or chain
+            // daemons (distinct from already-blocked IPFS/kubo content-addressed
+            // overlays and from libtorrent swarm downloads — these are continuous
+            // consensus / chain-node hold loops).
+            | "bitcoin"
+            | "bitcoinrpc"
+            | "bitcoinlib"
+            | "bitcoind"
+            | "ethereum"
+            | "web3"
+            | "geth"
+            | "ganache"
+            | "ganache_cli"
+            | "brownie"
+            | "solana"
+            | "substrate"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3351,6 +3369,18 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("hypercore.")
         || full.starts_with("hyperdrive.")
         || full.starts_with("dat.")
+        || full.starts_with("bitcoin.")
+        || full.starts_with("bitcoinrpc.")
+        || full.starts_with("bitcoinlib.")
+        || full.starts_with("bitcoind.")
+        || full.starts_with("ethereum.")
+        || full.starts_with("web3.")
+        || full.starts_with("geth.")
+        || full.starts_with("ganache.")
+        || full.starts_with("ganache_cli.")
+        || full.starts_with("brownie.")
+        || full.starts_with("solana.")
+        || full.starts_with("substrate.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3908,7 +3938,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `tor`, `stem`, `txtorcon`, `nyx`, `onionbalance`, `torsocks`, \
                  `torpy`, `pytor`, `i2p`, `i2plib`, `pyi2p`, `freenet`, `ipfs`, \
                  `ipfshttpclient`, `ipfsapi`, `aioipfs`, `kubo`, `hypercore`, \
-                 `hyperdrive`, `dat`, \
+                 `hyperdrive`, `dat`, `bitcoin`, `bitcoinrpc`, `bitcoinlib`, \
+                 `bitcoind`, `ethereum`, `web3`, `geth`, `ganache`, \
+                 `ganache_cli`, `brownie`, `solana`, `substrate`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5918,6 +5950,49 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mipfs"
         ));
+        // Blockchain / crypto P2P node forever leftovers after I2P/IPFS overlay.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bitcoin"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bitcoinrpc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bitcoinlib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bitcoinlib.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bitcoind"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ethereum"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m web3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m geth"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ganache"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ganache_cli"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m brownie"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m solana"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m substrate"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mweb3"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7407,6 +7482,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("hypercore")
                 || err.contains("ipfs")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Blockchain / crypto P2P node forever leftovers after I2P/IPFS overlay.
+        let err = super::run_local_command("python3 -m web3")
+            .expect_err("hanging web3");
+        assert!(
+            err.contains("web3")
+                || err.contains("bitcoin")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m bitcoinrpc")
+            .expect_err("hanging bitcoinrpc");
+        assert!(
+            err.contains("bitcoinrpc")
+                || err.contains("bitcoin")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m ganache")
+            .expect_err("hanging ganache");
+        assert!(
+            err.contains("ganache")
+                || err.contains("web3")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
