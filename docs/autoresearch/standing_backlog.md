@@ -1,3 +1,19 @@
+## 2026-12-16 ~03:50 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after VPN / network tunnel — Tor / onion routing forever hang class (not Quiet; not openvpn clone).
+- Shipped **v0.1.3326** — RUN_CMD rejects `python -m tor` / `stem` / `txtorcon` / `nyx` / `onionbalance` / `torsocks` / `torpy` / `pytor`.
+- Ratchet keep @ 9569551aa; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-16 + archive.
+- X: ensure-loops pids live; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through vpn-network-tunnel + tor-onion-routing + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/openvpn/tor clone.
+
+## Overnight merge — v0.1.3326
+
+- RUN_CMD python -m tor/stem/txtorcon/nyx/onionbalance/torsocks/torpy/pytor reject after VPN/network tunnel hang-guards v0.1.3325 (closes forever Tor / onion routing leftovers that slipped past already-blocked openvpn/sshuttle VPN tunnels and shadowsocks/proxy local SOCKS listeners). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing/fusepy/rdpy/openvpn/tor clone.
 ## 2026-12-16 ~03:30 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
