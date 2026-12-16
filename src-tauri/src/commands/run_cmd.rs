@@ -2907,6 +2907,19 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "s3fs"
             | "gcsfs"
             | "sshfs"
+            // Remote desktop / VNC / RDP session forever leftovers after FUSE
+            // mounts — Discord cannot drive rdpy/vncdotool/novnc/… that sit
+            // forever on a remote display, VNC, or RDP session (distinct from
+            // already-blocked FUSE / remote FS mounts and from selenium/
+            // playwright browser automation — these are continuous remote
+            // desktop / display protocol sessions).
+            | "rdpy"
+            | "pyrdp"
+            | "vncdotool"
+            | "pyvnc"
+            | "pyvnc2swf"
+            | "novnc"
+            | "xpra"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3257,6 +3270,13 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("s3fs.")
         || full.starts_with("gcsfs.")
         || full.starts_with("sshfs.")
+        || full.starts_with("rdpy.")
+        || full.starts_with("pyrdp.")
+        || full.starts_with("vncdotool.")
+        || full.starts_with("pyvnc.")
+        || full.starts_with("pyvnc2swf.")
+        || full.starts_with("novnc.")
+        || full.starts_with("xpra.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3808,6 +3828,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `rdiff_backup`, `bup`, `attic`, `syncthing`, `pysyncthing`, \
                  `dirsync`, `gitannex`, `git_annex`, `foldersync`, `fusepy`, \
                  `pyfuse3`, `llfuse`, `fuse`, `s3fs`, `gcsfs`, `sshfs`, \
+                 `rdpy`, `pyrdp`, `vncdotool`, `pyvnc`, `pyvnc2swf`, `novnc`, \
+                 `xpra`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5684,6 +5706,34 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mfusepy"
         ));
+        // Remote desktop / VNC / RDP session forever leftovers after FUSE mounts.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rdpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rdpy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyrdp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vncdotool"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyvnc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyvnc2swf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m novnc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m xpra"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mrdpy"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7060,6 +7110,35 @@ mod run_cmd_stage_validate_tests {
             err.contains("gcsfs")
                 || err.contains("s3fs")
                 || err.contains("fusepy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Remote desktop / VNC / RDP session forever leftovers after FUSE mounts.
+        let err = super::run_local_command("python3 -m rdpy")
+            .expect_err("hanging rdpy");
+        assert!(
+            err.contains("rdpy")
+                || err.contains("novnc")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m vncdotool")
+            .expect_err("hanging vncdotool");
+        assert!(
+            err.contains("vncdotool")
+                || err.contains("rdpy")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m novnc")
+            .expect_err("hanging novnc");
+        assert!(
+            err.contains("novnc")
+                || err.contains("xpra")
+                || err.contains("rdpy")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

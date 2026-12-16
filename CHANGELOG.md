@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3324] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m rdpy` / `pyrdp` / `vncdotool` / `pyvnc` / `pyvnc2swf` / `novnc` / `xpra` (remote desktop / VNC / RDP session forever leftovers after FUSE / remote network mount hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3323] - 2026-12-16
 
 ### Changed
