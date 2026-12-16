@@ -2844,6 +2844,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "imapclient"
             | "imapfw"
             | "alot"
+            // Calendar / contacts sync (CalDAV / CardDAV) forever leftovers after
+            // email IMAP — Discord cannot drive vdirsyncer/caldav/khal/… that sit
+            // forever on calendar/contacts poll or CalDAV server loops (distinct
+            // from already-blocked IMAP mailbox sync — these are continuous
+            // calendar / address-book sync loops).
+            | "vdirsyncer"
+            | "caldav"
+            | "carddav"
+            | "khal"
+            | "todoman"
+            | "radicale"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3158,6 +3169,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("imapclient.")
         || full.starts_with("imapfw.")
         || full.starts_with("alot.")
+        || full.starts_with("vdirsyncer.")
+        || full.starts_with("caldav.")
+        || full.starts_with("carddav.")
+        || full.starts_with("khal.")
+        || full.starts_with("todoman.")
+        || full.starts_with("radicale.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3701,7 +3718,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `nzbhydra2`, `pynewsreader`, `sabnzbdapi`, `irc`, \
                  `pydle`, `sopel`, `limnoria`, `slixmpp`, `sleekxmpp`, \
                  `offlineimap`, `getmail`, `mailpile`, `imapclient`, \
-                 `imapfw`, `alot`, \
+                 `imapfw`, `alot`, `vdirsyncer`, `caldav`, `carddav`, \
+                 `khal`, `todoman`, `radicale`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5441,6 +5459,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mofflineimap"
         ));
+        // Calendar / contacts sync forever leftovers after email IMAP.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vdirsyncer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vdirsyncer.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m caldav"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m carddav"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m khal"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m todoman"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m radicale"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mvdirsyncer"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6675,6 +6718,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("mailpile")
                 || err.contains("offlineimap")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Calendar / contacts sync forever leftovers after email IMAP.
+        let err = super::run_local_command("python3 -m vdirsyncer")
+            .expect_err("hanging vdirsyncer");
+        assert!(
+            err.contains("vdirsyncer")
+                || err.contains("caldav")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m caldav")
+            .expect_err("hanging caldav");
+        assert!(
+            err.contains("caldav")
+                || err.contains("vdirsyncer")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m radicale")
+            .expect_err("hanging radicale");
+        assert!(
+            err.contains("radicale")
+                || err.contains("vdirsyncer")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
