@@ -3103,6 +3103,23 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "colossalai"
             | "composer"
             | "torchelastic"
+            // LLM fine-tuning / SFT forever leftovers after distributed DL trainers —
+            // Discord cannot drive axolotl/unsloth/trl/peft/llamafactory/… that sit
+            // forever on instruct-tune / LoRA / RLHF train loops (distinct from
+            // already-blocked deepspeed/accelerate distributed launchers and
+            // ray/vllm training/serving daemons — these are continuous SFT hold
+            // loops).
+            | "axolotl"
+            | "unsloth"
+            | "trl"
+            | "peft"
+            | "llamafactory"
+            | "llama_factory"
+            | "torchtune"
+            | "litgpt"
+            | "openrlhf"
+            | "lmflow"
+            | "skypilot"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3579,6 +3596,17 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("colossalai.")
         || full.starts_with("composer.")
         || full.starts_with("torchelastic.")
+        || full.starts_with("axolotl.")
+        || full.starts_with("unsloth.")
+        || full.starts_with("trl.")
+        || full.starts_with("peft.")
+        || full.starts_with("llamafactory.")
+        || full.starts_with("llama_factory.")
+        || full.starts_with("torchtune.")
+        || full.starts_with("litgpt.")
+        || full.starts_with("openrlhf.")
+        || full.starts_with("lmflow.")
+        || full.starts_with("skypilot.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4157,6 +4185,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `deepspeed`, `horovod`, `lightning`, `pytorch_lightning`, \
                  `accelerate`, `fairscale`, `megatron`, `megatron_lm`, \
                  `colossalai`, `composer`, `torchelastic`, \
+                 `axolotl`, `unsloth`, `trl`, `peft`, `llamafactory`, \
+                 `llama_factory`, `torchtune`, `litgpt`, `openrlhf`, \
+                 `lmflow`, `skypilot`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6496,6 +6527,46 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mdeepspeed"
         ));
+        // LLM fine-tuning / SFT forever leftovers after distributed DL trainers.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m axolotl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m unsloth"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m trl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m peft"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m llamafactory"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m llama_factory"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m torchtune"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m litgpt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openrlhf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lmflow"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m skypilot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m axolotl.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -maxolotl"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -8197,6 +8268,31 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("pytorch_lightning")
                 || err.contains("lightning")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // LLM fine-tuning / SFT forever leftovers after distributed DL trainers.
+        let err = super::run_local_command("python3 -m axolotl")
+            .expect_err("hanging axolotl");
+        assert!(
+            err.contains("axolotl")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m llamafactory")
+            .expect_err("hanging llamafactory");
+        assert!(
+            err.contains("llamafactory")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m torchtune")
+            .expect_err("hanging torchtune");
+        assert!(
+            err.contains("torchtune")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
