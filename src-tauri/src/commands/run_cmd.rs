@@ -3048,6 +3048,26 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "toil"
             | "pegasus"
             | "bpipe"
+            // ML experiment tracking / hyperparameter-search forever leftovers after
+            // scientific workflow engines — Discord cannot drive wandb/neptune/aim/
+            // clearml/optuna/… that sit forever on run-sync / dashboard / study
+            // server loops (distinct from already-blocked snakemake/nextflow
+            // pipelines and mlflow/tensorboard UIs — these are continuous
+            // experiment-tracker hold loops).
+            | "wandb"
+            | "neptune"
+            | "neptune_client"
+            | "aim"
+            | "sacred"
+            | "sacredboard"
+            | "clearml"
+            | "clearml_agent"
+            | "comet_ml"
+            | "comet"
+            | "optuna"
+            | "optuna_dashboard"
+            | "guildai"
+            | "determined"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3487,6 +3507,20 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("toil.")
         || full.starts_with("pegasus.")
         || full.starts_with("bpipe.")
+        || full.starts_with("wandb.")
+        || full.starts_with("neptune.")
+        || full.starts_with("neptune_client.")
+        || full.starts_with("aim.")
+        || full.starts_with("sacred.")
+        || full.starts_with("sacredboard.")
+        || full.starts_with("clearml.")
+        || full.starts_with("clearml_agent.")
+        || full.starts_with("comet_ml.")
+        || full.starts_with("comet.")
+        || full.starts_with("optuna.")
+        || full.starts_with("optuna_dashboard.")
+        || full.starts_with("guildai.")
+        || full.starts_with("determined.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4056,6 +4090,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `gridscheduler`, `drmaa`, `lsf`, `openlava`, \
                  `snakemake`, `nextflow`, `cromwell`, `flyte`, `flytekit`, \
                  `kedro`, `cwltool`, `toil`, `pegasus`, `bpipe`, \
+                 `wandb`, `neptune`, `neptune_client`, `aim`, `sacred`, \
+                 `sacredboard`, `clearml`, `clearml_agent`, `comet_ml`, \
+                 `comet`, `optuna`, `optuna_dashboard`, `guildai`, \
+                 `determined`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6262,6 +6300,56 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -msnakemake"
         ));
+        // ML experiment tracking / hyperparameter-search forever leftovers after
+        // scientific workflow engines.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wandb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m neptune"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m neptune_client"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sacred"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sacredboard"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m clearml"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m clearml_agent"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m comet_ml"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m comet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m optuna"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m optuna_dashboard"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m guildai"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m determined"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wandb.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mwandb"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7885,6 +7973,32 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("flytekit")
                 || err.contains("flyte")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // ML experiment tracking / hyperparameter-search forever leftovers after
+        // scientific workflow engines.
+        let err = super::run_local_command("python3 -m wandb")
+            .expect_err("hanging wandb");
+        assert!(
+            err.contains("wandb")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m optuna_dashboard")
+            .expect_err("hanging optuna_dashboard");
+        assert!(
+            err.contains("optuna")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m clearml_agent")
+            .expect_err("hanging clearml_agent");
+        assert!(
+            err.contains("clearml")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

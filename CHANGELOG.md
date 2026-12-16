@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3333] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m wandb` / `neptune` / `neptune_client` / `aim` / `sacred` / `sacredboard` / `clearml` / `clearml_agent` / `comet_ml` / `comet` / `optuna` / `optuna_dashboard` / `guildai` / `determined` (ML experiment tracking / hyperparameter-search forever leftovers after scientific workflow / pipeline engine hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3332] - 2026-12-16
 
 ### Changed
