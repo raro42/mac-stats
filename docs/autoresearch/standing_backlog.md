@@ -1,3 +1,19 @@
+## 2026-12-16 ~05:45 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after volunteer / distributed scientific compute — HPC / batch cluster scheduler forever hang class (not Quiet; not boinc clone).
+- Shipped **v0.1.3331** — RUN_CMD rejects `python -m htcondor` / `condor` / `pyslurm` / `slurm` / `pbs` / `torque` / `pbspro` / `sge` / `gridscheduler` / `drmaa` / `lsf` / `openlava`.
+- Ratchet keep @ fb5e25427; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-16 + archive.
+- X: ensure-loops pids live; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through volunteer-distributed-compute + hpc-batch-scheduler + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/boinc/htcondor clone.
+
+## Overnight merge — v0.1.3331
+
+- RUN_CMD python -m htcondor/condor/pyslurm/slurm/pbs/torque/pbspro/sge/gridscheduler/drmaa/lsf/openlava reject after volunteer/distributed scientific compute hang-guards v0.1.3330 (closes forever HPC / batch cluster scheduler leftovers that slipped past already-blocked BOINC/FAH volunteer work-unit clients and ray/dask Python cluster frameworks). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing/fusepy/rdpy/openvpn/tor/i2p/bitcoin/xmrig/boinc/htcondor clone.
 ## 2026-12-16 ~05:22 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
