@@ -3086,6 +3086,23 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "ludwig"
             | "keras_tuner"
             | "kerastuner"
+            // Distributed deep-learning trainer / launcher forever leftovers after
+            // AutoML/NAS — Discord cannot drive deepspeed/horovod/lightning/
+            // accelerate/… that sit forever on multi-GPU train / elastic / launch
+            // loops (distinct from already-blocked autosklearn/autogluon AutoML
+            // search and ray/vllm training/serving daemons — these are continuous
+            // distributed-trainer hold loops).
+            | "deepspeed"
+            | "horovod"
+            | "lightning"
+            | "pytorch_lightning"
+            | "accelerate"
+            | "fairscale"
+            | "megatron"
+            | "megatron_lm"
+            | "colossalai"
+            | "composer"
+            | "torchelastic"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3551,6 +3568,17 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("ludwig.")
         || full.starts_with("keras_tuner.")
         || full.starts_with("kerastuner.")
+        || full.starts_with("deepspeed.")
+        || full.starts_with("horovod.")
+        || full.starts_with("lightning.")
+        || full.starts_with("pytorch_lightning.")
+        || full.starts_with("accelerate.")
+        || full.starts_with("fairscale.")
+        || full.starts_with("megatron.")
+        || full.starts_with("megatron_lm.")
+        || full.starts_with("colossalai.")
+        || full.starts_with("composer.")
+        || full.starts_with("torchelastic.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4126,6 +4154,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `determined`, `autosklearn`, `tpot`, `nni`, `nnictl`, \
                  `flaml`, `autogluon`, `hyperopt`, `h2o`, `pycaret`, \
                  `ludwig`, `keras_tuner`, `kerastuner`, \
+                 `deepspeed`, `horovod`, `lightning`, `pytorch_lightning`, \
+                 `accelerate`, `fairscale`, `megatron`, `megatron_lm`, \
+                 `colossalai`, `composer`, `torchelastic`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6425,6 +6456,46 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mautosklearn"
         ));
+        // Distributed DL trainer / launcher forever leftovers after AutoML/NAS.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deepspeed"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m horovod"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lightning"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytorch_lightning"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m accelerate"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fairscale"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m megatron"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m megatron_lm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m colossalai"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m composer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m torchelastic"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deepspeed.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mdeepspeed"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -8100,6 +8171,32 @@ mod run_cmd_stage_validate_tests {
             .expect_err("hanging autogluon");
         assert!(
             err.contains("autogluon")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Distributed DL trainer / launcher forever leftovers after AutoML/NAS.
+        let err = super::run_local_command("python3 -m deepspeed")
+            .expect_err("hanging deepspeed");
+        assert!(
+            err.contains("deepspeed")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m accelerate")
+            .expect_err("hanging accelerate");
+        assert!(
+            err.contains("accelerate")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pytorch_lightning")
+            .expect_err("hanging pytorch_lightning");
+        assert!(
+            err.contains("pytorch_lightning")
+                || err.contains("lightning")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
