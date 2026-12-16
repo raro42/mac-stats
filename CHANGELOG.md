@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3321] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m duplicity` / `borgbackup` / `borg` / `rdiff_backup` / `bup` / `attic` (backup / archive sync forever leftovers after cloud file sync / WebDAV hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3320] - 2026-12-16
 
 ### Changed

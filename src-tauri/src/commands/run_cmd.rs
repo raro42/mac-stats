@@ -2871,6 +2871,17 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "owncloud_client"
             | "dropbox"
             | "seafile"
+            // Backup / archive sync forever leftovers after cloud file sync /
+            // WebDAV — Discord cannot drive duplicity/borg/rdiff-backup/… that
+            // sit forever on backup, dedup archive, or restore loops (distinct
+            // from already-blocked Dropbox/Nextcloud/WebDAV live file sync —
+            // these are continuous backup / archive jobs).
+            | "duplicity"
+            | "borgbackup"
+            | "borg"
+            | "rdiff_backup"
+            | "bup"
+            | "attic"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3202,6 +3213,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("owncloud_client.")
         || full.starts_with("dropbox.")
         || full.starts_with("seafile.")
+        || full.starts_with("duplicity.")
+        || full.starts_with("borgbackup.")
+        || full.starts_with("borg.")
+        || full.starts_with("rdiff_backup.")
+        || full.starts_with("bup.")
+        || full.starts_with("attic.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3749,7 +3766,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `khal`, `todoman`, `radicale`, `wsgidav`, `webdav3`, \
                  `webdavclient3`, `pywebdav`, `pywebdav3`, `nextcloud`, \
                  `nextcloud_client`, `owncloud`, `owncloud_client`, \
-                 `dropbox`, `seafile`, \
+                 `dropbox`, `seafile`, `duplicity`, `borgbackup`, `borg`, \
+                 `rdiff_backup`, `bup`, `attic`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5548,6 +5566,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mwsgidav"
         ));
+        // Backup / archive sync forever leftovers after cloud file sync / WebDAV.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m duplicity"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m duplicity.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m borgbackup"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m borg"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rdiff_backup"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bup"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m attic"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mduplicity"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6838,6 +6881,34 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("dropbox")
                 || err.contains("wsgidav")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Backup / archive sync forever leftovers after cloud file sync / WebDAV.
+        let err = super::run_local_command("python3 -m duplicity")
+            .expect_err("hanging duplicity");
+        assert!(
+            err.contains("duplicity")
+                || err.contains("borg")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m borgbackup")
+            .expect_err("hanging borgbackup");
+        assert!(
+            err.contains("borg")
+                || err.contains("duplicity")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m rdiff_backup")
+            .expect_err("hanging rdiff_backup");
+        assert!(
+            err.contains("rdiff_backup")
+                || err.contains("duplicity")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
