@@ -3120,6 +3120,23 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "openrlhf"
             | "lmflow"
             | "skypilot"
+            // Local LLM chat UI / GGUF runner forever leftovers after LLM fine-tune/SFT —
+            // Discord cannot drive ollama/gpt4all/kobold*/exllama*/ctransformers/
+            // text_generation_webui/fastchat that sit forever on local chat / GGUF
+            // load loops (distinct from already-blocked vllm/llama_cpp inference
+            // daemons and axolotl/SFT trainers — these are continuous local-chat
+            // hold loops).
+            | "ollama"
+            | "gpt4all"
+            | "koboldai"
+            | "koboldcpp"
+            | "exllama"
+            | "exllamav2"
+            | "ctransformers"
+            | "text_generation_webui"
+            | "textgen"
+            | "fastchat"
+            | "fschat"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3607,6 +3624,17 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("openrlhf.")
         || full.starts_with("lmflow.")
         || full.starts_with("skypilot.")
+        || full.starts_with("ollama.")
+        || full.starts_with("gpt4all.")
+        || full.starts_with("koboldai.")
+        || full.starts_with("koboldcpp.")
+        || full.starts_with("exllama.")
+        || full.starts_with("exllamav2.")
+        || full.starts_with("ctransformers.")
+        || full.starts_with("text_generation_webui.")
+        || full.starts_with("textgen.")
+        || full.starts_with("fastchat.")
+        || full.starts_with("fschat.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4188,6 +4216,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `axolotl`, `unsloth`, `trl`, `peft`, `llamafactory`, \
                  `llama_factory`, `torchtune`, `litgpt`, `openrlhf`, \
                  `lmflow`, `skypilot`, \
+                 `ollama`, `gpt4all`, `koboldai`, `koboldcpp`, `exllama`, \
+                 `exllamav2`, `ctransformers`, `text_generation_webui`, \
+                 `textgen`, `fastchat`, `fschat`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6567,6 +6598,46 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -maxolotl"
         ));
+        // Local LLM chat UI / GGUF runner forever leftovers after LLM fine-tune/SFT.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ollama"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gpt4all"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m koboldai"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m koboldcpp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m exllama"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m exllamav2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ctransformers"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m text_generation_webui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m textgen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fastchat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fschat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ollama.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mollama"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -8293,6 +8364,31 @@ mod run_cmd_stage_validate_tests {
             .expect_err("hanging torchtune");
         assert!(
             err.contains("torchtune")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Local LLM chat UI / GGUF runner forever leftovers after LLM fine-tune/SFT.
+        let err = super::run_local_command("python3 -m ollama")
+            .expect_err("hanging ollama");
+        assert!(
+            err.contains("ollama")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m text_generation_webui")
+            .expect_err("hanging text_generation_webui");
+        assert!(
+            err.contains("text_generation_webui")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m fastchat")
+            .expect_err("hanging fastchat");
+        assert!(
+            err.contains("fastchat")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
