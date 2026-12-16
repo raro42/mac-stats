@@ -2075,6 +2075,8 @@ body {
 }
 
 /* Opaque wash — glass alpha stays in Graphics and Media (#14). */
+/* Resting field was 5% white lift while #chat-input / Monitors URL already sit on
+ * solid CRT #0b0b10 — Ollama URL textarea must match composer solid-field (#14 / layout-daily). */
 .ollama-settings-popover .popover-body textarea {
   width: 100%;
   padding: 10px;
@@ -2084,7 +2086,7 @@ body {
   font-family: inherit;
   line-height: 1.5;
   color: color-mix(in srgb, #ebebf5 92%, #0b0b10);
-  background: color-mix(in srgb, #ffffff 5%, #0b0b10);
+  background: #0b0b10;
   resize: vertical;
   box-sizing: border-box;
   transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
@@ -2093,7 +2095,8 @@ body {
 .ollama-settings-popover .popover-body textarea:focus {
   outline: none;
   border-color: color-mix(in srgb, #55c7ff 55%, #0b0b10);
-  background: #0b0b10;
+  /* Accent wash on the same CRT shell — was flat #0b0b10 while resting stayed lifted (#14 / layout-daily). */
+  background: color-mix(in srgb, var(--accent, #55c7ff) 8%, #0b0b10);
   box-shadow: 0 0 0 3px color-mix(in srgb, #55c7ff 18%, #0b0b10);
 }
 

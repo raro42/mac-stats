@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-17
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after audio source-separation with music generation / generative-audio hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after music-generation hang-guards with layout-daily Data Poster CRT polish.
 
 ## Shipped (keep)
 
@@ -14,19 +14,19 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - **v0.1.3340** — RUN_CMD rejects `python -m rvc` / `rvc_python` / `so_vits_svc` / `so_vits` / `sovits` / `softvc` / `ddsp_svc` / `retrieval_based_vc` / `voice_conversion` / `seed_vc` / `openvpi` (voice conversion / singing-voice conversion forever leftovers after local neural TTS / speech-synthesis hang-guards).
 - **v0.1.3341** — RUN_CMD rejects `python -m demucs` / `spleeter` / `uvr` / `uvr5` / `audio_separator` / `openunmix` / `sepformer` / `asteroid` / `lasaft` / `htdemucs` / `mdxnet` (audio source separation / stem-split forever leftovers after voice conversion / singing-VC hang-guards).
 - **v0.1.3342** — RUN_CMD rejects `python -m musicgen` / `audiocraft` / `stable_audio` / `stable_audio_tools` / `riffusion` / `audioldm` / `audioldm2` / `musiclm` / `jukebox` / `harmonai` / `dance_diffusion` / `moshi` (music generation / generative-audio forever leftovers after audio source-separation / stem-split hang-guards).
+- **v0.1.3343** — Data Poster AI Chat Ollama settings URL textarea rests on CRT `#0b0b10` (drop 5% white lift; focus accent wash matches composer / Monitors add URL; layout-daily data-poster).
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
-- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Layout daily: due=true → shipped data-poster Ollama textarea CRT; marked 2026-12-17 (dark/neon/futuristic still DUE next layout day).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- ~23:00 backstop: overnight_git_flush clean; maybe_run_ci skip (already today); maybe_cut_github_release skip (already today).
 
 ## Next
 
 - Layout dark (or neon/futuristic) when day quota opens.
-- Mac feature-* window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through audio-source-separation + music-generation-audio + Data Poster chat-input CRT + Monitors add URL CRT closed. Not Quiet/Empty/demucs/musicgen clones.
+- Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through music-generation-audio + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen clones.

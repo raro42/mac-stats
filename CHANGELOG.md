@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3343] - 2026-12-17
+
+### Changed
+- **Data Poster** AI Chat Ollama settings URL textarea rests on CRT `#0b0b10` (drop 5% white lift; focus accent wash matches composer / Monitors add URL; layout-daily data-poster).
+
 ## [0.1.3342] - 2026-12-16
 
 ### Changed

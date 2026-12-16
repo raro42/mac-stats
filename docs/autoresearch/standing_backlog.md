@@ -1,3 +1,19 @@
+## 2026-12-17 ~00:18 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=true → Data Poster Ollama settings URL textarea CRT solid (day quota used; dark/neon/futuristic still DUE next layout day).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout-daily data-poster (not Quiet; not musicgen clone).
+- Shipped **v0.1.3343** — Data Poster `.ollama-settings-popover .popover-body textarea` rests on CRT `#0b0b10` (drop 5% white lift; focus accent wash matches composer / Monitors add URL).
+- Ratchet keep pending commit; push (runtime UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through music-generation-audio + Data Poster Ollama textarea CRT + chat-input CRT + Monitors add URL CRT closed; not another Quiet/musicgen clone.
+
+## Overnight merge — v0.1.3343
+
+- Data Poster AI Chat Ollama settings URL textarea CRT `#0b0b10` after composer / Monitors URL solid-field (closes 5% white-lift leftover in the Ollama URL popover). Layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen clone.
 ## 2026-12-16 ~23:53 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
