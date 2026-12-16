@@ -3014,6 +3014,24 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "worldcommunitygrid"
             | "gridrepublic"
             | "charityengine"
+            // HPC / batch cluster scheduler forever leftovers after volunteer /
+            // distributed scientific compute — Discord cannot drive
+            // htcondor/slurm/pbs/… that sit forever on job-queue / slot daemon
+            // loops (distinct from already-blocked BOINC/FAH volunteer work-unit
+            // clients and ray/dask Python cluster frameworks — these are
+            // continuous batch-scheduler hold loops).
+            | "htcondor"
+            | "condor"
+            | "pyslurm"
+            | "slurm"
+            | "pbs"
+            | "torque"
+            | "pbspro"
+            | "sge"
+            | "gridscheduler"
+            | "drmaa"
+            | "lsf"
+            | "openlava"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3431,6 +3449,18 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("worldcommunitygrid.")
         || full.starts_with("gridrepublic.")
         || full.starts_with("charityengine.")
+        || full.starts_with("htcondor.")
+        || full.starts_with("condor.")
+        || full.starts_with("pyslurm.")
+        || full.starts_with("slurm.")
+        || full.starts_with("pbs.")
+        || full.starts_with("torque.")
+        || full.starts_with("pbspro.")
+        || full.starts_with("sge.")
+        || full.starts_with("gridscheduler.")
+        || full.starts_with("drmaa.")
+        || full.starts_with("lsf.")
+        || full.starts_with("openlava.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3995,7 +4025,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `bfgminer`, `nbminer`, `nicehash`, `mining`, `pyminers`, \
                  `boinc`, `pyboinc`, `boinc_client`, `boinccmd`, \
                  `foldingathome`, `fahclient`, `fah`, `worldcommunitygrid`, \
-                 `gridrepublic`, `charityengine`, \
+                 `gridrepublic`, `charityengine`, `htcondor`, `condor`, \
+                 `pyslurm`, `slurm`, `pbs`, `torque`, `pbspro`, `sge`, \
+                 `gridscheduler`, `drmaa`, `lsf`, `openlava`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6122,6 +6154,49 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mboinc"
         ));
+        // HPC / batch cluster scheduler forever leftovers after volunteer compute.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m htcondor"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m condor"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyslurm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m slurm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pbs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m torque"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pbspro"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sge"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gridscheduler"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m drmaa"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lsf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openlava"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m htcondor.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mhtcondor"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -7694,6 +7769,31 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("worldcommunitygrid")
                 || err.contains("boinc")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // HPC / batch cluster scheduler forever leftovers after volunteer compute.
+        let err = super::run_local_command("python3 -m htcondor")
+            .expect_err("hanging htcondor");
+        assert!(
+            err.contains("htcondor")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m slurm")
+            .expect_err("hanging slurm");
+        assert!(
+            err.contains("slurm")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m pbs")
+            .expect_err("hanging pbs");
+        assert!(
+            err.contains("pbs")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
