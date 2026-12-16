@@ -2882,6 +2882,18 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "rdiff_backup"
             | "bup"
             | "attic"
+            // Peer continuous file mirror / bidirectional sync forever leftovers
+            // after backup/archive — Discord cannot drive syncthing/dirsync/
+            // git-annex/… that sit forever on peer fold sync, mirror watch, or
+            // annex content loops (distinct from already-blocked duplicity/borg
+            // one-way archive jobs and Dropbox/Nextcloud cloud API sync —
+            // these are continuous peer / local bidirectional mirror loops).
+            | "syncthing"
+            | "pysyncthing"
+            | "dirsync"
+            | "gitannex"
+            | "git_annex"
+            | "foldersync"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3219,6 +3231,12 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("rdiff_backup.")
         || full.starts_with("bup.")
         || full.starts_with("attic.")
+        || full.starts_with("syncthing.")
+        || full.starts_with("pysyncthing.")
+        || full.starts_with("dirsync.")
+        || full.starts_with("gitannex.")
+        || full.starts_with("git_annex.")
+        || full.starts_with("foldersync.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -3767,7 +3785,8 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `webdavclient3`, `pywebdav`, `pywebdav3`, `nextcloud`, \
                  `nextcloud_client`, `owncloud`, `owncloud_client`, \
                  `dropbox`, `seafile`, `duplicity`, `borgbackup`, `borg`, \
-                 `rdiff_backup`, `bup`, `attic`, \
+                 `rdiff_backup`, `bup`, `attic`, `syncthing`, `pysyncthing`, \
+                 `dirsync`, `gitannex`, `git_annex`, `foldersync`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -5591,6 +5610,31 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mduplicity"
         ));
+        // Peer continuous file mirror forever leftovers after backup/archive.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m syncthing"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m syncthing.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pysyncthing"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dirsync"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gitannex"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m git_annex"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m foldersync"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -msyncthing"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -6909,6 +6953,35 @@ mod run_cmd_stage_validate_tests {
         assert!(
             err.contains("rdiff_backup")
                 || err.contains("duplicity")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Peer continuous file mirror forever leftovers after backup/archive.
+        let err = super::run_local_command("python3 -m syncthing")
+            .expect_err("hanging syncthing");
+        assert!(
+            err.contains("syncthing")
+                || err.contains("dirsync")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m dirsync")
+            .expect_err("hanging dirsync");
+        assert!(
+            err.contains("dirsync")
+                || err.contains("syncthing")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m git_annex")
+            .expect_err("hanging git_annex");
+        assert!(
+            err.contains("git_annex")
+                || err.contains("gitannex")
+                || err.contains("syncthing")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
