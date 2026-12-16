@@ -1,3 +1,19 @@
+## 2026-12-16 ~04:15 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-16; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after Tor / onion routing — I2P / Freenet / IPFS / Hypercore overlay forever hang class (not Quiet; not tor clone).
+- Shipped **v0.1.3327** — RUN_CMD rejects `python -m i2p` / `i2plib` / `pyi2p` / `freenet` / `ipfs` / `ipfshttpclient` / `ipfsapi` / `aioipfs` / `kubo` / `hypercore` / `hyperdrive` / `dat`.
+- Ratchet keep @ b0b25d46d; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-16 + archive.
+- X: ensure-loops (enabled flag present this host); draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through tor-onion-routing + i2p-ipfs-overlay + Data Poster chat-input CRT + Monitors add URL CRT closed; not another Quiet/tor/i2p clone.
+
+## Overnight merge — v0.1.3327
+
+- RUN_CMD python -m i2p/i2plib/pyi2p/freenet/ipfs/ipfshttpclient/ipfsapi/aioipfs/kubo/hypercore/hyperdrive/dat reject after Tor/onion routing hang-guards v0.1.3326 (closes forever I2P / Freenet / IPFS / Hypercore overlay leftovers that slipped past already-blocked Tor/stem onion clients and openvpn/sshuttle VPN tunnels). Design-review grace; layout-daily data-poster marked 2026-12-16. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/streamlit/npx-serve/vitest/npm-test-watch/tkinter/npm-docs/webbrowser/celery/flower/ray/vllm/chromadb/debugpy/mkdocs/httpbin/proxy/protocol-server/rpc/broker/nats/websockets/zmq/pgcli/duckdb/textual/pywebview/rumps/pynput/pyautogui/speech_recognition/bleak/pyusb/scapy/selenium/mss/cv2/moviepy/yt_dlp/libtorrent/sabnzbd/irc/offlineimap/vdirsyncer/wsgidav/duplicity/syncthing/fusepy/rdpy/openvpn/tor/i2p clone.
 ## 2026-12-16 ~03:50 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
