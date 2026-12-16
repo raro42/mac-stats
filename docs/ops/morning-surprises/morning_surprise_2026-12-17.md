@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-17
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after local neural TTS with voice conversion / singing-VC hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after voice conversion with audio source-separation / stem-split hang-guards.
 
 ## Shipped (keep)
 
@@ -12,6 +12,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - **v0.1.3338** — RUN_CMD rejects `python -m comfyui` / `comfy_ui` / `comfy` / `invokeai` / `fooocus` / `stable_diffusion_webui` / `sd_webui` / `sdwebui` / `a1111` / `automatic1111` / `webui` (local image / diffusion UI forever leftovers after local LLM chat UI / GGUF runner hang-guards).
 - **v0.1.3339** — RUN_CMD rejects `python -m tts` / `coqui` / `coqui_tts` / `piper` / `bark` / `tortoise` / `tortoise_tts` / `melotts` / `melo` / `styletts` / `styletts2` / `openvoice` / `xtts` / `silero` / `silero_tts` (local neural TTS / speech-synthesis forever leftovers after local image / diffusion UI hang-guards).
 - **v0.1.3340** — RUN_CMD rejects `python -m rvc` / `rvc_python` / `so_vits_svc` / `so_vits` / `sovits` / `softvc` / `ddsp_svc` / `retrieval_based_vc` / `voice_conversion` / `seed_vc` / `openvpi` (voice conversion / singing-voice conversion forever leftovers after local neural TTS / speech-synthesis hang-guards).
+- **v0.1.3341** — RUN_CMD rejects `python -m demucs` / `spleeter` / `uvr` / `uvr5` / `audio_separator` / `openunmix` / `sepformer` / `asteroid` / `lasaft` / `htdemucs` / `mdxnet` (audio source separation / stem-split forever leftovers after voice conversion / singing-VC hang-guards).
 
 ## Tried / context
 
@@ -27,4 +28,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through local-neural-tts + voice-conversion-svc + Data Poster chat-input CRT + Monitors add URL CRT closed. Not Quiet/Empty/tts/rvc clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through voice-conversion-svc + audio-source-separation + Data Poster chat-input CRT + Monitors add URL CRT closed. Not Quiet/Empty/rvc/demucs clones.
