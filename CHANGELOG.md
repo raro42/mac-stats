@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3339] - 2026-12-16
+
+### Changed
+- **RUN_CMD** rejects `python -m tts` / `coqui` / `coqui_tts` / `piper` / `bark` / `tortoise` / `tortoise_tts` / `melotts` / `melo` / `styletts` / `styletts2` / `openvoice` / `xtts` / `silero` / `silero_tts` (local neural TTS / speech-synthesis forever leftovers after local image / diffusion UI hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3338] - 2026-12-16
 
 ### Changed

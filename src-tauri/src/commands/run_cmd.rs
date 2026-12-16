@@ -3153,6 +3153,27 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "a1111"
             | "automatic1111"
             | "webui"
+            // Local neural TTS / speech-synthesis forever leftovers after local
+            // image/diffusion UI — Discord cannot drive Coqui TTS/piper/bark/
+            // tortoise/… that sit forever on neural speech-synth serve or
+            // generate loops (distinct from already-blocked pyttsx3 OS TTS and
+            // speech_recognition mic listeners, and from comfyui image UIs —
+            // these are continuous local neural-TTS hold loops).
+            | "tts"
+            | "coqui"
+            | "coqui_tts"
+            | "piper"
+            | "bark"
+            | "tortoise"
+            | "tortoise_tts"
+            | "melotts"
+            | "melo"
+            | "styletts"
+            | "styletts2"
+            | "openvoice"
+            | "xtts"
+            | "silero"
+            | "silero_tts"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3662,6 +3683,21 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("a1111.")
         || full.starts_with("automatic1111.")
         || full.starts_with("webui.")
+        || full.starts_with("tts.")
+        || full.starts_with("coqui.")
+        || full.starts_with("coqui_tts.")
+        || full.starts_with("piper.")
+        || full.starts_with("bark.")
+        || full.starts_with("tortoise.")
+        || full.starts_with("tortoise_tts.")
+        || full.starts_with("melotts.")
+        || full.starts_with("melo.")
+        || full.starts_with("styletts.")
+        || full.starts_with("styletts2.")
+        || full.starts_with("openvoice.")
+        || full.starts_with("xtts.")
+        || full.starts_with("silero.")
+        || full.starts_with("silero_tts.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4249,6 +4285,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `comfyui`, `comfy_ui`, `comfy`, `invokeai`, `fooocus`, \
                  `stable_diffusion_webui`, `sd_webui`, `sdwebui`, `a1111`, \
                  `automatic1111`, `webui`, \
+                 `tts`, `coqui`, `coqui_tts`, `piper`, `bark`, `tortoise`, \
+                 `tortoise_tts`, `melotts`, `melo`, `styletts`, `styletts2`, \
+                 `openvoice`, `xtts`, `silero`, `silero_tts`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -6708,6 +6747,58 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mcomfyui"
         ));
+        // Local neural TTS / speech-synthesis forever leftovers after local image/diffusion UI.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m coqui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m coqui_tts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m piper"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bark"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tortoise"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tortoise_tts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m melotts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m melo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m styletts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m styletts2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openvoice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m xtts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m silero"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m silero_tts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tts.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mtts"
+        ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
         ));
@@ -8484,6 +8575,31 @@ mod run_cmd_stage_validate_tests {
             .expect_err("hanging automatic1111");
         assert!(
             err.contains("automatic1111")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Local neural TTS / speech-synthesis forever leftovers after local image/diffusion UI.
+        let err = super::run_local_command("python3 -m tts")
+            .expect_err("hanging tts");
+        assert!(
+            err.contains("tts")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m piper")
+            .expect_err("hanging piper");
+        assert!(
+            err.contains("piper")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m tortoise_tts")
+            .expect_err("hanging tortoise_tts");
+        assert!(
+            err.contains("tortoise_tts")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"
