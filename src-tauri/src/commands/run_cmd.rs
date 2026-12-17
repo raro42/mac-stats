@@ -3691,6 +3691,37 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "cctbx"
             | "dials"
             | "seekpath"
+            // Cheminformatics / drug discovery forever leftovers after
+            // materials — Discord cannot drive RDKit / Open Babel /
+            // DeepChem / AutoDock Vina / … that sit forever on docking
+            // jobs, fingerprint screens, or molecule-viewer GUIs
+            // (distinct from already-blocked pymatgen crystallography and
+            // GROMACS/LAMMPS/ASE MD/chem — these are continuous local
+            // cheminformatics / drug-discovery hold loops).
+            | "rdkit"
+            | "openbabel"
+            | "pybel"
+            | "deepchem"
+            | "mordred"
+            | "datamol"
+            | "meeko"
+            | "oddt"
+            | "chembl"
+            | "chembl_webresource_client"
+            | "pubchepy"
+            | "pubchempy"
+            | "padelpy"
+            | "indigo"
+            | "moleculekit"
+            | "prolif"
+            | "torchdrug"
+            | "dgllife"
+            | "chemprop"
+            | "molvs"
+            | "autodock"
+            | "vina"
+            | "smina"
+            | "gnina"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4583,6 +4614,30 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("cctbx.")
         || full.starts_with("dials.")
         || full.starts_with("seekpath.")
+        || full.starts_with("rdkit.")
+        || full.starts_with("openbabel.")
+        || full.starts_with("pybel.")
+        || full.starts_with("deepchem.")
+        || full.starts_with("mordred.")
+        || full.starts_with("datamol.")
+        || full.starts_with("meeko.")
+        || full.starts_with("oddt.")
+        || full.starts_with("chembl.")
+        || full.starts_with("chembl_webresource_client.")
+        || full.starts_with("pubchepy.")
+        || full.starts_with("pubchempy.")
+        || full.starts_with("padelpy.")
+        || full.starts_with("indigo.")
+        || full.starts_with("moleculekit.")
+        || full.starts_with("prolif.")
+        || full.starts_with("torchdrug.")
+        || full.starts_with("dgllife.")
+        || full.starts_with("chemprop.")
+        || full.starts_with("molvs.")
+        || full.starts_with("autodock.")
+        || full.starts_with("vina.")
+        || full.starts_with("smina.")
+        || full.starts_with("gnina.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5260,6 +5315,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `pyxtal`, `phonopy`, `phono3py`, `mp_api`, `maggma`, `emmet`, \
                  `jarvis`, `jarvis_tools`, `sumo`, `hiphive`, `amset`, \
                  `gemmi`, `cctbx`, `dials`, `seekpath`, \
+                 `rdkit`, `openbabel`, `pybel`, `deepchem`, `mordred`, \
+                 `datamol`, `meeko`, `oddt`, `chembl`, \
+                 `chembl_webresource_client`, `pubchepy`, `pubchempy`, \
+                 `padelpy`, `indigo`, `moleculekit`, `prolif`, `torchdrug`, \
+                 `dgllife`, `chemprop`, `molvs`, `autodock`, `vina`, `smina`, \
+                 `gnina`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -9028,6 +9089,85 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mpymatgen"
+        ));
+        // Cheminformatics / drug discovery forever leftovers after materials.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rdkit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openbabel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pybel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deepchem"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mordred"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m datamol"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m meeko"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m oddt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chembl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chembl_webresource_client"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pubchepy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pubchempy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m padelpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m indigo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moleculekit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prolif"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m torchdrug"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dgllife"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chemprop"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m molvs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m autodock"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vina"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m smina"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gnina"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rdkit.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mrdkit"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
