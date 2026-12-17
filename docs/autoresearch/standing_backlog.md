@@ -1,3 +1,21 @@
+## 2026-12-17 ~23:56 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after time-series / forecasting — probabilistic programming / Bayesian MCMC forever hang class (not Quiet; not prophet clone).
+- Shipped **v0.1.3368** — RUN_CMD rejects `python -m pymc` / `pymc3` / `pymc4` / `pyro` / `pyro_ppl` / `numpyro` / `cmdstan` / `cmdstanpy` / `pystan` / `arviz` / `bambi` / `aesara` / `pytensor` / `beanmachine` / `edward2` / `edward` / `tensorflow_probability` / `tfp` / `blackjax` / `nutpie` / `emcee` / `dynesty` / `nestle` / `ultranest`.
+- Ratchet keep @ 9705032ec; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- ~23:00: overnight_git_flush clean; maybe_run_ci skip (already today); maybe_cut_github_release skip (already today).
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through time-series-forecasting + bayesian-mcmc + Data Poster Ollama textarea CRT closed; not another Quiet/prophet/pymc clone.
+
+## Overnight merge — v0.1.3368
+
+- RUN_CMD python -m pymc/pymc3/pymc4/pyro/pyro_ppl/numpyro/cmdstan/cmdstanpy/pystan/arviz/bambi/aesara/pytensor/beanmachine/edward2/edward/tensorflow_probability/tfp/blackjax/nutpie/emcee/dynesty/nestle/ultranest reject after time-series hang-guards v0.1.3367 (closes forever probabilistic programming / Bayesian MCMC leftovers that slipped past already-blocked Prophet forecasting and torchtune/ctransformers LLM trainers). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen/rdkit/alphafold/nilearn/spacy/prophet/pymc clone.
+
 ## 2026-12-17 ~23:35 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
