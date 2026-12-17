@@ -1,3 +1,19 @@
+## 2026-12-17 ~03:48 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after mesh / point-cloud / CAD — robotics / physics / RL simulator forever hang class (not Quiet; not open3d clone).
+- Shipped **v0.1.3352** — RUN_CMD rejects `python -m gym` / `gymnasium` / `mujoco` / `pybullet` / `isaacgym` / `isaac_gym` / `isaaclab` / `isaac_lab` / `isaacsim` / `isaac_sim` / `habitat` / `habitat_sim` / `dm_control` / `robosuite` / `mani_skill` / `maniskill` / `panda_gym` / `stable_baselines3` / `stable_baselines` / `sb3` / `mlagents` / `mlagents_envs`.
+- Ratchet keep @ 47f1a37b2; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through mesh-pointcloud-cad + robotics-physics-rl-sim + Data Poster Ollama textarea CRT closed; not another Quiet/open3d/gym clone.
+
+## Overnight merge — v0.1.3352
+
+- RUN_CMD python -m gym/gymnasium/mujoco/pybullet/isaacgym/isaac_gym/isaaclab/isaac_lab/isaacsim/isaac_sim/habitat/habitat_sim/dm_control/robosuite/mani_skill/maniskill/panda_gym/stable_baselines3/stable_baselines/sb3/mlagents/mlagents_envs reject after mesh/point-cloud/CAD hang-guards v0.1.3351 (closes forever robotics / physics / RL simulator leftovers that slipped past already-blocked Open3D/Blender mesh tools and distributed DL trainers). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym clone.
 ## 2026-12-17 ~03:25 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
