@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3350] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m nerfstudio` / `nerf` / `gaussian_splatting` / `gaussiansplatting` / `gsplat` / `threestudio` / `three_studio` / `shap_e` / `shape_e` / `dreamfusion` / `dream_fusion` / `instant_ngp` / `instantngp` / `zero123` / `zero123plus` / `wonder3d` / `triposr` / `openlrm` / `lrm` (3D generation / NeRF / Gaussian splat forever leftovers after video generation / text-to-video hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3349] - 2026-12-17
 
 ### Changed

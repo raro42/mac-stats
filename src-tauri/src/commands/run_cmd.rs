@@ -3352,6 +3352,32 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "ltx_video"
             | "ltxvideo"
             | "text2video_zero"
+            // 3D generation / NeRF / Gaussian splat forever leftovers after
+            // video generation / text-to-video — Discord cannot drive
+            // Nerfstudio / threestudio / gsplat / Zero123 / … that sit forever
+            // on model-download, multi-hour NeRF/GS fits, or local 3D-gen
+            // serve loops (distinct from already-blocked AnimateDiff/CogVideo
+            // T2V and ComfyUI diffusion UIs — these are continuous local
+            // novel-view / mesh / splat hold loops).
+            | "nerfstudio"
+            | "nerf"
+            | "gaussian_splatting"
+            | "gaussiansplatting"
+            | "gsplat"
+            | "threestudio"
+            | "three_studio"
+            | "shap_e"
+            | "shape_e"
+            | "dreamfusion"
+            | "dream_fusion"
+            | "instant_ngp"
+            | "instantngp"
+            | "zero123"
+            | "zero123plus"
+            | "wonder3d"
+            | "triposr"
+            | "openlrm"
+            | "lrm"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3997,6 +4023,25 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("ltx_video.")
         || full.starts_with("ltxvideo.")
         || full.starts_with("text2video_zero.")
+        || full.starts_with("nerfstudio.")
+        || full.starts_with("nerf.")
+        || full.starts_with("gaussian_splatting.")
+        || full.starts_with("gaussiansplatting.")
+        || full.starts_with("gsplat.")
+        || full.starts_with("threestudio.")
+        || full.starts_with("three_studio.")
+        || full.starts_with("shap_e.")
+        || full.starts_with("shape_e.")
+        || full.starts_with("dreamfusion.")
+        || full.starts_with("dream_fusion.")
+        || full.starts_with("instant_ngp.")
+        || full.starts_with("instantngp.")
+        || full.starts_with("zero123.")
+        || full.starts_with("zero123plus.")
+        || full.starts_with("wonder3d.")
+        || full.starts_with("triposr.")
+        || full.starts_with("openlrm.")
+        || full.starts_with("lrm.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4619,6 +4664,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `dynami_crafter`, `stable_video_diffusion`, `stable_video`, \
                  `hunyuanvideo`, `hunyuan_video`, `ltx_video`, `ltxvideo`, \
                  `text2video_zero`, \
+                 `nerfstudio`, `nerf`, `gaussian_splatting`, `gaussiansplatting`, \
+                 `gsplat`, `threestudio`, `three_studio`, `shap_e`, `shape_e`, \
+                 `dreamfusion`, `dream_fusion`, `instant_ngp`, `instantngp`, \
+                 `zero123`, `zero123plus`, `wonder3d`, `triposr`, `openlrm`, \
+                 `lrm`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7555,6 +7605,70 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -manimatediff"
+        ));
+        // 3D generation / NeRF / Gaussian splat forever leftovers after T2V.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nerfstudio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nerf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gaussian_splatting"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gaussiansplatting"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gsplat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m threestudio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m three_studio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m shap_e"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m shape_e"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dreamfusion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dream_fusion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m instant_ngp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m instantngp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zero123"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zero123plus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wonder3d"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m triposr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openlrm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lrm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nerfstudio.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mnerfstudio"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
