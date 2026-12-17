@@ -1,3 +1,20 @@
+## 2026-12-17 ~20:28 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after astronomy / astrophysics — climate / meteorology forever hang class (not Quiet; not astropy clone).
+- Shipped **v0.1.3359** — RUN_CMD rejects `python -m metpy` / `iris` / `cfgrib` / `cdsapi` / `climlab` / `siphon` / `wrf` / `wrf_python` / `wrfpython` / `pycontrails` / `xclim` / `climpred` / `intake_esm` / `pygrib` / `eccodes` / `herbie` / `wetterdienst` / `meteostat` / `pvlib` / `earthkit` / `earthkit_data` / `earthkit_meteo`.
+- Ratchet keep @ 513ddb856; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through astronomy-astrophysics + climate-meteorology + Data Poster Ollama textarea CRT closed; not another Quiet/astropy/metpy clone.
+
+## Overnight merge — v0.1.3359
+
+- RUN_CMD python -m metpy/iris/cfgrib/cdsapi/climlab/siphon/wrf/wrf_python/wrfpython/pycontrails/xclim/climpred/intake_esm/pygrib/eccodes/herbie/wetterdienst/meteostat/pvlib/earthkit/earthkit_data/earthkit_meteo reject after astronomy hang-guards v0.1.3358 (closes forever climate / meteorology leftovers that slipped past already-blocked Astropy/CASA astronomy and GeoPandas/Earth Engine GIS). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy clone.
+
 ## 2026-12-17 ~20:06 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
