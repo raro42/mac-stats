@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3357] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m geopandas` / `geemap` / `leafmap` / `folium` / `osmnx` / `rasterio` / `fiona` / `cartopy` / `qgis` / `arcgis` / `earthengine` / `ee` / `planetary_computer` / `stackstac` / `rioxarray` / `keplergl` / `pydeck` / `gdal` / `osgeo` (geospatial / GIS / earth-observation forever leftovers after bioinformatics / single-cell hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3356] - 2026-12-17
 
 ### Changed

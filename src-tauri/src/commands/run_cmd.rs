@@ -3526,6 +3526,32 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "multiqc"
             | "biopython"
             | "bio"
+            // Geospatial / GIS / earth-observation forever leftovers after
+            // bioinformatics — Discord cannot drive GeoPandas / geemap /
+            // leafmap / OSMnx / Earth Engine / QGIS / … that sit forever on
+            // interactive map viewers, tile downloads, or local GIS serve
+            // loops (distinct from already-blocked Scanpy/QIIME genomics and
+            // Open3D/Blender mesh tools — these are continuous local GIS /
+            // earth-observation hold loops).
+            | "geopandas"
+            | "geemap"
+            | "leafmap"
+            | "folium"
+            | "osmnx"
+            | "rasterio"
+            | "fiona"
+            | "cartopy"
+            | "qgis"
+            | "arcgis"
+            | "earthengine"
+            | "ee"
+            | "planetary_computer"
+            | "stackstac"
+            | "rioxarray"
+            | "keplergl"
+            | "pydeck"
+            | "gdal"
+            | "osgeo"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4296,6 +4322,25 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("multiqc.")
         || full.starts_with("biopython.")
         || full.starts_with("bio.")
+        || full.starts_with("geopandas.")
+        || full.starts_with("geemap.")
+        || full.starts_with("leafmap.")
+        || full.starts_with("folium.")
+        || full.starts_with("osmnx.")
+        || full.starts_with("rasterio.")
+        || full.starts_with("fiona.")
+        || full.starts_with("cartopy.")
+        || full.starts_with("qgis.")
+        || full.starts_with("arcgis.")
+        || full.starts_with("earthengine.")
+        || full.starts_with("ee.")
+        || full.starts_with("planetary_computer.")
+        || full.starts_with("stackstac.")
+        || full.starts_with("rioxarray.")
+        || full.starts_with("keplergl.")
+        || full.starts_with("pydeck.")
+        || full.starts_with("gdal.")
+        || full.starts_with("osgeo.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4947,6 +4992,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `squidpy`, `scvi`, `scvi_tools`, `muon`, `cellrank`, \
                  `scvelo`, `pyscenic`, `scanorama`, `scrublet`, `qiime`, \
                  `qiime2`, `multiqc`, `biopython`, `bio`, \
+                 `geopandas`, `geemap`, `leafmap`, `folium`, `osmnx`, \
+                 `rasterio`, `fiona`, `cartopy`, `qgis`, `arcgis`, \
+                 `earthengine`, `ee`, `planetary_computer`, `stackstac`, \
+                 `rioxarray`, `keplergl`, `pydeck`, `gdal`, `osgeo`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -8307,6 +8356,70 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mscanpy"
+        ));
+        // Geospatial / GIS / earth-observation forever leftovers after bioinformatics.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m geopandas"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m geemap"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m leafmap"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m folium"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m osmnx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rasterio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fiona"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cartopy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qgis"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m arcgis"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m earthengine"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ee"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m planetary_computer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stackstac"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rioxarray"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m keplergl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pydeck"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gdal"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m osgeo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m geopandas.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mgeopandas"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
