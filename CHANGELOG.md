@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3367] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m prophet` / `neuralprophet` / `sktime` / `darts` / `gluonts` / `pmdarima` / `tsfresh` / `kats` / `orbit` / `merlion` / `autots` / `greykite` / `statsforecast` / `mlforecast` / `hierarchicalforecast` / `neuralforecast` / `tslearn` / `stumpy` / `pytorch_forecasting` / `pytorchforecasting` / `flow_forecast` / `adtk` / `ruptures` (time-series / forecasting forever leftovers after NLP / computational linguistics hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3366] - 2026-12-17
 
 ### Changed

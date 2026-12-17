@@ -3814,6 +3814,36 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "farm"
             | "spacy_legacy"
             | "spacy_lookups_data"
+            // Time-series / forecasting forever leftovers after NLP —
+            // Discord cannot drive Prophet / NeuralProphet / sktime / Darts /
+            // GluonTS / … that sit forever on model downloads, AutoML
+            // forecast search, or local training/eval hold loops (distinct
+            // from already-blocked spaCy NLP and torchtune/ctransformers LLM
+            // trainers — these are continuous classical time-series /
+            // forecasting hold loops).
+            | "prophet"
+            | "neuralprophet"
+            | "sktime"
+            | "darts"
+            | "gluonts"
+            | "pmdarima"
+            | "tsfresh"
+            | "kats"
+            | "orbit"
+            | "merlion"
+            | "autots"
+            | "greykite"
+            | "statsforecast"
+            | "mlforecast"
+            | "hierarchicalforecast"
+            | "neuralforecast"
+            | "tslearn"
+            | "stumpy"
+            | "pytorch_forecasting"
+            | "pytorchforecasting"
+            | "flow_forecast"
+            | "adtk"
+            | "ruptures"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4801,6 +4831,29 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("farm.")
         || full.starts_with("spacy_legacy.")
         || full.starts_with("spacy_lookups_data.")
+        || full.starts_with("prophet.")
+        || full.starts_with("neuralprophet.")
+        || full.starts_with("sktime.")
+        || full.starts_with("darts.")
+        || full.starts_with("gluonts.")
+        || full.starts_with("pmdarima.")
+        || full.starts_with("tsfresh.")
+        || full.starts_with("kats.")
+        || full.starts_with("orbit.")
+        || full.starts_with("merlion.")
+        || full.starts_with("autots.")
+        || full.starts_with("greykite.")
+        || full.starts_with("statsforecast.")
+        || full.starts_with("mlforecast.")
+        || full.starts_with("hierarchicalforecast.")
+        || full.starts_with("neuralforecast.")
+        || full.starts_with("tslearn.")
+        || full.starts_with("stumpy.")
+        || full.starts_with("pytorch_forecasting.")
+        || full.starts_with("pytorchforecasting.")
+        || full.starts_with("flow_forecast.")
+        || full.starts_with("adtk.")
+        || full.starts_with("ruptures.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5500,6 +5553,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `coreferee`, `neuralcoref`, `spacy_transformers`, `prodigy`, \
                  `thinc`, `weasel`, `sacremoses`, `sentence_transformers`, \
                  `haystack`, `farm`, `spacy_legacy`, `spacy_lookups_data`, \
+                 `prophet`, `neuralprophet`, `sktime`, `darts`, `gluonts`, \
+                 `pmdarima`, `tsfresh`, `kats`, `orbit`, `merlion`, `autots`, \
+                 `greykite`, `statsforecast`, `mlforecast`, \
+                 `hierarchicalforecast`, `neuralforecast`, `tslearn`, `stumpy`, \
+                 `pytorch_forecasting`, `pytorchforecasting`, `flow_forecast`, \
+                 `adtk`, `ruptures`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -9581,6 +9640,82 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mspacy"
+        ));
+        // Time-series / forecasting forever leftovers after NLP.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prophet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m neuralprophet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sktime"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m darts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gluonts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pmdarima"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tsfresh"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kats"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m orbit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m merlion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m autots"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m greykite"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m statsforecast"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mlforecast"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hierarchicalforecast"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m neuralforecast"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tslearn"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stumpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytorch_forecasting"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytorchforecasting"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flow_forecast"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m adtk"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ruptures"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prophet.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mprophet"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
