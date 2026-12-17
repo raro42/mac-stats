@@ -1,3 +1,20 @@
+## 2026-12-17 ~03:25 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after 3D generation / NeRF / Gaussian splat — mesh / point-cloud / CAD processing forever hang class (not Quiet; not nerfstudio clone).
+- Shipped **v0.1.3351** — RUN_CMD rejects `python -m open3d` / `trimesh` / `pymeshlab` / `meshlab` / `blender` / `bpy` / `pyrender` / `kaolin` / `pytorch3d` / `pytorch_3d` / `polyscope` / `vedo` / `pyvista` / `mayavi` / `libigl` / `pymesher` / `meshroom` / `alicevision`.
+- Ratchet keep @ 5ec4f34d2; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through 3d-nerf-gaussian + mesh-pointcloud-cad + Data Poster Ollama textarea CRT closed; not another Quiet/nerfstudio/open3d clone.
+
+## Overnight merge — v0.1.3351
+
+- RUN_CMD python -m open3d/trimesh/pymeshlab/meshlab/blender/bpy/pyrender/kaolin/pytorch3d/pytorch_3d/polyscope/vedo/pyvista/mayavi/libigl/pymesher/meshroom/alicevision reject after 3D-generation/NeRF/Gaussian-splat hang-guards v0.1.3350 (closes forever mesh / point-cloud / CAD processing leftovers that slipped past already-blocked Nerfstudio/threestudio generation and pygame/Qt GUI modules). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d clone.
+
 ## 2026-12-17 ~03:02 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).

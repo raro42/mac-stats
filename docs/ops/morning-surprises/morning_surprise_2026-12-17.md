@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-17
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after video generation / text-to-video hang-guards with 3D generation / NeRF / Gaussian splat hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after 3D generation / NeRF / Gaussian splat hang-guards with mesh / point-cloud / CAD processing hang-guards.
 
 ## Shipped (keep)
 
+- **v0.1.3351** — RUN_CMD rejects `python -m open3d` / `trimesh` / `pymeshlab` / `meshlab` / `blender` / `bpy` / `pyrender` / `kaolin` / `pytorch3d` / `pytorch_3d` / `polyscope` / `vedo` / `pyvista` / `mayavi` / `libigl` / `pymesher` / `meshroom` / `alicevision` (mesh / point-cloud / CAD processing forever leftovers after 3D generation / NeRF / Gaussian splat hang-guards).
 - **v0.1.3350** — RUN_CMD rejects `python -m nerfstudio` / `nerf` / `gaussian_splatting` / `gaussiansplatting` / `gsplat` / `threestudio` / `three_studio` / `shap_e` / `shape_e` / `dreamfusion` / `dream_fusion` / `instant_ngp` / `instantngp` / `zero123` / `zero123plus` / `wonder3d` / `triposr` / `openlrm` / `lrm` (3D generation / NeRF / Gaussian splat forever leftovers after video generation / text-to-video hang-guards).
 - **v0.1.3349** — RUN_CMD rejects `python -m animatediff` / `animate_diff` / `cogvideo` / `cogvideox` / `opensora` / `open_sora` / `zeroscope` / `i2vgen` / `lavie` / `videocrafter` / `video_crafter` / `dynamicrafter` / `dynami_crafter` / `stable_video_diffusion` / `stable_video` / `hunyuanvideo` / `hunyuan_video` / `ltx_video` / `ltxvideo` / `text2video_zero` (video generation / text-to-video forever leftovers after image restoration / super-resolution hang-guards).
 - **v0.1.3348** — RUN_CMD rejects `python -m realesrgan` / `real_esrgan` / `gfpgan` / `codeformer` / `esrgan` / `basicvsr` / `basicvsrpp` / `restoreformer` / `facexlib` / `swinir` / `basicsr` / `mmedit` / `mmagic` (image restoration / super-resolution forever leftovers after object detection / YOLO / pose hang-guards).
@@ -19,7 +20,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
 - Layout daily: data-poster marked 2026-12-17 earlier; day quota used (dark/neon/futuristic still DUE next layout day).
-- Fuel this tick: 3D generation / NeRF / Gaussian splat hang class after video T2V (not Quiet).
+- Fuel this tick: mesh / point-cloud / CAD processing hang class after 3D/NeRF (not Quiet).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -28,4 +29,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through video-generation-t2v + 3d-nerf-gaussian + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through 3d-nerf-gaussian + mesh-pointcloud-cad + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d clones.
