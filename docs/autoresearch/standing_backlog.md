@@ -1,3 +1,20 @@
+## 2026-12-17 ~03:02 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after video generation / text-to-video — 3D generation / NeRF / Gaussian splat forever hang class (not Quiet; not animatediff clone).
+- Shipped **v0.1.3350** — RUN_CMD rejects `python -m nerfstudio` / `nerf` / `gaussian_splatting` / `gaussiansplatting` / `gsplat` / `threestudio` / `three_studio` / `shap_e` / `shape_e` / `dreamfusion` / `dream_fusion` / `instant_ngp` / `instantngp` / `zero123` / `zero123plus` / `wonder3d` / `triposr` / `openlrm` / `lrm`.
+- Ratchet keep @ a3354f409; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through video-generation-t2v + 3d-nerf-gaussian + Data Poster Ollama textarea CRT closed; not another Quiet/animatediff/nerfstudio clone.
+
+## Overnight merge — v0.1.3350
+
+- RUN_CMD python -m nerfstudio/nerf/gaussian_splatting/gaussiansplatting/gsplat/threestudio/three_studio/shap_e/shape_e/dreamfusion/dream_fusion/instant_ngp/instantngp/zero123/zero123plus/wonder3d/triposr/openlrm/lrm reject after video-generation/T2V hang-guards v0.1.3349 (closes forever 3D generation / NeRF / Gaussian splat leftovers that slipped past already-blocked AnimateDiff/CogVideo T2V and ComfyUI diffusion UIs). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio clone.
+
 ## 2026-12-17 ~02:37 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
