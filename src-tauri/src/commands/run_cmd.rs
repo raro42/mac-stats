@@ -3844,6 +3844,37 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "flow_forecast"
             | "adtk"
             | "ruptures"
+            // Probabilistic programming / Bayesian MCMC forever leftovers after
+            // time-series / forecasting — Discord cannot drive PyMC / Pyro /
+            // NumPyro / CmdStanPy / … that sit forever on MCMC sampling,
+            // NUTS warm-up, or variational inference hold loops (distinct from
+            // already-blocked Prophet/sktime forecasting and
+            // torchtune/ctransformers LLM trainers — these are continuous
+            // Bayesian / probabilistic-programming hold loops).
+            | "pymc"
+            | "pymc3"
+            | "pymc4"
+            | "pyro"
+            | "pyro_ppl"
+            | "numpyro"
+            | "cmdstan"
+            | "cmdstanpy"
+            | "pystan"
+            | "arviz"
+            | "bambi"
+            | "aesara"
+            | "pytensor"
+            | "beanmachine"
+            | "edward2"
+            | "edward"
+            | "tensorflow_probability"
+            | "tfp"
+            | "blackjax"
+            | "nutpie"
+            | "emcee"
+            | "dynesty"
+            | "nestle"
+            | "ultranest"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4854,6 +4885,30 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("flow_forecast.")
         || full.starts_with("adtk.")
         || full.starts_with("ruptures.")
+        || full.starts_with("pymc.")
+        || full.starts_with("pymc3.")
+        || full.starts_with("pymc4.")
+        || full.starts_with("pyro.")
+        || full.starts_with("pyro_ppl.")
+        || full.starts_with("numpyro.")
+        || full.starts_with("cmdstan.")
+        || full.starts_with("cmdstanpy.")
+        || full.starts_with("pystan.")
+        || full.starts_with("arviz.")
+        || full.starts_with("bambi.")
+        || full.starts_with("aesara.")
+        || full.starts_with("pytensor.")
+        || full.starts_with("beanmachine.")
+        || full.starts_with("edward2.")
+        || full.starts_with("edward.")
+        || full.starts_with("tensorflow_probability.")
+        || full.starts_with("tfp.")
+        || full.starts_with("blackjax.")
+        || full.starts_with("nutpie.")
+        || full.starts_with("emcee.")
+        || full.starts_with("dynesty.")
+        || full.starts_with("nestle.")
+        || full.starts_with("ultranest.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5559,6 +5614,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `hierarchicalforecast`, `neuralforecast`, `tslearn`, `stumpy`, \
                  `pytorch_forecasting`, `pytorchforecasting`, `flow_forecast`, \
                  `adtk`, `ruptures`, \
+                 `pymc`, `pymc3`, `pymc4`, `pyro`, `pyro_ppl`, `numpyro`, \
+                 `cmdstan`, `cmdstanpy`, `pystan`, `arviz`, `bambi`, `aesara`, \
+                 `pytensor`, `beanmachine`, `edward2`, `edward`, \
+                 `tensorflow_probability`, `tfp`, `blackjax`, `nutpie`, \
+                 `emcee`, `dynesty`, `nestle`, `ultranest`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -9710,6 +9770,86 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m ruptures"
+        ));
+        // Probabilistic programming / Bayesian MCMC forever leftovers after
+        // time-series / forecasting.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymc3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymc4"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyro"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyro_ppl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m numpyro"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cmdstan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cmdstanpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pystan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m arviz"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bambi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aesara"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytensor"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m beanmachine"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m edward2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m edward"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tensorflow_probability"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tfp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m blackjax"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nutpie"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m emcee"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dynesty"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nestle"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ultranest"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymc.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpymc"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m prophet.__main__"
