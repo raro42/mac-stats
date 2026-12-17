@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3365] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m nilearn` / `nibabel` / `dipy` / `fmriprep` / `ants` / `antspyx` / `freesurfer` / `mne` / `mne_bids` / `nipype` / `nipy` / `brainiak` / `mriqc` / `qsiprep` / `smriprep` / `heudiconv` / `pybids` / `nipreps` / `deepmeg` / `mne_connectivity` / `mne_nirs` / `totalspineseg` / `spinalcordtoolbox` / `sct` (neuroimaging / EEG-MEG / MRI forever leftovers after structural biology / protein structure hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3364] - 2026-12-17
 
 ### Changed

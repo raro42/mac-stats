@@ -3752,6 +3752,37 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "foldseek"
             | "cryosparc"
             | "relion"
+            // Neuroimaging / EEG-MEG / MRI forever leftovers after structural
+            // biology — Discord cannot drive Nilearn / NiBabel / DIPY / MNE /
+            // fMRIPrep / FreeSurfer / … that sit forever on interactive brain
+            // viewers, BIDS pipelines, or local MRI/EEG hold loops
+            // (distinct from already-blocked alphafold protein structure and
+            // Scanpy/QIIME genomics — these are continuous local neuroimaging /
+            // electrophysiology hold loops).
+            | "nilearn"
+            | "nibabel"
+            | "dipy"
+            | "fmriprep"
+            | "ants"
+            | "antspyx"
+            | "freesurfer"
+            | "mne"
+            | "mne_bids"
+            | "nipype"
+            | "nipy"
+            | "brainiak"
+            | "mriqc"
+            | "qsiprep"
+            | "smriprep"
+            | "heudiconv"
+            | "pybids"
+            | "nipreps"
+            | "deepmeg"
+            | "mne_connectivity"
+            | "mne_nirs"
+            | "totalspineseg"
+            | "spinalcordtoolbox"
+            | "sct"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4691,6 +4722,30 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("foldseek.")
         || full.starts_with("cryosparc.")
         || full.starts_with("relion.")
+        || full.starts_with("nilearn.")
+        || full.starts_with("nibabel.")
+        || full.starts_with("dipy.")
+        || full.starts_with("fmriprep.")
+        || full.starts_with("ants.")
+        || full.starts_with("antspyx.")
+        || full.starts_with("freesurfer.")
+        || full.starts_with("mne.")
+        || full.starts_with("mne_bids.")
+        || full.starts_with("nipype.")
+        || full.starts_with("nipy.")
+        || full.starts_with("brainiak.")
+        || full.starts_with("mriqc.")
+        || full.starts_with("qsiprep.")
+        || full.starts_with("smriprep.")
+        || full.starts_with("heudiconv.")
+        || full.starts_with("pybids.")
+        || full.starts_with("nipreps.")
+        || full.starts_with("deepmeg.")
+        || full.starts_with("mne_connectivity.")
+        || full.starts_with("mne_nirs.")
+        || full.starts_with("totalspineseg.")
+        || full.starts_with("spinalcordtoolbox.")
+        || full.starts_with("sct.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5380,6 +5435,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `biotite`, `prody`, `proteinmpnn`, `rfdiffusion`, \
                  `colabdesign`, `immunebuilder`, `foldseek`, `cryosparc`, \
                  `relion`, \
+                 `nilearn`, `nibabel`, `dipy`, `fmriprep`, `ants`, `antspyx`, \
+                 `freesurfer`, `mne`, `mne_bids`, `nipype`, `nipy`, `brainiak`, \
+                 `mriqc`, `qsiprep`, `smriprep`, `heudiconv`, `pybids`, \
+                 `nipreps`, `deepmeg`, `mne_connectivity`, `mne_nirs`, \
+                 `totalspineseg`, `spinalcordtoolbox`, `sct`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -9303,6 +9363,85 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -malphafold"
+        ));
+        // Neuroimaging / EEG-MEG / MRI forever leftovers after structural biology.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nilearn"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nibabel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dipy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fmriprep"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ants"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m antspyx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m freesurfer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mne"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mne_bids"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nipype"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nipy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m brainiak"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mriqc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qsiprep"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m smriprep"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m heudiconv"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pybids"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nipreps"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deepmeg"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mne_connectivity"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mne_nirs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m totalspineseg"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spinalcordtoolbox"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sct"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nilearn.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mnilearn"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
