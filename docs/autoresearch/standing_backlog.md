@@ -1,3 +1,20 @@
+## 2026-12-17 ~23:12 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after neuroimaging / EEG-MEG / MRI — NLP / computational linguistics forever hang class (not Quiet; not nilearn clone).
+- Shipped **v0.1.3366** — RUN_CMD rejects `python -m spacy` / `stanza` / `allennlp` / `fairseq` / `flair` / `gensim` / `nltk` / `textblob` / `polyglot` / `udpipe` / `trankit` / `conllu` / `coreferee` / `neuralcoref` / `spacy_transformers` / `prodigy` / `thinc` / `weasel` / `sacremoses` / `sentence_transformers` / `haystack` / `farm` / `spacy_legacy` / `spacy_lookups_data`.
+- Ratchet keep @ 6d87fb1a2; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- ~23:00: overnight_git_flush clean; maybe_run_ci skip (already today); maybe_cut_github_release skip (already today).
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through neuroimaging-eeg-mri + nlp-computational-linguistics + Data Poster Ollama textarea CRT closed; not another Quiet/nilearn/spacy clone.
+
+## Overnight merge — v0.1.3366
+
+- RUN_CMD python -m spacy/stanza/allennlp/fairseq/flair/gensim/nltk/textblob/polyglot/udpipe/trankit/conllu/coreferee/neuralcoref/spacy_transformers/prodigy/thinc/weasel/sacremoses/sentence_transformers/haystack/farm/spacy_legacy/spacy_lookups_data reject after neuroimaging hang-guards v0.1.3365 (closes forever NLP / computational linguistics leftovers that slipped past already-blocked Nilearn neuroimaging and torchtune/ctransformers LLM trainers). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen/rdkit/alphafold/nilearn/spacy clone.
 ## 2026-12-17 ~22:45 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
