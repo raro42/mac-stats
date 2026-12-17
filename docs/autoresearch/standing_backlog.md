@@ -1,3 +1,19 @@
+## 2026-12-17 ~21:57 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after materials science / crystallography — cheminformatics / drug discovery forever hang class (not Quiet; not pymatgen clone).
+- Shipped **v0.1.3363** — RUN_CMD rejects `python -m rdkit` / `openbabel` / `pybel` / `deepchem` / `mordred` / `datamol` / `meeko` / `oddt` / `chembl` / `chembl_webresource_client` / `pubchepy` / `pubchempy` / `padelpy` / `indigo` / `moleculekit` / `prolif` / `torchdrug` / `dgllife` / `chemprop` / `molvs` / `autodock` / `vina` / `smina` / `gnina`.
+- Ratchet keep @ eb7458a76; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through materials-crystallography + cheminformatics-drug-discovery + Data Poster Ollama textarea CRT closed; not another Quiet/pymatgen/rdkit clone.
+
+## Overnight merge — v0.1.3363
+
+- RUN_CMD python -m rdkit/openbabel/pybel/deepchem/mordred/datamol/meeko/oddt/chembl/chembl_webresource_client/pubchepy/pubchempy/padelpy/indigo/moleculekit/prolif/torchdrug/dgllife/chemprop/molvs/autodock/vina/smina/gnina reject after materials hang-guards v0.1.3362 (closes forever cheminformatics / drug discovery leftovers that slipped past already-blocked pymatgen crystallography and GROMACS/LAMMPS/ASE MD/chem). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen/rdkit clone.
 ## 2026-12-17 ~21:35 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
