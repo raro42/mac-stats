@@ -3455,6 +3455,27 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "qsharp"
             | "pytket"
             | "stim"
+            // Finite-element / CFD solver forever leftovers after quantum
+            // circuit-sim — Discord cannot drive FEniCS / Firedrake /
+            // OpenFOAM / SU2 / … that sit forever on mesh solve, timestep,
+            // or solver dashboard loops (distinct from already-blocked
+            // Qiskit/Cirq circuit sims and Gymnasium/MuJoCo RL envs — these
+            // are continuous local FEM / CFD hold loops).
+            | "fenics"
+            | "fenicsx"
+            | "dolfin"
+            | "dolfinx"
+            | "firedrake"
+            | "sfepy"
+            | "ngsolve"
+            | "openfoam"
+            | "pyopenfoam"
+            | "su2"
+            | "pyansys"
+            | "ansys"
+            | "calculix"
+            | "getfem"
+            | "fipy"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4174,6 +4195,21 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("qsharp.")
         || full.starts_with("pytket.")
         || full.starts_with("stim.")
+        || full.starts_with("fenics.")
+        || full.starts_with("fenicsx.")
+        || full.starts_with("dolfin.")
+        || full.starts_with("dolfinx.")
+        || full.starts_with("firedrake.")
+        || full.starts_with("sfepy.")
+        || full.starts_with("ngsolve.")
+        || full.starts_with("openfoam.")
+        || full.starts_with("pyopenfoam.")
+        || full.starts_with("su2.")
+        || full.starts_with("pyansys.")
+        || full.starts_with("ansys.")
+        || full.starts_with("calculix.")
+        || full.starts_with("getfem.")
+        || full.starts_with("fipy.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4814,6 +4850,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `amazon_braket`, `pyquil`, `strawberryfields`, `qibo`, \
                  `projectq`, `qulacs`, `bluequbit`, `qsharp`, `pytket`, \
                  `stim`, \
+                 `fenics`, `fenicsx`, `dolfin`, `dolfinx`, `firedrake`, \
+                 `sfepy`, `ngsolve`, `openfoam`, `pyopenfoam`, `su2`, \
+                 `pyansys`, `ansys`, `calculix`, `getfem`, `fipy`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -8000,6 +8039,58 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mqiskit"
+        ));
+        // Finite-element / CFD solver forever leftovers after quantum circuit-sim.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fenics"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fenicsx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dolfin"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dolfinx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m firedrake"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sfepy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ngsolve"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openfoam"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyopenfoam"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m su2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyansys"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ansys"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m calculix"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m getfem"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fipy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fenics.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mfenics"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
