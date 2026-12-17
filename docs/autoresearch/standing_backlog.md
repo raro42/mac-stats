@@ -1,3 +1,19 @@
+## 2026-12-17 ~02:37 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after image restoration / super-resolution — video generation / text-to-video forever hang class (not Quiet; not realesrgan clone).
+- Shipped **v0.1.3349** — RUN_CMD rejects `python -m animatediff` / `animate_diff` / `cogvideo` / `cogvideox` / `opensora` / `open_sora` / `zeroscope` / `i2vgen` / `lavie` / `videocrafter` / `video_crafter` / `dynamicrafter` / `dynami_crafter` / `stable_video_diffusion` / `stable_video` / `hunyuanvideo` / `hunyuan_video` / `ltx_video` / `ltxvideo` / `text2video_zero`.
+- Ratchet keep @ f0d35dead; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through image-restoration-sr + video-generation-t2v + Data Poster Ollama textarea CRT closed; not another Quiet/realesrgan/animatediff clone.
+
+## Overnight merge — v0.1.3349
+
+- RUN_CMD python -m animatediff/animate_diff/cogvideo/cogvideox/opensora/open_sora/zeroscope/i2vgen/lavie/videocrafter/video_crafter/dynamicrafter/dynami_crafter/stable_video_diffusion/stable_video/hunyuanvideo/hunyuan_video/ltx_video/ltxvideo/text2video_zero reject after image-restoration/SR hang-guards v0.1.3348 (closes forever video generation / text-to-video leftovers that slipped past already-blocked Real-ESRGAN still-frame upscale and ComfyUI diffusion UIs). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff clone.
 ## 2026-12-17 ~02:14 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).

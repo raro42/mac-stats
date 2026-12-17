@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-17
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after object detection / YOLO / pose hang-guards with image restoration / super-resolution hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after image restoration / super-resolution hang-guards with video generation / text-to-video hang-guards.
 
 ## Shipped (keep)
 
+- **v0.1.3349** — RUN_CMD rejects `python -m animatediff` / `animate_diff` / `cogvideo` / `cogvideox` / `opensora` / `open_sora` / `zeroscope` / `i2vgen` / `lavie` / `videocrafter` / `video_crafter` / `dynamicrafter` / `dynami_crafter` / `stable_video_diffusion` / `stable_video` / `hunyuanvideo` / `hunyuan_video` / `ltx_video` / `ltxvideo` / `text2video_zero` (video generation / text-to-video forever leftovers after image restoration / super-resolution hang-guards).
 - **v0.1.3348** — RUN_CMD rejects `python -m realesrgan` / `real_esrgan` / `gfpgan` / `codeformer` / `esrgan` / `basicvsr` / `basicvsrpp` / `restoreformer` / `facexlib` / `swinir` / `basicsr` / `mmedit` / `mmagic` (image restoration / super-resolution forever leftovers after object detection / YOLO / pose hang-guards).
 - **v0.1.3333** — RUN_CMD rejects `python -m wandb` / `neptune` / `neptune_client` / `aim` / `sacred` / `sacredboard` / `clearml` / `clearml_agent` / `comet_ml` / `comet` / `optuna` / `optuna_dashboard` / `guildai` / `determined` (ML experiment tracking / hyperparameter-search forever leftovers after scientific workflow / pipeline engine hang-guards).
 - **v0.1.3334** — RUN_CMD rejects `python -m autosklearn` / `tpot` / `nni` / `nnictl` / `flaml` / `autogluon` / `hyperopt` / `h2o` / `pycaret` / `ludwig` / `keras_tuner` / `kerastuner` (AutoML / neural-architecture-search forever leftovers after ML experiment tracking hang-guards).
@@ -26,7 +27,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
 - Layout daily: data-poster marked 2026-12-17 earlier; day quota used (dark/neon/futuristic still DUE next layout day).
-- Fuel this tick: image restoration / super-resolution hang class after YOLO/pose (not Quiet).
+- Fuel this tick: video generation / text-to-video hang class after image restoration/SR (not Quiet).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -35,4 +36,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through object-detection-yolo-pose + image-restoration-sr + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through image-restoration-sr + video-generation-t2v + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff clones.
