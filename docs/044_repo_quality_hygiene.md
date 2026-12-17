@@ -26,6 +26,7 @@ Complements Monday CHANGELOG hygiene and Wednesday UI polish. This pass is **rep
 | Root npm scaffolding with no frontend bundler | Delete `package.json` / `package-lock.json`; `node_modules` is gitignored |
 | Root `screens/` | Move to `docs/screens/` and update links |
 | Root `tasks/` / role folders | Move under `agents/` |
+| Root `*.patch` (`git format-patch` dumps, e.g. `0001-docs-overnight-note-morning-surprise-*.patch`) | Delete; morning surprises live under `docs/ops/morning-surprises/`. Root `/*.patch` is gitignored; `scan_repo_quality.py` fails if any reappear |
 | Stale README paths after a move | Fix links in the same change |
 | Scripts that hard-code old paths | Update scripts |
 

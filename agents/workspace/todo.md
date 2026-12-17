@@ -1,12 +1,14 @@
-# Overnight tick 2026-12-15 ~23:57
+# WIP-32 — clean up root 0001-docs patches
 
-- [x] Digester / sibling / design / layout / debug scan
-- [x] Fuel: clear chat / IM protocol hang class after Usenet/NZB
-- [x] Ship v0.1.3316 RUN_CMD irc/pydle/sopel/limnoria/slixmpp/sleekxmpp reject
-- [x] verify + keep + push
-- [x] loop_backlog / standing_backlog / morning surprise archive
-- [x] 23:00 flush / maybe_run_ci / maybe_cut_release (already done today)
+## Plan
+
+- [x] Pick lowest GitHub WIP/FEAT: WIP-32 (issue #32)
+- [x] Remove root `0001-*.patch` litter (morning-surprise format-patch dumps + sibling root patches)
+- [x] Prevent recurrence: `.gitignore` root `/*.patch` + `scan_repo_quality.py` fail
+- [x] Note in `docs/044_repo_quality_hygiene.md`, morning-surprises README, CHANGELOG `[Unreleased]`
+- [x] `cargo check` in `src-tauri/`
+- [ ] Commit + push `origin/main`; rename `WIP-` → `UNTESTED-`; do not close #32
 
 ## Review
 
-Keep @ f78d56ed8. Layout dark still DUE next layout day. Design-review grace. Chat/IM protocol hang class closed.
+Removed 22 root `0001-*.patch` files (19 morning-surprise docs dumps + 3 scheduler format-patches). Real notes stay under `docs/ops/morning-surprises/`. Root `/*.patch` gitignored; quality scan fails on any root `.patch`. `cargo check` ok. Issue #32 left open for tester/004.

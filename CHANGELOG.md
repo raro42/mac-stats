@@ -1,6 +1,7 @@
 ## [Unreleased]
 
 ### Changed
+- Repo root no longer keeps leftover `git format-patch` files (`0001-docs-overnight-note-morning-surprise-*.patch` and sibling root patches). Morning surprise notes stay under `docs/ops/morning-surprises/`. Root `/*.patch` is gitignored; the weekly quality scan fails if any return.
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 

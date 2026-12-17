@@ -94,6 +94,9 @@ def main() -> int:
     for child in ROOT.iterdir():
         if child.name.startswith(suspicious_prefixes):
             fails.append(f"task-like file at repo root: {child.name}")
+        # git format-patch dumps (e.g. 0001-docs-overnight-note-morning-surprise-*.patch)
+        if child.is_file() and child.suffix == ".patch":
+            fails.append(f"format-patch litter at repo root: {child.name}")
 
     # Optional: empty node_modules leftover (gitignored)
     nm = ROOT / "node_modules"

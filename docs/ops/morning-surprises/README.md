@@ -15,3 +15,5 @@ That path stays the **runtime** source for digester / instant “what shipped ov
 3. Commit + push with the night’s work (or a small docs commit).
 
 Helper: `python3 scripts/archive_morning_surprise.py` (copies today or `--date YYYY-MM-DD`).
+
+Do **not** leave `git format-patch` files (`0001-docs-*.patch` and friends) in the repo root. Archive the markdown here; root `/*.patch` is gitignored and the weekly quality scan fails if any reappear.

@@ -48,6 +48,10 @@ cpu-comparison-screenshots/
 # Overnight design-review: polish-without-capture grace markers (local)
 docs/screens/.polish-grace/
 
+# Ad-hoc git format-patch dumps must not land in the repo root
+# (morning-surprise / overnight note exports belong under docs/ops/morning-surprises/)
+/*.patch
+
 # GitHub issue agent loop (PID locks, daily stamps)
 /agents/state/
 
