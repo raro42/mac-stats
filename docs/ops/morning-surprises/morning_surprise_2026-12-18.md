@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-18
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) opened after Bayesian MCMC hang-guards with a real layout-daily Dark CRT fix.
+Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) kept shipping hang-guards, then a Dark CRT layout fix, then mathematical optimization hang-guards.
 
 ## Shipped (keep)
 
@@ -16,20 +16,20 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 - **v0.1.3367** — RUN_CMD rejects time-series / forecasting forever leftovers (prophet / sktime / …).
 - **v0.1.3368** — RUN_CMD rejects probabilistic programming / Bayesian MCMC forever leftovers (pymc / pyro / …).
 - **v0.1.3369** — Dark layout-daily: Monitors add URL + Ollama settings URL textarea rest on solid CRT `#0a0a0a` (was 5% white lift) with Matrix accent focus wash, matching `#chat-input` / Data Poster solid-field parity.
+- **v0.1.3370** — RUN_CMD rejects mathematical optimization / MIP / SDP forever leftovers (cvxpy / pulp / ortools / …).
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
-- Layout daily: new calendar day 2026-12-18 → dark (data-poster marked 2026-12-17).
-- Fuel this tick: Dark CRT catch-up for Monitors URL + Ollama textarea (not Quiet; not pymc clone).
+- Layout daily: dark marked 2026-12-18 (data-poster 2026-12-17); neon/futuristic still due next layout day.
+- Fuel latest tick: mathematical optimization / MIP / SDP hang class after Bayesian MCMC (not Quiet; not pymc clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- ~23:00 backstop already ran earlier in the window (flush / CI / release skip).
 
 ## Next
 
 - Neon / futuristic layout when day quota opens.
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through bayesian-mcmc + Dark Monitors/Ollama CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen/rdkit/alphafold/nilearn/spacy/prophet/pymc clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through bayesian-mcmc + Dark CRT + math-opt-mip-sdp closed. Not Quiet/Empty/pymc/cvxpy clones.

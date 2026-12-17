@@ -1,3 +1,20 @@
+## 2026-12-18 ~00:42 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after Bayesian MCMC — mathematical optimization / MIP / SDP forever hang class (not Quiet; not pymc clone).
+- Shipped **v0.1.3370** — RUN_CMD rejects `python -m cvxpy` / `cvxopt` / `pulp` / `ortools` / `gurobipy` / `mosek` / `casadi` / `pyomo` / `gekko` / `cylp` / `pyscipopt` / `mip` / `python_mip` / `highspy` / `highs` / `coptpy` / `xpress` / `docplex` / `amplpy` / `optlang` / `osqp` / `ecos` / `scs` / `clarabel` / `qpsolvers` / `rsome` / `picos`.
+- Ratchet keep @ 0c451ee36; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through bayesian-mcmc + Dark CRT + math-opt-mip-sdp closed; not another Quiet/pymc/cvxpy clone.
+
+## Overnight merge — v0.1.3370
+
+- RUN_CMD python -m cvxpy/cvxopt/pulp/ortools/gurobipy/mosek/casadi/pyomo/gekko/cylp/pyscipopt/mip/python_mip/highspy/highs/coptpy/xpress/docplex/amplpy/optlang/osqp/ecos/scs/clarabel/qpsolvers/rsome/picos reject after Bayesian MCMC hang-guards v0.1.3368 + Dark layout-daily v0.1.3369 (closes forever mathematical optimization / MIP / SDP leftovers that slipped past already-blocked PyMC MCMC and Prophet forecasting). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/pymc/cvxpy clone.
+
 ## 2026-12-18 ~00:22 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
