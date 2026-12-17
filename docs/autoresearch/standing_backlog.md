@@ -1,3 +1,19 @@
+## 2026-12-17 ~01:54 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after face recognition / biometric vision — object detection / YOLO / pose forever hang class (not Quiet; not face clone).
+- Shipped **v0.1.3347** — RUN_CMD rejects `python -m ultralytics` / `yolo` / `yolov5` / `yolov8` / `yolov9` / `yolov10` / `yolox` / `detectron2` / `detectron` / `mediapipe` / `mmdet` / `mmpose` / `mmcv` / `openpose` / `supervision` / `groundingdino` / `segment_anything` / `sam2`.
+- Ratchet keep @ 28b3c04ce; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through face-recognition-biometric + object-detection-yolo-pose + Data Poster Ollama textarea CRT closed; not another Quiet/face/yolo clone.
+
+## Overnight merge — v0.1.3347
+
+- RUN_CMD python -m ultralytics/yolo/yolov5/yolov8/yolov9/yolov10/yolox/detectron2/detectron/mediapipe/mmdet/mmpose/mmcv/openpose/supervision/groundingdino/segment_anything/sam2 reject after face-recognition hang-guards v0.1.3346 (closes forever object detection / YOLO / pose leftovers that slipped past already-blocked face_recognition biometric vision and cv2/mss screen capture). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo clone.
 ## 2026-12-17 ~01:30 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
