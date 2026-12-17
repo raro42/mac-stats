@@ -1,3 +1,20 @@
+## 2026-12-17 ~22:20 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after cheminformatics / drug discovery — structural biology / protein structure forever hang class (not Quiet; not rdkit clone).
+- Shipped **v0.1.3364** — RUN_CMD rejects `python -m alphafold` / `colabfold` / `openfold` / `esmfold` / `omegafold` / `helixfold` / `rosettafold` / `pyrosetta` / `rosetta` / `modeller` / `pymol` / `chimerax` / `chimera` / `nglview` / `biotite` / `prody` / `proteinmpnn` / `rfdiffusion` / `colabdesign` / `immunebuilder` / `foldseek` / `cryosparc` / `relion`.
+- Ratchet keep @ 39ffc664d; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through cheminformatics-drug-discovery + structural-biology-protein + Data Poster Ollama textarea CRT closed; not another Quiet/rdkit/alphafold clone.
+
+## Overnight merge — v0.1.3364
+
+- RUN_CMD python -m alphafold/colabfold/openfold/esmfold/omegafold/helixfold/rosettafold/pyrosetta/rosetta/modeller/pymol/chimerax/chimera/nglview/biotite/prody/proteinmpnn/rfdiffusion/colabdesign/immunebuilder/foldseek/cryosparc/relion reject after cheminformatics hang-guards v0.1.3363 (closes forever structural biology / protein structure leftovers that slipped past already-blocked RDKit cheminformatics and GROMACS/LAMMPS/ASE MD/chem). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen/rdkit/alphafold clone.
+
 ## 2026-12-17 ~21:57 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
