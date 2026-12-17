@@ -3262,6 +3262,24 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "rapidocr"
             | "cnocr"
             | "chineseocr"
+            // Face recognition / biometric vision forever leftovers after OCR /
+            // document-vision — Discord cannot drive face_recognition / DeepFace /
+            // InsightFace / RetinaFace / … that sit forever on model-download,
+            // webcam enroll, or local verify/serve loops (distinct from already-
+            // blocked EasyOCR document OCR and cv2/mss screen capture — these are
+            // continuous local face-ID / biometric hold loops).
+            | "face_recognition"
+            | "deepface"
+            | "deep_face"
+            | "insightface"
+            | "insight_face"
+            | "retinaface"
+            | "retina_face"
+            | "mtcnn"
+            | "facenet"
+            | "facenet_pytorch"
+            | "face_rec"
+            | "openface"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3844,6 +3862,18 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("rapidocr.")
         || full.starts_with("cnocr.")
         || full.starts_with("chineseocr.")
+        || full.starts_with("face_recognition.")
+        || full.starts_with("deepface.")
+        || full.starts_with("deep_face.")
+        || full.starts_with("insightface.")
+        || full.starts_with("insight_face.")
+        || full.starts_with("retinaface.")
+        || full.starts_with("retina_face.")
+        || full.starts_with("mtcnn.")
+        || full.starts_with("facenet.")
+        || full.starts_with("facenet_pytorch.")
+        || full.starts_with("face_rec.")
+        || full.starts_with("openface.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4450,6 +4480,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `easyocr`, `paddleocr`, `paddle_ocr`, `doctr`, `surya`, \
                  `marker`, `marker_pdf`, `keras_ocr`, `mmocr`, `rapidocr`, \
                  `cnocr`, `chineseocr`, \
+                 `face_recognition`, `deepface`, `deep_face`, `insightface`, \
+                 `insight_face`, `retinaface`, `retina_face`, `mtcnn`, \
+                 `facenet`, `facenet_pytorch`, `face_rec`, `openface`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7169,6 +7202,49 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -measyocr"
+        ));
+        // Face recognition / biometric vision forever leftovers after OCR.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m face_recognition"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deepface"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deep_face"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m insightface"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m insight_face"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m retinaface"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m retina_face"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mtcnn"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m facenet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m facenet_pytorch"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m face_rec"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openface"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m face_recognition.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mface_recognition"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
