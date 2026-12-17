@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-18
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) opened after oceanography / marine hang-guards with seismology / geophysics hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) opened after oceanography / marine hang-guards with seismology / geophysics, then materials science / crystallography hang-guards.
 
 ## Shipped (keep)
 
@@ -8,13 +8,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 - **v0.1.3359** — RUN_CMD rejects `python -m metpy` / `iris` / `cfgrib` / `cdsapi` / `climlab` / `siphon` / `wrf` / `wrf_python` / `wrfpython` / `pycontrails` / `xclim` / `climpred` / `intake_esm` / `pygrib` / `eccodes` / `herbie` / `wetterdienst` / `meteostat` / `pvlib` / `earthkit` / `earthkit_data` / `earthkit_meteo` (climate / meteorology forever leftovers after astronomy / astrophysics hang-guards).
 - **v0.1.3360** — RUN_CMD rejects `python -m oceanspy` / `gsw` / `seawater` / `argopy` / `erddapy` / `copernicusmarine` / `motuclient` / `motu` / `wavespectra` / `parcels` / `oceanparcels` / `pyroms` / `croco` / `croco_tools` / `hycom` / `oceancolor` / `pyoos` / `pocean` / `pocean_core` / `ioos` / `ioos_qc` / `oceanlyz` (oceanography / marine forever leftovers after climate / meteorology hang-guards).
 - **v0.1.3361** — RUN_CMD rejects `python -m obspy` / `pyrocko` / `seispy` / `seisbench` / `eqcorrscan` / `snuffler` / `msnoise` / `pyasdf` / `redpy` / `hvsrpy` / `mtpy` / `gemlog` / `obspyck` / `pysep` / `rfpy` / `pyfk` / `disba` / `swprocess` / `geopsy` / `nsls1d` (seismology / geophysics forever leftovers after oceanography / marine hang-guards).
+- **v0.1.3362** — RUN_CMD rejects `python -m pymatgen` / `matminer` / `atomate` / `atomate2` / `custodian` / `pyxtal` / `phonopy` / `phono3py` / `mp_api` / `maggma` / `emmet` / `jarvis` / `jarvis_tools` / `sumo` / `hiphive` / `amset` / `gemmi` / `cctbx` / `dials` / `seekpath` (materials science / crystallography forever leftovers after seismology / geophysics hang-guards).
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
 - Layout daily: data-poster marked 2026-12-17 earlier; day quota used (dark/neon/futuristic still DUE next layout day).
-- Fuel this tick: seismology / geophysics hang class after oceanography (not Quiet; not oceanspy clone).
+- Fuel this tick: materials science / crystallography hang class after seismology (not Quiet; not obspy clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -23,4 +24,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through oceanography-marine + seismology-geophysics + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through seismology-geophysics + materials-crystallography + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen clones.

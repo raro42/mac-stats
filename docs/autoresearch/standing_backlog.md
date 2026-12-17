@@ -1,3 +1,19 @@
+## 2026-12-17 ~21:35 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after seismology / geophysics — materials science / crystallography forever hang class (not Quiet; not obspy clone).
+- Shipped **v0.1.3362** — RUN_CMD rejects `python -m pymatgen` / `matminer` / `atomate` / `atomate2` / `custodian` / `pyxtal` / `phonopy` / `phono3py` / `mp_api` / `maggma` / `emmet` / `jarvis` / `jarvis_tools` / `sumo` / `hiphive` / `amset` / `gemmi` / `cctbx` / `dials` / `seekpath`.
+- Ratchet keep @ 0c610a8f0; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through seismology-geophysics + materials-crystallography + Data Poster Ollama textarea CRT closed; not another Quiet/obspy/pymatgen clone.
+
+## Overnight merge — v0.1.3362
+
+- RUN_CMD python -m pymatgen/matminer/atomate/atomate2/custodian/pyxtal/phonopy/phono3py/mp_api/maggma/emmet/jarvis/jarvis_tools/sumo/hiphive/amset/gemmi/cctbx/dials/seekpath reject after seismology hang-guards v0.1.3361 (closes forever materials science / crystallography leftovers that slipped past already-blocked ObsPy seismology and GROMACS/LAMMPS/ASE MD/chem). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen clone.
 ## 2026-12-17 ~21:14 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
