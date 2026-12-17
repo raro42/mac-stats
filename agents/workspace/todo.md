@@ -7,7 +7,7 @@
 - [x] Prevent recurrence: `.gitignore` root `/*.patch` + `scan_repo_quality.py` fail
 - [x] Note in `docs/044_repo_quality_hygiene.md`, morning-surprises README, CHANGELOG `[Unreleased]`
 - [x] `cargo check` in `src-tauri/`
-- [ ] Commit + push `origin/main`; rename `WIP-` → `UNTESTED-`; do not close #32
+- [x] Commit + push `origin/main`; rename `WIP-` → `UNTESTED-`; do not close #32
 
 ## Review
 
