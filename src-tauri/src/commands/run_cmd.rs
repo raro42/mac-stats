@@ -3325,6 +3325,33 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "basicsr"
             | "mmedit"
             | "mmagic"
+            // Video generation / text-to-video forever leftovers after image
+            // restoration / super-resolution — Discord cannot drive AnimateDiff /
+            // CogVideo / Open-Sora / SVD / … that sit forever on model-download,
+            // long T2V/I2V renders, or local video-gen serve loops (distinct from
+            // already-blocked Real-ESRGAN still-frame upscale and ComfyUI diffusion
+            // UIs — these are continuous local text-to-video / image-to-video hold
+            // loops).
+            | "animatediff"
+            | "animate_diff"
+            | "cogvideo"
+            | "cogvideox"
+            | "opensora"
+            | "open_sora"
+            | "zeroscope"
+            | "i2vgen"
+            | "lavie"
+            | "videocrafter"
+            | "video_crafter"
+            | "dynamicrafter"
+            | "dynami_crafter"
+            | "stable_video_diffusion"
+            | "stable_video"
+            | "hunyuanvideo"
+            | "hunyuan_video"
+            | "ltx_video"
+            | "ltxvideo"
+            | "text2video_zero"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3950,6 +3977,26 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("basicsr.")
         || full.starts_with("mmedit.")
         || full.starts_with("mmagic.")
+        || full.starts_with("animatediff.")
+        || full.starts_with("animate_diff.")
+        || full.starts_with("cogvideo.")
+        || full.starts_with("cogvideox.")
+        || full.starts_with("opensora.")
+        || full.starts_with("open_sora.")
+        || full.starts_with("zeroscope.")
+        || full.starts_with("i2vgen.")
+        || full.starts_with("lavie.")
+        || full.starts_with("videocrafter.")
+        || full.starts_with("video_crafter.")
+        || full.starts_with("dynamicrafter.")
+        || full.starts_with("dynami_crafter.")
+        || full.starts_with("stable_video_diffusion.")
+        || full.starts_with("stable_video.")
+        || full.starts_with("hunyuanvideo.")
+        || full.starts_with("hunyuan_video.")
+        || full.starts_with("ltx_video.")
+        || full.starts_with("ltxvideo.")
+        || full.starts_with("text2video_zero.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4566,6 +4613,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `realesrgan`, `real_esrgan`, `gfpgan`, `codeformer`, \
                  `esrgan`, `basicvsr`, `basicvsrpp`, `restoreformer`, \
                  `facexlib`, `swinir`, `basicsr`, `mmedit`, `mmagic`, \
+                 `animatediff`, `animate_diff`, `cogvideo`, `cogvideox`, \
+                 `opensora`, `open_sora`, `zeroscope`, `i2vgen`, `lavie`, \
+                 `videocrafter`, `video_crafter`, `dynamicrafter`, \
+                 `dynami_crafter`, `stable_video_diffusion`, `stable_video`, \
+                 `hunyuanvideo`, `hunyuan_video`, `ltx_video`, `ltxvideo`, \
+                 `text2video_zero`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7435,6 +7488,73 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mrealesrgan"
+        ));
+        // Video generation / text-to-video forever leftovers after image restoration/SR.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m animatediff"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m animate_diff"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cogvideo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cogvideox"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opensora"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m open_sora"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zeroscope"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m i2vgen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lavie"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m videocrafter"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m video_crafter"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dynamicrafter"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dynami_crafter"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stable_video_diffusion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stable_video"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hunyuanvideo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hunyuan_video"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ltx_video"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ltxvideo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m text2video_zero"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m animatediff.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -manimatediff"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"

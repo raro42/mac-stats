@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3349] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m animatediff` / `animate_diff` / `cogvideo` / `cogvideox` / `opensora` / `open_sora` / `zeroscope` / `i2vgen` / `lavie` / `videocrafter` / `video_crafter` / `dynamicrafter` / `dynami_crafter` / `stable_video_diffusion` / `stable_video` / `hunyuanvideo` / `hunyuan_video` / `ltx_video` / `ltxvideo` / `text2video_zero` (video generation / text-to-video forever leftovers after image restoration / super-resolution hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3348] - 2026-12-17
 
 ### Changed
