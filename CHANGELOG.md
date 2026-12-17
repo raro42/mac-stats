@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3351] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m open3d` / `trimesh` / `pymeshlab` / `meshlab` / `blender` / `bpy` / `pyrender` / `kaolin` / `pytorch3d` / `pytorch_3d` / `polyscope` / `vedo` / `pyvista` / `mayavi` / `libigl` / `pymesher` / `meshroom` / `alicevision` (mesh / point-cloud / CAD processing forever leftovers after 3D generation / NeRF / Gaussian splat hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3350] - 2026-12-17
 
 ### Changed

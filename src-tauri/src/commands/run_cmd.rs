@@ -3378,6 +3378,32 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "triposr"
             | "openlrm"
             | "lrm"
+            // Mesh / point-cloud / CAD processing forever leftovers after 3D
+            // generation / NeRF / Gaussian splat — Discord cannot drive
+            // Open3D / trimesh / PyMeshLab / Blender / PyVista / … that sit
+            // forever on interactive viewers, mesh-repair GUIs, or local
+            // CAD/point-cloud serve loops (distinct from already-blocked
+            // Nerfstudio/threestudio generation and pygame/Qt GUI modules —
+            // these are continuous local geometry / mesh / point-cloud hold
+            // loops).
+            | "open3d"
+            | "trimesh"
+            | "pymeshlab"
+            | "meshlab"
+            | "blender"
+            | "bpy"
+            | "pyrender"
+            | "kaolin"
+            | "pytorch3d"
+            | "pytorch_3d"
+            | "polyscope"
+            | "vedo"
+            | "pyvista"
+            | "mayavi"
+            | "libigl"
+            | "pymesher"
+            | "meshroom"
+            | "alicevision"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4042,6 +4068,24 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("triposr.")
         || full.starts_with("openlrm.")
         || full.starts_with("lrm.")
+        || full.starts_with("open3d.")
+        || full.starts_with("trimesh.")
+        || full.starts_with("pymeshlab.")
+        || full.starts_with("meshlab.")
+        || full.starts_with("blender.")
+        || full.starts_with("bpy.")
+        || full.starts_with("pyrender.")
+        || full.starts_with("kaolin.")
+        || full.starts_with("pytorch3d.")
+        || full.starts_with("pytorch_3d.")
+        || full.starts_with("polyscope.")
+        || full.starts_with("vedo.")
+        || full.starts_with("pyvista.")
+        || full.starts_with("mayavi.")
+        || full.starts_with("libigl.")
+        || full.starts_with("pymesher.")
+        || full.starts_with("meshroom.")
+        || full.starts_with("alicevision.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4669,6 +4713,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `dreamfusion`, `dream_fusion`, `instant_ngp`, `instantngp`, \
                  `zero123`, `zero123plus`, `wonder3d`, `triposr`, `openlrm`, \
                  `lrm`, \
+                 `open3d`, `trimesh`, `pymeshlab`, `meshlab`, `blender`, `bpy`, \
+                 `pyrender`, `kaolin`, `pytorch3d`, `pytorch_3d`, `polyscope`, \
+                 `vedo`, `pyvista`, `mayavi`, `libigl`, `pymesher`, `meshroom`, \
+                 `alicevision`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7669,6 +7717,67 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mnerfstudio"
+        ));
+        // Mesh / point-cloud / CAD processing forever leftovers after 3D/NeRF.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m open3d"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m trimesh"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymeshlab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m meshlab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m blender"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyrender"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kaolin"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytorch3d"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytorch_3d"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m polyscope"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vedo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyvista"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mayavi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m libigl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymesher"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m meshroom"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m alicevision"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m open3d.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mopen3d"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
