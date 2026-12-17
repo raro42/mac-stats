@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3348] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m realesrgan` / `real_esrgan` / `gfpgan` / `codeformer` / `esrgan` / `basicvsr` / `basicvsrpp` / `restoreformer` / `facexlib` / `swinir` / `basicsr` / `mmedit` / `mmagic` (image restoration / super-resolution forever leftovers after object detection / YOLO / pose hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3347] - 2026-12-17
 
 ### Changed

@@ -3305,6 +3305,26 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "groundingdino"
             | "segment_anything"
             | "sam2"
+            // Image restoration / super-resolution forever leftovers after
+            // object detection / YOLO / pose — Discord cannot drive Real-ESRGAN /
+            // GFPGAN / CodeFormer / BasicSR / … that sit forever on
+            // model-download, batch upscale, or local restore/serve loops
+            // (distinct from already-blocked Ultralytics detect/pose and
+            // face_recognition biometric ID — these are continuous local
+            // enhance / upscale / face-restore hold loops).
+            | "realesrgan"
+            | "real_esrgan"
+            | "gfpgan"
+            | "codeformer"
+            | "esrgan"
+            | "basicvsr"
+            | "basicvsrpp"
+            | "restoreformer"
+            | "facexlib"
+            | "swinir"
+            | "basicsr"
+            | "mmedit"
+            | "mmagic"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3917,6 +3937,19 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("groundingdino.")
         || full.starts_with("segment_anything.")
         || full.starts_with("sam2.")
+        || full.starts_with("realesrgan.")
+        || full.starts_with("real_esrgan.")
+        || full.starts_with("gfpgan.")
+        || full.starts_with("codeformer.")
+        || full.starts_with("esrgan.")
+        || full.starts_with("basicvsr.")
+        || full.starts_with("basicvsrpp.")
+        || full.starts_with("restoreformer.")
+        || full.starts_with("facexlib.")
+        || full.starts_with("swinir.")
+        || full.starts_with("basicsr.")
+        || full.starts_with("mmedit.")
+        || full.starts_with("mmagic.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4530,6 +4563,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `yolov10`, `yolox`, `detectron2`, `detectron`, `mediapipe`, \
                  `mmdet`, `mmpose`, `mmcv`, `openpose`, `supervision`, \
                  `groundingdino`, `segment_anything`, `sam2`, \
+                 `realesrgan`, `real_esrgan`, `gfpgan`, `codeformer`, \
+                 `esrgan`, `basicvsr`, `basicvsrpp`, `restoreformer`, \
+                 `facexlib`, `swinir`, `basicsr`, `mmedit`, `mmagic`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7353,6 +7389,52 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -multralytics"
+        ));
+        // Image restoration / super-resolution forever leftovers after YOLO/pose.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m realesrgan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m real_esrgan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gfpgan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m codeformer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m esrgan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m basicvsr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m basicvsrpp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m restoreformer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m facexlib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m swinir"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m basicsr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mmedit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mmagic"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m realesrgan.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mrealesrgan"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
