@@ -1,3 +1,20 @@
+## 2026-12-17 ~20:51 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after climate / meteorology — oceanography / marine forever hang class (not Quiet; not metpy clone).
+- Shipped **v0.1.3360** — RUN_CMD rejects `python -m oceanspy` / `gsw` / `seawater` / `argopy` / `erddapy` / `copernicusmarine` / `motuclient` / `motu` / `wavespectra` / `parcels` / `oceanparcels` / `pyroms` / `croco` / `croco_tools` / `hycom` / `oceancolor` / `pyoos` / `pocean` / `pocean_core` / `ioos` / `ioos_qc` / `oceanlyz`.
+- Ratchet keep @ 2e3ea6955; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through climate-meteorology + oceanography-marine + Data Poster Ollama textarea CRT closed; not another Quiet/metpy/oceanspy clone.
+
+## Overnight merge — v0.1.3360
+
+- RUN_CMD python -m oceanspy/gsw/seawater/argopy/erddapy/copernicusmarine/motuclient/motu/wavespectra/parcels/oceanparcels/pyroms/croco/croco_tools/hycom/oceancolor/pyoos/pocean/pocean_core/ioos/ioos_qc/oceanlyz reject after climate hang-guards v0.1.3359 (closes forever oceanography / marine leftovers that slipped past already-blocked MetPy/Iris climate and Astropy/CASA astronomy). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy clone.
+
 ## 2026-12-17 ~20:28 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
