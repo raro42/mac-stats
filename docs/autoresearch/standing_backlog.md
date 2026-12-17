@@ -1,3 +1,19 @@
+## 2026-12-17 ~01:09 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after ASR / Whisper transcription — OCR / document-vision forever hang class (not Quiet; not whisper clone).
+- Shipped **v0.1.3345** — RUN_CMD rejects `python -m easyocr` / `paddleocr` / `paddle_ocr` / `doctr` / `surya` / `marker` / `marker_pdf` / `keras_ocr` / `mmocr` / `rapidocr` / `cnocr` / `chineseocr`.
+- Ratchet keep @ 19d7556ed; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through asr-whisper-transcription + ocr-document-vision + Data Poster Ollama textarea CRT closed; not another Quiet/whisper/easyocr clone.
+
+## Overnight merge — v0.1.3345
+
+- RUN_CMD python -m easyocr/paddleocr/paddle_ocr/doctr/surya/marker/marker_pdf/keras_ocr/mmocr/rapidocr/cnocr/chineseocr reject after ASR/Whisper hang-guards v0.1.3344 (closes forever OCR / document-vision leftovers that slipped past already-blocked Whisper transcription and speech_recognition/vosk mic listeners). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr clone.
 ## 2026-12-17 ~00:42 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
