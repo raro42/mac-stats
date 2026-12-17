@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3355] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m gromacs` / `pygromacs` / `lammps` / `pylammps` / `openmm` / `mdanalysis` / `mdtraj` / `hoomd` / `hoomd_blue` / `ase` / `amber` / `ambertools` / `pytraj` / `namd` / `cp2k` / `psi4` / `pyscf` / `nwchem` (molecular dynamics / computational chemistry forever leftovers after finite-element / CFD solver hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3354] - 2026-12-17
 
 ### Changed

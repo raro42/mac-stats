@@ -3476,6 +3476,31 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "calculix"
             | "getfem"
             | "fipy"
+            // Molecular dynamics / computational chemistry forever leftovers
+            // after FEM / CFD — Discord cannot drive GROMACS / LAMMPS /
+            // OpenMM / ASE / HOOMD / Psi4 / PySCF / … that sit forever on
+            // MD timestep, energy minimization, or QC SCF loops (distinct
+            // from already-blocked FEniCS/OpenFOAM continuum solvers and
+            // Gymnasium/MuJoCo RL envs — these are continuous local MD /
+            // quantum-chemistry hold loops).
+            | "gromacs"
+            | "pygromacs"
+            | "lammps"
+            | "pylammps"
+            | "openmm"
+            | "mdanalysis"
+            | "mdtraj"
+            | "hoomd"
+            | "hoomd_blue"
+            | "ase"
+            | "amber"
+            | "ambertools"
+            | "pytraj"
+            | "namd"
+            | "cp2k"
+            | "psi4"
+            | "pyscf"
+            | "nwchem"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4210,6 +4235,24 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("calculix.")
         || full.starts_with("getfem.")
         || full.starts_with("fipy.")
+        || full.starts_with("gromacs.")
+        || full.starts_with("pygromacs.")
+        || full.starts_with("lammps.")
+        || full.starts_with("pylammps.")
+        || full.starts_with("openmm.")
+        || full.starts_with("mdanalysis.")
+        || full.starts_with("mdtraj.")
+        || full.starts_with("hoomd.")
+        || full.starts_with("hoomd_blue.")
+        || full.starts_with("ase.")
+        || full.starts_with("amber.")
+        || full.starts_with("ambertools.")
+        || full.starts_with("pytraj.")
+        || full.starts_with("namd.")
+        || full.starts_with("cp2k.")
+        || full.starts_with("psi4.")
+        || full.starts_with("pyscf.")
+        || full.starts_with("nwchem.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4853,6 +4896,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `fenics`, `fenicsx`, `dolfin`, `dolfinx`, `firedrake`, \
                  `sfepy`, `ngsolve`, `openfoam`, `pyopenfoam`, `su2`, \
                  `pyansys`, `ansys`, `calculix`, `getfem`, `fipy`, \
+                 `gromacs`, `pygromacs`, `lammps`, `pylammps`, `openmm`, \
+                 `mdanalysis`, `mdtraj`, `hoomd`, `hoomd_blue`, `ase`, \
+                 `amber`, `ambertools`, `pytraj`, `namd`, `cp2k`, `psi4`, \
+                 `pyscf`, `nwchem`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -8091,6 +8138,67 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mfenics"
+        ));
+        // Molecular dynamics / computational chemistry forever leftovers after FEM/CFD.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gromacs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pygromacs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lammps"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pylammps"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openmm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mdanalysis"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mdtraj"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hoomd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hoomd_blue"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ase"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m amber"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ambertools"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytraj"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m namd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cp2k"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m psi4"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyscf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nwchem"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gromacs.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mgromacs"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
