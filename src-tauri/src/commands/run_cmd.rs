@@ -3552,6 +3552,32 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pydeck"
             | "gdal"
             | "osgeo"
+            // Astronomy / astrophysics forever leftovers after geospatial —
+            // Discord cannot drive Astropy / SunPy / lightkurve / Ginga /
+            // yt / CASA / … that sit forever on interactive FITS viewers,
+            // catalog browsers, or local observatory-pipeline serve loops
+            // (distinct from already-blocked GeoPandas/Earth Engine GIS and
+            // Scanpy/QIIME genomics — these are continuous local astronomy /
+            // astrophysics hold loops).
+            | "astropy"
+            | "sunpy"
+            | "lightkurve"
+            | "ginga"
+            | "glue"
+            | "glueviz"
+            | "yt"
+            | "pynbody"
+            | "healpy"
+            | "ccdproc"
+            | "photutils"
+            | "regions"
+            | "reproject"
+            | "casa"
+            | "casatools"
+            | "casatasks"
+            | "poliastro"
+            | "astroquery"
+            | "astroplan"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4341,6 +4367,25 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pydeck.")
         || full.starts_with("gdal.")
         || full.starts_with("osgeo.")
+        || full.starts_with("astropy.")
+        || full.starts_with("sunpy.")
+        || full.starts_with("lightkurve.")
+        || full.starts_with("ginga.")
+        || full.starts_with("glue.")
+        || full.starts_with("glueviz.")
+        || full.starts_with("yt.")
+        || full.starts_with("pynbody.")
+        || full.starts_with("healpy.")
+        || full.starts_with("ccdproc.")
+        || full.starts_with("photutils.")
+        || full.starts_with("regions.")
+        || full.starts_with("reproject.")
+        || full.starts_with("casa.")
+        || full.starts_with("casatools.")
+        || full.starts_with("casatasks.")
+        || full.starts_with("poliastro.")
+        || full.starts_with("astroquery.")
+        || full.starts_with("astroplan.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4996,6 +5041,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `rasterio`, `fiona`, `cartopy`, `qgis`, `arcgis`, \
                  `earthengine`, `ee`, `planetary_computer`, `stackstac`, \
                  `rioxarray`, `keplergl`, `pydeck`, `gdal`, `osgeo`, \
+                 `astropy`, `sunpy`, `lightkurve`, `ginga`, `glue`, \
+                 `glueviz`, `yt`, `pynbody`, `healpy`, `ccdproc`, \
+                 `photutils`, `regions`, `reproject`, `casa`, `casatools`, \
+                 `casatasks`, `poliastro`, `astroquery`, `astroplan`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -8420,6 +8469,70 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mgeopandas"
+        ));
+        // Astronomy / astrophysics forever leftovers after geospatial.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m astropy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sunpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lightkurve"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ginga"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m glue"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m glueviz"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pynbody"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m healpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ccdproc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m photutils"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m regions"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m reproject"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m casa"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m casatools"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m casatasks"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m poliastro"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m astroquery"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m astroplan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m astropy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mastropy"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
