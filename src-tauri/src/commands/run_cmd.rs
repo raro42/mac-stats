@@ -3664,6 +3664,33 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "swprocess"
             | "geopsy"
             | "nsls1d"
+            // Materials science / crystallography forever leftovers after
+            // seismology — Discord cannot drive pymatgen / matminer /
+            // phonopy / mp_api / … that sit forever on Materials Project
+            // API polls, structure-viewer GUIs, or local phonon/DFT hold
+            // loops (distinct from already-blocked ObsPy seismology and
+            // GROMACS/LAMMPS/ASE MD/chem — these are continuous local
+            // materials / crystallography hold loops).
+            | "pymatgen"
+            | "matminer"
+            | "atomate"
+            | "atomate2"
+            | "custodian"
+            | "pyxtal"
+            | "phonopy"
+            | "phono3py"
+            | "mp_api"
+            | "maggma"
+            | "emmet"
+            | "jarvis"
+            | "jarvis_tools"
+            | "sumo"
+            | "hiphive"
+            | "amset"
+            | "gemmi"
+            | "cctbx"
+            | "dials"
+            | "seekpath"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4536,6 +4563,26 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("swprocess.")
         || full.starts_with("geopsy.")
         || full.starts_with("nsls1d.")
+        || full.starts_with("pymatgen.")
+        || full.starts_with("matminer.")
+        || full.starts_with("atomate.")
+        || full.starts_with("atomate2.")
+        || full.starts_with("custodian.")
+        || full.starts_with("pyxtal.")
+        || full.starts_with("phonopy.")
+        || full.starts_with("phono3py.")
+        || full.starts_with("mp_api.")
+        || full.starts_with("maggma.")
+        || full.starts_with("emmet.")
+        || full.starts_with("jarvis.")
+        || full.starts_with("jarvis_tools.")
+        || full.starts_with("sumo.")
+        || full.starts_with("hiphive.")
+        || full.starts_with("amset.")
+        || full.starts_with("gemmi.")
+        || full.starts_with("cctbx.")
+        || full.starts_with("dials.")
+        || full.starts_with("seekpath.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5209,6 +5256,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `snuffler`, `msnoise`, `pyasdf`, `redpy`, `hvsrpy`, `mtpy`, \
                  `gemlog`, `obspyck`, `pysep`, `rfpy`, `pyfk`, `disba`, \
                  `swprocess`, `geopsy`, `nsls1d`, \
+                 `pymatgen`, `matminer`, `atomate`, `atomate2`, `custodian`, \
+                 `pyxtal`, `phonopy`, `phono3py`, `mp_api`, `maggma`, `emmet`, \
+                 `jarvis`, `jarvis_tools`, `sumo`, `hiphive`, `amset`, \
+                 `gemmi`, `cctbx`, `dials`, `seekpath`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -8910,6 +8961,73 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mobspy"
+        ));
+        // Materials science / crystallography forever leftovers after seismology.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymatgen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m matminer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m atomate"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m atomate2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m custodian"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyxtal"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m phonopy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m phono3py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mp_api"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m maggma"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m emmet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jarvis"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jarvis_tools"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sumo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hiphive"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m amset"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gemmi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cctbx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dials"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m seekpath"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymatgen.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpymatgen"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"

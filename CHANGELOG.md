@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3362] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m pymatgen` / `matminer` / `atomate` / `atomate2` / `custodian` / `pyxtal` / `phonopy` / `phono3py` / `mp_api` / `maggma` / `emmet` / `jarvis` / `jarvis_tools` / `sumo` / `hiphive` / `amset` / `gemmi` / `cctbx` / `dials` / `seekpath` (materials science / crystallography forever leftovers after seismology / geophysics hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3361] - 2026-12-17
 
 ### Changed
