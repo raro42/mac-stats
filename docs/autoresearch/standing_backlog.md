@@ -1,3 +1,19 @@
+## 2026-12-17 ~01:30 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after OCR / document-vision — face recognition / biometric vision forever hang class (not Quiet; not easyocr clone).
+- Shipped **v0.1.3346** — RUN_CMD rejects `python -m face_recognition` / `deepface` / `deep_face` / `insightface` / `insight_face` / `retinaface` / `retina_face` / `mtcnn` / `facenet` / `facenet_pytorch` / `face_rec` / `openface`.
+- Ratchet keep @ 50ea0a749; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through ocr-document-vision + face-recognition-biometric + Data Poster Ollama textarea CRT closed; not another Quiet/easyocr/face clone.
+
+## Overnight merge — v0.1.3346
+
+- RUN_CMD python -m face_recognition/deepface/deep_face/insightface/insight_face/retinaface/retina_face/mtcnn/facenet/facenet_pytorch/face_rec/openface reject after OCR/document-vision hang-guards v0.1.3345 (closes forever face recognition / biometric vision leftovers that slipped past already-blocked EasyOCR document OCR and cv2/mss screen capture). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face clone.
 ## 2026-12-17 ~01:09 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
