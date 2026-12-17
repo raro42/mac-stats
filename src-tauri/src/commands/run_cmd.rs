@@ -3637,6 +3637,33 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "ioos"
             | "ioos_qc"
             | "oceanlyz"
+            // Seismology / geophysics forever leftovers after oceanography —
+            // Discord cannot drive ObsPy / Pyrocko / SeisBench / EQcorrscan /
+            // Snuffler / … that sit forever on interactive waveform viewers,
+            // SeedLink streams, or local earthquake-catalog hold loops
+            // (distinct from already-blocked OceanSpy marine and
+            // GeoPandas/Earth Engine GIS — these are continuous local
+            // seismology / geophysics hold loops).
+            | "obspy"
+            | "pyrocko"
+            | "seispy"
+            | "seisbench"
+            | "eqcorrscan"
+            | "snuffler"
+            | "msnoise"
+            | "pyasdf"
+            | "redpy"
+            | "hvsrpy"
+            | "mtpy"
+            | "gemlog"
+            | "obspyck"
+            | "pysep"
+            | "rfpy"
+            | "pyfk"
+            | "disba"
+            | "swprocess"
+            | "geopsy"
+            | "nsls1d"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4489,6 +4516,26 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("ioos.")
         || full.starts_with("ioos_qc.")
         || full.starts_with("oceanlyz.")
+        || full.starts_with("obspy.")
+        || full.starts_with("pyrocko.")
+        || full.starts_with("seispy.")
+        || full.starts_with("seisbench.")
+        || full.starts_with("eqcorrscan.")
+        || full.starts_with("snuffler.")
+        || full.starts_with("msnoise.")
+        || full.starts_with("pyasdf.")
+        || full.starts_with("redpy.")
+        || full.starts_with("hvsrpy.")
+        || full.starts_with("mtpy.")
+        || full.starts_with("gemlog.")
+        || full.starts_with("obspyck.")
+        || full.starts_with("pysep.")
+        || full.starts_with("rfpy.")
+        || full.starts_with("pyfk.")
+        || full.starts_with("disba.")
+        || full.starts_with("swprocess.")
+        || full.starts_with("geopsy.")
+        || full.starts_with("nsls1d.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5158,6 +5205,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `parcels`, `oceanparcels`, `pyroms`, `croco`, `croco_tools`, \
                  `hycom`, `oceancolor`, `pyoos`, `pocean`, `pocean_core`, \
                  `ioos`, `ioos_qc`, `oceanlyz`, \
+                 `obspy`, `pyrocko`, `seispy`, `seisbench`, `eqcorrscan`, \
+                 `snuffler`, `msnoise`, `pyasdf`, `redpy`, `hvsrpy`, `mtpy`, \
+                 `gemlog`, `obspyck`, `pysep`, `rfpy`, `pyfk`, `disba`, \
+                 `swprocess`, `geopsy`, `nsls1d`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -8792,6 +8843,73 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -moceanspy"
+        ));
+        // Seismology / geophysics forever leftovers after oceanography.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m obspy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyrocko"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m seispy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m seisbench"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m eqcorrscan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m snuffler"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m msnoise"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyasdf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m redpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hvsrpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mtpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gemlog"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m obspyck"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pysep"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rfpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyfk"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m disba"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m swprocess"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m geopsy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nsls1d"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m obspy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mobspy"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
