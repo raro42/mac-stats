@@ -3433,6 +3433,28 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "sb3"
             | "mlagents"
             | "mlagents_envs"
+            // Quantum computing / quantum circuit simulator forever leftovers
+            // after robotics / physics / RL — Discord cannot drive Qiskit /
+            // Cirq / PennyLane / QuTiP / Braket / … that sit forever on local
+            // simulators, cloud job waits, or quantum dashboard loops
+            // (distinct from already-blocked Gymnasium/MuJoCo RL envs and
+            // distributed DL trainers — these are continuous local quantum /
+            // circuit-sim hold loops).
+            | "qiskit"
+            | "cirq"
+            | "pennylane"
+            | "qutip"
+            | "braket"
+            | "amazon_braket"
+            | "pyquil"
+            | "strawberryfields"
+            | "qibo"
+            | "projectq"
+            | "qulacs"
+            | "bluequbit"
+            | "qsharp"
+            | "pytket"
+            | "stim"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4137,6 +4159,21 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("sb3.")
         || full.starts_with("mlagents.")
         || full.starts_with("mlagents_envs.")
+        || full.starts_with("qiskit.")
+        || full.starts_with("cirq.")
+        || full.starts_with("pennylane.")
+        || full.starts_with("qutip.")
+        || full.starts_with("braket.")
+        || full.starts_with("amazon_braket.")
+        || full.starts_with("pyquil.")
+        || full.starts_with("strawberryfields.")
+        || full.starts_with("qibo.")
+        || full.starts_with("projectq.")
+        || full.starts_with("qulacs.")
+        || full.starts_with("bluequbit.")
+        || full.starts_with("qsharp.")
+        || full.starts_with("pytket.")
+        || full.starts_with("stim.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4773,6 +4810,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `habitat`, `habitat_sim`, `dm_control`, `robosuite`, \
                  `mani_skill`, `maniskill`, `panda_gym`, `stable_baselines3`, \
                  `stable_baselines`, `sb3`, `mlagents`, `mlagents_envs`, \
+                 `qiskit`, `cirq`, `pennylane`, `qutip`, `braket`, \
+                 `amazon_braket`, `pyquil`, `strawberryfields`, `qibo`, \
+                 `projectq`, `qulacs`, `bluequbit`, `qsharp`, `pytket`, \
+                 `stim`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7907,6 +7948,58 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mgymnasium"
+        ));
+        // Quantum computing / circuit simulator forever leftovers after robotics/RL.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qiskit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cirq"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pennylane"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qutip"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m braket"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m amazon_braket"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyquil"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m strawberryfields"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qibo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m projectq"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qulacs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bluequbit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qsharp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytket"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qiskit.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mqiskit"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
