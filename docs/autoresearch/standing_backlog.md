@@ -1,3 +1,19 @@
+## 2026-12-17 ~20:06 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after geospatial / GIS — astronomy / astrophysics forever hang class (not Quiet; not geopandas clone).
+- Shipped **v0.1.3358** — RUN_CMD rejects `python -m astropy` / `sunpy` / `lightkurve` / `ginga` / `glue` / `glueviz` / `yt` / `pynbody` / `healpy` / `ccdproc` / `photutils` / `regions` / `reproject` / `casa` / `casatools` / `casatasks` / `poliastro` / `astroquery` / `astroplan`.
+- Ratchet keep @ a50d28135; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through geospatial-gis-eo + astronomy-astrophysics + Data Poster Ollama textarea CRT closed; not another Quiet/geopandas/astropy clone.
+
+## Overnight merge — v0.1.3358
+
+- RUN_CMD python -m astropy/sunpy/lightkurve/ginga/glue/glueviz/yt/pynbody/healpy/ccdproc/photutils/regions/reproject/casa/casatools/casatasks/poliastro/astroquery/astroplan reject after geospatial hang-guards v0.1.3357 (closes forever astronomy / astrophysics leftovers that slipped past already-blocked GeoPandas/Earth Engine GIS and Scanpy/QIIME genomics). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy clone.
 ## 2026-12-17 ~05:42 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
