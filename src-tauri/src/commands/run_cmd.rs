@@ -3783,6 +3783,37 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "totalspineseg"
             | "spinalcordtoolbox"
             | "sct"
+            // NLP / computational linguistics forever leftovers after
+            // neuroimaging — Discord cannot drive spaCy / Stanza / AllenNLP /
+            // Fairseq / Flair / NLTK / … that sit forever on model downloads,
+            // interactive annotation UIs, or local training/eval hold loops
+            // (distinct from already-blocked nilearn neuroimaging and
+            // torchtune/ctransformers LLM trainers — these are continuous
+            // classical NLP / linguistics hold loops).
+            | "spacy"
+            | "stanza"
+            | "allennlp"
+            | "fairseq"
+            | "flair"
+            | "gensim"
+            | "nltk"
+            | "textblob"
+            | "polyglot"
+            | "udpipe"
+            | "trankit"
+            | "conllu"
+            | "coreferee"
+            | "neuralcoref"
+            | "spacy_transformers"
+            | "prodigy"
+            | "thinc"
+            | "weasel"
+            | "sacremoses"
+            | "sentence_transformers"
+            | "haystack"
+            | "farm"
+            | "spacy_legacy"
+            | "spacy_lookups_data"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4746,6 +4777,30 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("totalspineseg.")
         || full.starts_with("spinalcordtoolbox.")
         || full.starts_with("sct.")
+        || full.starts_with("spacy.")
+        || full.starts_with("stanza.")
+        || full.starts_with("allennlp.")
+        || full.starts_with("fairseq.")
+        || full.starts_with("flair.")
+        || full.starts_with("gensim.")
+        || full.starts_with("nltk.")
+        || full.starts_with("textblob.")
+        || full.starts_with("polyglot.")
+        || full.starts_with("udpipe.")
+        || full.starts_with("trankit.")
+        || full.starts_with("conllu.")
+        || full.starts_with("coreferee.")
+        || full.starts_with("neuralcoref.")
+        || full.starts_with("spacy_transformers.")
+        || full.starts_with("prodigy.")
+        || full.starts_with("thinc.")
+        || full.starts_with("weasel.")
+        || full.starts_with("sacremoses.")
+        || full.starts_with("sentence_transformers.")
+        || full.starts_with("haystack.")
+        || full.starts_with("farm.")
+        || full.starts_with("spacy_legacy.")
+        || full.starts_with("spacy_lookups_data.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5440,6 +5495,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `mriqc`, `qsiprep`, `smriprep`, `heudiconv`, `pybids`, \
                  `nipreps`, `deepmeg`, `mne_connectivity`, `mne_nirs`, \
                  `totalspineseg`, `spinalcordtoolbox`, `sct`, \
+                 `spacy`, `stanza`, `allennlp`, `fairseq`, `flair`, `gensim`, \
+                 `nltk`, `textblob`, `polyglot`, `udpipe`, `trankit`, `conllu`, \
+                 `coreferee`, `neuralcoref`, `spacy_transformers`, `prodigy`, \
+                 `thinc`, `weasel`, `sacremoses`, `sentence_transformers`, \
+                 `haystack`, `farm`, `spacy_legacy`, `spacy_lookups_data`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -9442,6 +9502,85 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mnilearn"
+        ));
+        // NLP / computational linguistics forever leftovers after neuroimaging.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spacy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stanza"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m allennlp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fairseq"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flair"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gensim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nltk"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m textblob"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m polyglot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m udpipe"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m trankit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m conllu"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m coreferee"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m neuralcoref"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spacy_transformers"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prodigy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m thinc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m weasel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sacremoses"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sentence_transformers"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m haystack"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m farm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spacy_legacy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spacy_lookups_data"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spacy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mspacy"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
