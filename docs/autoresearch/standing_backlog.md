@@ -1,3 +1,20 @@
+## 2026-12-17 ~21:14 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after oceanography / marine — seismology / geophysics forever hang class (not Quiet; not oceanspy clone).
+- Shipped **v0.1.3361** — RUN_CMD rejects `python -m obspy` / `pyrocko` / `seispy` / `seisbench` / `eqcorrscan` / `snuffler` / `msnoise` / `pyasdf` / `redpy` / `hvsrpy` / `mtpy` / `gemlog` / `obspyck` / `pysep` / `rfpy` / `pyfk` / `disba` / `swprocess` / `geopsy` / `nsls1d`.
+- Ratchet keep @ ab26fa184; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through oceanography-marine + seismology-geophysics + Data Poster Ollama textarea CRT closed; not another Quiet/oceanspy/obspy clone.
+
+## Overnight merge — v0.1.3361
+
+- RUN_CMD python -m obspy/pyrocko/seispy/seisbench/eqcorrscan/snuffler/msnoise/pyasdf/redpy/hvsrpy/mtpy/gemlog/obspyck/pysep/rfpy/pyfk/disba/swprocess/geopsy/nsls1d reject after oceanography hang-guards v0.1.3360 (closes forever seismology / geophysics leftovers that slipped past already-blocked OceanSpy marine and MetPy/Iris climate). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy clone.
+
 ## 2026-12-17 ~20:51 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
