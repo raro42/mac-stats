@@ -3607,6 +3607,36 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "earthkit"
             | "earthkit_data"
             | "earthkit_meteo"
+            // Oceanography / marine forever leftovers after climate —
+            // Discord cannot drive OceanSpy / argopy / erddapy /
+            // Copernicus Marine / Parcels / … that sit forever on
+            // interactive ocean viewers, Argo/CMEMS downloads, or
+            // local particle-tracking / ROMS hold loops (distinct from
+            // already-blocked MetPy/Iris climate and GeoPandas/Earth
+            // Engine GIS — these are continuous local oceanography /
+            // marine hold loops).
+            | "oceanspy"
+            | "gsw"
+            | "seawater"
+            | "argopy"
+            | "erddapy"
+            | "copernicusmarine"
+            | "motuclient"
+            | "motu"
+            | "wavespectra"
+            | "parcels"
+            | "oceanparcels"
+            | "pyroms"
+            | "croco"
+            | "croco_tools"
+            | "hycom"
+            | "oceancolor"
+            | "pyoos"
+            | "pocean"
+            | "pocean_core"
+            | "ioos"
+            | "ioos_qc"
+            | "oceanlyz"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4437,6 +4467,28 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("earthkit.")
         || full.starts_with("earthkit_data.")
         || full.starts_with("earthkit_meteo.")
+        || full.starts_with("oceanspy.")
+        || full.starts_with("gsw.")
+        || full.starts_with("seawater.")
+        || full.starts_with("argopy.")
+        || full.starts_with("erddapy.")
+        || full.starts_with("copernicusmarine.")
+        || full.starts_with("motuclient.")
+        || full.starts_with("motu.")
+        || full.starts_with("wavespectra.")
+        || full.starts_with("parcels.")
+        || full.starts_with("oceanparcels.")
+        || full.starts_with("pyroms.")
+        || full.starts_with("croco.")
+        || full.starts_with("croco_tools.")
+        || full.starts_with("hycom.")
+        || full.starts_with("oceancolor.")
+        || full.starts_with("pyoos.")
+        || full.starts_with("pocean.")
+        || full.starts_with("pocean_core.")
+        || full.starts_with("ioos.")
+        || full.starts_with("ioos_qc.")
+        || full.starts_with("oceanlyz.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5101,6 +5153,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `climpred`, `intake_esm`, `pygrib`, `eccodes`, `herbie`, \
                  `wetterdienst`, `meteostat`, `pvlib`, `earthkit`, \
                  `earthkit_data`, `earthkit_meteo`, \
+                 `oceanspy`, `gsw`, `seawater`, `argopy`, `erddapy`, \
+                 `copernicusmarine`, `motuclient`, `motu`, `wavespectra`, \
+                 `parcels`, `oceanparcels`, `pyroms`, `croco`, `croco_tools`, \
+                 `hycom`, `oceancolor`, `pyoos`, `pocean`, `pocean_core`, \
+                 `ioos`, `ioos_qc`, `oceanlyz`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -8662,6 +8719,79 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mmetpy"
+        ));
+        // Oceanography / marine forever leftovers after climate.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m oceanspy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gsw"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m seawater"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m argopy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m erddapy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m copernicusmarine"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m motuclient"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m motu"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wavespectra"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m parcels"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m oceanparcels"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyroms"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m croco"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m croco_tools"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hycom"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m oceancolor"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyoos"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pocean"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pocean_core"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ioos"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ioos_qc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m oceanlyz"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m oceanspy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -moceanspy"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3360] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m oceanspy` / `gsw` / `seawater` / `argopy` / `erddapy` / `copernicusmarine` / `motuclient` / `motu` / `wavespectra` / `parcels` / `oceanparcels` / `pyroms` / `croco` / `croco_tools` / `hycom` / `oceancolor` / `pyoos` / `pocean` / `pocean_core` / `ioos` / `ioos_qc` / `oceanlyz` (oceanography / marine forever leftovers after climate / meteorology hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3359] - 2026-12-17
 
 ### Changed
