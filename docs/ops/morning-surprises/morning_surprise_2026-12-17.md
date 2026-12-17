@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-17
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after finite-element / CFD solver hang-guards with molecular dynamics / computational chemistry hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after molecular dynamics / computational chemistry hang-guards with bioinformatics / single-cell / genomics hang-guards.
 
 ## Shipped (keep)
 
+- **v0.1.3356** — RUN_CMD rejects `python -m scanpy` / `anndata` / `cellxgene` / `cellxgene_census` / `squidpy` / `scvi` / `scvi_tools` / `muon` / `cellrank` / `scvelo` / `pyscenic` / `scanorama` / `scrublet` / `qiime` / `qiime2` / `multiqc` / `biopython` / `bio` (bioinformatics / single-cell / genomics forever leftovers after molecular dynamics / computational chemistry hang-guards).
 - **v0.1.3355** — RUN_CMD rejects `python -m gromacs` / `pygromacs` / `lammps` / `pylammps` / `openmm` / `mdanalysis` / `mdtraj` / `hoomd` / `hoomd_blue` / `ase` / `amber` / `ambertools` / `pytraj` / `namd` / `cp2k` / `psi4` / `pyscf` / `nwchem` (molecular dynamics / computational chemistry forever leftovers after finite-element / CFD solver hang-guards).
 - **v0.1.3354** — RUN_CMD rejects `python -m fenics` / `fenicsx` / `dolfin` / `dolfinx` / `firedrake` / `sfepy` / `ngsolve` / `openfoam` / `pyopenfoam` / `su2` / `pyansys` / `ansys` / `calculix` / `getfem` / `fipy` (finite-element / CFD solver forever leftovers after quantum computing / quantum circuit simulator hang-guards).
 - **v0.1.3353** — RUN_CMD rejects `python -m qiskit` / `cirq` / `pennylane` / `qutip` / `braket` / `amazon_braket` / `pyquil` / `strawberryfields` / `qibo` / `projectq` / `qulacs` / `bluequbit` / `qsharp` / `pytket` / `stim` (quantum computing / quantum circuit simulator forever leftovers after robotics / physics / RL simulator hang-guards).
@@ -24,7 +25,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
 - Layout daily: data-poster marked 2026-12-17 earlier; day quota used (dark/neon/futuristic still DUE next layout day).
-- Fuel this tick: molecular dynamics / computational chemistry hang class after FEM/CFD (not Quiet).
+- Fuel this tick: bioinformatics / single-cell / genomics hang class after MD/chem (not Quiet).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -33,4 +34,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through fem-cfd-solver + md-chem-sim + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through md-chem-sim + bioinformatics-single-cell + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy clones.

@@ -1,3 +1,20 @@
+## 2026-12-17 ~05:19 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after molecular dynamics / computational chemistry — bioinformatics / single-cell / genomics forever hang class (not Quiet; not gromacs clone).
+- Shipped **v0.1.3356** — RUN_CMD rejects `python -m scanpy` / `anndata` / `cellxgene` / `cellxgene_census` / `squidpy` / `scvi` / `scvi_tools` / `muon` / `cellrank` / `scvelo` / `pyscenic` / `scanorama` / `scrublet` / `qiime` / `qiime2` / `multiqc` / `biopython` / `bio`.
+- Ratchet keep @ babbba541; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through md-chem-sim + bioinformatics-single-cell + Data Poster Ollama textarea CRT closed; not another Quiet/gromacs/scanpy clone.
+
+## Overnight merge — v0.1.3356
+
+- RUN_CMD python -m scanpy/anndata/cellxgene/cellxgene_census/squidpy/scvi/scvi_tools/muon/cellrank/scvelo/pyscenic/scanorama/scrublet/qiime/qiime2/multiqc/biopython/bio reject after MD/chem hang-guards v0.1.3355 (closes forever bioinformatics / single-cell / genomics leftovers that slipped past already-blocked GROMACS/LAMMPS MD sims and snakemake/nextflow workflow engines). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy clone.
+
 ## 2026-12-17 ~04:56 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
