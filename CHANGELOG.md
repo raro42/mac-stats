@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3364] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m alphafold` / `colabfold` / `openfold` / `esmfold` / `omegafold` / `helixfold` / `rosettafold` / `pyrosetta` / `rosetta` / `modeller` / `pymol` / `chimerax` / `chimera` / `nglview` / `biotite` / `prody` / `proteinmpnn` / `rfdiffusion` / `colabdesign` / `immunebuilder` / `foldseek` / `cryosparc` / `relion` (structural biology / protein structure forever leftovers after cheminformatics / drug discovery hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3363] - 2026-12-17
 
 ### Changed

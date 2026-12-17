@@ -3722,6 +3722,36 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "vina"
             | "smina"
             | "gnina"
+            // Structural biology / protein structure forever leftovers after
+            // cheminformatics — Discord cannot drive AlphaFold / ColabFold /
+            // OpenFold / PyRosetta / PyMOL / ChimeraX / … that sit forever on
+            // folding jobs, design loops, or molecule-viewer GUIs
+            // (distinct from already-blocked rdkit cheminformatics and
+            // GROMACS/LAMMPS/ASE MD/chem — these are continuous local
+            // structural-biology / protein-structure hold loops).
+            | "alphafold"
+            | "colabfold"
+            | "openfold"
+            | "esmfold"
+            | "omegafold"
+            | "helixfold"
+            | "rosettafold"
+            | "pyrosetta"
+            | "rosetta"
+            | "modeller"
+            | "pymol"
+            | "chimerax"
+            | "chimera"
+            | "nglview"
+            | "biotite"
+            | "prody"
+            | "proteinmpnn"
+            | "rfdiffusion"
+            | "colabdesign"
+            | "immunebuilder"
+            | "foldseek"
+            | "cryosparc"
+            | "relion"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4638,6 +4668,29 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("vina.")
         || full.starts_with("smina.")
         || full.starts_with("gnina.")
+        || full.starts_with("alphafold.")
+        || full.starts_with("colabfold.")
+        || full.starts_with("openfold.")
+        || full.starts_with("esmfold.")
+        || full.starts_with("omegafold.")
+        || full.starts_with("helixfold.")
+        || full.starts_with("rosettafold.")
+        || full.starts_with("pyrosetta.")
+        || full.starts_with("rosetta.")
+        || full.starts_with("modeller.")
+        || full.starts_with("pymol.")
+        || full.starts_with("chimerax.")
+        || full.starts_with("chimera.")
+        || full.starts_with("nglview.")
+        || full.starts_with("biotite.")
+        || full.starts_with("prody.")
+        || full.starts_with("proteinmpnn.")
+        || full.starts_with("rfdiffusion.")
+        || full.starts_with("colabdesign.")
+        || full.starts_with("immunebuilder.")
+        || full.starts_with("foldseek.")
+        || full.starts_with("cryosparc.")
+        || full.starts_with("relion.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5321,6 +5374,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `padelpy`, `indigo`, `moleculekit`, `prolif`, `torchdrug`, \
                  `dgllife`, `chemprop`, `molvs`, `autodock`, `vina`, `smina`, \
                  `gnina`, \
+                 `alphafold`, `colabfold`, `openfold`, `esmfold`, `omegafold`, \
+                 `helixfold`, `rosettafold`, `pyrosetta`, `rosetta`, \
+                 `modeller`, `pymol`, `chimerax`, `chimera`, `nglview`, \
+                 `biotite`, `prody`, `proteinmpnn`, `rfdiffusion`, \
+                 `colabdesign`, `immunebuilder`, `foldseek`, `cryosparc`, \
+                 `relion`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -9168,6 +9227,82 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mrdkit"
+        ));
+        // Structural biology / protein structure forever leftovers after cheminformatics.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m alphafold"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m colabfold"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openfold"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m esmfold"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m omegafold"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m helixfold"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rosettafold"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyrosetta"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rosetta"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m modeller"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymol"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chimerax"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chimera"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nglview"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m biotite"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prody"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m proteinmpnn"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rfdiffusion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m colabdesign"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m immunebuilder"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m foldseek"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cryosparc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m relion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m alphafold.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -malphafold"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
