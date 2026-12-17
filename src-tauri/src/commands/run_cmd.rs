@@ -3280,6 +3280,31 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "facenet_pytorch"
             | "face_rec"
             | "openface"
+            // Object detection / YOLO / pose forever leftovers after face
+            // recognition / biometric vision — Discord cannot drive Ultralytics /
+            // YOLOv5/v8 / Detectron2 / MediaPipe / MMDet / MMPose / … that sit
+            // forever on model-download, webcam infer, or local detect/serve
+            // loops (distinct from already-blocked face_recognition biometric
+            // ID and cv2/mss screen capture — these are continuous local
+            // detect / pose / segment hold loops).
+            | "ultralytics"
+            | "yolo"
+            | "yolov5"
+            | "yolov8"
+            | "yolov9"
+            | "yolov10"
+            | "yolox"
+            | "detectron2"
+            | "detectron"
+            | "mediapipe"
+            | "mmdet"
+            | "mmpose"
+            | "mmcv"
+            | "openpose"
+            | "supervision"
+            | "groundingdino"
+            | "segment_anything"
+            | "sam2"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3874,6 +3899,24 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("facenet_pytorch.")
         || full.starts_with("face_rec.")
         || full.starts_with("openface.")
+        || full.starts_with("ultralytics.")
+        || full.starts_with("yolo.")
+        || full.starts_with("yolov5.")
+        || full.starts_with("yolov8.")
+        || full.starts_with("yolov9.")
+        || full.starts_with("yolov10.")
+        || full.starts_with("yolox.")
+        || full.starts_with("detectron2.")
+        || full.starts_with("detectron.")
+        || full.starts_with("mediapipe.")
+        || full.starts_with("mmdet.")
+        || full.starts_with("mmpose.")
+        || full.starts_with("mmcv.")
+        || full.starts_with("openpose.")
+        || full.starts_with("supervision.")
+        || full.starts_with("groundingdino.")
+        || full.starts_with("segment_anything.")
+        || full.starts_with("sam2.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4483,6 +4526,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `face_recognition`, `deepface`, `deep_face`, `insightface`, \
                  `insight_face`, `retinaface`, `retina_face`, `mtcnn`, \
                  `facenet`, `facenet_pytorch`, `face_rec`, `openface`, \
+                 `ultralytics`, `yolo`, `yolov5`, `yolov8`, `yolov9`, \
+                 `yolov10`, `yolox`, `detectron2`, `detectron`, `mediapipe`, \
+                 `mmdet`, `mmpose`, `mmcv`, `openpose`, `supervision`, \
+                 `groundingdino`, `segment_anything`, `sam2`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7245,6 +7292,67 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mface_recognition"
+        ));
+        // Object detection / YOLO / pose forever leftovers after face recognition.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ultralytics"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yolo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yolov5"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yolov8"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yolov9"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yolov10"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yolox"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m detectron2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m detectron"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mediapipe"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mmdet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mmpose"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mmcv"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openpose"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m supervision"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m groundingdino"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m segment_anything"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sam2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ultralytics.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -multralytics"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"

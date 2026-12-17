@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3347] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m ultralytics` / `yolo` / `yolov5` / `yolov8` / `yolov9` / `yolov10` / `yolox` / `detectron2` / `detectron` / `mediapipe` / `mmdet` / `mmpose` / `mmcv` / `openpose` / `supervision` / `groundingdino` / `segment_anything` / `sam2` (object detection / YOLO / pose forever leftovers after face recognition / biometric vision hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3346] - 2026-12-17
 
 ### Changed
