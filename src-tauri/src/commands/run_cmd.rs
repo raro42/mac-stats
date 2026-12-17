@@ -3578,6 +3578,35 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "poliastro"
             | "astroquery"
             | "astroplan"
+            // Climate / meteorology forever leftovers after astronomy —
+            // Discord cannot drive MetPy / Iris / cfgrib / cdsapi / xclim /
+            // Siphon / WRF / … that sit forever on interactive weather
+            // viewers, reanalysis downloads, or local climate-pipeline
+            // serve loops (distinct from already-blocked Astropy/CASA
+            // astronomy and GeoPandas/Earth Engine GIS — these are
+            // continuous local climate / meteorology hold loops).
+            | "metpy"
+            | "iris"
+            | "cfgrib"
+            | "cdsapi"
+            | "climlab"
+            | "siphon"
+            | "wrf"
+            | "wrf_python"
+            | "wrfpython"
+            | "pycontrails"
+            | "xclim"
+            | "climpred"
+            | "intake_esm"
+            | "pygrib"
+            | "eccodes"
+            | "herbie"
+            | "wetterdienst"
+            | "meteostat"
+            | "pvlib"
+            | "earthkit"
+            | "earthkit_data"
+            | "earthkit_meteo"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4386,6 +4415,28 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("poliastro.")
         || full.starts_with("astroquery.")
         || full.starts_with("astroplan.")
+        || full.starts_with("metpy.")
+        || full.starts_with("iris.")
+        || full.starts_with("cfgrib.")
+        || full.starts_with("cdsapi.")
+        || full.starts_with("climlab.")
+        || full.starts_with("siphon.")
+        || full.starts_with("wrf.")
+        || full.starts_with("wrf_python.")
+        || full.starts_with("wrfpython.")
+        || full.starts_with("pycontrails.")
+        || full.starts_with("xclim.")
+        || full.starts_with("climpred.")
+        || full.starts_with("intake_esm.")
+        || full.starts_with("pygrib.")
+        || full.starts_with("eccodes.")
+        || full.starts_with("herbie.")
+        || full.starts_with("wetterdienst.")
+        || full.starts_with("meteostat.")
+        || full.starts_with("pvlib.")
+        || full.starts_with("earthkit.")
+        || full.starts_with("earthkit_data.")
+        || full.starts_with("earthkit_meteo.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5045,6 +5096,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `glueviz`, `yt`, `pynbody`, `healpy`, `ccdproc`, \
                  `photutils`, `regions`, `reproject`, `casa`, `casatools`, \
                  `casatasks`, `poliastro`, `astroquery`, `astroplan`, \
+                 `metpy`, `iris`, `cfgrib`, `cdsapi`, `climlab`, `siphon`, \
+                 `wrf`, `wrf_python`, `wrfpython`, `pycontrails`, `xclim`, \
+                 `climpred`, `intake_esm`, `pygrib`, `eccodes`, `herbie`, \
+                 `wetterdienst`, `meteostat`, `pvlib`, `earthkit`, \
+                 `earthkit_data`, `earthkit_meteo`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -8533,6 +8589,79 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mastropy"
+        ));
+        // Climate / meteorology forever leftovers after astronomy.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m metpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m iris"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cfgrib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cdsapi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m climlab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m siphon"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wrf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wrf_python"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wrfpython"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pycontrails"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m xclim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m climpred"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m intake_esm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pygrib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m eccodes"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m herbie"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wetterdienst"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m meteostat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pvlib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m earthkit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m earthkit_data"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m earthkit_meteo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m metpy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mmetpy"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"

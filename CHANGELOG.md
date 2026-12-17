@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3359] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m metpy` / `iris` / `cfgrib` / `cdsapi` / `climlab` / `siphon` / `wrf` / `wrf_python` / `wrfpython` / `pycontrails` / `xclim` / `climpred` / `intake_esm` / `pygrib` / `eccodes` / `herbie` / `wetterdienst` / `meteostat` / `pvlib` / `earthkit` / `earthkit_data` / `earthkit_meteo` (climate / meteorology forever leftovers after astronomy / astrophysics hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3358] - 2026-12-17
 
 ### Changed
