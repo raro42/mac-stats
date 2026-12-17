@@ -3501,6 +3501,31 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "psi4"
             | "pyscf"
             | "nwchem"
+            // Bioinformatics / single-cell / genomics forever leftovers after
+            // MD / chem — Discord cannot drive Scanpy / cellxgene / Squidpy /
+            // scvi-tools / QIIME 2 / … that sit forever on interactive
+            // viewers, AnnData pipelines, or local cell-browser serve loops
+            // (distinct from already-blocked GROMACS/LAMMPS MD sims and
+            // snakemake/nextflow workflow engines — these are continuous
+            // local single-cell / genomics hold loops).
+            | "scanpy"
+            | "anndata"
+            | "cellxgene"
+            | "cellxgene_census"
+            | "squidpy"
+            | "scvi"
+            | "scvi_tools"
+            | "muon"
+            | "cellrank"
+            | "scvelo"
+            | "pyscenic"
+            | "scanorama"
+            | "scrublet"
+            | "qiime"
+            | "qiime2"
+            | "multiqc"
+            | "biopython"
+            | "bio"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4253,6 +4278,24 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("psi4.")
         || full.starts_with("pyscf.")
         || full.starts_with("nwchem.")
+        || full.starts_with("scanpy.")
+        || full.starts_with("anndata.")
+        || full.starts_with("cellxgene.")
+        || full.starts_with("cellxgene_census.")
+        || full.starts_with("squidpy.")
+        || full.starts_with("scvi.")
+        || full.starts_with("scvi_tools.")
+        || full.starts_with("muon.")
+        || full.starts_with("cellrank.")
+        || full.starts_with("scvelo.")
+        || full.starts_with("pyscenic.")
+        || full.starts_with("scanorama.")
+        || full.starts_with("scrublet.")
+        || full.starts_with("qiime.")
+        || full.starts_with("qiime2.")
+        || full.starts_with("multiqc.")
+        || full.starts_with("biopython.")
+        || full.starts_with("bio.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4900,6 +4943,10 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `mdanalysis`, `mdtraj`, `hoomd`, `hoomd_blue`, `ase`, \
                  `amber`, `ambertools`, `pytraj`, `namd`, `cp2k`, `psi4`, \
                  `pyscf`, `nwchem`, \
+                 `scanpy`, `anndata`, `cellxgene`, `cellxgene_census`, \
+                 `squidpy`, `scvi`, `scvi_tools`, `muon`, `cellrank`, \
+                 `scvelo`, `pyscenic`, `scanorama`, `scrublet`, `qiime`, \
+                 `qiime2`, `multiqc`, `biopython`, `bio`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -8199,6 +8246,67 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mgromacs"
+        ));
+        // Bioinformatics / single-cell / genomics forever leftovers after MD/chem.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scanpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m anndata"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cellxgene"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cellxgene_census"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m squidpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scvi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scvi_tools"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m muon"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cellrank"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scvelo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyscenic"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scanorama"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scrublet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qiime"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qiime2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m multiqc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m biopython"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scanpy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mscanpy"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
