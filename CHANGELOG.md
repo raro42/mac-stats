@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3345] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m easyocr` / `paddleocr` / `paddle_ocr` / `doctr` / `surya` / `marker` / `marker_pdf` / `keras_ocr` / `mmocr` / `rapidocr` / `cnocr` / `chineseocr` (OCR / document-vision forever leftovers after ASR / Whisper transcription hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3344] - 2026-12-17
 
 ### Changed

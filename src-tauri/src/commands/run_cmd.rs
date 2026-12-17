@@ -3244,6 +3244,24 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "whispercpp"
             | "pyannote"
             | "deepspeech"
+            // OCR / document-vision forever leftovers after ASR / Whisper —
+            // Discord cannot drive EasyOCR / PaddleOCR / docTR / Surya / … that
+            // sit forever on model-download, batch OCR, or local serve loops
+            // (distinct from already-blocked Whisper transcription and
+            // speech_recognition / vosk mic listeners — these are continuous
+            // local OCR / document-vision hold loops).
+            | "easyocr"
+            | "paddleocr"
+            | "paddle_ocr"
+            | "doctr"
+            | "surya"
+            | "marker"
+            | "marker_pdf"
+            | "keras_ocr"
+            | "mmocr"
+            | "rapidocr"
+            | "cnocr"
+            | "chineseocr"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -3814,6 +3832,18 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("whispercpp.")
         || full.starts_with("pyannote.")
         || full.starts_with("deepspeech.")
+        || full.starts_with("easyocr.")
+        || full.starts_with("paddleocr.")
+        || full.starts_with("paddle_ocr.")
+        || full.starts_with("doctr.")
+        || full.starts_with("surya.")
+        || full.starts_with("marker.")
+        || full.starts_with("marker_pdf.")
+        || full.starts_with("keras_ocr.")
+        || full.starts_with("mmocr.")
+        || full.starts_with("rapidocr.")
+        || full.starts_with("cnocr.")
+        || full.starts_with("chineseocr.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4417,6 +4447,9 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `insanely_fast_whisper`, `whisper_timestamped`, `stable_whisper`, \
                  `whisper_ctranslate2`, `whisper_cpp`, `whispercpp`, `pyannote`, \
                  `deepspeech`, \
+                 `easyocr`, `paddleocr`, `paddle_ocr`, `doctr`, `surya`, \
+                 `marker`, `marker_pdf`, `keras_ocr`, `mmocr`, `rapidocr`, \
+                 `cnocr`, `chineseocr`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7093,6 +7126,49 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mwhisper"
+        ));
+        // OCR / document-vision forever leftovers after Whisper ASR.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m easyocr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m paddleocr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m paddle_ocr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m doctr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m surya"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m marker"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m marker_pdf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m keras_ocr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mmocr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rapidocr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cnocr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chineseocr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m easyocr.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -measyocr"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
