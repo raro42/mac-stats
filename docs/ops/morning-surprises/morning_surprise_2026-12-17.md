@@ -1,9 +1,10 @@
 # Morning surprise — 2026-12-17
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after mesh / point-cloud / CAD hang-guards with robotics / physics / RL simulator hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-12-17 06:00) continued after robotics / physics / RL simulator hang-guards with quantum computing / quantum circuit simulator hang-guards.
 
 ## Shipped (keep)
 
+- **v0.1.3353** — RUN_CMD rejects `python -m qiskit` / `cirq` / `pennylane` / `qutip` / `braket` / `amazon_braket` / `pyquil` / `strawberryfields` / `qibo` / `projectq` / `qulacs` / `bluequbit` / `qsharp` / `pytket` / `stim` (quantum computing / quantum circuit simulator forever leftovers after robotics / physics / RL simulator hang-guards).
 - **v0.1.3352** — RUN_CMD rejects `python -m gym` / `gymnasium` / `mujoco` / `pybullet` / `isaacgym` / `isaac_gym` / `isaaclab` / `isaac_lab` / `isaacsim` / `isaac_sim` / `habitat` / `habitat_sim` / `dm_control` / `robosuite` / `mani_skill` / `maniskill` / `panda_gym` / `stable_baselines3` / `stable_baselines` / `sb3` / `mlagents` / `mlagents_envs` (robotics / physics / RL simulator forever leftovers after mesh / point-cloud / CAD hang-guards).
 - **v0.1.3351** — RUN_CMD rejects `python -m open3d` / `trimesh` / `pymeshlab` / `meshlab` / `blender` / `bpy` / `pyrender` / `kaolin` / `pytorch3d` / `pytorch_3d` / `polyscope` / `vedo` / `pyvista` / `mayavi` / `libigl` / `pymesher` / `meshroom` / `alicevision` (mesh / point-cloud / CAD processing forever leftovers after 3D generation / NeRF / Gaussian splat hang-guards).
 - **v0.1.3350** — RUN_CMD rejects `python -m nerfstudio` / `nerf` / `gaussian_splatting` / `gaussiansplatting` / `gsplat` / `threestudio` / `three_studio` / `shap_e` / `shape_e` / `dreamfusion` / `dream_fusion` / `instant_ngp` / `instantngp` / `zero123` / `zero123plus` / `wonder3d` / `triposr` / `openlrm` / `lrm` (3D generation / NeRF / Gaussian splat forever leftovers after video generation / text-to-video hang-guards).
@@ -21,7 +22,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
 - Layout daily: data-poster marked 2026-12-17 earlier; day quota used (dark/neon/futuristic still DUE next layout day).
-- Fuel this tick: robotics / physics / RL simulator hang class after mesh/CAD (not Quiet).
+- Fuel this tick: quantum computing / quantum circuit simulator hang class after robotics/RL (not Quiet).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -30,4 +31,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-16 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through mesh-pointcloud-cad + robotics-physics-rl-sim + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through robotics-physics-rl-sim + quantum-circuit-sim + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit clones.
