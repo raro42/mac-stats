@@ -4,6 +4,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3352] - 2026-12-17
+
+### Changed
+- **RUN_CMD** rejects `python -m gym` / `gymnasium` / `mujoco` / `pybullet` / `isaacgym` / `isaac_gym` / `isaaclab` / `isaac_lab` / `isaacsim` / `isaac_sim` / `habitat` / `habitat_sim` / `dm_control` / `robosuite` / `mani_skill` / `maniskill` / `panda_gym` / `stable_baselines3` / `stable_baselines` / `sb3` / `mlagents` / `mlagents_envs` (robotics / physics / RL simulator forever leftovers after mesh / point-cloud / CAD hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3351] - 2026-12-17
 
 ### Changed

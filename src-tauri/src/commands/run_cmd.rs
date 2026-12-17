@@ -3404,6 +3404,35 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pymesher"
             | "meshroom"
             | "alicevision"
+            // Robotics / physics / RL simulator forever leftovers after mesh /
+            // point-cloud / CAD — Discord cannot drive Gymnasium / MuJoCo /
+            // PyBullet / Isaac / Habitat / … that sit forever on sim viewers,
+            // env step loops, or local RL train hold loops (distinct from
+            // already-blocked Open3D/Blender mesh tools and distributed DL
+            // trainers — these are continuous local robotics / physics /
+            // RL-env hold loops).
+            | "gym"
+            | "gymnasium"
+            | "mujoco"
+            | "pybullet"
+            | "isaacgym"
+            | "isaac_gym"
+            | "isaaclab"
+            | "isaac_lab"
+            | "isaacsim"
+            | "isaac_sim"
+            | "habitat"
+            | "habitat_sim"
+            | "dm_control"
+            | "robosuite"
+            | "mani_skill"
+            | "maniskill"
+            | "panda_gym"
+            | "stable_baselines3"
+            | "stable_baselines"
+            | "sb3"
+            | "mlagents"
+            | "mlagents_envs"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4086,6 +4115,28 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pymesher.")
         || full.starts_with("meshroom.")
         || full.starts_with("alicevision.")
+        || full.starts_with("gym.")
+        || full.starts_with("gymnasium.")
+        || full.starts_with("mujoco.")
+        || full.starts_with("pybullet.")
+        || full.starts_with("isaacgym.")
+        || full.starts_with("isaac_gym.")
+        || full.starts_with("isaaclab.")
+        || full.starts_with("isaac_lab.")
+        || full.starts_with("isaacsim.")
+        || full.starts_with("isaac_sim.")
+        || full.starts_with("habitat.")
+        || full.starts_with("habitat_sim.")
+        || full.starts_with("dm_control.")
+        || full.starts_with("robosuite.")
+        || full.starts_with("mani_skill.")
+        || full.starts_with("maniskill.")
+        || full.starts_with("panda_gym.")
+        || full.starts_with("stable_baselines3.")
+        || full.starts_with("stable_baselines.")
+        || full.starts_with("sb3.")
+        || full.starts_with("mlagents.")
+        || full.starts_with("mlagents_envs.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -4717,6 +4768,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `pyrender`, `kaolin`, `pytorch3d`, `pytorch_3d`, `polyscope`, \
                  `vedo`, `pyvista`, `mayavi`, `libigl`, `pymesher`, `meshroom`, \
                  `alicevision`, \
+                 `gym`, `gymnasium`, `mujoco`, `pybullet`, `isaacgym`, \
+                 `isaac_gym`, `isaaclab`, `isaac_lab`, `isaacsim`, `isaac_sim`, \
+                 `habitat`, `habitat_sim`, `dm_control`, `robosuite`, \
+                 `mani_skill`, `maniskill`, `panda_gym`, `stable_baselines3`, \
+                 `stable_baselines`, `sb3`, `mlagents`, `mlagents_envs`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -7778,6 +7834,79 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mopen3d"
+        ));
+        // Robotics / physics / RL simulator forever leftovers after mesh/CAD.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gym"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gymnasium"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mujoco"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pybullet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m isaacgym"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m isaac_gym"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m isaaclab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m isaac_lab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m isaacsim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m isaac_sim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m habitat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m habitat_sim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dm_control"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m robosuite"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mani_skill"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m maniskill"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m panda_gym"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stable_baselines3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m stable_baselines"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sb3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mlagents"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mlagents_envs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gym.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mgymnasium"
         ));
         assert!(!super::stage_requests_hanging_python_module(
             "python3 -m json.tool"
