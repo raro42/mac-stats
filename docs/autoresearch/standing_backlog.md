@@ -1,3 +1,19 @@
+## 2026-12-17 ~02:14 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after object detection / YOLO / pose — image restoration / super-resolution forever hang class (not Quiet; not yolo clone).
+- Shipped **v0.1.3348** — RUN_CMD rejects `python -m realesrgan` / `real_esrgan` / `gfpgan` / `codeformer` / `esrgan` / `basicvsr` / `basicvsrpp` / `restoreformer` / `facexlib` / `swinir` / `basicsr` / `mmedit` / `mmagic`.
+- Ratchet keep @ 642b36b1c; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through object-detection-yolo-pose + image-restoration-sr + Data Poster Ollama textarea CRT closed; not another Quiet/yolo/realesrgan clone.
+
+## Overnight merge — v0.1.3348
+
+- RUN_CMD python -m realesrgan/real_esrgan/gfpgan/codeformer/esrgan/basicvsr/basicvsrpp/restoreformer/facexlib/swinir/basicsr/mmedit/mmagic reject after object-detection/YOLO/pose hang-guards v0.1.3347 (closes forever image restoration / super-resolution leftovers that slipped past already-blocked Ultralytics detect/pose and face_recognition biometric vision). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan clone.
 ## 2026-12-17 ~01:54 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
