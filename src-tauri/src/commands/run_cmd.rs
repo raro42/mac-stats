@@ -3875,6 +3875,40 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "dynesty"
             | "nestle"
             | "ultranest"
+            // Mathematical optimization / MIP / SDP forever leftovers after
+            // probabilistic programming / Bayesian MCMC — Discord cannot drive
+            // CVXPY / PuLP / OR-Tools / Gurobi / … that sit forever on large
+            // convex / mixed-integer / SDP solve hold loops (distinct from
+            // already-blocked PyMC/Pyro MCMC samplers and
+            // torchtune/ctransformers LLM trainers — these are continuous
+            // mathematical-optimization hold loops).
+            | "cvxpy"
+            | "cvxopt"
+            | "pulp"
+            | "ortools"
+            | "gurobipy"
+            | "mosek"
+            | "casadi"
+            | "pyomo"
+            | "gekko"
+            | "cylp"
+            | "pyscipopt"
+            | "mip"
+            | "python_mip"
+            | "highspy"
+            | "highs"
+            | "coptpy"
+            | "xpress"
+            | "docplex"
+            | "amplpy"
+            | "optlang"
+            | "osqp"
+            | "ecos"
+            | "scs"
+            | "clarabel"
+            | "qpsolvers"
+            | "rsome"
+            | "picos"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4909,6 +4943,33 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("dynesty.")
         || full.starts_with("nestle.")
         || full.starts_with("ultranest.")
+        || full.starts_with("cvxpy.")
+        || full.starts_with("cvxopt.")
+        || full.starts_with("pulp.")
+        || full.starts_with("ortools.")
+        || full.starts_with("gurobipy.")
+        || full.starts_with("mosek.")
+        || full.starts_with("casadi.")
+        || full.starts_with("pyomo.")
+        || full.starts_with("gekko.")
+        || full.starts_with("cylp.")
+        || full.starts_with("pyscipopt.")
+        || full.starts_with("mip.")
+        || full.starts_with("python_mip.")
+        || full.starts_with("highspy.")
+        || full.starts_with("highs.")
+        || full.starts_with("coptpy.")
+        || full.starts_with("xpress.")
+        || full.starts_with("docplex.")
+        || full.starts_with("amplpy.")
+        || full.starts_with("optlang.")
+        || full.starts_with("osqp.")
+        || full.starts_with("ecos.")
+        || full.starts_with("scs.")
+        || full.starts_with("clarabel.")
+        || full.starts_with("qpsolvers.")
+        || full.starts_with("rsome.")
+        || full.starts_with("picos.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5619,6 +5680,11 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `pytensor`, `beanmachine`, `edward2`, `edward`, \
                  `tensorflow_probability`, `tfp`, `blackjax`, `nutpie`, \
                  `emcee`, `dynesty`, `nestle`, `ultranest`, \
+                 `cvxpy`, `cvxopt`, `pulp`, `ortools`, `gurobipy`, `mosek`, \
+                 `casadi`, `pyomo`, `gekko`, `cylp`, `pyscipopt`, `mip`, \
+                 `python_mip`, `highspy`, `highs`, `coptpy`, `xpress`, \
+                 `docplex`, `amplpy`, `optlang`, `osqp`, `ecos`, `scs`, \
+                 `clarabel`, `qpsolvers`, `rsome`, `picos`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -9844,6 +9910,95 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m ultranest"
+        ));
+        // Mathematical optimization / MIP / SDP forever leftovers after
+        // probabilistic programming / Bayesian MCMC.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cvxpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cvxopt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pulp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ortools"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gurobipy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mosek"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m casadi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyomo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gekko"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cylp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyscipopt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mip"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_mip"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m highspy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m highs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m coptpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m xpress"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m docplex"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m amplpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m optlang"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m osqp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ecos"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m clarabel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qpsolvers"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rsome"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m picos"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cvxpy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mcvxpy"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pymc.__main__"

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3370] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m cvxpy` / `cvxopt` / `pulp` / `ortools` / `gurobipy` / `mosek` / `casadi` / `pyomo` / `gekko` / `cylp` / `pyscipopt` / `mip` / `python_mip` / `highspy` / `highs` / `coptpy` / `xpress` / `docplex` / `amplpy` / `optlang` / `osqp` / `ecos` / `scs` / `clarabel` / `qpsolvers` / `rsome` / `picos` (mathematical optimization / MIP / SDP forever leftovers after Bayesian MCMC hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3369] - 2026-12-18
 
 ### Changed
