@@ -977,3 +977,14 @@ Open tasks for this plan are tracked in **agents/006-feature-coder/FEATURE-CODER
 - [x] `cargo test --offline --lib` — **1467** passed, **5** failed (same host-class fast_lane / harness_ops failures noted on #29/#30; unrelated to #31). Focused `kitchen_sla_ops_is_refused` — pass.
 - [x] `cargo build --release` succeeds (**v0.1.3305**). Did not start a second process.
 - [x] GitHub issue **#31** left **OPEN** (mac-stats refuses kitchen board ops; does not implement station / SLA boards).
+
+### Closing reviewer smoke test 2026-12-17 (`agents/004-closing-reviewer/CLOSING-REVIEWER-PROMPT.md` — GitHub #32 root format-patch litter)
+
+- [x] Entry: **`agents/004-closing-reviewer/CLOSING-REVIEWER-PROMPT.md`** — §9 integration checklist consulted (`src/ollama.js` vs `src-tauri/dist/ollama.js` identical; `toggle_cpu_window` / `set_chat_verbosity` in `generate_handler!`; `run_due_monitor_checks` still on the 30s thread). No **FEAT-D\*** for this GitHub issue. No **`pkill -f mac_stats`** (none running on this Linux host).
+- [x] Repo hygiene already on `main` as `0e2e7fead`: root `0001-*.patch` / format-patch litter removed; morning surprise notes stay under `docs/ops/morning-surprises/`; root `/*.patch` gitignored; `scripts/scan_repo_quality.py` fails on any return. Changelog **[Unreleased] Changed** already names the cleanup (order above **[0.1.3357]** intact). Tree at **v0.1.3357**.
+- [x] `cargo check` — pass (dev profile). Linux-only unused IOReport / status-bar warnings; none from the #32 docs/hygiene change.
+- [x] `cargo clippy --all-targets -- -D warnings` — **fail, pre-existing** (hundreds of lints such as `assertions_on_constants`, `manual_is_multiple_of`, `items_after_test_module`). Not caused by #32.
+- [x] `cargo test --offline --lib` — **1467** passed, **5** failed (same host-class fast_lane / harness_ops failures noted on #29/#30/#31; unrelated to #32).
+- [x] `cargo build --release` succeeds (**v0.1.3357**). Did not start a second process.
+- [x] `python3 scripts/scan_repo_quality.py` — FAILS none; no root `*.patch`.
+- [x] GitHub issue **#32** closed by 004.
