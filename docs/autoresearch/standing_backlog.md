@@ -1,3 +1,20 @@
+## 2026-12-17 ~04:56 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after finite-element / CFD solver — molecular dynamics / computational chemistry forever hang class (not Quiet; not fenics clone).
+- Shipped **v0.1.3355** — RUN_CMD rejects `python -m gromacs` / `pygromacs` / `lammps` / `pylammps` / `openmm` / `mdanalysis` / `mdtraj` / `hoomd` / `hoomd_blue` / `ase` / `amber` / `ambertools` / `pytraj` / `namd` / `cp2k` / `psi4` / `pyscf` / `nwchem`.
+- Ratchet keep @ 5e651039e; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-17 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through fem-cfd-solver + md-chem-sim + Data Poster Ollama textarea CRT closed; not another Quiet/fenics/gromacs clone.
+
+## Overnight merge — v0.1.3355
+
+- RUN_CMD python -m gromacs/pygromacs/lammps/pylammps/openmm/mdanalysis/mdtraj/hoomd/hoomd_blue/ase/amber/ambertools/pytraj/namd/cp2k/psi4/pyscf/nwchem reject after FEM/CFD hang-guards v0.1.3354 (closes forever molecular dynamics / computational chemistry leftovers that slipped past already-blocked FEniCS/OpenFOAM continuum solvers and Qiskit/Cirq circuit sims). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs clone.
+
 ## 2026-12-17 ~04:31 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
