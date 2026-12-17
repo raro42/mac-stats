@@ -17353,6 +17353,34 @@ body.theme-data-poster .ollama-settings-popover .popover-body textarea:focus {
   color: color-mix(in srgb, #ebebf5 92%, #0b0b10);
 }
 /*
+ * Dark: Monitors add URL + Ollama settings textarea still rested on 5% white lift
+ * in theme cpu.css while `#chat-input` already CRT on opaque `#0a0a0a` → muddy
+ * slabs next to Add host / in the popover. Data Poster remapped earlier; catch up
+ * with Matrix accent washes on the same shell. Layout-daily dark + standing P2 #14.
+ */
+body.theme-dark .add-monitor-form input {
+  background: #0a0a0a;
+  border-color: color-mix(in srgb, #ffffff 14%, #0a0a0a);
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0a0a0a));
+}
+body.theme-dark .add-monitor-form input:focus {
+  border-color: color-mix(in srgb, var(--accent, #00cc66) 55%, #0a0a0a);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #00cc66) 18%, #0a0a0a);
+  background: color-mix(in srgb, var(--accent, #00cc66) 8%, #0a0a0a);
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0a0a0a));
+}
+body.theme-dark .ollama-settings-popover .popover-body textarea {
+  background: #0a0a0a;
+  border-color: color-mix(in srgb, #00ff00 14%, #0a0a0a);
+  color: color-mix(in srgb, #e6ffe6 92%, #0a0a0a);
+}
+body.theme-dark .ollama-settings-popover .popover-body textarea:focus {
+  border-color: color-mix(in srgb, var(--accent, #00cc66) 55%, #0a0a0a);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #00cc66) 18%, #0a0a0a);
+  background: color-mix(in srgb, var(--accent, #00cc66) 8%, #0a0a0a);
+  color: color-mix(in srgb, #e6ffe6 92%, #0a0a0a);
+}
+/*
  * Data Poster: Monitors filter-miss shell / empty CTA still mixed against early
  * #0e0e14 (.monitors-filter-miss · Down/Slow/Up empty · .monitors-empty-cta) →
  * wrong dark slab on the opaque shell #0b0b10. Catch up to chat-filter-miss

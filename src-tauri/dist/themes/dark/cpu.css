@@ -1725,16 +1725,17 @@ body {
   margin-bottom: 8px;
 }
 
+/* Resting field was 5% white lift on Matrix while #chat-input already sits on
+ * solid CRT #0a0a0a — Monitors add URL must match composer / Data Poster solid-field (#14 / layout-daily). */
 .add-monitor-form input {
   width: 100%;
   padding: 10px;
-  /* Opaque wash — was white glass rgba(255,255,255,0.7) fallback (#14). */
-  border: 1px solid color-mix(in srgb, #ffffff 12%, #0a0a0a);
+  border: 1px solid color-mix(in srgb, #ffffff 14%, #0a0a0a);
   border-radius: 8px;
   font-size: 13px;
   font-family: inherit;
   color: var(--text, var(--ink, inherit));
-  background: color-mix(in srgb, #ffffff 5%, #0a0a0a);
+  background: #0a0a0a;
   box-sizing: border-box;
   margin-bottom: 16px;
 }
@@ -1742,7 +1743,8 @@ body {
 .add-monitor-form input:focus {
   outline: none;
   border-color: color-mix(in srgb, var(--accent, #00cc66) 55%, #0a0a0a);
-  background: #0a0a0a;
+  background: color-mix(in srgb, var(--accent, #00cc66) 8%, #0a0a0a);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #00cc66) 18%, #0a0a0a);
 }
 
 .add-btn-small {
@@ -2054,7 +2056,8 @@ body {
   margin-bottom: 8px;
 }
 
-/* Opaque wash — glass alpha stays in Graphics and Media (#14). */
+/* Resting field was 5% white lift while #chat-input / Monitors URL already sit on
+ * solid CRT #0a0a0a — Ollama URL textarea must match composer solid-field (#14 / layout-daily). */
 .ollama-settings-popover .popover-body textarea {
   width: 100%;
   padding: 10px;
@@ -2064,7 +2067,7 @@ body {
   font-family: inherit;
   line-height: 1.5;
   color: color-mix(in srgb, #e6ffe6 92%, #0a0a0a);
-  background: color-mix(in srgb, #ffffff 5%, #0a0a0a);
+  background: #0a0a0a;
   resize: vertical;
   box-sizing: border-box;
   transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
@@ -2072,10 +2075,10 @@ body {
 
 .ollama-settings-popover .popover-body textarea:focus {
   outline: none;
-  /* Opaque Matrix accent — Apple #007aff lagged --accent / popover focus-visible (#14 / P2; design-review AI Chat). */
-  border-color: color-mix(in srgb, #00cc66 55%, #0a0a0a);
-  background: #0a0a0a;
-  box-shadow: 0 0 0 3px color-mix(in srgb, #00cc66 18%, #0a0a0a);
+  border-color: color-mix(in srgb, var(--accent, #00cc66) 55%, #0a0a0a);
+  /* Accent wash on the same CRT shell — was flat #0a0a0a while resting stayed lifted (#14 / layout-daily). */
+  background: color-mix(in srgb, var(--accent, #00cc66) 8%, #0a0a0a);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #00cc66) 18%, #0a0a0a);
 }
 
 .ollama-settings-popover .popover-actions {
