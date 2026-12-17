@@ -1,3 +1,19 @@
+## 2026-12-17 ~22:45 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (data-poster marked 2026-12-17; dark/neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after structural biology / protein structure — neuroimaging / EEG-MEG / MRI forever hang class (not Quiet; not alphafold clone).
+- Shipped **v0.1.3365** — RUN_CMD rejects `python -m nilearn` / `nibabel` / `dipy` / `fmriprep` / `ants` / `antspyx` / `freesurfer` / `mne` / `mne_bids` / `nipype` / `nipy` / `brainiak` / `mriqc` / `qsiprep` / `smriprep` / `heudiconv` / `pybids` / `nipreps` / `deepmeg` / `mne_connectivity` / `mne_nirs` / `totalspineseg` / `spinalcordtoolbox` / `sct`.
+- Ratchet keep @ 440dbf3ba; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: layout dark when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through structural-biology-protein + neuroimaging-eeg-mri + Data Poster Ollama textarea CRT closed; not another Quiet/alphafold/nilearn clone.
+
+## Overnight merge — v0.1.3365
+
+- RUN_CMD python -m nilearn/nibabel/dipy/fmriprep/ants/antspyx/freesurfer/mne/mne_bids/nipype/nipy/brainiak/mriqc/qsiprep/smriprep/heudiconv/pybids/nipreps/deepmeg/mne_connectivity/mne_nirs/totalspineseg/spinalcordtoolbox/sct reject after structural-biology hang-guards v0.1.3364 (closes forever neuroimaging / EEG-MEG / MRI leftovers that slipped past already-blocked AlphaFold protein structure and Scanpy/QIIME genomics). Design-review grace; layout-daily data-poster marked 2026-12-17. Next: layout dark / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen/rdkit/alphafold/nilearn clone.
 ## 2026-12-17 ~22:20 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).

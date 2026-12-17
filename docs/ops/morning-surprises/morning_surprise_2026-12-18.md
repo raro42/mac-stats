@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-18
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) opened after cheminformatics / drug discovery hang-guards with structural biology / protein structure hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) opened after structural biology / protein structure hang-guards with neuroimaging / EEG-MEG / MRI hang-guards.
 
 ## Shipped (keep)
 
@@ -11,13 +11,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 - **v0.1.3362** — RUN_CMD rejects `python -m pymatgen` / `matminer` / `atomate` / `atomate2` / `custodian` / `pyxtal` / `phonopy` / `phono3py` / `mp_api` / `maggma` / `emmet` / `jarvis` / `jarvis_tools` / `sumo` / `hiphive` / `amset` / `gemmi` / `cctbx` / `dials` / `seekpath` (materials science / crystallography forever leftovers after seismology / geophysics hang-guards).
 - **v0.1.3363** — RUN_CMD rejects `python -m rdkit` / `openbabel` / `pybel` / `deepchem` / `mordred` / `datamol` / `meeko` / `oddt` / `chembl` / `chembl_webresource_client` / `pubchepy` / `pubchempy` / `padelpy` / `indigo` / `moleculekit` / `prolif` / `torchdrug` / `dgllife` / `chemprop` / `molvs` / `autodock` / `vina` / `smina` / `gnina` (cheminformatics / drug discovery forever leftovers after materials science / crystallography hang-guards).
 - **v0.1.3364** — RUN_CMD rejects `python -m alphafold` / `colabfold` / `openfold` / `esmfold` / `omegafold` / `helixfold` / `rosettafold` / `pyrosetta` / `rosetta` / `modeller` / `pymol` / `chimerax` / `chimera` / `nglview` / `biotite` / `prody` / `proteinmpnn` / `rfdiffusion` / `colabdesign` / `immunebuilder` / `foldseek` / `cryosparc` / `relion` (structural biology / protein structure forever leftovers after cheminformatics / drug discovery hang-guards).
+- **v0.1.3365** — RUN_CMD rejects `python -m nilearn` / `nibabel` / `dipy` / `fmriprep` / `ants` / `antspyx` / `freesurfer` / `mne` / `mne_bids` / `nipype` / `nipy` / `brainiak` / `mriqc` / `qsiprep` / `smriprep` / `heudiconv` / `pybids` / `nipreps` / `deepmeg` / `mne_connectivity` / `mne_nirs` / `totalspineseg` / `spinalcordtoolbox` / `sct` (neuroimaging / EEG-MEG / MRI forever leftovers after structural biology / protein structure hang-guards).
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
 - Layout daily: data-poster marked 2026-12-17 earlier; day quota used (dark/neon/futuristic still DUE next layout day).
-- Fuel this tick: structural biology / protein structure hang class after cheminformatics (not Quiet; not rdkit clone).
+- Fuel this tick: neuroimaging / EEG-MEG / MRI hang class after structural biology (not Quiet; not alphafold clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -26,4 +27,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 
 - Layout dark (or neon/futuristic) when day quota opens.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through cheminformatics-drug-discovery + structural-biology-protein + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen/rdkit/alphafold clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through structural-biology-protein + neuroimaging-eeg-mri + Data Poster chat-input / Monitors URL / Ollama settings textarea CRT closed. Not Quiet/Empty/musicgen/whisper/easyocr/face/yolo/realesrgan/animatediff/nerfstudio/open3d/gym/qiskit/fenics/gromacs/scanpy/geopandas/astropy/metpy/oceanspy/obspy/pymatgen/rdkit/alphafold/nilearn clones.
