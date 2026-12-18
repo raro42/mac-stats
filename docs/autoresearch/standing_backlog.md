@@ -1,3 +1,19 @@
+## 2026-12-18 ~20:55 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after CNC / 3D-print / CAM / laser: algorithmic trading / crypto-bot forever hang class (not Quiet; not octoprint or pyvisa clone).
+- Shipped **v0.1.3386**: RUN_CMD rejects `python -m freqtrade` / `hummingbot` / `jesse` / `octobot` / `passivbot` / `cryptofeed` / `ib_insync` / `ibapi` / `vnpy` / `rqalpha` / `blankly` / `tensortrade` / `qlib` / `nautilus_trader` / `nautilus` / `enigma_catalyst` / `quantconnect` / `lean_cli` / `alpaca_trade_api` / `python_binance` / `binance` / `unicorn_binance_websocket_api` / `kucoin` / `krakenex` / `easytrader` / `futu`.
+- Ratchet keep @ ff517ddbe; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops when enabled; no new follower this tick; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only. SoftDisabled/host-env/hang-guards through cnc-3dprint-cam-laser + trading-crypto-bot + Dark CRT closed; not another Quiet/octoprint/freqtrade clone.
+
+## Overnight merge: v0.1.3386
+
+- RUN_CMD python -m freqtrade/hummingbot/jesse/octobot/passivbot/cryptofeed/ib_insync/ibapi/vnpy/rqalpha/blankly/tensortrade/qlib/nautilus_trader/nautilus/enigma_catalyst/quantconnect/lean_cli/alpaca_trade_api/python_binance/binance/unicorn_binance_websocket_api/kucoin/krakenex/easytrader/futu reject after CNC / 3D-print / CAM / laser hang-guards v0.1.3385 (closes forever algorithmic trading / crypto-bot leftovers that slipped past already-blocked CNC printer hosts and lab-automation protocol runs). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only. Not another Quiet-*/Empty-*/octoprint/freqtrade clone.
 ## 2026-12-18 ~20:30 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
