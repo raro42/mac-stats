@@ -3909,6 +3909,41 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "qpsolvers"
             | "rsome"
             | "picos"
+            // SAT / SMT / constraint programming forever leftovers after
+            // mathematical optimization / MIP / SDP — Discord cannot drive
+            // Z3 / CVC5 / PySAT / MiniZinc / Clingo / … that sit forever on
+            // large SAT / SMT / ASP / CSP solve hold loops (distinct from
+            // already-blocked CVXPY/PuLP/OR-Tools MIP/SDP solvers and
+            // PyMC/Pyro MCMC samplers — these are continuous
+            // SAT/SMT/constraint-programming hold loops).
+            | "z3"
+            | "z3solver"
+            | "z3_solver"
+            | "cvc5"
+            | "yices"
+            | "yices2"
+            | "pysat"
+            | "python_sat"
+            | "minizinc"
+            | "pymzn"
+            | "numberjack"
+            | "python_constraint"
+            | "constraint"
+            | "clingo"
+            | "clingcon"
+            | "potassco"
+            | "pycosat"
+            | "pysmt"
+            | "bitwuzla"
+            | "boolector"
+            | "mathsat"
+            | "glucose"
+            | "kissat"
+            | "cadical"
+            | "minisat"
+            | "clasp"
+            | "gringo"
+            | "sugar"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -4970,6 +5005,34 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("qpsolvers.")
         || full.starts_with("rsome.")
         || full.starts_with("picos.")
+        || full.starts_with("z3.")
+        || full.starts_with("z3solver.")
+        || full.starts_with("z3_solver.")
+        || full.starts_with("cvc5.")
+        || full.starts_with("yices.")
+        || full.starts_with("yices2.")
+        || full.starts_with("pysat.")
+        || full.starts_with("python_sat.")
+        || full.starts_with("minizinc.")
+        || full.starts_with("pymzn.")
+        || full.starts_with("numberjack.")
+        || full.starts_with("python_constraint.")
+        || full.starts_with("constraint.")
+        || full.starts_with("clingo.")
+        || full.starts_with("clingcon.")
+        || full.starts_with("potassco.")
+        || full.starts_with("pycosat.")
+        || full.starts_with("pysmt.")
+        || full.starts_with("bitwuzla.")
+        || full.starts_with("boolector.")
+        || full.starts_with("mathsat.")
+        || full.starts_with("glucose.")
+        || full.starts_with("kissat.")
+        || full.starts_with("cadical.")
+        || full.starts_with("minisat.")
+        || full.starts_with("clasp.")
+        || full.starts_with("gringo.")
+        || full.starts_with("sugar.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5685,6 +5748,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `python_mip`, `highspy`, `highs`, `coptpy`, `xpress`, \
                  `docplex`, `amplpy`, `optlang`, `osqp`, `ecos`, `scs`, \
                  `clarabel`, `qpsolvers`, `rsome`, `picos`, \
+                 `z3`, `z3solver`, `z3_solver`, `cvc5`, `yices`, `yices2`, \
+                 `pysat`, `python_sat`, `minizinc`, `pymzn`, `numberjack`, \
+                 `python_constraint`, `constraint`, `clingo`, `clingcon`, \
+                 `potassco`, `pycosat`, `pysmt`, `bitwuzla`, `boolector`, \
+                 `mathsat`, `glucose`, `kissat`, `cadical`, `minisat`, \
+                 `clasp`, `gringo`, `sugar`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -9993,6 +10062,98 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m picos"
+        ));
+        // SAT / SMT / constraint programming forever leftovers after
+        // mathematical optimization / MIP / SDP.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m z3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m z3solver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m z3_solver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cvc5"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yices"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yices2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pysat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_sat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m minizinc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymzn"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m numberjack"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_constraint"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m constraint"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m clingo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m clingcon"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m potassco"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pycosat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pysmt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bitwuzla"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m boolector"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mathsat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m glucose"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kissat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cadical"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m minisat"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m clasp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gringo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sugar"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m z3.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mz3"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m cvxpy.__main__"

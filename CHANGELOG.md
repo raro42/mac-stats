@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3371] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m z3` / `z3solver` / `z3_solver` / `cvc5` / `yices` / `yices2` / `pysat` / `python_sat` / `minizinc` / `pymzn` / `numberjack` / `python_constraint` / `constraint` / `clingo` / `clingcon` / `potassco` / `pycosat` / `pysmt` / `bitwuzla` / `boolector` / `mathsat` / `glucose` / `kissat` / `cadical` / `minisat` / `clasp` / `gringo` / `sugar` (SAT / SMT / constraint programming forever leftovers after mathematical optimization / MIP / SDP hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3370] - 2026-12-18
 
 ### Changed
