@@ -1,3 +1,20 @@
+## 2026-12-18 ~01:05 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after mathematical optimization / MIP / SDP — SAT / SMT / constraint programming forever hang class (not Quiet; not cvxpy clone).
+- Shipped **v0.1.3371** — RUN_CMD rejects `python -m z3` / `z3solver` / `z3_solver` / `cvc5` / `yices` / `yices2` / `pysat` / `python_sat` / `minizinc` / `pymzn` / `numberjack` / `python_constraint` / `constraint` / `clingo` / `clingcon` / `potassco` / `pycosat` / `pysmt` / `bitwuzla` / `boolector` / `mathsat` / `glucose` / `kissat` / `cadical` / `minisat` / `clasp` / `gringo` / `sugar`.
+- Ratchet keep @ 1d10d54f8; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through math-opt-mip-sdp + sat-smt-constraint + Dark CRT closed; not another Quiet/cvxpy/z3 clone.
+
+## Overnight merge — v0.1.3371
+
+- RUN_CMD python -m z3/z3solver/z3_solver/cvc5/yices/yices2/pysat/python_sat/minizinc/pymzn/numberjack/python_constraint/constraint/clingo/clingcon/potassco/pycosat/pysmt/bitwuzla/boolector/mathsat/glucose/kissat/cadical/minisat/clasp/gringo/sugar reject after mathematical optimization hang-guards v0.1.3370 (closes forever SAT / SMT / constraint programming leftovers that slipped past already-blocked CVXPY MIP/SDP and PyMC MCMC). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/cvxpy/z3 clone.
+
 ## 2026-12-18 ~00:42 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).

@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-18
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) kept shipping hang-guards, then a Dark CRT layout fix, then mathematical optimization hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) kept shipping hang-guards, then a Dark CRT layout fix, then mathematical optimization hang-guards, then SAT/SMT/constraint hang-guards.
 
 ## Shipped (keep)
 
@@ -17,13 +17,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 - **v0.1.3368** — RUN_CMD rejects probabilistic programming / Bayesian MCMC forever leftovers (pymc / pyro / …).
 - **v0.1.3369** — Dark layout-daily: Monitors add URL + Ollama settings URL textarea rest on solid CRT `#0a0a0a` (was 5% white lift) with Matrix accent focus wash, matching `#chat-input` / Data Poster solid-field parity.
 - **v0.1.3370** — RUN_CMD rejects mathematical optimization / MIP / SDP forever leftovers (cvxpy / pulp / ortools / …).
+- **v0.1.3371** — RUN_CMD rejects SAT / SMT / constraint programming forever leftovers (z3 / cvc5 / pysat / minizinc / clingo / …).
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
 - Layout daily: dark marked 2026-12-18 (data-poster 2026-12-17); neon/futuristic still due next layout day.
-- Fuel latest tick: mathematical optimization / MIP / SDP hang class after Bayesian MCMC (not Quiet; not pymc clone).
+- Fuel latest tick: SAT / SMT / constraint programming hang class after mathematical optimization / MIP / SDP (not Quiet; not cvxpy clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -32,4 +33,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 
 - Neon / futuristic layout when day quota opens.
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through bayesian-mcmc + Dark CRT + math-opt-mip-sdp closed. Not Quiet/Empty/pymc/cvxpy clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through math-opt-mip-sdp + sat-smt-constraint + Dark CRT closed. Not Quiet/Empty/cvxpy/z3 clones.
