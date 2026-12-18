@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3376] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m freecad` / `cadquery` / `build123d` / `solidpython` / `solidpython2` / `pythonocc` / `pythonocc_core` / `occ` / `ocp` / `cq_editor` / `cqgi` / `cqparts` / `cqmore` / `jupyter_cadquery` / `cadquery_ocp` / `pyocct` / `rhino3dm` / `rhinoscriptsyntax` / `rhino` / `ghpython` / `compas` / `compas_cad` / `specklepy` / `speckle` / `ifcopenshell` / `ifc` / `ezdxf` / `pymadcad` / `madcad` / `pya` / `klayout` (parametric CAD / mechanical design forever leftovers after circuit SPICE / EDA / HDL hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3375] - 2026-12-18
 
 ### Changed

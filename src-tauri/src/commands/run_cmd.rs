@@ -4107,6 +4107,44 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "openlane"
             | "openroad"
             | "yosys"
+            // Parametric CAD / mechanical design forever leftovers after
+            // circuit SPICE / EDA / HDL — Discord cannot drive FreeCAD /
+            // CadQuery / build123d / pythonOCC / Rhino / … that sit forever
+            // on interactive CAD documents, GUI/document servers, or
+            // parametric rebuild hold loops (distinct from already-blocked
+            // KiCad/GDSFactory electronics layout and Blender/trimesh mesh
+            // tools — these are continuous mechanical CAD / BREP hold loops).
+            | "freecad"
+            | "cadquery"
+            | "build123d"
+            | "solidpython"
+            | "solidpython2"
+            | "pythonocc"
+            | "pythonocc_core"
+            | "occ"
+            | "ocp"
+            | "cq_editor"
+            | "cqgi"
+            | "cqparts"
+            | "cqmore"
+            | "jupyter_cadquery"
+            | "cadquery_ocp"
+            | "pyocct"
+            | "rhino3dm"
+            | "rhinoscriptsyntax"
+            | "rhino"
+            | "ghpython"
+            | "compas"
+            | "compas_cad"
+            | "specklepy"
+            | "speckle"
+            | "ifcopenshell"
+            | "ifc"
+            | "ezdxf"
+            | "pymadcad"
+            | "madcad"
+            | "pya"
+            | "klayout"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5330,6 +5368,37 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("openlane.")
         || full.starts_with("openroad.")
         || full.starts_with("yosys.")
+        || full.starts_with("freecad.")
+        || full.starts_with("cadquery.")
+        || full.starts_with("build123d.")
+        || full.starts_with("solidpython.")
+        || full.starts_with("solidpython2.")
+        || full.starts_with("pythonocc.")
+        || full.starts_with("pythonocc_core.")
+        || full.starts_with("occ.")
+        || full.starts_with("ocp.")
+        || full.starts_with("cq_editor.")
+        || full.starts_with("cqgi.")
+        || full.starts_with("cqparts.")
+        || full.starts_with("cqmore.")
+        || full.starts_with("jupyter_cadquery.")
+        || full.starts_with("cadquery_ocp.")
+        || full.starts_with("pyocct.")
+        || full.starts_with("rhino3dm.")
+        || full.starts_with("rhinoscriptsyntax.")
+        || full.starts_with("rhino.")
+        || full.starts_with("ghpython.")
+        || full.starts_with("compas.")
+        || full.starts_with("compas_cad.")
+        || full.starts_with("specklepy.")
+        || full.starts_with("speckle.")
+        || full.starts_with("ifcopenshell.")
+        || full.starts_with("ifc.")
+        || full.starts_with("ezdxf.")
+        || full.starts_with("pymadcad.")
+        || full.starts_with("madcad.")
+        || full.starts_with("pya.")
+        || full.starts_with("klayout.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6078,6 +6147,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `ltspice`, `pyltspice`, `hspice`, `myhdl`, `cocotb`, \
                  `amaranth`, `nmigen`, `pyrtl`, `pyverilog`, \
                  `siliconcompiler`, `openlane`, `openroad`, `yosys`, \
+                 `freecad`, `cadquery`, `build123d`, `solidpython`, \
+                 `solidpython2`, `pythonocc`, `pythonocc_core`, `occ`, `ocp`, \
+                 `cq_editor`, `cqgi`, `cqparts`, `cqmore`, `jupyter_cadquery`, \
+                 `cadquery_ocp`, `pyocct`, `rhino3dm`, `rhinoscriptsyntax`, \
+                 `rhino`, `ghpython`, `compas`, `compas_cad`, `specklepy`, \
+                 `speckle`, `ifcopenshell`, `ifc`, `ezdxf`, `pymadcad`, \
+                 `madcad`, `pya`, `klayout`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -10888,6 +10964,107 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m yosys"
+        ));
+        // Parametric CAD / mechanical design forever leftovers after circuit
+        // SPICE / EDA / HDL.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m freecad"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cadquery"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m build123d"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m solidpython"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m solidpython2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pythonocc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pythonocc_core"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m occ"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ocp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cq_editor"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cqgi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cqparts"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cqmore"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jupyter_cadquery"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cadquery_ocp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyocct"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rhino3dm"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rhinoscriptsyntax"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rhino"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ghpython"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m compas"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m compas_cad"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m specklepy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m speckle"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ifcopenshell"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ifc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ezdxf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymadcad"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m madcad"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pya"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m klayout"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m freecad.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mfreecad"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pyspice.__main__"
