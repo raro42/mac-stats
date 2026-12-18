@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-18
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) kept shipping hang-guards, then a Dark CRT layout fix, then mathematical optimization hang-guards, then SAT/SMT/constraint hang-guards, then formal verification hang-guards, then computer algebra / symbolic math hang-guards, then control systems / dynamical ODE-DAE hang-guards, then circuit SPICE / EDA / HDL hang-guards, then parametric CAD / mechanical design hang-guards, then power systems / electrical grid hang-guards, then network simulation / SDN hang-guards, then software-defined radio / wireless PHY hang-guards, then robotics middleware / ROS hang-guards, then UAV / drone / autopilot / MAVLink hang-guards, then automotive / CAN / traffic sim hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) kept shipping hang-guards, then a Dark CRT layout fix, then mathematical optimization hang-guards, then SAT/SMT/constraint hang-guards, then formal verification hang-guards, then computer algebra / symbolic math hang-guards, then control systems / dynamical ODE-DAE hang-guards, then circuit SPICE / EDA / HDL hang-guards, then parametric CAD / mechanical design hang-guards, then power systems / electrical grid hang-guards, then network simulation / SDN hang-guards, then software-defined radio / wireless PHY hang-guards, then robotics middleware / ROS hang-guards, then UAV / drone / autopilot / MAVLink hang-guards, then automotive / CAN / traffic sim hang-guards, then industrial PLC / SCADA / building automation hang-guards.
 
 ## Shipped (keep)
 
@@ -29,13 +29,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 - **v0.1.3380** — RUN_CMD rejects robotics middleware / ROS forever leftovers (ros / rospy / rclpy / gazebo / rviz / moveit / nav2 / webots / …).
 - **v0.1.3381** — RUN_CMD rejects UAV / drone / autopilot / MAVLink forever leftovers (pymavlink / dronekit / mavsdk / ardupilot / px4 / airsim / tello / cflib / …).
 - **v0.1.3382** — RUN_CMD rejects automotive / CAN / traffic sim forever leftovers (can / cantools / carla / scenic / sumo / traci / beamngpy / metadrive / obd / …).
+- **v0.1.3383** — RUN_CMD rejects industrial PLC / SCADA / building automation forever leftovers (pymodbus / opcua / snap7 / bacnet / knx / homeassistant / zigpy / pylogix / …).
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
 - Layout daily: dark marked 2026-12-18 (data-poster 2026-12-17); neon/futuristic still due next layout day.
-- Fuel latest tick: automotive / CAN / traffic sim hang class after UAV / drone / MAVLink (not Quiet; not pymavlink or gymnasium clone).
+- Fuel latest tick: industrial PLC / SCADA / building automation hang class after automotive / CAN / traffic sim (not Quiet; not can or carla clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.

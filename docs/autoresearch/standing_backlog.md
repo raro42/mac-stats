@@ -1,3 +1,19 @@
+## 2026-12-18 ~05:50 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after automotive / CAN / traffic sim — industrial PLC / SCADA / building automation forever hang class (not Quiet; not can or carla clone).
+- Shipped **v0.1.3383** — RUN_CMD rejects `python -m pymodbus` / `modbus` / `modbus_tk` / `minimalmodbus` / `umodbus` / `opcua` / `asyncua` / `opcua_asyncio` / `snap7` / `python_snap7` / `pyads` / `bacnet` / `bac0` / `bacpypes` / `bacpypes3` / `knx` / `xknx` / `knxproj` / `homeassistant` / `home_assistant` / `hass` / `hassapi` / `zigpy` / `zha` / `zigbee` / `zwave` / `zwave_js` / `python_openzwave` / `openzwave` / `openhab` / `pylogix` / `pycomm3` / `cpppo` / `etherip` / `pyfirmata` / `firmata`.
+- Ratchet keep @ f1769bd1f; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through automotive-can-traffic-sim + industrial-plc-scada-building + Dark CRT closed; not another Quiet/can/pymodbus clone.
+
+## Overnight merge — v0.1.3383
+
+- RUN_CMD python -m pymodbus/modbus/modbus_tk/minimalmodbus/umodbus/opcua/asyncua/opcua_asyncio/snap7/python_snap7/pyads/bacnet/bac0/bacpypes/bacpypes3/knx/xknx/knxproj/homeassistant/home_assistant/hass/hassapi/zigpy/zha/zigbee/zwave/zwave_js/python_openzwave/openzwave/openhab/pylogix/pycomm3/cpppo/etherip/pyfirmata/firmata reject after automotive / CAN / traffic sim hang-guards v0.1.3382 (closes forever industrial PLC / SCADA / building automation leftovers that slipped past already-blocked Gymnasium/MuJoCo RL envs, ROS / Gazebo robot middleware, UAV / MAVLink autopilot hold loops, and automotive / CAN / traffic-sim hold loops). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/can/pymodbus clone.
 ## 2026-12-18 ~05:29 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
