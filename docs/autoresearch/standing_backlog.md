@@ -1,3 +1,20 @@
+## 2026-12-18 ~21:45 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: design-review Agent Ops keyboard tips. Space already activated health/overview cards, tabs, Clear, file tabs, Save/Load/Back, preview Copy/Load, Refresh. Hints only named Enter. Insights stay Enter-only (Space previews the line). Not Quiet; not another RUN_CMD hang-class clone.
+- Shipped **v0.1.3388**: Agent Ops kb-hints name Enter / Space on those controls; all theme HTML seeds match.
+- Ratchet keep @ 18ea20283; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo/milestone; no like; no send.
+- Next fuel: neon/futuristic layout when day quota opens 2026-12-19. Agent Ops chip-bar hints still say Enter selects. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3388
+
+- Agent Ops keyboard tips name Space next to Enter after modern chat / social bot SDK hang-guards v0.1.3387. Tips match real activate keys. Design-review grace polish-without-capture (feature-agent-ops). Layout-daily dark marked 2026-12-18. Next: neon/futuristic layout next day. Not another Quiet-*/Empty-*/discord clone.
+
 ## 2026-12-18 ~21:20 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
