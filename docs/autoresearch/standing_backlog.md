@@ -1,3 +1,19 @@
+## 2026-12-18 ~02:13 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after computer algebra / symbolic mathematics — control systems / dynamical systems / ODE-DAE forever hang class (not Quiet; not sympy clone).
+- Shipped **v0.1.3374** — RUN_CMD rejects `python -m control` / `python_control` / `pythoncontrol` / `slycot` / `harold` / `do_mpc` / `dompc` / `acados` / `acados_template` / `rockit` / `mpcpy` / `matlab` / `matlab_engine` / `matlabengine` / `underactuated` / `pydy` / `pydae` / `assimulo` / `sundials` / `scikits_odes` / `odespy` / `diffeqpy` / `jitcdde` / `jitcode` / `pydelay` / `pyodesys` / `pyfmi` / `fmpy` / `omc` / `ompython` / `modelica` / `dymola`.
+- Ratchet keep @ 930ca2f2b; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through computer-algebra-symbolic-math + control-systems-dynamical-ode-dae + Dark CRT closed; not another Quiet/sympy/control clone.
+
+## Overnight merge — v0.1.3374
+
+- RUN_CMD python -m control/python_control/pythoncontrol/slycot/harold/do_mpc/dompc/acados/acados_template/rockit/mpcpy/matlab/matlab_engine/matlabengine/underactuated/pydy/pydae/assimulo/sundials/scikits_odes/odespy/diffeqpy/jitcdde/jitcode/pydelay/pyodesys/pyfmi/fmpy/omc/ompython/modelica/dymola reject after computer algebra hang-guards v0.1.3373 (closes forever control systems / dynamical systems / ODE-DAE leftovers that slipped past already-blocked SymPy/Sage CAS and CVXPY/CasADi MIP). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/sympy/control clone.
 ## 2026-12-18 ~01:52 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
