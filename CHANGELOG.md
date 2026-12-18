@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3373] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m sympy` / `sage` / `sagemath` / `sage_all` / `gap` / `gappy` / `libgap` / `singular` / `pysingular` / `maxima` / `pymaxima` / `giac` / `giacpy` / `pari` / `cypari` / `cypari2` / `flint` / `python_flint` / `pyflint` / `macaulay2` / `macaulay` / `cadabra` / `cadabra2` / `polymake` / `pypolymake` / `normaliz` / `pynormaliz` / `wolfram` / `wolframclient` / `mathematica` / `octave` / `oct2py` / `fricas` / `openaxiom` (computer algebra / symbolic mathematics forever leftovers after formal verification / theorem proving hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3372] - 2026-12-18
 
 ### Changed

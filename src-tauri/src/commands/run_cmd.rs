@@ -3983,6 +3983,47 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "cvc4"
             | "alectryon"
             | "mathlib"
+            // Computer algebra / symbolic mathematics forever leftovers after
+            // formal verification / theorem proving — Discord cannot drive
+            // SymPy / Sage / GAP / Singular / Maxima / PARI / … that sit
+            // forever on interactive CAS sessions or hard symbolic search
+            // (distinct from already-blocked Lean/Coq/Isabelle theorem
+            // provers and Z3/CVC5 SAT/SMT — these are continuous symbolic
+            // algebra / Gröbner / integral hold loops).
+            | "sympy"
+            | "sage"
+            | "sagemath"
+            | "sage_all"
+            | "gap"
+            | "gappy"
+            | "libgap"
+            | "singular"
+            | "pysingular"
+            | "maxima"
+            | "pymaxima"
+            | "giac"
+            | "giacpy"
+            | "pari"
+            | "cypari"
+            | "cypari2"
+            | "flint"
+            | "python_flint"
+            | "pyflint"
+            | "macaulay2"
+            | "macaulay"
+            | "cadabra"
+            | "cadabra2"
+            | "polymake"
+            | "pypolymake"
+            | "normaliz"
+            | "pynormaliz"
+            | "wolfram"
+            | "wolframclient"
+            | "mathematica"
+            | "octave"
+            | "oct2py"
+            | "fricas"
+            | "openaxiom"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5104,6 +5145,40 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("cvc4.")
         || full.starts_with("alectryon.")
         || full.starts_with("mathlib.")
+        || full.starts_with("sympy.")
+        || full.starts_with("sage.")
+        || full.starts_with("sagemath.")
+        || full.starts_with("sage_all.")
+        || full.starts_with("gap.")
+        || full.starts_with("gappy.")
+        || full.starts_with("libgap.")
+        || full.starts_with("singular.")
+        || full.starts_with("pysingular.")
+        || full.starts_with("maxima.")
+        || full.starts_with("pymaxima.")
+        || full.starts_with("giac.")
+        || full.starts_with("giacpy.")
+        || full.starts_with("pari.")
+        || full.starts_with("cypari.")
+        || full.starts_with("cypari2.")
+        || full.starts_with("flint.")
+        || full.starts_with("python_flint.")
+        || full.starts_with("pyflint.")
+        || full.starts_with("macaulay2.")
+        || full.starts_with("macaulay.")
+        || full.starts_with("cadabra.")
+        || full.starts_with("cadabra2.")
+        || full.starts_with("polymake.")
+        || full.starts_with("pypolymake.")
+        || full.starts_with("normaliz.")
+        || full.starts_with("pynormaliz.")
+        || full.starts_with("wolfram.")
+        || full.starts_with("wolframclient.")
+        || full.starts_with("mathematica.")
+        || full.starts_with("octave.")
+        || full.starts_with("oct2py.")
+        || full.starts_with("fricas.")
+        || full.starts_with("openaxiom.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5831,6 +5906,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `cbmc`, `esbmc`, `why3`, `frama_c`, `framac`, `dafny`, \
                  `klee`, `vampire`, `eprover`, `prover9`, `spass`, `cvc4`, \
                  `alectryon`, `mathlib`, \
+                 `sympy`, `sage`, `sagemath`, `sage_all`, `gap`, `gappy`, \
+                 `libgap`, `singular`, `pysingular`, `maxima`, `pymaxima`, \
+                 `giac`, `giacpy`, `pari`, `cypari`, `cypari2`, `flint`, \
+                 `python_flint`, `pyflint`, `macaulay2`, `macaulay`, \
+                 `cadabra`, `cadabra2`, `polymake`, `pypolymake`, `normaliz`, \
+                 `pynormaliz`, `wolfram`, `wolframclient`, `mathematica`, \
+                 `octave`, `oct2py`, `fricas`, `openaxiom`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -10323,6 +10405,116 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m mathlib"
+        ));
+        // Computer algebra / symbolic mathematics forever leftovers after
+        // formal verification / theorem proving.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sympy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sage"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sagemath"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sage_all"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gap"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gappy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m libgap"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m singular"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pysingular"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m maxima"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymaxima"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m giac"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m giacpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pari"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cypari"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cypari2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flint"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_flint"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyflint"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m macaulay2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m macaulay"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cadabra"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cadabra2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m polymake"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pypolymake"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m normaliz"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pynormaliz"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wolfram"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m wolframclient"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mathematica"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m octave"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m oct2py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fricas"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openaxiom"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sympy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -msympy"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m lean.__main__"
