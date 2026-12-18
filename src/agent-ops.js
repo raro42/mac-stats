@@ -10351,6 +10351,28 @@ function formatOpsDigestStaleHintAsSummary(hint) {
     };
 }
 
+/** Latency p50 / mean / max → run preview shape (Load into AI Chat). */
+function formatOpsLatencyAsSummary(p50Ms, meanMs, maxMs, latSample, turns) {
+    const fmt = (ms) =>
+        Number(ms) >= 1000 ? `${(Number(ms) / 1000).toFixed(1)}s` : `${Math.round(Number(ms) || 0)} ms`;
+    const sampleBit =
+        Number.isFinite(Number(latSample)) && Number(latSample) > 0
+            ? `\nsample: ${Number(latSample)}/${Number(turns) || 0}`
+            : '';
+    const text =
+        `Latency\np50: ${fmt(p50Ms)}\nmean: ${fmt(meanMs)}\nmax: ${fmt(maxMs)}${sampleBit}`;
+    return {
+        ts: '',
+        lane: 'latency',
+        tools: [],
+        question_preview: text,
+        ok: true,
+        request_id: '',
+        _candidateKind: 'latency',
+        _candidateReason: 'Agent Ops Runs latency summary',
+    };
+}
+
 /** Discord gateway status → run preview shape (Load into AI Chat). */
 function formatOpsDiscordGatewayAsSummary(gateway) {
     const text = String(gateway || '').trim();
@@ -11037,9 +11059,13 @@ function renderOpsRuns(insights) {
                 line.title = 'Click to preview · Enter / double-click to load into AI Chat';
                 wireOpsInsightRunLine(
                     line,
-                    `Latency\np50: ${Math.round(p50Ms)} ms\nmean: ${Math.round(meanMs)} ms\nmax: ${Math.round(maxMs)} ms${
-                        Number.isFinite(latSample) ? `\nsample: ${latSample}/${insights.turns}` : ''
-                    }`
+                    formatOpsLatencyAsSummary(
+                        p50Ms,
+                        meanMs,
+                        maxMs,
+                        latSample,
+                        insights.turns
+                    )
                 );
                 card.appendChild(line);
             } else {

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3393] - 2026-12-18
+
+### Fixed
+- Runs Insights Latency now previews p50 / mean / max. Clicking the line used to store a raw string, so the preview painted a fake FAIL run with None yet fields. Enter still loads the latency summary into chat, because Space only previews the line.
+
 ## [0.1.3392] - 2026-12-18
 
 ### Changed
