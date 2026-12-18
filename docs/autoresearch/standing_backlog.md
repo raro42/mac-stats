@@ -1,3 +1,20 @@
+## 2026-12-18 ~23:10 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3390. Agent Ops Load into AI Chat already fired on Space. Titles, status lines, list tips, and the tab hint still said Enter. Insights stay Enter-only. Not Quiet; not another 3390 or RUN_CMD hang-class clone.
+- Shipped **v0.1.3391**: Agent Ops Load into AI Chat tips name Enter / Space. Theme HTML seeds match.
+- Ratchet keep @ 83f9fafa2; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications MCP mentions blocked on billing scope; followers skim, no new follower (giutheginger already logged); Following skim skipped promo/meme/signup; no like; no send.
+- Next fuel: neon/futuristic layout when day quota opens 2026-12-19. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3391
+
+- Agent Ops Load into AI Chat tips name Space next to Enter after leftover activate-control tips v0.1.3390. Space already loaded previews. Insights stay Enter-only. Design-review grace polish-without-capture. Layout-daily dark marked 2026-12-18. Next: neon/futuristic layout next day. Not another Quiet-*/Empty-*/3390/discord clone.
+
 ## 2026-12-18 ~22:45 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
