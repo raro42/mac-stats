@@ -1,3 +1,19 @@
+## 2026-12-18 ~03:49 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after power systems / electrical grid — network simulation / SDN / network emulator forever hang class (not Quiet; not pandapower clone).
+- Shipped **v0.1.3378** — RUN_CMD rejects `python -m mininet` / `mininet_wifi` / `containernet` / `comnetsemu` / `ns3` / `ns` / `nsnam` / `omnetpp` / `omnet` / `inet` / `ryu` / `ryu_manager` / `pox` / `faucet` / `os_ken` / `osken` / `p4runtime` / `bmv2` / `behavioral_model` / `simple_switch` / `simple_switch_grpc` / `gns3` / `gns3server` / `core_emu` / `coreemu` / `imunes` / `kathara` / `netkit` / `vnx` / `dynamips` / `iouyap` / `vpcs` / `unetlab` / `eve_ng` / `eveng`.
+- Ratchet keep @ 0a96e395a; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through power-systems-electrical-grid + network-sim-sdn + Dark CRT closed; not another Quiet/pandapower/mininet clone.
+
+## Overnight merge — v0.1.3378
+
+- RUN_CMD python -m mininet/mininet_wifi/containernet/comnetsemu/ns3/ns/nsnam/omnetpp/omnet/inet/ryu/ryu_manager/pox/faucet/os_ken/osken/p4runtime/bmv2/behavioral_model/simple_switch/simple_switch_grpc/gns3/gns3server/core_emu/coreemu/imunes/kathara/netkit/vnx/dynamips/iouyap/vpcs/unetlab/eve_ng/eveng reject after power systems hang-guards v0.1.3377 (closes forever network simulation / SDN / network emulator leftovers that slipped past already-blocked pandapower electrical grids and scapy/pyshark packet capture). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/pandapower/mininet clone.
 ## 2026-12-18 ~03:28 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
