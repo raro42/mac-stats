@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3375] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m pyspice` / `spice` / `spiceypy` / `ngspice` / `pyngspice` / `ahkab` / `lcapy` / `skidl` / `pyeda` / `gdsfactory` / `gdstk` / `gdspy` / `phidl` / `kicad` / `pcbnew` / `eeschema` / `pykicad` / `skrf` / `scikit_rf` / `qucs` / `qucsator` / `xyce` / `pyxyce` / `ltspice` / `pyltspice` / `hspice` / `myhdl` / `cocotb` / `amaranth` / `nmigen` / `pyrtl` / `pyverilog` / `siliconcompiler` / `openlane` / `openroad` / `yosys` (circuit SPICE / EDA / HDL forever leftovers after control systems / dynamical ODE-DAE hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3374] - 2026-12-18
 
 ### Changed

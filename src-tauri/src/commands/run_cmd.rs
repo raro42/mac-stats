@@ -4063,6 +4063,50 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "ompython"
             | "modelica"
             | "dymola"
+            // Circuit SPICE / EDA / HDL forever leftovers after control
+            // systems / dynamical ODE-DAE — Discord cannot drive PySpice /
+            // ngspice / Ahkab / SKiDL / GDSFactory / cocotb / Amaranth / …
+            // that sit forever on transient SPICE sims, layout DRC, or HDL
+            // testbench event loops (distinct from already-blocked
+            // python-control / Assimulo plant sims and Qiskit quantum
+            // circuit sims — these are classical electronics netlist /
+            // PCB / silicon hold loops).
+            | "pyspice"
+            | "spice"
+            | "spiceypy"
+            | "ngspice"
+            | "pyngspice"
+            | "ahkab"
+            | "lcapy"
+            | "skidl"
+            | "pyeda"
+            | "gdsfactory"
+            | "gdstk"
+            | "gdspy"
+            | "phidl"
+            | "kicad"
+            | "pcbnew"
+            | "eeschema"
+            | "pykicad"
+            | "skrf"
+            | "scikit_rf"
+            | "qucs"
+            | "qucsator"
+            | "xyce"
+            | "pyxyce"
+            | "ltspice"
+            | "pyltspice"
+            | "hspice"
+            | "myhdl"
+            | "cocotb"
+            | "amaranth"
+            | "nmigen"
+            | "pyrtl"
+            | "pyverilog"
+            | "siliconcompiler"
+            | "openlane"
+            | "openroad"
+            | "yosys"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5250,6 +5294,42 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("ompython.")
         || full.starts_with("modelica.")
         || full.starts_with("dymola.")
+        || full.starts_with("pyspice.")
+        || full.starts_with("spice.")
+        || full.starts_with("spiceypy.")
+        || full.starts_with("ngspice.")
+        || full.starts_with("pyngspice.")
+        || full.starts_with("ahkab.")
+        || full.starts_with("lcapy.")
+        || full.starts_with("skidl.")
+        || full.starts_with("pyeda.")
+        || full.starts_with("gdsfactory.")
+        || full.starts_with("gdstk.")
+        || full.starts_with("gdspy.")
+        || full.starts_with("phidl.")
+        || full.starts_with("kicad.")
+        || full.starts_with("pcbnew.")
+        || full.starts_with("eeschema.")
+        || full.starts_with("pykicad.")
+        || full.starts_with("skrf.")
+        || full.starts_with("scikit_rf.")
+        || full.starts_with("qucs.")
+        || full.starts_with("qucsator.")
+        || full.starts_with("xyce.")
+        || full.starts_with("pyxyce.")
+        || full.starts_with("ltspice.")
+        || full.starts_with("pyltspice.")
+        || full.starts_with("hspice.")
+        || full.starts_with("myhdl.")
+        || full.starts_with("cocotb.")
+        || full.starts_with("amaranth.")
+        || full.starts_with("nmigen.")
+        || full.starts_with("pyrtl.")
+        || full.starts_with("pyverilog.")
+        || full.starts_with("siliconcompiler.")
+        || full.starts_with("openlane.")
+        || full.starts_with("openroad.")
+        || full.starts_with("yosys.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5991,6 +6071,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `scikits_odes`, `odespy`, `diffeqpy`, `jitcdde`, `jitcode`, \
                  `pydelay`, `pyodesys`, `pyfmi`, `fmpy`, `omc`, `ompython`, \
                  `modelica`, `dymola`, \
+                 `pyspice`, `spice`, `spiceypy`, `ngspice`, `pyngspice`, \
+                 `ahkab`, `lcapy`, `skidl`, `pyeda`, `gdsfactory`, `gdstk`, \
+                 `gdspy`, `phidl`, `kicad`, `pcbnew`, `eeschema`, `pykicad`, \
+                 `skrf`, `scikit_rf`, `qucs`, `qucsator`, `xyce`, `pyxyce`, \
+                 `ltspice`, `pyltspice`, `hspice`, `myhdl`, `cocotb`, \
+                 `amaranth`, `nmigen`, `pyrtl`, `pyverilog`, \
+                 `siliconcompiler`, `openlane`, `openroad`, `yosys`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -10691,6 +10778,122 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m dymola"
+        ));
+        // Circuit SPICE / EDA / HDL forever leftovers after control systems /
+        // dynamical ODE-DAE.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyspice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spiceypy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ngspice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyngspice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ahkab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lcapy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m skidl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyeda"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gdsfactory"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gdstk"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gdspy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m phidl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kicad"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pcbnew"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m eeschema"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pykicad"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m skrf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scikit_rf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qucs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qucsator"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m xyce"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyxyce"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ltspice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyltspice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hspice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m myhdl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cocotb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m amaranth"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nmigen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyrtl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyverilog"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m siliconcompiler"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openlane"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openroad"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m yosys"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyspice.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpyspice"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m control.__main__"
