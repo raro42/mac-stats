@@ -195,6 +195,7 @@ body {
   min-height: 190px;
   overflow: hidden;
   padding: 14px;
+  container-type: inline-size;
 }
 
 .poster-tile::before {
@@ -283,6 +284,14 @@ body {
   font-weight: 800;
   letter-spacing: -0.8px;
   white-space: nowrap;
+}
+
+/* First paint "None yet" is wider than a poster tile at 48px, so overflow:hidden
+ * clipped it to "None". Keep live numbers at poster size. */
+.poster-tile .metric-value.is-empty-label {
+  /* Scale with the tile so Compact 520px still shows the full "None yet". */
+  font-size: clamp(14px, 27cqi, 28px);
+  letter-spacing: -0.3px;
 }
 
 /* Click-to-copy must not put a translate back on the poster numbers. */

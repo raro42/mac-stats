@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3394] - 2026-12-19
+
+### Fixed
+- **Data Poster** metric tiles now show the full **None yet** on first paint. The 48px poster numbers clipped that label to **None** inside the tile. Live numbers stay at poster size.
+
 ## [0.1.3393] - 2026-12-18
 
 ### Fixed
