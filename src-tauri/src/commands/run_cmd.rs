@@ -4221,6 +4221,50 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "unetlab"
             | "eve_ng"
             | "eveng"
+            // Software-defined radio / wireless PHY / RF forever leftovers
+            // after network simulation / SDN — Discord cannot drive
+            // GNU Radio / SoapySDR / RTL-SDR / UHD / … that sit forever on
+            // IQ capture loops, flowgraph runtimes, or RF GUI front-ends
+            // (distinct from already-blocked mininet/ns-3 network emulators
+            // and scapy/pyshark packet capture — these are continuous
+            // SDR / wireless-PHY hold loops).
+            | "gnuradio"
+            | "gnuradio_core"
+            | "gnuradio_runtime"
+            | "gnuradio_qtgui"
+            | "gnuradio_companion"
+            | "grc"
+            | "osmosdr"
+            | "gr_osmosdr"
+            | "soapysdr"
+            | "soapy"
+            | "pyrtlsdr"
+            | "rtlsdr"
+            | "rtl_sdr"
+            | "hackrf"
+            | "pyhackrf"
+            | "uhd"
+            | "usrp"
+            | "bladerf"
+            | "pybladerf"
+            | "limesdr"
+            | "limesuite"
+            | "lime"
+            | "sigmf"
+            | "inspectrum"
+            | "gqrx"
+            | "cubicsdr"
+            | "sdrangel"
+            | "sdrpp"
+            | "redhawk"
+            | "pyadi"
+            | "pyadi_iio"
+            | "adi"
+            | "iio"
+            | "libiio"
+            | "pysdr"
+            | "digital_rf"
+            | "radioconda"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5536,6 +5580,43 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("unetlab.")
         || full.starts_with("eve_ng.")
         || full.starts_with("eveng.")
+        || full.starts_with("gnuradio.")
+        || full.starts_with("gnuradio_core.")
+        || full.starts_with("gnuradio_runtime.")
+        || full.starts_with("gnuradio_qtgui.")
+        || full.starts_with("gnuradio_companion.")
+        || full.starts_with("grc.")
+        || full.starts_with("osmosdr.")
+        || full.starts_with("gr_osmosdr.")
+        || full.starts_with("soapysdr.")
+        || full.starts_with("soapy.")
+        || full.starts_with("pyrtlsdr.")
+        || full.starts_with("rtlsdr.")
+        || full.starts_with("rtl_sdr.")
+        || full.starts_with("hackrf.")
+        || full.starts_with("pyhackrf.")
+        || full.starts_with("uhd.")
+        || full.starts_with("usrp.")
+        || full.starts_with("bladerf.")
+        || full.starts_with("pybladerf.")
+        || full.starts_with("limesdr.")
+        || full.starts_with("limesuite.")
+        || full.starts_with("lime.")
+        || full.starts_with("sigmf.")
+        || full.starts_with("inspectrum.")
+        || full.starts_with("gqrx.")
+        || full.starts_with("cubicsdr.")
+        || full.starts_with("sdrangel.")
+        || full.starts_with("sdrpp.")
+        || full.starts_with("redhawk.")
+        || full.starts_with("pyadi.")
+        || full.starts_with("pyadi_iio.")
+        || full.starts_with("adi.")
+        || full.starts_with("iio.")
+        || full.starts_with("libiio.")
+        || full.starts_with("pysdr.")
+        || full.starts_with("digital_rf.")
+        || full.starts_with("radioconda.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6304,6 +6385,14 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `simple_switch_grpc`, `gns3`, `gns3server`, `core_emu`, \
                  `coreemu`, `imunes`, `kathara`, `netkit`, `vnx`, \
                  `dynamips`, `iouyap`, `vpcs`, `unetlab`, `eve_ng`, `eveng`, \
+                 `gnuradio`, `gnuradio_core`, `gnuradio_runtime`, \
+                 `gnuradio_qtgui`, `gnuradio_companion`, `grc`, `osmosdr`, \
+                 `gr_osmosdr`, `soapysdr`, `soapy`, `pyrtlsdr`, `rtlsdr`, \
+                 `rtl_sdr`, `hackrf`, `pyhackrf`, `uhd`, `usrp`, `bladerf`, \
+                 `pybladerf`, `limesdr`, `limesuite`, `lime`, `sigmf`, \
+                 `inspectrum`, `gqrx`, `cubicsdr`, `sdrangel`, `sdrpp`, \
+                 `redhawk`, `pyadi`, `pyadi_iio`, `adi`, `iio`, `libiio`, \
+                 `pysdr`, `digital_rf`, `radioconda`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -11397,6 +11486,119 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m eveng"
         ));
+        // Software-defined radio / wireless PHY / RF forever leftovers
+        // after network simulation / SDN.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gnuradio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gnuradio_core"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gnuradio_runtime"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gnuradio_qtgui"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gnuradio_companion"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m grc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m osmosdr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gr_osmosdr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m soapysdr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m soapy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyrtlsdr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rtlsdr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rtl_sdr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hackrf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyhackrf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m uhd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m usrp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bladerf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pybladerf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m limesdr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m limesuite"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lime"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sigmf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m inspectrum"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gqrx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cubicsdr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sdrangel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sdrpp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m redhawk"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyadi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyadi_iio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m adi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m iio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m libiio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pysdr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m digital_rf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m radioconda"
+        ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"
         ));
@@ -11408,6 +11610,12 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mmininet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gnuradio.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mgnuradio"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m freecad.__main__"

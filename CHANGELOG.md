@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3379] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m gnuradio` / `gnuradio_core` / `gnuradio_runtime` / `gnuradio_qtgui` / `gnuradio_companion` / `grc` / `osmosdr` / `gr_osmosdr` / `soapysdr` / `soapy` / `pyrtlsdr` / `rtlsdr` / `rtl_sdr` / `hackrf` / `pyhackrf` / `uhd` / `usrp` / `bladerf` / `pybladerf` / `limesdr` / `limesuite` / `lime` / `sigmf` / `inspectrum` / `gqrx` / `cubicsdr` / `sdrangel` / `sdrpp` / `redhawk` / `pyadi` / `pyadi_iio` / `adi` / `iio` / `libiio` / `pysdr` / `digital_rf` / `radioconda` (software-defined radio / wireless PHY / RF forever leftovers after network simulation / SDN hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3378] - 2026-12-18
 
 ### Changed
