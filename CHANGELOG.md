@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3385] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m octoprint` / `octolapse` / `moonraker` / `klipper` / `klippy` / `klipperscreen` / `mainsail` / `fluidd` / `fluidnc` / `marlin` / `repetier` / `repetierhost` / `repetierserver` / `pronterface` / `pronsole` / `printrun` / `printcore` / `slic3r` / `cura` / `curaengine` / `prusaslicer` / `prusa_slicer` / `superslicer` / `orcaslicer` / `orca_slicer` / `bambustudio` / `bambu_studio` / `ideamaker` / `simplify3d` / `kisslicer` / `mattercontrol` / `linuxcnc` / `machinekit` / `pathpilot` / `grbl` / `grblhal` / `cncjs` / `bcnc` / `chilipeppr` / `pygcode` / `pycam` / `camotics` / `opencamlib` / `gcoordinator` / `fullcontrol` / `meerk40t` / `visicut` / `laserweb` / `prusalink` / `prusa_connect` / `octoeverywhere` / `obico` / `thespaghettidetective` / `spaghetti_detective` / `simplyprint` / `astroprint` (CNC / 3D-print / CAM / laser forever leftovers after lab instrumentation / DAQ / T&M hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3384] - 2026-12-18
 
 ### Changed

@@ -4463,6 +4463,71 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pylabrobot"
             | "pyhamilton"
             | "redpitaya"
+            // CNC / 3D-print / CAM / laser forever leftovers after
+            // lab instrumentation / DAQ / T&M — Discord cannot
+            // drive OctoPrint / Klipper / Moonraker / GRBL / Cura /
+            // PrusaSlicer / LinuxCNC / MeerK40t / … that sit forever on
+            // printer-host servers, firmware loops, slicer GUIs, or CNC
+            // motion hold loops (distinct from already-blocked
+            // parametric CAD, Firmata GPIO, and lab-automation
+            // protocol runs — these are continuous fabrication hold
+            // loops).
+            | "octoprint"
+            | "octolapse"
+            | "moonraker"
+            | "klipper"
+            | "klippy"
+            | "klipperscreen"
+            | "mainsail"
+            | "fluidd"
+            | "fluidnc"
+            | "marlin"
+            | "repetier"
+            | "repetierhost"
+            | "repetierserver"
+            | "pronterface"
+            | "pronsole"
+            | "printrun"
+            | "printcore"
+            | "slic3r"
+            | "cura"
+            | "curaengine"
+            | "prusaslicer"
+            | "prusa_slicer"
+            | "superslicer"
+            | "orcaslicer"
+            | "orca_slicer"
+            | "bambustudio"
+            | "bambu_studio"
+            | "ideamaker"
+            | "simplify3d"
+            | "kisslicer"
+            | "mattercontrol"
+            | "linuxcnc"
+            | "machinekit"
+            | "pathpilot"
+            | "grbl"
+            | "grblhal"
+            | "cncjs"
+            | "bcnc"
+            | "chilipeppr"
+            | "pygcode"
+            | "pycam"
+            | "camotics"
+            | "opencamlib"
+            | "gcoordinator"
+            | "fullcontrol"
+            | "meerk40t"
+            | "visicut"
+            | "laserweb"
+            | "prusalink"
+            | "prusa_connect"
+            | "octoeverywhere"
+            | "obico"
+            | "thespaghettidetective"
+            | "spaghetti_detective"
+            | "simplyprint"
+            | "astroprint"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5974,6 +6039,62 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pylabrobot.")
         || full.starts_with("pyhamilton.")
         || full.starts_with("redpitaya.")
+        || full.starts_with("octoprint.")
+        || full.starts_with("octolapse.")
+        || full.starts_with("moonraker.")
+        || full.starts_with("klipper.")
+        || full.starts_with("klippy.")
+        || full.starts_with("klipperscreen.")
+        || full.starts_with("mainsail.")
+        || full.starts_with("fluidd.")
+        || full.starts_with("fluidnc.")
+        || full.starts_with("marlin.")
+        || full.starts_with("repetier.")
+        || full.starts_with("repetierhost.")
+        || full.starts_with("repetierserver.")
+        || full.starts_with("pronterface.")
+        || full.starts_with("pronsole.")
+        || full.starts_with("printrun.")
+        || full.starts_with("printcore.")
+        || full.starts_with("slic3r.")
+        || full.starts_with("cura.")
+        || full.starts_with("curaengine.")
+        || full.starts_with("prusaslicer.")
+        || full.starts_with("prusa_slicer.")
+        || full.starts_with("superslicer.")
+        || full.starts_with("orcaslicer.")
+        || full.starts_with("orca_slicer.")
+        || full.starts_with("bambustudio.")
+        || full.starts_with("bambu_studio.")
+        || full.starts_with("ideamaker.")
+        || full.starts_with("simplify3d.")
+        || full.starts_with("kisslicer.")
+        || full.starts_with("mattercontrol.")
+        || full.starts_with("linuxcnc.")
+        || full.starts_with("machinekit.")
+        || full.starts_with("pathpilot.")
+        || full.starts_with("grbl.")
+        || full.starts_with("grblhal.")
+        || full.starts_with("cncjs.")
+        || full.starts_with("bcnc.")
+        || full.starts_with("chilipeppr.")
+        || full.starts_with("pygcode.")
+        || full.starts_with("pycam.")
+        || full.starts_with("camotics.")
+        || full.starts_with("opencamlib.")
+        || full.starts_with("gcoordinator.")
+        || full.starts_with("fullcontrol.")
+        || full.starts_with("meerk40t.")
+        || full.starts_with("visicut.")
+        || full.starts_with("laserweb.")
+        || full.starts_with("prusalink.")
+        || full.starts_with("prusa_connect.")
+        || full.starts_with("octoeverywhere.")
+        || full.starts_with("obico.")
+        || full.starts_with("thespaghettidetective.")
+        || full.starts_with("spaghetti_detective.")
+        || full.starts_with("simplyprint.")
+        || full.starts_with("astroprint.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6785,6 +6906,21 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `picoscope`, `picotech`, `pymoku`, `pyrpl`, `pysigrok`, \
                  `sigrok`, `opentrons`, `pylabrobot`, `pyhamilton`, \
                  `redpitaya`, \
+                 `octoprint`, `octolapse`, `moonraker`, `klipper`, \
+                 `klippy`, `klipperscreen`, `mainsail`, `fluidd`, \
+                 `fluidnc`, `marlin`, `repetier`, `repetierhost`, \
+                 `repetierserver`, `pronterface`, `pronsole`, `printrun`, \
+                 `printcore`, `slic3r`, `cura`, `curaengine`, \
+                 `prusaslicer`, `prusa_slicer`, `superslicer`, \
+                 `orcaslicer`, `orca_slicer`, `bambustudio`, \
+                 `bambu_studio`, `ideamaker`, `simplify3d`, `kisslicer`, \
+                 `mattercontrol`, `linuxcnc`, `machinekit`, `pathpilot`, \
+                 `grbl`, `grblhal`, `cncjs`, `bcnc`, `chilipeppr`, \
+                 `pygcode`, `pycam`, `camotics`, `opencamlib`, \
+                 `gcoordinator`, `fullcontrol`, `meerk40t`, `visicut`, \
+                 `laserweb`, `prusalink`, `prusa_connect`, \
+                 `octoeverywhere`, `obico`, `thespaghettidetective`, \
+                 `spaghetti_detective`, `simplyprint`, `astroprint`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -12501,6 +12637,188 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mopentrons"
+        ));
+        // CNC / 3D-print / CAM / laser forever leftovers after
+        // lab instrumentation / DAQ / T&M.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m octoprint"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m octolapse"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moonraker"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m klipper"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m klippy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m klipperscreen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mainsail"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fluidd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fluidnc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m marlin"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m repetier"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m repetierhost"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m repetierserver"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pronterface"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pronsole"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m printrun"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m printcore"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m slic3r"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cura"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m curaengine"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prusaslicer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prusa_slicer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m superslicer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m orcaslicer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m orca_slicer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bambustudio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bambu_studio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ideamaker"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m simplify3d"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kisslicer"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mattercontrol"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m linuxcnc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m machinekit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pathpilot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m grbl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m grblhal"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cncjs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bcnc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m chilipeppr"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pygcode"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pycam"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m camotics"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opencamlib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gcoordinator"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fullcontrol"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m meerk40t"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m visicut"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m laserweb"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prusalink"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prusa_connect"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m octoeverywhere"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m obico"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m thespaghettidetective"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spaghetti_detective"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m simplyprint"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m astroprint"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m octoprint.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -moctoprint"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m klippy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mklippy"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"
