@@ -3652,26 +3652,34 @@ function wireMetricValueCopy() {
   }
 }
 
-/** Data Poster tiles clip 48px "None yet". Shrink that empty label; restore poster size for live numbers. */
-function syncPosterMetricEmptyLabels() {
-  const tiles = document.querySelectorAll('.poster-tile .metric-value');
-  if (!tiles.length) return;
-  tiles.forEach((el) => {
+/** Ring tiles clip or spill 26–48px "None yet". Shrink that empty label; restore theme size for live numbers. */
+function syncMetricEmptyLabels() {
+  const values = document.querySelectorAll('.metric-value');
+  if (!values.length) return;
+  values.forEach((el) => {
     const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
     el.classList.toggle('is-empty-label', text === 'None yet');
   });
 }
 
-function wirePosterMetricEmptyLabels() {
-  const root = document.querySelector('.poster-metrics');
-  if (!root || root.dataset.posterEmptyWired === '1') {
-    syncPosterMetricEmptyLabels();
+function wireMetricEmptyLabels() {
+  const roots = document.querySelectorAll(
+    '.poster-metrics, .apple-metrics, .metrics-grid, .swiss-metrics, .mat-metrics, .cpu-metrics, .arch-metrics'
+  );
+  if (!roots.length) {
+    syncMetricEmptyLabels();
     return;
   }
-  root.dataset.posterEmptyWired = '1';
-  syncPosterMetricEmptyLabels();
-  const obs = new MutationObserver(() => syncPosterMetricEmptyLabels());
-  obs.observe(root, { childList: true, characterData: true, subtree: true });
+  if (document.body.dataset.metricEmptyWired === '1') {
+    syncMetricEmptyLabels();
+    return;
+  }
+  document.body.dataset.metricEmptyWired = '1';
+  syncMetricEmptyLabels();
+  const obs = new MutationObserver(() => syncMetricEmptyLabels());
+  roots.forEach((root) => {
+    obs.observe(root, { childList: true, characterData: true, subtree: true });
+  });
 }
 
 /** Minimal battery/power strip layout (no duplicate CPU/RAM/GPU chips). */
@@ -6137,13 +6145,13 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
     // Footer version from localStorage / ?v= before any IPC.
     paintFooterAppVersionFromCache();
-    wirePosterMetricEmptyLabels();
+    wireMetricEmptyLabels();
     // Version / ring / monitoring arm on focus or late fallback (#14).
     init();
   });
 } else {
   paintFooterAppVersionFromCache();
-  wirePosterMetricEmptyLabels();
+  wireMetricEmptyLabels();
   init();
 }
 

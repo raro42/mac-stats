@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="dark" />
     <style id="theme-boot-paint">html,body{background:#07070c;color-scheme:dark;margin:0;min-height:100%}</style>
     <link rel="stylesheet" href="./cpu.css" />
-    <link rel="stylesheet" href="../../agent-ops.css?v=0.1.1387" />
+    <link rel="stylesheet" href="../../agent-ops.css?v=0.1.3395" />
     <!-- futuristic-icon-contrast -->
     <style id="futuristic-icon-contrast">
       .icon-line-item:not(.status-good):not(.status-warning):not(.status-bad) img {
@@ -49,7 +49,7 @@
       <section class="metrics-grid">
                 <div class="metric-tile" id="cpu-usage-card">
           <div class="metric-label">CPU</div>
-          <div class="metric-value" id="cpu-usage-value">None yet</div>
+          <div class="metric-value is-empty-label" id="cpu-usage-value">None yet</div>
           <div class="metric-subtext" id="cpu-usage-subtext">None yet</div>
           <svg class="ring-gauge" viewBox="0 0 100 100">
             <circle class="ring-track" cx="50" cy="50" r="42" />
@@ -59,7 +59,7 @@
 
 <div class="metric-tile">
           <div class="metric-label">GPU</div>
-          <div class="metric-value" id="gpu-usage-value">None yet</div>
+          <div class="metric-value is-empty-label" id="gpu-usage-value">None yet</div>
           <div class="metric-subtext" id="gpu-usage-subtext">None yet</div>
 
           <svg class="ring-gauge" viewBox="0 0 100 100">
@@ -71,7 +71,7 @@
 
 <div class="metric-tile">
           <div class="metric-label">RAM</div>
-          <div class="metric-value" id="ram-usage-value">None yet</div>
+          <div class="metric-value is-empty-label" id="ram-usage-value">None yet</div>
           <div class="metric-subtext" id="ram-usage-subtext">None yet</div>
 
           <svg class="ring-gauge" viewBox="0 0 100 100">
@@ -83,7 +83,7 @@
 
 <div class="metric-tile">
           <div class="metric-label" title="Frequency">Freq</div>
-          <div class="metric-value" id="frequency-value">None yet</div>
+          <div class="metric-value is-empty-label" id="frequency-value">None yet</div>
           <div class="metric-subtext" id="frequency-subtext">None yet</div>
           <svg class="ring-gauge" viewBox="0 0 100 100">
             <circle class="ring-track" cx="50" cy="50" r="42" />
@@ -94,7 +94,7 @@
 
 <div class="metric-tile">
           <div class="metric-label" title="Temperature">Temp</div>
-          <div class="metric-value" id="temperature-value">None yet</div>
+          <div class="metric-value is-empty-label" id="temperature-value">None yet</div>
           <div class="metric-subtext" id="temperature-subtext">None yet</div>
           <svg class="ring-gauge" viewBox="0 0 100 100">
             <circle class="ring-track" cx="50" cy="50" r="42" />

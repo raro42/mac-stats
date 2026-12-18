@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light" />
     <style id="theme-boot-paint">html,body{background:#e8e8ed;color-scheme:light;margin:0;min-height:100%}</style>
     <link rel="stylesheet" href="./cpu.css" />
-    <link rel="stylesheet" href="../../agent-ops.css?v=0.1.1391" />
+    <link rel="stylesheet" href="../../agent-ops.css?v=0.1.3395" />
     <!-- marked / highlight.js load on demand when chat needs markdown (#14). -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>mac-stats · glad you're here</title>
@@ -35,7 +35,7 @@
       <section class="apple-metrics">
                 <div class="metric-card" id="cpu-usage-card">
           <div class="metric-label">CPU</div>
-          <div class="metric-value" id="cpu-usage-value">None yet</div>
+          <div class="metric-value is-empty-label" id="cpu-usage-value">None yet</div>
           <div class="metric-subtext" id="cpu-usage-subtext">None yet</div>
 
           <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
@@ -46,7 +46,7 @@
 
 <div class="metric-card">
           <div class="metric-label">GPU</div>
-          <div class="metric-value" id="gpu-usage-value">None yet</div>
+          <div class="metric-value is-empty-label" id="gpu-usage-value">None yet</div>
           <div class="metric-subtext" id="gpu-usage-subtext">None yet</div>
 
           <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
@@ -58,7 +58,7 @@
 
 <div class="metric-card">
           <div class="metric-label">RAM</div>
-          <div class="metric-value" id="ram-usage-value">None yet</div>
+          <div class="metric-value is-empty-label" id="ram-usage-value">None yet</div>
           <div class="metric-subtext" id="ram-usage-subtext">None yet</div>
 
           <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
@@ -70,7 +70,7 @@
 
 <div class="metric-card">
           <div class="metric-label" title="Frequency">Freq</div>
-          <div class="metric-value" id="frequency-value">None yet</div>
+          <div class="metric-value is-empty-label" id="frequency-value">None yet</div>
           <div class="metric-subtext" id="frequency-subtext">None yet</div>
 
           <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
@@ -83,7 +83,7 @@
 
 <div class="metric-card">
           <div class="metric-label" title="Temperature">Temp</div>
-          <div class="metric-value" id="temperature-value">None yet</div>
+          <div class="metric-value is-empty-label" id="temperature-value">None yet</div>
           <div class="metric-subtext" id="temperature-subtext">None yet</div>
 
           <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">

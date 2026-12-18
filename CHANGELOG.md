@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3395] - 2026-12-19
+
+### Fixed
+- Ring tiles now show the full **None yet** on first paint. 26–48px numbers clipped or spilled that label on Apple, Dark compact, Neon, Futuristic, Architect, Material, Swiss, and Light compact. Live numbers stay at theme size. Data Poster already did this.
+
 ## [0.1.3394] - 2026-12-19
 
 ### Fixed

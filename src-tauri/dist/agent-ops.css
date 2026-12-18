@@ -41708,3 +41708,25 @@ body.theme-swiss-minimalistic .ops-filter-attention-glance.is-on-filter {
   background: color-mix(in srgb, var(--accent, #121216) 7%, #ffffff);
   color: color-mix(in srgb, var(--accent, #121216) 45%, var(--text, currentColor));
 }
+
+/* First paint "None yet" is wider than a ring tile at 26–48px, so overflow clips
+ * or spills it to "None". Scale with the tile. Live numbers keep theme size.
+ * Data Poster already shrinks via theme CSS. */
+.apple-metrics .metric-card,
+.metrics-grid .metric-tile,
+.arch-metrics .metric-box,
+.swiss-metrics .tile,
+.mat-metrics .dial,
+.cpu-metrics .metric-card {
+  container-type: inline-size;
+}
+
+.metric-card .metric-value.is-empty-label,
+.metric-tile .metric-value.is-empty-label,
+.metric-box .metric-value.is-empty-label,
+.tile .metric-value.is-empty-label,
+.dial .metric-value.is-empty-label {
+  font-size: clamp(10px, 22cqi, 22px) !important;
+  letter-spacing: -0.3px;
+  max-width: 100% !important;
+}
