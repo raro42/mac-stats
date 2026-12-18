@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-19
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish.
+Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug.
 
 ## Shipped (keep)
 
@@ -13,17 +13,18 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - **v0.1.3390**: Leftover keyboard tips name Space next to Enter. Rings, charts, icons, lists, Settings, Process Details, Disk Cleanup, AI Chat starters, and copy rows already activated on Space. Hints only said Enter. Mixed text-field toolbars still say Enter, because Space types a space. Insights still say Enter loads chat.
 - **v0.1.3391**: Agent Ops Load into AI Chat tips name Space next to Enter. Preview rows, list titles, status lines, and the tab hint already loaded or opened on Space. Copy still said Enter. Insights still say Enter loads chat, because Space only previews the line.
 - **v0.1.3392**: AI Chat starter chip hover titles name Space next to Enter. Space already filled the composer. Hover titles only said Send or Enter. After a starter lands, Send or Enter still sends, because Space in the composer types a space. Theme HTML seeds match.
+- **v0.1.3393**: Runs Insights Latency now previews p50 / mean / max. Clicking the line used to store a raw string, so the preview painted a fake FAIL run with None yet fields. Enter still loads the latency summary into chat, because Space only previews the line.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-ai-chat still stale on age). This tick polished leftover starter-chip hover copy without a Mac screenshot.
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick fixed Latency preview without a Mac screenshot.
 - Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still due next layout day).
-- Fuel latest tick: leftover AI Chat starter chip hover titles after Agent Ops load-into-chat tips (not Quiet; not another hang-class list).
+- Fuel latest tick: Latency Insights stored a raw string instead of a summary object (not Quiet; not another hang-class list or keyboard-tip clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops live; no new follower this tick (giutheginger already logged); Following skim skipped promo/RT/signup; no like; no send.
+- X: loops live; no new follower this tick (giutheginger already logged); Following skim skipped promo/meetup/signup; no like; no send.
 
 ## Next
 

@@ -1,3 +1,20 @@
+## 2026-12-18 ~23:57 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3392. Runs Insights Latency line stored a raw string. Preview painted a fake FAIL run with None yet fields. Discord / Digest / Slowest already wrap a summary object. Insights stay Enter-only because Space only previews. Not Quiet; not another 3392 or RUN_CMD hang-class clone.
+- Shipped **v0.1.3393**: Runs Insights Latency preview shows p50 / mean / max. Enter still loads the latency summary into chat.
+- Ratchet keep @ bc19168db; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications CDP skim, no new follower (giutheginger already logged); Following skim skipped promo/meetup/signup; no like; no send.
+- Next fuel: neon/futuristic layout when day quota opens 2026-12-19. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3393
+
+- Runs Insights Latency preview shows p50 / mean / max after AI Chat starter chip titles v0.1.3392. Click used to store a raw string, so the preview painted a fake FAIL run. Design-review grace polish-without-capture (feature-agent-ops). Layout-daily dark marked 2026-12-18. Next: neon/futuristic layout next day. Not another Quiet-*/Empty-*/3392/discord clone.
+
 ## 2026-12-18 ~23:33 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
