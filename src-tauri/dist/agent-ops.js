@@ -1322,7 +1322,7 @@ function paintOpsOverviewHeadCount(cardId, text, opts) {
 
 /* Design-review feature-agent-ops: shorter, warmer tips (KISS; metrics kb-hint parity). */
 const OPS_KEYBOARD_HINT =
-    'Tabs · filters · lists · ← → / h l · j k · Home/End · Enter · c copies · / Esc · r refresh · R digest · ?';
+    'Tabs · filters · lists · ← → / h l · j k · Home/End · Enter / Space · c copies · / Esc · r refresh · R digest · ?';
 
 /** Theme HTML ships the row-selection tips under the tab-bar hint. Create it only on older shells. */
 function ensureOpsKeyboardHint() {
@@ -1534,10 +1534,10 @@ function setupAgentOps() {
     const loadChatBtn = document.getElementById('ops-session-load-chat');
     loadChatBtn?.addEventListener('click', () => loadOpsSessionIntoChat());
     if (loadChatBtn) {
-        loadChatBtn.title = 'Load preview into AI Chat (Enter)';
+        loadChatBtn.title = 'Load preview into AI Chat (Enter / Space)';
         if (!loadChatBtn.dataset.opsEnterHint) {
             loadChatBtn.dataset.opsEnterHint = '1';
-            loadChatBtn.textContent = 'Load into AI Chat ↵';
+            loadChatBtn.textContent = 'Load into AI Chat';
         }
     }
     ensureOpsSessionFilter();
@@ -7152,7 +7152,7 @@ function renderOverviewLive(rows, insights, pressure) {
                 if (matchedRow) markOpsSessionRowSelected(matchedRow);
                 showOpsSessionPreview(msgs, `Live ${source} · ${sessionId}`, r.session_id);
                 showOpsSessionStatus(
-                    'Preview ready — Enter or “Load into AI Chat” · double-click also loads.',
+                    'Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.',
                     true
                 );
             } catch (err) {
@@ -7249,7 +7249,7 @@ function renderOverviewKnowledge(files) {
                     opsMemoryLoadText = `Knowledge: ${label}\n\n${loadBody}`;
                     setOpsMemoryLoadChatVisible(true);
                     showOpsMemoryLoadStatus(
-                        'Preview ready — Enter or “Load into AI Chat” · double-click also loads.',
+                        'Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.',
                         true
                     );
                 } else {
@@ -7370,7 +7370,7 @@ function renderOverviewRecent(files) {
                     if (matchedRow) markOpsSessionRowSelected(matchedRow);
                     showOpsSessionPreview(msgs, fileTitle === 'None yet' ? '' : f.name, copyId);
                     showOpsSessionStatus(
-                        'Preview ready — Enter or “Load into AI Chat” · double-click also loads.',
+                        'Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.',
                         true
                     );
                 } else {
@@ -7422,7 +7422,7 @@ function showOpsSchedulePreview(text, copyValue, loadText) {
     opsScheduleLoadText = q && q !== 'None yet' ? q : null;
     setOpsScheduleLoadChatVisible(!!opsScheduleLoadText);
     if (opsScheduleLoadText) {
-        showOpsScheduleLoadStatus('Preview ready — Enter or “Load into AI Chat” · double-click also loads.', true);
+        showOpsScheduleLoadStatus('Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.', true);
     } else {
         showOpsScheduleLoadStatus('', true);
     }
@@ -7439,8 +7439,8 @@ function ensureOpsScheduleLoadChatBtn() {
     el.id = 'ops-schedules-load-chat';
     el.className = 'btn-secondary ops-schedules-load-chat';
     el.hidden = true;
-    el.textContent = 'Load into AI Chat ↵';
-    el.title = 'Put this schedule task or delivery summary into AI Chat (Enter)';
+    el.textContent = 'Load into AI Chat';
+    el.title = 'Put this schedule task or delivery summary into AI Chat (Enter / Space)';
     el.setAttribute('aria-label', 'Load schedule task into AI Chat');
     preview.parentNode.insertBefore(el, preview.nextSibling);
     el.addEventListener('click', () => loadOpsScheduleIntoChat());
@@ -7454,7 +7454,7 @@ function setOpsScheduleLoadChatVisible(visible) {
     if (!visible) {
         el.classList.remove('is-just-saved');
         if (!el._saveFlashOriginalLabel) {
-            el.textContent = 'Load into AI Chat ↵';
+            el.textContent = 'Load into AI Chat';
         }
     }
     refreshAllOpsPreviewRowRovingTabindex({ schedules: 'ops-schedules-load-chat' });
@@ -7535,7 +7535,7 @@ function loadOpsScheduleIntoChat() {
         if (typeof window.flashSaveButton === 'function') {
             window.flashSaveButton(loadBtn, { savedLabel: 'Loaded', durationMs: 1600 });
         } else {
-            const idle = loadBtn.textContent || 'Load into AI Chat ↵';
+            const idle = loadBtn.textContent || 'Load into AI Chat';
             loadBtn.classList.add('is-just-saved');
             loadBtn.textContent = 'Loaded';
             setTimeout(() => {
@@ -7682,7 +7682,7 @@ function renderOpsSchedulesTab(schedules, deliveries) {
                 const task = String(s.task || '').trim() || 'None yet';
                 btn.innerHTML = `<div><div class="ops-row-title">${escapeHtml(id)}</div><div class="ops-row-meta">${escapeHtml(when)} · next ${escapeHtml(next)}</div><div class="ops-row-meta">${escapeHtml(task.slice(0, 80))}${task.length > 80 ? '…' : ''}</div></div>`;
                 setOpsRowCopyValue(btn, id === 'Unknown' ? '' : s.id);
-                btn.title = 'Click to preview · c copies id · Enter / double-click to load task into AI Chat';
+                btn.title = 'Click to preview · c copies id · Enter / Space / double-click to load task into AI Chat';
                 const openPreview = () => {
                     list.querySelectorAll('.ops-row.is-selected').forEach((el) => el.classList.remove('is-selected'));
                     delList?.querySelectorAll('.ops-row.is-selected').forEach((el) => el.classList.remove('is-selected'));
@@ -7727,7 +7727,7 @@ function renderOpsSchedulesTab(schedules, deliveries) {
                 const delId = String(d.schedule_id || '').trim() || 'Unknown';
                 btn.innerHTML = `<div><div class="ops-row-title">${escapeHtml(delId)}</div><div class="ops-row-meta">${escapeHtml(age)} · ${escapeHtml(summary.slice(0, 72))}${summary.length > 72 ? '…' : ''}</div></div>`;
                 setOpsRowCopyValue(btn, delId === 'Unknown' ? '' : d.schedule_id);
-                btn.title = 'Click to preview · c copies id · Enter / double-click to load summary into AI Chat';
+                btn.title = 'Click to preview · c copies id · Enter / Space / double-click to load summary into AI Chat';
                 const openPreview = () => {
                     delList.querySelectorAll('.ops-row.is-selected').forEach((el) => el.classList.remove('is-selected'));
                     list?.querySelectorAll('.ops-row.is-selected').forEach((el) => el.classList.remove('is-selected'));
@@ -8229,7 +8229,7 @@ function renderOpsAgents(agents) {
             loadOpsAgentIntoChat();
         });
         row.title =
-            'Open agent · click on/off to enable or disable · c copies id · Enter / double-click loads into AI Chat';
+            'Open agent · click on/off to enable or disable · c copies id · Enter / Space / double-click loads into AI Chat';
         list.appendChild(row);
     });
     paintOpsFilterMatch('ops-agents-filter', kindPool.length, filtered.length, opsAgentsFilterQ);
@@ -9138,7 +9138,7 @@ function refreshOpsAgentLoadText(opts) {
         setOpsAgentLoadChatVisible(true);
         if (!quiet) {
             showOpsAgentLoadStatus(
-                'Detail ready — Enter or “Load into AI Chat” · double-click a row also loads.',
+                'Detail ready — Enter / Space or “Load into AI Chat” · double-click a row also loads.',
                 true
             );
         }
@@ -9162,8 +9162,8 @@ function ensureOpsAgentLoadChatBtn() {
     el.id = 'ops-agent-load-chat';
     el.className = 'btn-secondary ops-agent-load-chat';
     el.hidden = true;
-    el.textContent = 'Load into AI Chat ↵';
-    el.title = 'Put this agent file into AI Chat (Enter)';
+    el.textContent = 'Load into AI Chat';
+    el.title = 'Put this agent file into AI Chat (Enter / Space)';
     el.setAttribute('aria-label', 'Load agent file into AI Chat');
     if (actions) {
         const back = document.getElementById('ops-agent-back');
@@ -9184,7 +9184,7 @@ function setOpsAgentLoadChatVisible(visible) {
     if (!visible) {
         el.classList.remove('is-just-saved');
         if (!el._saveFlashOriginalLabel) {
-            el.textContent = 'Load into AI Chat ↵';
+            el.textContent = 'Load into AI Chat';
         }
     }
 }
@@ -9269,7 +9269,7 @@ function loadOpsAgentIntoChat() {
         if (typeof window.flashSaveButton === 'function') {
             window.flashSaveButton(loadBtn, { savedLabel: 'Loaded', durationMs: 1600 });
         } else {
-            const idle = loadBtn.textContent || 'Load into AI Chat ↵';
+            const idle = loadBtn.textContent || 'Load into AI Chat';
             loadBtn.classList.add('is-just-saved');
             loadBtn.textContent = 'Loaded';
             setTimeout(() => {
@@ -9362,8 +9362,8 @@ function ensureOpsMemoryLoadChatBtn() {
     el.id = 'ops-memory-load-chat';
     el.className = 'btn-secondary ops-memory-load-chat';
     el.hidden = true;
-    el.textContent = 'Load into AI Chat ↵';
-    el.title = 'Put this knowledge file into AI Chat (Enter)';
+    el.textContent = 'Load into AI Chat';
+    el.title = 'Put this knowledge file into AI Chat (Enter / Space)';
     el.setAttribute('aria-label', 'Load knowledge file into AI Chat');
     preview.parentNode.insertBefore(el, preview.nextSibling);
     el.addEventListener('click', () => loadOpsMemoryIntoChat());
@@ -9377,7 +9377,7 @@ function setOpsMemoryLoadChatVisible(visible) {
     if (!visible) {
         el.classList.remove('is-just-saved');
         if (!el._saveFlashOriginalLabel) {
-            el.textContent = 'Load into AI Chat ↵';
+            el.textContent = 'Load into AI Chat';
         }
     }
     refreshAllOpsPreviewRowRovingTabindex({ memory: 'ops-memory-load-chat' });
@@ -9458,7 +9458,7 @@ function loadOpsMemoryIntoChat() {
         if (typeof window.flashSaveButton === 'function') {
             window.flashSaveButton(loadBtn, { savedLabel: 'Loaded', durationMs: 1600 });
         } else {
-            const idle = loadBtn.textContent || 'Load into AI Chat ↵';
+            const idle = loadBtn.textContent || 'Load into AI Chat';
             loadBtn.classList.add('is-just-saved');
             loadBtn.textContent = 'Loaded';
             setTimeout(() => {
@@ -9618,7 +9618,7 @@ function loadOpsSessionIntoChat() {
         if (typeof window.flashSaveButton === 'function') {
             window.flashSaveButton(loadBtn, { savedLabel: 'Loaded', durationMs: 1600 });
         } else {
-            const idle = loadBtn.textContent || 'Load into AI Chat ↵';
+            const idle = loadBtn.textContent || 'Load into AI Chat';
             loadBtn.classList.add('is-just-saved');
             loadBtn.textContent = 'Loaded';
             setTimeout(() => {
@@ -9696,7 +9696,7 @@ function renderOpsLive(rows) {
                 if (agentOpsWorkPaused()) return;
                 markOpsSessionRowSelected(btn);
                 showOpsSessionPreview(msgs, `Live ${source} · ${sessionId}`, r.session_id);
-                showOpsSessionStatus('Preview ready — Enter or “Load into AI Chat” · double-click also loads.', true);
+                showOpsSessionStatus('Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.', true);
             } catch (err) {
                 if (agentOpsWorkPaused()) return;
                 showOpsSessionPreview([], String(err), null);
@@ -9708,7 +9708,7 @@ function renderOpsLive(rows) {
             await openLive();
             loadOpsSessionIntoChat();
         });
-        btn.title = 'Click to preview · c copies id · Enter / double-click to load into AI Chat';
+        btn.title = 'Click to preview · c copies id · Enter / Space / double-click to load into AI Chat';
         el.appendChild(btn);
     });
     paintOpsSessionFilterFromCaches();
@@ -9772,7 +9772,7 @@ function renderOpsSessionFiles(files) {
                 if (msgs && msgs.length) {
                     markOpsSessionRowSelected(btn);
                     showOpsSessionPreview(msgs, fileTitle === 'None yet' ? '' : f.name, copyId);
-                    showOpsSessionStatus('Preview ready — Enter or “Load into AI Chat” · double-click also loads.', true);
+                    showOpsSessionStatus('Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.', true);
                 } else {
                     markOpsSessionRowSelected(btn);
                     const text = await invoke('read_session_file', { path: f.path });
@@ -9799,7 +9799,7 @@ function renderOpsSessionFiles(files) {
             await openFile();
             loadOpsSessionIntoChat();
         });
-        btn.title = 'Click to preview · c copies id · Enter / double-click to load into AI Chat';
+        btn.title = 'Click to preview · c copies id · Enter / Space / double-click to load into AI Chat';
         el.appendChild(btn);
     });
     paintOpsSessionFilterFromCaches();
@@ -9868,7 +9868,7 @@ function renderOpsMemory(files) {
                     opsMemoryLoadText = `Knowledge: ${label}\n\n${loadBody}`;
                     setOpsMemoryLoadChatVisible(true);
                     showOpsMemoryLoadStatus(
-                        'Preview ready — Enter or “Load into AI Chat” · double-click also loads.',
+                        'Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.',
                         true
                     );
                 } else {
@@ -9891,7 +9891,7 @@ function renderOpsMemory(files) {
             await openFile();
             loadOpsMemoryIntoChat();
         });
-        btn.title = 'Click to preview · c copies path · Enter / double-click to load into AI Chat';
+        btn.title = 'Click to preview · c copies path · Enter / Space / double-click to load into AI Chat';
         el.appendChild(btn);
     });
     paintOpsFilterMatch('ops-memory-filter', kindPool.length, filtered.length, opsMemoryFilterQ);
@@ -10004,8 +10004,8 @@ function ensureOpsRunsLoadChatBtn() {
     el.id = 'ops-runs-load-chat';
     el.className = 'btn-secondary ops-runs-load-chat';
     el.hidden = true;
-    el.textContent = 'Load into AI Chat ↵';
-    el.title = 'Put this run’s question into AI Chat (Enter)';
+    el.textContent = 'Load into AI Chat';
+    el.title = 'Put this run’s question into AI Chat (Enter / Space)';
     el.setAttribute('aria-label', 'Load run question into AI Chat');
     preview.parentNode.insertBefore(el, preview.nextSibling);
     el.addEventListener('click', () => loadOpsRunIntoChat());
@@ -10019,7 +10019,7 @@ function setOpsRunsLoadChatVisible(visible) {
     if (!visible) {
         el.classList.remove('is-just-saved');
         if (!el._saveFlashOriginalLabel) {
-            el.textContent = 'Load into AI Chat ↵';
+            el.textContent = 'Load into AI Chat';
         }
     }
     refreshAllOpsPreviewRowRovingTabindex({ runs: 'ops-runs-load-chat' });
@@ -10100,7 +10100,7 @@ function loadOpsRunIntoChat() {
         if (typeof window.flashSaveButton === 'function') {
             window.flashSaveButton(loadBtn, { savedLabel: 'Loaded', durationMs: 1600 });
         } else {
-            const idle = loadBtn.textContent || 'Load into AI Chat ↵';
+            const idle = loadBtn.textContent || 'Load into AI Chat';
             loadBtn.classList.add('is-just-saved');
             loadBtn.textContent = 'Loaded';
             setTimeout(() => {
@@ -10412,7 +10412,7 @@ function showOpsRunPreview(text, requestId, question) {
     opsRunLoadQuestion = q && q !== 'None yet' ? q : null;
     setOpsRunsLoadChatVisible(!!opsRunLoadQuestion);
     if (opsRunLoadQuestion) {
-        showOpsRunLoadStatus('Preview ready — Enter or “Load into AI Chat” · double-click also loads.', true);
+        showOpsRunLoadStatus('Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.', true);
     } else {
         showOpsRunLoadStatus('', true);
     }
@@ -11194,7 +11194,7 @@ function renderOpsRuns(insights) {
         const wallLabel =
             typeof r.wall_ms === 'number' ? `${r.wall_ms} ms` : 'None yet';
         btn.innerHTML = `<div><div class="ops-row-title">${escapeHtml(r.question_preview || 'None yet')}</div><div class="ops-row-meta">${escapeHtml(laneLabel)} · ${escapeHtml(wallLabel)} · ${escapeHtml(toolsJoined)}${r.ok ? '' : ' · FAIL'}</div></div>`;
-        btn.title = 'Click to preview · c copies id · Enter / double-click to load question into AI Chat';
+        btn.title = 'Click to preview · c copies id · Enter / Space / double-click to load question into AI Chat';
         const openPreview = () => {
             document
                 .getElementById('ops-runs-insights')

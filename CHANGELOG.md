@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3391] - 2026-12-18
+
+### Changed
+- Agent Ops Load into AI Chat tips now name Space next to Enter. Preview rows, list titles, status lines, and the tab hint already loaded or opened on Space. Insights still say Enter loads chat, because Space only previews the line.
+
 ## [0.1.3390] - 2026-12-18
 
 ### Changed
