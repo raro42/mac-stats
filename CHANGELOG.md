@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3380] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m ros` / `rospy` / `rclpy` / `ros2` / `roscore` / `roslaunch` / `rosservice` / `rosbag` / `rosbag2` / `gazebo` / `gazebo_ros` / `gz_sim` / `ignition` / `ign_gazebo` / `moveit` / `moveit2` / `nav2` / `navigation2` / `webots` / `controller_manager` / `robot_state_publisher` / `joint_state_publisher` / `tf2_ros` / `rviz` / `rviz2` / `rqt` / `roslib` / `launch_ros` / `actionlib` / `smach` / `py_trees` / `flexbe` (robotics middleware / ROS forever leftovers after SDR / wireless PHY / RF hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3379] - 2026-12-18
 
 ### Changed

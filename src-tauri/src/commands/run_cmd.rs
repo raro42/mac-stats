@@ -4265,6 +4265,45 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "pysdr"
             | "digital_rf"
             | "radioconda"
+            // Robotics middleware / ROS forever leftovers after SDR /
+            // wireless PHY / RF — Discord cannot drive rospy / rclpy /
+            // Gazebo / RViz / MoveIt / Nav2 / Webots / … that sit forever
+            // on ROS node spin, launch graphs, or robot-sim GUI loops
+            // (distinct from already-blocked Gymnasium/MuJoCo RL envs and
+            // GNU Radio / SoapySDR RF capture — these are continuous ROS /
+            // robot-middleware hold loops).
+            | "ros"
+            | "rospy"
+            | "rclpy"
+            | "ros2"
+            | "roscore"
+            | "roslaunch"
+            | "rosservice"
+            | "rosbag"
+            | "rosbag2"
+            | "gazebo"
+            | "gazebo_ros"
+            | "gz_sim"
+            | "ignition"
+            | "ign_gazebo"
+            | "moveit"
+            | "moveit2"
+            | "nav2"
+            | "navigation2"
+            | "webots"
+            | "controller_manager"
+            | "robot_state_publisher"
+            | "joint_state_publisher"
+            | "tf2_ros"
+            | "rviz"
+            | "rviz2"
+            | "rqt"
+            | "roslib"
+            | "launch_ros"
+            | "actionlib"
+            | "smach"
+            | "py_trees"
+            | "flexbe"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5617,6 +5656,38 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("pysdr.")
         || full.starts_with("digital_rf.")
         || full.starts_with("radioconda.")
+        || full.starts_with("ros.")
+        || full.starts_with("rospy.")
+        || full.starts_with("rclpy.")
+        || full.starts_with("ros2.")
+        || full.starts_with("roscore.")
+        || full.starts_with("roslaunch.")
+        || full.starts_with("rosservice.")
+        || full.starts_with("rosbag.")
+        || full.starts_with("rosbag2.")
+        || full.starts_with("gazebo.")
+        || full.starts_with("gazebo_ros.")
+        || full.starts_with("gz_sim.")
+        || full.starts_with("ignition.")
+        || full.starts_with("ign_gazebo.")
+        || full.starts_with("moveit.")
+        || full.starts_with("moveit2.")
+        || full.starts_with("nav2.")
+        || full.starts_with("navigation2.")
+        || full.starts_with("webots.")
+        || full.starts_with("controller_manager.")
+        || full.starts_with("robot_state_publisher.")
+        || full.starts_with("joint_state_publisher.")
+        || full.starts_with("tf2_ros.")
+        || full.starts_with("rviz.")
+        || full.starts_with("rviz2.")
+        || full.starts_with("rqt.")
+        || full.starts_with("roslib.")
+        || full.starts_with("launch_ros.")
+        || full.starts_with("actionlib.")
+        || full.starts_with("smach.")
+        || full.starts_with("py_trees.")
+        || full.starts_with("flexbe.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6393,6 +6464,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `inspectrum`, `gqrx`, `cubicsdr`, `sdrangel`, `sdrpp`, \
                  `redhawk`, `pyadi`, `pyadi_iio`, `adi`, `iio`, `libiio`, \
                  `pysdr`, `digital_rf`, `radioconda`, \
+                 `ros`, `rospy`, `rclpy`, `ros2`, `roscore`, `roslaunch`, \
+                 `rosservice`, `rosbag`, `rosbag2`, `gazebo`, `gazebo_ros`, \
+                 `gz_sim`, `ignition`, `ign_gazebo`, `moveit`, `moveit2`, \
+                 `nav2`, `navigation2`, `webots`, `controller_manager`, \
+                 `robot_state_publisher`, `joint_state_publisher`, `tf2_ros`, \
+                 `rviz`, `rviz2`, `rqt`, `roslib`, `launch_ros`, `actionlib`, \
+                 `smach`, `py_trees`, `flexbe`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -11599,6 +11677,104 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m radioconda"
         ));
+        // Robotics middleware / ROS forever leftovers after SDR /
+        // wireless PHY / RF.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ros"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rospy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rclpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ros2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m roscore"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m roslaunch"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rosservice"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rosbag"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rosbag2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gazebo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gazebo_ros"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gz_sim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ignition"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ign_gazebo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moveit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m moveit2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nav2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m navigation2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m webots"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m controller_manager"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m robot_state_publisher"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m joint_state_publisher"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tf2_ros"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rviz"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rviz2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rqt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m roslib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m launch_ros"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m actionlib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m smach"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m py_trees"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m flexbe"
+        ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"
         ));
@@ -11616,6 +11792,18 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mgnuradio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ros.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mros"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rospy.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mrospy"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m freecad.__main__"
