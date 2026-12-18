@@ -4145,6 +4145,39 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "madcad"
             | "pya"
             | "klayout"
+            // Power systems / electrical grid forever leftovers after
+            // parametric CAD / mechanical design — Discord cannot drive
+            // pandapower / PyPSA / Grid2Op / OpenDSS / … that sit forever
+            // on power-flow solves, contingency scans, or grid RL env
+            // step loops (distinct from already-blocked KiCad/SPICE
+            // circuit EDA and FreeCAD/CadQuery mechanical CAD — these are
+            // continuous transmission / distribution grid hold loops).
+            | "pandapower"
+            | "pypower"
+            | "pypsa"
+            | "grid2op"
+            | "grid2op_env"
+            | "powergridmodel"
+            | "power_grid_model"
+            | "opendssdirect"
+            | "opendss"
+            | "dss"
+            | "pydss"
+            | "pandapipes"
+            | "andes"
+            | "gridlabd"
+            | "gridlab_d"
+            | "psst"
+            | "cimpy"
+            | "powerfactory"
+            | "digsilent"
+            | "matpower"
+            | "oct2matpower"
+            | "entsoe"
+            | "entsoe_py"
+            | "electricitymap"
+            | "pypsa_eur"
+            | "pypsa_earth"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5399,6 +5432,32 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("madcad.")
         || full.starts_with("pya.")
         || full.starts_with("klayout.")
+        || full.starts_with("pandapower.")
+        || full.starts_with("pypower.")
+        || full.starts_with("pypsa.")
+        || full.starts_with("grid2op.")
+        || full.starts_with("grid2op_env.")
+        || full.starts_with("powergridmodel.")
+        || full.starts_with("power_grid_model.")
+        || full.starts_with("opendssdirect.")
+        || full.starts_with("opendss.")
+        || full.starts_with("dss.")
+        || full.starts_with("pydss.")
+        || full.starts_with("pandapipes.")
+        || full.starts_with("andes.")
+        || full.starts_with("gridlabd.")
+        || full.starts_with("gridlab_d.")
+        || full.starts_with("psst.")
+        || full.starts_with("cimpy.")
+        || full.starts_with("powerfactory.")
+        || full.starts_with("digsilent.")
+        || full.starts_with("matpower.")
+        || full.starts_with("oct2matpower.")
+        || full.starts_with("entsoe.")
+        || full.starts_with("entsoe_py.")
+        || full.starts_with("electricitymap.")
+        || full.starts_with("pypsa_eur.")
+        || full.starts_with("pypsa_earth.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6154,6 +6213,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `rhino`, `ghpython`, `compas`, `compas_cad`, `specklepy`, \
                  `speckle`, `ifcopenshell`, `ifc`, `ezdxf`, `pymadcad`, \
                  `madcad`, `pya`, `klayout`, \
+                 `pandapower`, `pypower`, `pypsa`, `grid2op`, `grid2op_env`, \
+                 `powergridmodel`, `power_grid_model`, `opendssdirect`, \
+                 `opendss`, `dss`, `pydss`, `pandapipes`, `andes`, `gridlabd`, \
+                 `gridlab_d`, `psst`, `cimpy`, `powerfactory`, `digsilent`, \
+                 `matpower`, `oct2matpower`, `entsoe`, `entsoe_py`, \
+                 `electricitymap`, `pypsa_eur`, `pypsa_earth`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -11059,6 +11124,92 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m klayout"
+        ));
+        // Power systems / electrical grid forever leftovers after parametric
+        // CAD / mechanical design.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pandapower"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pypower"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pypsa"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m grid2op"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m grid2op_env"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m powergridmodel"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m power_grid_model"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opendssdirect"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opendss"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dss"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pydss"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pandapipes"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m andes"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gridlabd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gridlab_d"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m psst"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cimpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m powerfactory"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m digsilent"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m matpower"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m oct2matpower"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m entsoe"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m entsoe_py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m electricitymap"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pypsa_eur"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pypsa_earth"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pandapower.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpandapower"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m freecad.__main__"
