@@ -1,3 +1,20 @@
+## 2026-12-18 ~03:05 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after circuit SPICE / EDA / HDL — parametric CAD / mechanical design forever hang class (not Quiet; not pyspice clone).
+- Shipped **v0.1.3376** — RUN_CMD rejects `python -m freecad` / `cadquery` / `build123d` / `solidpython` / `solidpython2` / `pythonocc` / `pythonocc_core` / `occ` / `ocp` / `cq_editor` / `cqgi` / `cqparts` / `cqmore` / `jupyter_cadquery` / `cadquery_ocp` / `pyocct` / `rhino3dm` / `rhinoscriptsyntax` / `rhino` / `ghpython` / `compas` / `compas_cad` / `specklepy` / `speckle` / `ifcopenshell` / `ifc` / `ezdxf` / `pymadcad` / `madcad` / `pya` / `klayout`.
+- Ratchet keep @ b9294b5b6; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through circuit-spice-eda-hdl + parametric-cad-mechanical + Dark CRT closed; not another Quiet/pyspice/freecad clone.
+
+## Overnight merge — v0.1.3376
+
+- RUN_CMD python -m freecad/cadquery/build123d/solidpython/solidpython2/pythonocc/pythonocc_core/occ/ocp/cq_editor/cqgi/cqparts/cqmore/jupyter_cadquery/cadquery_ocp/pyocct/rhino3dm/rhinoscriptsyntax/rhino/ghpython/compas/compas_cad/specklepy/speckle/ifcopenshell/ifc/ezdxf/pymadcad/madcad/pya/klayout reject after circuit SPICE/EDA/HDL hang-guards v0.1.3375 (closes forever parametric CAD / mechanical design leftovers that slipped past already-blocked KiCad/GDSFactory electronics layout and Blender/trimesh mesh tools). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/pyspice/freecad clone.
+
 ## 2026-12-18 ~02:39 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).

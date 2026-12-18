@@ -1,6 +1,6 @@
 # Morning surprise — 2026-12-18
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) kept shipping hang-guards, then a Dark CRT layout fix, then mathematical optimization hang-guards, then SAT/SMT/constraint hang-guards, then formal verification hang-guards, then computer algebra / symbolic math hang-guards, then control systems / dynamical ODE-DAE hang-guards, then circuit SPICE / EDA / HDL hang-guards.
+Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-12-18 06:00) kept shipping hang-guards, then a Dark CRT layout fix, then mathematical optimization hang-guards, then SAT/SMT/constraint hang-guards, then formal verification hang-guards, then computer algebra / symbolic math hang-guards, then control systems / dynamical ODE-DAE hang-guards, then circuit SPICE / EDA / HDL hang-guards, then parametric CAD / mechanical design hang-guards.
 
 ## Shipped (keep)
 
@@ -22,13 +22,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 - **v0.1.3373** — RUN_CMD rejects computer algebra / symbolic mathematics forever leftovers (sympy / sage / gap / singular / maxima / pari / flint / wolfram / octave / …).
 - **v0.1.3374** — RUN_CMD rejects control systems / dynamical systems / ODE-DAE forever leftovers (control / slycot / do_mpc / acados / matlab_engine / assimulo / pyfmi / modelica / …).
 - **v0.1.3375** — RUN_CMD rejects circuit SPICE / EDA / HDL forever leftovers (pyspice / ngspice / ahkab / skidl / gdsfactory / kicad / cocotb / amaranth / yosys / …).
+- **v0.1.3376** — RUN_CMD rejects parametric CAD / mechanical design forever leftovers (freecad / cadquery / build123d / pythonocc / rhino3dm / ifcopenshell / klayout / …).
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops and kin still stale on age but grace active).
 - Layout daily: dark marked 2026-12-18 (data-poster 2026-12-17); neon/futuristic still due next layout day.
-- Fuel latest tick: circuit SPICE / EDA / HDL hang class after control systems / dynamical ODE-DAE (not Quiet; not control clone).
+- Fuel latest tick: parametric CAD / mechanical design hang class after circuit SPICE / EDA / HDL (not Quiet; not pyspice clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -37,4 +38,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 
 - Neon / futuristic layout when day quota opens.
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through control-systems-dynamical-ode-dae + circuit-spice-eda-hdl + Dark CRT closed. Not Quiet/Empty/control/pyspice clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through circuit-spice-eda-hdl + parametric-cad-mechanical + Dark CRT closed. Not Quiet/Empty/pyspice/freecad clones.
