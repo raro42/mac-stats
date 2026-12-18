@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3383] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m pymodbus` / `modbus` / `modbus_tk` / `minimalmodbus` / `umodbus` / `opcua` / `asyncua` / `opcua_asyncio` / `snap7` / `python_snap7` / `pyads` / `bacnet` / `bac0` / `bacpypes` / `bacpypes3` / `knx` / `xknx` / `knxproj` / `homeassistant` / `home_assistant` / `hass` / `hassapi` / `zigpy` / `zha` / `zigbee` / `zwave` / `zwave_js` / `python_openzwave` / `openzwave` / `openhab` / `pylogix` / `pycomm3` / `cpppo` / `etherip` / `pyfirmata` / `firmata` (industrial PLC / SCADA / building automation forever leftovers after automotive / CAN / traffic sim hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3382] - 2026-12-18
 
 ### Changed

@@ -4381,6 +4381,51 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "obd"
             | "python_obd"
             | "elm327"
+            // industrial PLC / SCADA / building automation forever leftovers
+            // after automotive / CAN / traffic sim — Discord cannot drive
+            // pymodbus / OPC-UA / snap7 / BACnet / KNX / Home Assistant /
+            // zigpy / pyADS / pylogix / … that sit forever on PLC polls,
+            // SCADA hold loops, or home-automation event buses (distinct
+            // from already-blocked Gymnasium/MuJoCo RL envs, ROS / Gazebo
+            // robot middleware, UAV / MAVLink autopilot hold loops, and
+            // automotive / CAN / traffic-sim hold loops — these are
+            // continuous industrial / building-automation hold loops).
+            | "pymodbus"
+            | "modbus"
+            | "modbus_tk"
+            | "minimalmodbus"
+            | "umodbus"
+            | "opcua"
+            | "asyncua"
+            | "opcua_asyncio"
+            | "snap7"
+            | "python_snap7"
+            | "pyads"
+            | "bacnet"
+            | "bac0"
+            | "bacpypes"
+            | "bacpypes3"
+            | "knx"
+            | "xknx"
+            | "knxproj"
+            | "homeassistant"
+            | "home_assistant"
+            | "hass"
+            | "hassapi"
+            | "zigpy"
+            | "zha"
+            | "zigbee"
+            | "zwave"
+            | "zwave_js"
+            | "python_openzwave"
+            | "openzwave"
+            | "openhab"
+            | "pylogix"
+            | "pycomm3"
+            | "cpppo"
+            | "etherip"
+            | "pyfirmata"
+            | "firmata"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5827,6 +5872,42 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("obd.")
         || full.starts_with("python_obd.")
         || full.starts_with("elm327.")
+        || full.starts_with("pymodbus.")
+        || full.starts_with("modbus.")
+        || full.starts_with("modbus_tk.")
+        || full.starts_with("minimalmodbus.")
+        || full.starts_with("umodbus.")
+        || full.starts_with("opcua.")
+        || full.starts_with("asyncua.")
+        || full.starts_with("opcua_asyncio.")
+        || full.starts_with("snap7.")
+        || full.starts_with("python_snap7.")
+        || full.starts_with("pyads.")
+        || full.starts_with("bacnet.")
+        || full.starts_with("bac0.")
+        || full.starts_with("bacpypes.")
+        || full.starts_with("bacpypes3.")
+        || full.starts_with("knx.")
+        || full.starts_with("xknx.")
+        || full.starts_with("knxproj.")
+        || full.starts_with("homeassistant.")
+        || full.starts_with("home_assistant.")
+        || full.starts_with("hass.")
+        || full.starts_with("hassapi.")
+        || full.starts_with("zigpy.")
+        || full.starts_with("zha.")
+        || full.starts_with("zigbee.")
+        || full.starts_with("zwave.")
+        || full.starts_with("zwave_js.")
+        || full.starts_with("python_openzwave.")
+        || full.starts_with("openzwave.")
+        || full.starts_with("openhab.")
+        || full.starts_with("pylogix.")
+        || full.starts_with("pycomm3.")
+        || full.starts_with("cpppo.")
+        || full.starts_with("etherip.")
+        || full.starts_with("pyfirmata.")
+        || full.starts_with("firmata.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6623,6 +6704,14 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `beamngpy`, `beamng`, `donkeycar`, `picarx`, `deepdrive`, \
                  `cityflow`, `metadrive`, `lgsvl`, `svl`, `nuplan`, \
                  `waymax`, `obd`, `python_obd`, `elm327`, \
+                 `pymodbus`, `modbus`, `modbus_tk`, `minimalmodbus`, \
+                 `umodbus`, `opcua`, `asyncua`, `opcua_asyncio`, `snap7`, \
+                 `python_snap7`, `pyads`, `bacnet`, `bac0`, `bacpypes`, \
+                 `bacpypes3`, `knx`, `xknx`, `knxproj`, `homeassistant`, \
+                 `home_assistant`, `hass`, `hassapi`, `zigpy`, `zha`, \
+                 `zigbee`, `zwave`, `zwave_js`, `python_openzwave`, \
+                 `openzwave`, `openhab`, `pylogix`, `pycomm3`, `cpppo`, \
+                 `etherip`, `pyfirmata`, `firmata`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -12116,6 +12205,128 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m elm327"
+        ));
+        // industrial PLC / SCADA / building automation forever leftovers
+        // after automotive / CAN / traffic sim.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymodbus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m modbus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m modbus_tk"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m minimalmodbus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m umodbus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opcua"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m asyncua"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opcua_asyncio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m snap7"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_snap7"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyads"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bacnet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bac0"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bacpypes"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bacpypes3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m knx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m xknx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m knxproj"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m homeassistant"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m home_assistant"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hass"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hassapi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zigpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zha"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zigbee"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zwave"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zwave_js"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_openzwave"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openzwave"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m openhab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pylogix"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pycomm3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cpppo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m etherip"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyfirmata"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m firmata"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymodbus.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpymodbus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m homeassistant.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mhomeassistant"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"
