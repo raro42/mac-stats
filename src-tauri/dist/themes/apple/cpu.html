@@ -423,14 +423,14 @@
               <div class="ops-health-label">Digest</div>
               <div class="ops-health-value" id="ops-health-digest">None yet</div>
             </div>
-            <div id="ops-health-kb-hint" class="ops-health-kb-hint" aria-hidden="true">Tab a card · ← → / h l · Home/End · Enter opens the tab or preview</div>
+            <div id="ops-health-kb-hint" class="ops-health-kb-hint" aria-hidden="true">Tab a card · ← → / h l · Home/End · Enter / Space opens the tab or preview</div>
           </div>
 
           <div class="ops-refresh-row ops-refresh-row-top">
             <button type="button" class="btn-secondary ops-refresh" id="ops-refresh-btn">Refresh</button>
             <button type="button" class="btn-secondary ops-refresh" id="ops-digest-refresh-btn">Refresh digest</button>
             <span class="ops-row-meta ops-updated-ago" id="ops-updated-ago" role="button" tabindex="-1" aria-live="polite" title="No refresh yet · Enter refreshes">None yet</span>
-            <div id="ops-refresh-row-kb-hint" class="ops-refresh-row-kb-hint" aria-hidden="true">Tab Refresh · digest · Updated · ← → / h l · Home/End · Enter runs it</div>
+            <div id="ops-refresh-row-kb-hint" class="ops-refresh-row-kb-hint" aria-hidden="true">Tab Refresh · digest · Updated · ← → / h l · Home/End · Enter / Space runs it</div>
           </div>
 
           <div class="ops-overview-grid" id="ops-overview-grid">
@@ -490,7 +490,7 @@
               </div>
               <div class="ops-overview-body" id="ops-overview-digest-body"><div class="ops-empty ops-empty-compact ops-empty-filter-miss is-calm" role="status"><div class="ops-empty-filter-title">Queue clear</div></div></div>
             </div>
-            <div id="ops-overview-kb-hint" class="ops-overview-kb-hint" aria-hidden="true">Tab a card · ← → / h l · Home/End · Enter opens the linked tab</div>
+            <div id="ops-overview-kb-hint" class="ops-overview-kb-hint" aria-hidden="true">Tab a card · ← → / h l · Home/End · Enter / Space opens the linked tab</div>
           </div>
 
           <div class="agent-ops-tabs">
@@ -501,14 +501,14 @@
             <button type="button" class="agent-ops-tab" data-ops-tab="memory" data-ops-tab-label="Knowledge" title="Knowledge · None yet · press 4" aria-keyshortcuts="4"><span class="ops-tab-digit" aria-hidden="true">4</span>Knowledge<span class="ops-tab-count is-zero" aria-hidden="true">None yet</span></button>
             <button type="button" class="agent-ops-tab" data-ops-tab="runs" data-ops-tab-label="Runs" title="Runs · None yet · press 5" aria-keyshortcuts="5"><span class="ops-tab-digit" aria-hidden="true">5</span>Runs<span class="ops-tab-count is-zero" aria-hidden="true">None yet</span></button>
           </div>
-          <div id="ops-tab-bar-kb-hint" class="ops-tab-bar-kb-hint" aria-hidden="true">Tab a tab · ← → / h l · Home/End · Enter opens overview or the list</div>
+          <div id="ops-tab-bar-kb-hint" class="ops-tab-bar-kb-hint" aria-hidden="true">Tab a tab · ← → / h l · Home/End · Enter / Space opens overview or the list</div>
           <div id="ops-keyboard-hint" class="ops-row-meta ops-keyboard-hint" aria-hidden="true">Tabs · filters · lists · ← → / h l · j k · Home/End · Enter · c copies · / Esc · r refresh · R digest · ?</div>
           <div class="agent-ops-panel active" id="ops-panel-agents">
             <div class="ops-filter-row" role="toolbar">
               <input type="search" id="ops-agents-filter" class="ops-filter-input" placeholder="Filter agents by name, slug, model… (/ focus, Esc clears)" autocomplete="off" spellcheck="false" />
               <span class="ops-filter-match" hidden aria-live="polite" role="status" title="Match count"></span>
               <button type="button" class="ops-filter-clear" hidden data-ops-clear-filter="agents" aria-label="Clear filter" title="Clear filter (Esc)">Clear</button>
-              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter clears</div>
+              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter / Space clears</div>
             </div>
             <div id="ops-agents-enabled-chips" class="ops-agents-enabled-chips" role="group" aria-label="Agent enabled filter">
               <button type="button" class="ops-agents-enabled-chip is-active" data-ops-agents-enabled="all" aria-pressed="true" title="Show every agent">All</button>
@@ -524,14 +524,14 @@
                 <button type="button" class="ops-file-tab" data-file="skill">Skill</button>
                 <button type="button" class="ops-file-tab" data-file="mood">Mood</button>
               </div>
-              <div id="ops-file-tab-kb-hint" class="ops-file-tab-kb-hint" aria-hidden="true">Tab Soul · Skill · Mood · ← → / h l · Home/End · Enter switches</div>
+              <div id="ops-file-tab-kb-hint" class="ops-file-tab-kb-hint" aria-hidden="true">Tab Soul · Skill · Mood · ← → / h l · Home/End · Enter / Space switches</div>
               <textarea class="ops-preview ops-agent-editor" id="ops-agent-preview" spellcheck="false" aria-label="Agent soul, skill, or mood"></textarea>
               <div class="ops-agent-edit-actions" id="ops-agent-edit-actions" role="toolbar" aria-label="Agent file save and navigation">
                 <button type="button" class="btn-primary" id="ops-agent-save" disabled>Save</button>
                 <span class="ops-agent-save-status" id="ops-agent-save-status" aria-live="polite"></span>
                 <button type="button" class="btn-secondary" id="ops-agent-back">← Back</button>
               </div>
-              <div id="ops-agent-edit-actions-kb-hint" class="ops-agent-edit-actions-kb-hint" aria-hidden="true">Tab Save · Load · Back · ← → / h l · Home/End · Enter runs it</div>
+              <div id="ops-agent-edit-actions-kb-hint" class="ops-agent-edit-actions-kb-hint" aria-hidden="true">Tab Save · Load · Back · ← → / h l · Home/End · Enter / Space runs it</div>
             </div>
           </div>
           <div class="agent-ops-panel" id="ops-panel-sessions">
@@ -539,7 +539,7 @@
               <input type="search" id="ops-session-filter" class="ops-filter-input" placeholder="Filter live + files…" autocomplete="off" spellcheck="false" />
               <span class="ops-filter-match" hidden aria-live="polite" role="status" title="Match count"></span>
               <button type="button" class="ops-filter-clear" hidden data-ops-clear-filter="sessions" aria-label="Clear filter" title="Clear filter (Esc)">Clear</button>
-              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter clears</div>
+              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter / Space clears</div>
             </div>
             <div id="ops-session-kind-chips" class="ops-session-kind-chips" role="group" aria-label="Session kind filter">
               <button type="button" class="ops-session-kind-chip is-active" data-ops-session-kind="all" aria-pressed="true" title="Show live sessions and saved files">All</button>
@@ -553,14 +553,14 @@
             <div class="ops-list" id="ops-session-files"><div class="ops-empty ops-empty-tab ops-empty-filter-miss is-calm" role="status" title="session-memory-*.md appears after Discord chats land on disk"><div class="ops-empty-filter-title">No saved session files</div><div class="ops-empty-tab-hint">session-memory-*.md appears after Discord chats land on disk</div></div></div>
             <pre class="ops-preview" id="ops-session-preview" hidden></pre>
             <button type="button" class="btn-secondary" id="ops-session-load-chat" hidden>Load into AI Chat</button>
-            <div id="ops-session-preview-kb-hint" class="ops-preview-row-kb-hint" hidden aria-hidden="true">Tab Copy · Load · ← → / h l · Home/End · Enter runs it</div>
+            <div id="ops-session-preview-kb-hint" class="ops-preview-row-kb-hint" hidden aria-hidden="true">Tab Copy · Load · ← → / h l · Home/End · Enter / Space runs it</div>
           </div>
           <div class="agent-ops-panel" id="ops-panel-schedules">
             <div class="ops-filter-row" role="toolbar">
               <input type="search" id="ops-schedules-filter" class="ops-filter-input" placeholder="Filter schedules + deliveries… (/ focus, Esc clears)" autocomplete="off" spellcheck="false" />
               <span class="ops-filter-match" hidden aria-live="polite" role="status" title="Match count"></span>
               <button type="button" class="ops-filter-clear" hidden data-ops-clear-filter="schedules" aria-label="Clear filter" title="Clear filter (Esc)">Clear</button>
-              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter clears</div>
+              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter / Space clears</div>
             </div>
             <div id="ops-schedules-kind-chips" class="ops-schedules-kind-chips" role="group" aria-label="Schedule kind filter">
               <button type="button" class="ops-schedules-kind-chip is-active" data-ops-schedules-kind="all" aria-pressed="true" title="Show active schedules and recent deliveries">All</button>
@@ -573,7 +573,7 @@
             <h4 class="ops-subhead">Recent deliveries</h4>
             <div class="ops-list" id="ops-deliveries-list"><div class="ops-empty ops-empty-tab ops-empty-filter-miss is-calm" role="status" title="Quiet for now — delivery results land here after a schedule runs"><div class="ops-empty-filter-title">Empty tray</div><div class="ops-empty-tab-hint">Quiet for now — delivery results land here after a schedule runs</div></div></div>
             <pre class="ops-preview" id="ops-schedule-preview" hidden></pre>
-            <div id="ops-schedules-preview-kb-hint" class="ops-preview-row-kb-hint" hidden aria-hidden="true">Tab Copy · Load · ← → / h l · Home/End · Enter runs it</div>
+            <div id="ops-schedules-preview-kb-hint" class="ops-preview-row-kb-hint" hidden aria-hidden="true">Tab Copy · Load · ← → / h l · Home/End · Enter / Space runs it</div>
             <p class="ops-hint">Add or remove schedules in Settings → Schedules. Click a row to preview. Load into AI Chat (Enter / double-click) puts the task or delivery summary in the composer. Click the id chip to copy. Esc dismisses.</p>
           </div>
           <div class="agent-ops-panel" id="ops-panel-memory">
@@ -581,7 +581,7 @@
               <input type="search" id="ops-memory-filter" class="ops-filter-input" placeholder="Filter knowledge files… (/ focus, Esc clears)" autocomplete="off" spellcheck="false" />
               <span class="ops-filter-match" hidden aria-live="polite" role="status" title="Match count"></span>
               <button type="button" class="ops-filter-clear" hidden data-ops-clear-filter="memory" aria-label="Clear filter" title="Clear filter (Esc)">Clear</button>
-              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter clears</div>
+              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter / Space clears</div>
             </div>
             <div id="ops-memory-kind-chips" class="ops-memory-kind-chips" role="group" aria-label="Knowledge kind filter">
               <button type="button" class="ops-memory-kind-chip is-active" data-ops-memory-kind="all" aria-pressed="true" title="Show every knowledge file">All</button>
@@ -591,7 +591,7 @@
             </div>
             <div class="ops-list" id="ops-memory-list"><div class="ops-empty ops-empty-tab ops-empty-filter-miss is-calm" role="status" title="Quiet for now — soul and memory land here when agents write them"><div class="ops-empty-filter-title">Quiet vault</div><div class="ops-empty-tab-hint">Quiet for now — soul and memory land here when agents write them</div></div></div>
             <pre class="ops-preview" id="ops-memory-preview" hidden></pre>
-            <div id="ops-memory-preview-kb-hint" class="ops-preview-row-kb-hint" hidden aria-hidden="true">Tab Copy · Load · ← → / h l · Home/End · Enter runs it</div>
+            <div id="ops-memory-preview-kb-hint" class="ops-preview-row-kb-hint" hidden aria-hidden="true">Tab Copy · Load · ← → / h l · Home/End · Enter / Space runs it</div>
           </div>
           <div class="agent-ops-panel" id="ops-panel-runs">
             <div class="ops-insights-card" id="ops-runs-insights"><div class="ops-insight-title">Insights</div><div class="ops-empty ops-empty-compact ops-empty-filter-miss is-calm" role="status" title="Quiet for now — turns land here after Discord or chat"><div class="ops-empty-filter-title">Empty ledger</div><div class="ops-empty-tab-hint">Quiet for now — turns land here after Discord or chat</div></div><div id="ops-insights-kb-hint" class="ops-insights-kb-hint" hidden aria-hidden="true">Tab a line · ← → / h l · Home/End · Enter loads chat</div></div>
@@ -599,7 +599,7 @@
               <input type="search" id="ops-runs-filter" class="ops-filter-input" placeholder="Filter runs by lane, tool, question… (/ focus, Esc clears)" autocomplete="off" spellcheck="false" />
               <span class="ops-filter-match" hidden aria-live="polite" role="status" title="Match count"></span>
               <button type="button" class="ops-filter-clear" hidden data-ops-clear-filter="runs" aria-label="Clear filter" title="Clear filter (Esc)">Clear</button>
-              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter clears</div>
+              <div class="ops-filter-row-kb-hint" hidden aria-hidden="true">Tab filter · Clear · ← → / h l · Home/End · Enter / Space clears</div>
             </div>
             <div id="ops-runs-lane-chips" class="ops-runs-lane-chips" role="group" aria-label="Run lane filter">
               <button type="button" class="ops-runs-lane-chip is-active" data-ops-runs-lane="all" aria-pressed="true" title="Show every run lane">All</button>
@@ -612,7 +612,7 @@
             </div>
             <div class="ops-list" id="ops-runs-list"><div class="ops-empty ops-empty-tab ops-empty-filter-miss is-calm" role="status" title="Quiet for now — turns land here after Discord or chat"><div class="ops-empty-filter-title">Empty ledger</div><div class="ops-empty-tab-hint">Quiet for now — turns land here after Discord or chat</div></div></div>
             <pre class="ops-preview" id="ops-runs-preview" hidden></pre>
-            <div id="ops-runs-preview-kb-hint" class="ops-preview-row-kb-hint" hidden aria-hidden="true">Tab Copy · Load · ← → / h l · Home/End · Enter runs it</div>
+            <div id="ops-runs-preview-kb-hint" class="ops-preview-row-kb-hint" hidden aria-hidden="true">Tab Copy · Load · ← → / h l · Home/End · Enter / Space runs it</div>
             <p class="ops-hint">Click a run to preview question, tools, and request id. Load into AI Chat (Enter / double-click) puts the question in the composer. Click the id chip to copy. Esc dismisses.</p>
           </div>
         </div>

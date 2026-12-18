@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3388] - 2026-12-18
+
+### Changed
+- Agent Ops keyboard tips now name Space next to Enter on health cards, overview cards, tabs, filter Clear, Soul/Skill/Mood, Save/Load/Back, preview Copy/Load, and Refresh. Space already activated those controls. Insights still say Enter loads chat, because Space only previews the line.
+
 ## [0.1.3387] - 2026-12-18
 
 ### Changed

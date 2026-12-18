@@ -202,7 +202,7 @@
     hint.hidden = items.length < 2;
     /* Design-review feature-agent-ops: shorter, warmer filter-row tip (KISS; overview/refresh parity). */
     hint.textContent =
-      'Tab filter · Clear · ← → / h l · Home/End · Enter clears';
+      'Tab filter · Clear · ← → / h l · Home/End · Enter / Space clears';
   }
 
   /**
@@ -773,7 +773,7 @@ function ensureOpsTabBarKbHint() {
     }
     /* Design-review feature-agent-ops: shorter, warmer tab-bar hint (KISS). */
     hint.textContent =
-        'Tab a tab · ← → / h l · Home/End · Enter opens overview or the list';
+        'Tab a tab · ← → / h l · Home/End · Enter / Space opens overview or the list';
 }
 
 function getOpsFileTabButtons() {
@@ -820,7 +820,7 @@ function ensureOpsFileTabKbHint() {
     }
     /* Design-review feature-agent-ops: shorter, warmer file-tab tip (KISS; tab-bar parity). */
     hint.textContent =
-        'Tab Soul · Skill · Mood · ← → / h l · Home/End · Enter switches';
+        'Tab Soul · Skill · Mood · ← → / h l · Home/End · Enter / Space switches';
 }
 
 /**
@@ -940,7 +940,7 @@ function ensureOpsAgentEditActionsKbHint() {
     }
     /* Design-review feature-agent-ops: shorter, warmer edit-actions tip (KISS; refresh-row parity). */
     hint.textContent =
-        'Tab Save · Load · Back · ← → / h l · Home/End · Enter runs it';
+        'Tab Save · Load · Back · ← → / h l · Home/End · Enter / Space runs it';
 }
 
 /**
@@ -1101,7 +1101,7 @@ function ensureOpsPreviewRowKbHint(spec) {
     hint.hidden = items.length < 2;
     /* Design-review feature-agent-ops: shorter, warmer preview-row tip (KISS; refresh-row parity). */
     hint.textContent =
-        'Tab Copy · Load · ← → / h l · Home/End · Enter runs it';
+        'Tab Copy · Load · ← → / h l · Home/End · Enter / Space runs it';
 }
 
 function wireOpsPreviewRowToolbarKeyboard(spec) {
@@ -6272,7 +6272,7 @@ function ensureOpsOverviewKbHint() {
     }
     /* Design-review feature-agent-ops: shorter, warmer overview hint (KISS). */
     hint.textContent =
-        'Tab a card · ← → / h l · Home/End · Enter opens the linked tab';
+        'Tab a card · ← → / h l · Home/End · Enter / Space opens the linked tab';
 }
 
 /**
@@ -6443,7 +6443,7 @@ function ensureOpsHealthKbHint() {
     }
     /* Design-review feature-agent-ops: shorter, warmer health hint (KISS). */
     hint.textContent =
-        'Tab a card · ← → / h l · Home/End · Enter opens the tab or preview';
+        'Tab a card · ← → / h l · Home/End · Enter / Space opens the tab or preview';
 }
 
 /**
@@ -7818,7 +7818,7 @@ function ensureOpsRefreshRowKbHint() {
     }
     /* Design-review feature-agent-ops: shorter, warmer refresh-row hint (KISS). */
     hint.textContent =
-        'Tab Refresh · digest · Updated · ← → / h l · Home/End · Enter runs it';
+        'Tab Refresh · digest · Updated · ← → / h l · Home/End · Enter / Space runs it';
 }
 
 /**
