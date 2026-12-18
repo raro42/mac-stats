@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3381] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m pymavlink` / `mavlink` / `dronekit` / `dronekit_sitl` / `mavsdk` / `mavsdk_server` / `ardupilot` / `ardupilotmega` / `px4` / `pypx4` / `mavproxy` / `qgroundcontrol` / `qgc` / `jmavsim` / `airsim` / `jsbsim` / `pyjsbsim` / `tellopy` / `djitellopy` / `tello` / `olympe` / `pyparrot` / `cflib` / `crazyflie` / `crazyflie_lib` / `uavcan` / `pycyphal` / `cyphal` / `dronecan` / `paparazzi` / `betaflight` / `inav` (UAV / drone / autopilot / MAVLink forever leftovers after robotics middleware / ROS hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3380] - 2026-12-18
 
 ### Changed

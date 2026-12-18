@@ -4304,6 +4304,45 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "smach"
             | "py_trees"
             | "flexbe"
+            // UAV / drone / autopilot / MAVLink forever leftovers after
+            // robotics middleware / ROS — Discord cannot drive pymavlink /
+            // dronekit / MAVSDK / ArduPilot SITL / PX4 / AirSim / Tello /
+            // Crazyflie / … that sit forever on telemetry loops, SITL
+            // processes, or GCS hold loops (distinct from already-blocked
+            // Gymnasium/MuJoCo RL envs and ROS / Gazebo robot middleware —
+            // these are continuous UAV / autopilot / MAVLink hold loops).
+            | "pymavlink"
+            | "mavlink"
+            | "dronekit"
+            | "dronekit_sitl"
+            | "mavsdk"
+            | "mavsdk_server"
+            | "ardupilot"
+            | "ardupilotmega"
+            | "px4"
+            | "pypx4"
+            | "mavproxy"
+            | "qgroundcontrol"
+            | "qgc"
+            | "jmavsim"
+            | "airsim"
+            | "jsbsim"
+            | "pyjsbsim"
+            | "tellopy"
+            | "djitellopy"
+            | "tello"
+            | "olympe"
+            | "pyparrot"
+            | "cflib"
+            | "crazyflie"
+            | "crazyflie_lib"
+            | "uavcan"
+            | "pycyphal"
+            | "cyphal"
+            | "dronecan"
+            | "paparazzi"
+            | "betaflight"
+            | "inav"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5688,6 +5727,38 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("smach.")
         || full.starts_with("py_trees.")
         || full.starts_with("flexbe.")
+        || full.starts_with("pymavlink.")
+        || full.starts_with("mavlink.")
+        || full.starts_with("dronekit.")
+        || full.starts_with("dronekit_sitl.")
+        || full.starts_with("mavsdk.")
+        || full.starts_with("mavsdk_server.")
+        || full.starts_with("ardupilot.")
+        || full.starts_with("ardupilotmega.")
+        || full.starts_with("px4.")
+        || full.starts_with("pypx4.")
+        || full.starts_with("mavproxy.")
+        || full.starts_with("qgroundcontrol.")
+        || full.starts_with("qgc.")
+        || full.starts_with("jmavsim.")
+        || full.starts_with("airsim.")
+        || full.starts_with("jsbsim.")
+        || full.starts_with("pyjsbsim.")
+        || full.starts_with("tellopy.")
+        || full.starts_with("djitellopy.")
+        || full.starts_with("tello.")
+        || full.starts_with("olympe.")
+        || full.starts_with("pyparrot.")
+        || full.starts_with("cflib.")
+        || full.starts_with("crazyflie.")
+        || full.starts_with("crazyflie_lib.")
+        || full.starts_with("uavcan.")
+        || full.starts_with("pycyphal.")
+        || full.starts_with("cyphal.")
+        || full.starts_with("dronecan.")
+        || full.starts_with("paparazzi.")
+        || full.starts_with("betaflight.")
+        || full.starts_with("inav.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6471,6 +6542,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `robot_state_publisher`, `joint_state_publisher`, `tf2_ros`, \
                  `rviz`, `rviz2`, `rqt`, `roslib`, `launch_ros`, `actionlib`, \
                  `smach`, `py_trees`, `flexbe`, \
+                 `pymavlink`, `mavlink`, `dronekit`, `dronekit_sitl`, \
+                 `mavsdk`, `mavsdk_server`, `ardupilot`, `ardupilotmega`, \
+                 `px4`, `pypx4`, `mavproxy`, `qgroundcontrol`, `qgc`, \
+                 `jmavsim`, `airsim`, `jsbsim`, `pyjsbsim`, `tellopy`, \
+                 `djitellopy`, `tello`, `olympe`, `pyparrot`, `cflib`, \
+                 `crazyflie`, `crazyflie_lib`, `uavcan`, `pycyphal`, \
+                 `cyphal`, `dronecan`, `paparazzi`, `betaflight`, `inav`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -11775,6 +11853,104 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m flexbe"
         ));
+        // UAV / drone / autopilot / MAVLink forever leftovers after
+        // robotics middleware / ROS.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymavlink"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mavlink"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dronekit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dronekit_sitl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mavsdk"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mavsdk_server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ardupilot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ardupilotmega"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m px4"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pypx4"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mavproxy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qgroundcontrol"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qgc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jmavsim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m airsim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jsbsim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyjsbsim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tellopy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m djitellopy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tello"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m olympe"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyparrot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cflib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m crazyflie"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m crazyflie_lib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m uavcan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pycyphal"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cyphal"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dronecan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m paparazzi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m betaflight"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m inav"
+        ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"
         ));
@@ -11804,6 +11980,18 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mrospy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymavlink.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpymavlink"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dronekit.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mdronekit"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m freecad.__main__"
