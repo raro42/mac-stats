@@ -1,3 +1,20 @@
+## 2026-12-18 ~04:15 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after network simulation / SDN — software-defined radio / wireless PHY / RF forever hang class (not Quiet; not mininet clone).
+- Shipped **v0.1.3379** — RUN_CMD rejects `python -m gnuradio` / `gnuradio_core` / `gnuradio_runtime` / `gnuradio_qtgui` / `gnuradio_companion` / `grc` / `osmosdr` / `gr_osmosdr` / `soapysdr` / `soapy` / `pyrtlsdr` / `rtlsdr` / `rtl_sdr` / `hackrf` / `pyhackrf` / `uhd` / `usrp` / `bladerf` / `pybladerf` / `limesdr` / `limesuite` / `lime` / `sigmf` / `inspectrum` / `gqrx` / `cubicsdr` / `sdrangel` / `sdrpp` / `redhawk` / `pyadi` / `pyadi_iio` / `adi` / `iio` / `libiio` / `pysdr` / `digital_rf` / `radioconda`.
+- Ratchet keep @ 524e88702; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through network-sim-sdn + sdr-wireless-phy-rf + Dark CRT closed; not another Quiet/mininet/gnuradio clone.
+
+## Overnight merge — v0.1.3379
+
+- RUN_CMD python -m gnuradio/gnuradio_core/gnuradio_runtime/gnuradio_qtgui/gnuradio_companion/grc/osmosdr/gr_osmosdr/soapysdr/soapy/pyrtlsdr/rtlsdr/rtl_sdr/hackrf/pyhackrf/uhd/usrp/bladerf/pybladerf/limesdr/limesuite/lime/sigmf/inspectrum/gqrx/cubicsdr/sdrangel/sdrpp/redhawk/pyadi/pyadi_iio/adi/iio/libiio/pysdr/digital_rf/radioconda reject after network simulation hang-guards v0.1.3378 (closes forever software-defined radio / wireless PHY / RF leftovers that slipped past already-blocked mininet/ns-3 network emulators and scapy/pyshark packet capture). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/mininet/gnuradio clone.
+
 ## 2026-12-18 ~03:49 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
