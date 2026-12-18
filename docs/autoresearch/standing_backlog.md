@@ -1,3 +1,19 @@
+## 2026-12-18 ~04:59 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after robotics middleware / ROS — UAV / drone / autopilot / MAVLink forever hang class (not Quiet; not ros or gymnasium clone).
+- Shipped **v0.1.3381** — RUN_CMD rejects `python -m pymavlink` / `mavlink` / `dronekit` / `dronekit_sitl` / `mavsdk` / `mavsdk_server` / `ardupilot` / `ardupilotmega` / `px4` / `pypx4` / `mavproxy` / `qgroundcontrol` / `qgc` / `jmavsim` / `airsim` / `jsbsim` / `pyjsbsim` / `tellopy` / `djitellopy` / `tello` / `olympe` / `pyparrot` / `cflib` / `crazyflie` / `crazyflie_lib` / `uavcan` / `pycyphal` / `cyphal` / `dronecan` / `paparazzi` / `betaflight` / `inav`.
+- Ratchet keep @ e81693a06; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through robotics-middleware-ros + uav-drone-autopilot-mavlink + Dark CRT closed; not another Quiet/ros/pymavlink clone.
+
+## Overnight merge — v0.1.3381
+
+- RUN_CMD python -m pymavlink/mavlink/dronekit/dronekit_sitl/mavsdk/mavsdk_server/ardupilot/ardupilotmega/px4/pypx4/mavproxy/qgroundcontrol/qgc/jmavsim/airsim/jsbsim/pyjsbsim/tellopy/djitellopy/tello/olympe/pyparrot/cflib/crazyflie/crazyflie_lib/uavcan/pycyphal/cyphal/dronecan/paparazzi/betaflight/inav reject after robotics middleware hang-guards v0.1.3380 (closes forever UAV / drone / autopilot / MAVLink leftovers that slipped past already-blocked Gymnasium/MuJoCo RL envs and ROS / Gazebo robot middleware). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/ros/pymavlink clone.
 ## 2026-12-18 ~04:36 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
