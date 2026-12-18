@@ -4343,6 +4343,44 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "paparazzi"
             | "betaflight"
             | "inav"
+            // automotive / CAN / traffic sim forever leftovers after
+            // UAV / drone / autopilot / MAVLink — Discord cannot drive
+            // python-can / cantools / CARLA / Scenic / SUMO / BeamNG /
+            // OpenCDA / MetaDrive / … that sit forever on bus sniffers,
+            // SITL traffic loops, or driving-sim hold loops (distinct from
+            // already-blocked Gymnasium/MuJoCo RL envs, ROS / Gazebo robot
+            // middleware, and UAV / MAVLink autopilot hold loops —
+            // these are continuous automotive / CAN / traffic-sim hold loops).
+            | "can"
+            | "python_can"
+            | "cantools"
+            | "canmatrix"
+            | "isotp"
+            | "udsoncan"
+            | "doipclient"
+            | "doip"
+            | "canopen"
+            | "carla"
+            | "scenic"
+            | "sumo"
+            | "traci"
+            | "libsumo"
+            | "sumolib"
+            | "opencda"
+            | "beamngpy"
+            | "beamng"
+            | "donkeycar"
+            | "picarx"
+            | "deepdrive"
+            | "cityflow"
+            | "metadrive"
+            | "lgsvl"
+            | "svl"
+            | "nuplan"
+            | "waymax"
+            | "obd"
+            | "python_obd"
+            | "elm327"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5759,6 +5797,36 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("paparazzi.")
         || full.starts_with("betaflight.")
         || full.starts_with("inav.")
+        || full.starts_with("can.")
+        || full.starts_with("python_can.")
+        || full.starts_with("cantools.")
+        || full.starts_with("canmatrix.")
+        || full.starts_with("isotp.")
+        || full.starts_with("udsoncan.")
+        || full.starts_with("doipclient.")
+        || full.starts_with("doip.")
+        || full.starts_with("canopen.")
+        || full.starts_with("carla.")
+        || full.starts_with("scenic.")
+        || full.starts_with("sumo.")
+        || full.starts_with("traci.")
+        || full.starts_with("libsumo.")
+        || full.starts_with("sumolib.")
+        || full.starts_with("opencda.")
+        || full.starts_with("beamngpy.")
+        || full.starts_with("beamng.")
+        || full.starts_with("donkeycar.")
+        || full.starts_with("picarx.")
+        || full.starts_with("deepdrive.")
+        || full.starts_with("cityflow.")
+        || full.starts_with("metadrive.")
+        || full.starts_with("lgsvl.")
+        || full.starts_with("svl.")
+        || full.starts_with("nuplan.")
+        || full.starts_with("waymax.")
+        || full.starts_with("obd.")
+        || full.starts_with("python_obd.")
+        || full.starts_with("elm327.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6549,6 +6617,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `djitellopy`, `tello`, `olympe`, `pyparrot`, `cflib`, \
                  `crazyflie`, `crazyflie_lib`, `uavcan`, `pycyphal`, \
                  `cyphal`, `dronecan`, `paparazzi`, `betaflight`, `inav`, \
+                 `can`, `python_can`, `cantools`, `canmatrix`, `isotp`, \
+                 `udsoncan`, `doipclient`, `doip`, `canopen`, `carla`, \
+                 `scenic`, `sumo`, `traci`, `libsumo`, `sumolib`, `opencda`, \
+                 `beamngpy`, `beamng`, `donkeycar`, `picarx`, `deepdrive`, \
+                 `cityflow`, `metadrive`, `lgsvl`, `svl`, `nuplan`, \
+                 `waymax`, `obd`, `python_obd`, `elm327`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -11951,6 +12025,98 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m inav"
         ));
+        // automotive / CAN / traffic sim forever leftovers after
+        // UAV / drone / autopilot / MAVLink.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m can"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_can"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cantools"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m canmatrix"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m isotp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m udsoncan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m doipclient"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m doip"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m canopen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m carla"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scenic"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sumo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m traci"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m libsumo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sumolib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opencda"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m beamngpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m beamng"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m donkeycar"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m picarx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m deepdrive"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cityflow"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m metadrive"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lgsvl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m svl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nuplan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m waymax"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m obd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_obd"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m elm327"
+        ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"
         ));
@@ -11992,6 +12158,18 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mdronekit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m can.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mcan"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m carla.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mcarla"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m freecad.__main__"

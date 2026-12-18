@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3382] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m can` / `python_can` / `cantools` / `canmatrix` / `isotp` / `udsoncan` / `doipclient` / `doip` / `canopen` / `carla` / `scenic` / `sumo` / `traci` / `libsumo` / `sumolib` / `opencda` / `beamngpy` / `beamng` / `donkeycar` / `picarx` / `deepdrive` / `cityflow` / `metadrive` / `lgsvl` / `svl` / `nuplan` / `waymax` / `obd` / `python_obd` / `elm327` (automotive / CAN / traffic sim forever leftovers after UAV / drone / autopilot / MAVLink hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3381] - 2026-12-18
 
 ### Changed
