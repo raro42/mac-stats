@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3389] - 2026-12-18
+
+### Changed
+- Filter chip tips now name Space next to Enter. Chips are real buttons, so Space already selected them. Hints only said Enter. This covers Processes, rings, Monitors, Perplexity, logs, Disk Cleanup, AI Chat, and Agent Ops kind chips.
+
 ## [0.1.3388] - 2026-12-18
 
 ### Changed
