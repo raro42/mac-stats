@@ -1,3 +1,19 @@
+## 2026-12-18 ~05:29 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after UAV / drone / MAVLink — automotive / CAN / traffic sim forever hang class (not Quiet; not pymavlink or gymnasium clone).
+- Shipped **v0.1.3382** — RUN_CMD rejects `python -m can` / `python_can` / `cantools` / `canmatrix` / `isotp` / `udsoncan` / `doipclient` / `doip` / `canopen` / `carla` / `scenic` / `sumo` / `traci` / `libsumo` / `sumolib` / `opencda` / `beamngpy` / `beamng` / `donkeycar` / `picarx` / `deepdrive` / `cityflow` / `metadrive` / `lgsvl` / `svl` / `nuplan` / `waymax` / `obd` / `python_obd` / `elm327`.
+- Ratchet keep @ f185799aa; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through uav-drone-autopilot-mavlink + automotive-can-traffic-sim + Dark CRT closed; not another Quiet/pymavlink/can clone.
+
+## Overnight merge — v0.1.3382
+
+- RUN_CMD python -m can/python_can/cantools/canmatrix/isotp/udsoncan/doipclient/doip/canopen/carla/scenic/sumo/traci/libsumo/sumolib/opencda/beamngpy/beamng/donkeycar/picarx/deepdrive/cityflow/metadrive/lgsvl/svl/nuplan/waymax/obd/python_obd/elm327 reject after UAV / drone / MAVLink hang-guards v0.1.3381 (closes forever automotive / CAN / traffic sim leftovers that slipped past already-blocked Gymnasium/MuJoCo RL envs, ROS / Gazebo robot middleware, and UAV / MAVLink autopilot hold loops). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/pymavlink/can clone.
 ## 2026-12-18 ~04:59 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
