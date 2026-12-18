@@ -45,4 +45,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-17 20:00 → 2026-1
 
 - Neon / futuristic layout when day quota opens.
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through robotics-middleware-ros + uav-drone-autopilot-mavlink + Dark CRT closed. Not Quiet/Empty/ros/pymavlink clones.
+- Forever leftovers only if a clear new hang class appears. SoftDisabled/host-env/hang-guards through automotive-can-traffic-sim + industrial-plc-scada-building + Dark CRT closed. Not Quiet/Empty/can/pymodbus clones.
