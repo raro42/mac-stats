@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-19
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to a real Agent Ops polish.
+Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish.
 
 ## Shipped (keep)
 
@@ -9,21 +9,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - **v0.1.3386**: RUN_CMD rejects algorithmic trading / crypto-bot forever leftovers (freqtrade / hummingbot / jesse / octobot / vnpy / qlib / ib_insync / python_binance / …).
 - **v0.1.3387**: RUN_CMD rejects modern chat / social bot SDK forever leftovers (discord / telegram / aiogram / telethon / slack_bolt / twitchio / matrix_nio / mastodon / tweepy / praw / …).
 - **v0.1.3388**: Agent Ops keyboard tips name Space next to Enter. Health cards, overview cards, tabs, filter Clear, Soul/Skill/Mood, Save/Load/Back, preview Copy/Load, and Refresh already activated on Space. Hints only said Enter. Insights still say Enter loads chat, because Space only previews the line.
+- **v0.1.3389**: Filter chip tips name Space next to Enter. Chips are real buttons, so Space already selected them. Hints only said Enter. Covers Processes, rings, Monitors, Perplexity, logs, Disk Cleanup, AI Chat, and Agent Ops kind chips. Theme HTML seeds match.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-agent-ops still stale on age). This tick polished Agent Ops without a Mac screenshot.
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick polished filter-chip tips without a Mac screenshot.
 - Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still due next layout day).
-- Fuel latest tick: Agent Ops Enter / Space tip parity (not Quiet; not another hang-class list).
+- Fuel latest tick: filter chip Enter / Space tip parity (not Quiet; not another hang-class list).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops live; no new follower this tick; draft-only, no send.
+- X: loops live; no new follower this tick (giutheginger already logged); Following skim skipped promo/payout/milestone; no like; no send.
 
 ## Next
 
 - Neon / futuristic layout when day quota opens (2026-12-19).
-- Agent Ops filter-chip hints still say Enter selects.
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Forever leftovers only if a clear new hang class appears. Not Quiet/Empty/freqtrade/discord clones.
+- Other Enter-only tips only if Space already activates the control. Not Quiet/Empty/freqtrade/discord clones.

@@ -1,3 +1,20 @@
+## 2026-12-18 ~22:08 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after Agent Ops Enter / Space tips. Filter chips are native buttons, so Space already selects. Hints only said Enter. Covers Processes, rings, Monitors, Perplexity, logs, Disk Cleanup, AI Chat, and Agent Ops kind chips. Not Quiet; not another 3388 or RUN_CMD hang-class clone.
+- Shipped **v0.1.3389**: filter-chip kb-hints name Enter / Space selects; all theme HTML seeds match.
+- Ratchet keep @ f2aba2d85; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo/payout/milestone; no like; no send.
+- Next fuel: neon/futuristic layout when day quota opens 2026-12-19. Other Enter-only tips only if Space already activates. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3389
+
+- Filter chip tips name Space next to Enter after Agent Ops keyboard tips v0.1.3388. Chips already selected on Space. Design-review grace polish-without-capture. Layout-daily dark marked 2026-12-18. Next: neon/futuristic layout next day. Not another Quiet-*/Empty-*/3388/discord clone.
+
 ## 2026-12-18 ~21:45 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
