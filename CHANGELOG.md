@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3378] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m mininet` / `mininet_wifi` / `containernet` / `comnetsemu` / `ns3` / `ns` / `nsnam` / `omnetpp` / `omnet` / `inet` / `ryu` / `ryu_manager` / `pox` / `faucet` / `os_ken` / `osken` / `p4runtime` / `bmv2` / `behavioral_model` / `simple_switch` / `simple_switch_grpc` / `gns3` / `gns3server` / `core_emu` / `coreemu` / `imunes` / `kathara` / `netkit` / `vnx` / `dynamips` / `iouyap` / `vpcs` / `unetlab` / `eve_ng` / `eveng` (network simulation / SDN / network emulator forever leftovers after power systems / electrical grid hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3377] - 2026-12-18
 
 ### Changed

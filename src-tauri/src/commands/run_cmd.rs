@@ -4178,6 +4178,49 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "electricitymap"
             | "pypsa_eur"
             | "pypsa_earth"
+            // Network simulation / SDN / network emulator forever leftovers
+            // after power systems / electrical grid — Discord cannot drive
+            // Mininet / ns-3 / OMNeT++ / Ryu / … that sit forever on
+            // topology emulators, SDN controller event loops, or packet
+            // discrete-event sims (distinct from already-blocked
+            // pandapower electrical grids and scapy/pyshark packet
+            // capture — these are continuous network-emu / SDN hold
+            // loops).
+            | "mininet"
+            | "mininet_wifi"
+            | "containernet"
+            | "comnetsemu"
+            | "ns3"
+            | "ns"
+            | "nsnam"
+            | "omnetpp"
+            | "omnet"
+            | "inet"
+            | "ryu"
+            | "ryu_manager"
+            | "pox"
+            | "faucet"
+            | "os_ken"
+            | "osken"
+            | "p4runtime"
+            | "bmv2"
+            | "behavioral_model"
+            | "simple_switch"
+            | "simple_switch_grpc"
+            | "gns3"
+            | "gns3server"
+            | "core_emu"
+            | "coreemu"
+            | "imunes"
+            | "kathara"
+            | "netkit"
+            | "vnx"
+            | "dynamips"
+            | "iouyap"
+            | "vpcs"
+            | "unetlab"
+            | "eve_ng"
+            | "eveng"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5458,6 +5501,41 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("electricitymap.")
         || full.starts_with("pypsa_eur.")
         || full.starts_with("pypsa_earth.")
+        || full.starts_with("mininet.")
+        || full.starts_with("mininet_wifi.")
+        || full.starts_with("containernet.")
+        || full.starts_with("comnetsemu.")
+        || full.starts_with("ns3.")
+        || full.starts_with("ns.")
+        || full.starts_with("nsnam.")
+        || full.starts_with("omnetpp.")
+        || full.starts_with("omnet.")
+        || full.starts_with("inet.")
+        || full.starts_with("ryu.")
+        || full.starts_with("ryu_manager.")
+        || full.starts_with("pox.")
+        || full.starts_with("faucet.")
+        || full.starts_with("os_ken.")
+        || full.starts_with("osken.")
+        || full.starts_with("p4runtime.")
+        || full.starts_with("bmv2.")
+        || full.starts_with("behavioral_model.")
+        || full.starts_with("simple_switch.")
+        || full.starts_with("simple_switch_grpc.")
+        || full.starts_with("gns3.")
+        || full.starts_with("gns3server.")
+        || full.starts_with("core_emu.")
+        || full.starts_with("coreemu.")
+        || full.starts_with("imunes.")
+        || full.starts_with("kathara.")
+        || full.starts_with("netkit.")
+        || full.starts_with("vnx.")
+        || full.starts_with("dynamips.")
+        || full.starts_with("iouyap.")
+        || full.starts_with("vpcs.")
+        || full.starts_with("unetlab.")
+        || full.starts_with("eve_ng.")
+        || full.starts_with("eveng.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6219,6 +6297,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `gridlab_d`, `psst`, `cimpy`, `powerfactory`, `digsilent`, \
                  `matpower`, `oct2matpower`, `entsoe`, `entsoe_py`, \
                  `electricitymap`, `pypsa_eur`, `pypsa_earth`, \
+                 `mininet`, `mininet_wifi`, `containernet`, `comnetsemu`, \
+                 `ns3`, `ns`, `nsnam`, `omnetpp`, `omnet`, `inet`, `ryu`, \
+                 `ryu_manager`, `pox`, `faucet`, `os_ken`, `osken`, \
+                 `p4runtime`, `bmv2`, `behavioral_model`, `simple_switch`, \
+                 `simple_switch_grpc`, `gns3`, `gns3server`, `core_emu`, \
+                 `coreemu`, `imunes`, `kathara`, `netkit`, `vnx`, \
+                 `dynamips`, `iouyap`, `vpcs`, `unetlab`, `eve_ng`, `eveng`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -11205,11 +11290,124 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pypsa_earth"
         ));
+        // Network simulation / SDN / network emulator forever leftovers
+        // after power systems / electrical grid.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mininet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mininet_wifi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m containernet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m comnetsemu"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ns3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ns"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nsnam"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m omnetpp"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m omnet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m inet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ryu"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ryu_manager"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pox"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m faucet"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m os_ken"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m osken"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m p4runtime"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m bmv2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m behavioral_model"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m simple_switch"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m simple_switch_grpc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gns3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m gns3server"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m core_emu"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m coreemu"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m imunes"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kathara"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m netkit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vnx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dynamips"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m iouyap"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vpcs"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m unetlab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m eve_ng"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m eveng"
+        ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mpandapower"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mininet.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mmininet"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m freecad.__main__"
