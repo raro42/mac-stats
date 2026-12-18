@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3372] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m lean` / `lean4` / `leanprover` / `lean_dojo` / `coq` / `coqide` / `rocq` / `isabelle` / `isabelle_client` / `tla` / `tlaplus` / `tlaps` / `tlc` / `pytla` / `alloy` / `alloy4` / `spin` / `pyspin` / `cbmc` / `esbmc` / `why3` / `frama_c` / `framac` / `dafny` / `klee` / `vampire` / `eprover` / `prover9` / `spass` / `cvc4` / `alectryon` / `mathlib` (formal verification / theorem proving / model checking forever leftovers after SAT / SMT / constraint programming hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3371] - 2026-12-18
 
 ### Changed

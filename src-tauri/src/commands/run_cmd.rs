@@ -3944,6 +3944,45 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "clasp"
             | "gringo"
             | "sugar"
+            // Formal verification / theorem proving / model checking forever
+            // leftovers after SAT / SMT / constraint programming — Discord
+            // cannot drive Lean / Coq / Isabelle / TLA+ / Alloy / SPIN / …
+            // that sit forever on interactive proof search or model-check
+            // state exploration (distinct from already-blocked Z3/CVC5/PySAT
+            // SAT/SMT solvers and CVXPY MIP/SDP — these are continuous
+            // theorem-proving / model-checking hold loops).
+            | "lean"
+            | "lean4"
+            | "leanprover"
+            | "lean_dojo"
+            | "coq"
+            | "coqide"
+            | "rocq"
+            | "isabelle"
+            | "isabelle_client"
+            | "tla"
+            | "tlaplus"
+            | "tlaps"
+            | "tlc"
+            | "pytla"
+            | "alloy"
+            | "alloy4"
+            | "spin"
+            | "pyspin"
+            | "cbmc"
+            | "esbmc"
+            | "why3"
+            | "frama_c"
+            | "framac"
+            | "dafny"
+            | "klee"
+            | "vampire"
+            | "eprover"
+            | "prover9"
+            | "spass"
+            | "cvc4"
+            | "alectryon"
+            | "mathlib"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5033,6 +5072,38 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("clasp.")
         || full.starts_with("gringo.")
         || full.starts_with("sugar.")
+        || full.starts_with("lean.")
+        || full.starts_with("lean4.")
+        || full.starts_with("leanprover.")
+        || full.starts_with("lean_dojo.")
+        || full.starts_with("coq.")
+        || full.starts_with("coqide.")
+        || full.starts_with("rocq.")
+        || full.starts_with("isabelle.")
+        || full.starts_with("isabelle_client.")
+        || full.starts_with("tla.")
+        || full.starts_with("tlaplus.")
+        || full.starts_with("tlaps.")
+        || full.starts_with("tlc.")
+        || full.starts_with("pytla.")
+        || full.starts_with("alloy.")
+        || full.starts_with("alloy4.")
+        || full.starts_with("spin.")
+        || full.starts_with("pyspin.")
+        || full.starts_with("cbmc.")
+        || full.starts_with("esbmc.")
+        || full.starts_with("why3.")
+        || full.starts_with("frama_c.")
+        || full.starts_with("framac.")
+        || full.starts_with("dafny.")
+        || full.starts_with("klee.")
+        || full.starts_with("vampire.")
+        || full.starts_with("eprover.")
+        || full.starts_with("prover9.")
+        || full.starts_with("spass.")
+        || full.starts_with("cvc4.")
+        || full.starts_with("alectryon.")
+        || full.starts_with("mathlib.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5754,6 +5825,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `potassco`, `pycosat`, `pysmt`, `bitwuzla`, `boolector`, \
                  `mathsat`, `glucose`, `kissat`, `cadical`, `minisat`, \
                  `clasp`, `gringo`, `sugar`, \
+                 `lean`, `lean4`, `leanprover`, `lean_dojo`, `coq`, `coqide`, \
+                 `rocq`, `isabelle`, `isabelle_client`, `tla`, `tlaplus`, \
+                 `tlaps`, `tlc`, `pytla`, `alloy`, `alloy4`, `spin`, `pyspin`, \
+                 `cbmc`, `esbmc`, `why3`, `frama_c`, `framac`, `dafny`, \
+                 `klee`, `vampire`, `eprover`, `prover9`, `spass`, `cvc4`, \
+                 `alectryon`, `mathlib`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -10148,6 +10225,110 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m sugar"
+        ));
+        // Formal verification / theorem proving / model checking forever
+        // leftovers after SAT / SMT / constraint programming.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lean"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lean4"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m leanprover"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lean_dojo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m coq"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m coqide"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rocq"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m isabelle"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m isabelle_client"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tla"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tlaplus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tlaps"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tlc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pytla"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m alloy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m alloy4"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spin"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyspin"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cbmc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m esbmc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m why3"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m frama_c"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m framac"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dafny"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m klee"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vampire"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m eprover"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m prover9"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m spass"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cvc4"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m alectryon"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mathlib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lean.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mlean"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m z3.__main__"
