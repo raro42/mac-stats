@@ -4024,6 +4024,45 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "oct2py"
             | "fricas"
             | "openaxiom"
+            // Control systems / dynamical systems / ODE-DAE forever leftovers
+            // after computer algebra / symbolic mathematics — Discord cannot
+            // drive python-control / slycot / do-mpc / acados / Assimulo /
+            // FMU / Modelica / … that sit forever on interactive LTI sessions,
+            // MPC horizons, or stiff ODE-DAE integrators (distinct from
+            // already-blocked SymPy/Sage CAS and CVXPY/CasADi MIP — these are
+            // continuous plant / controller / simulator hold loops).
+            | "control"
+            | "python_control"
+            | "pythoncontrol"
+            | "slycot"
+            | "harold"
+            | "do_mpc"
+            | "dompc"
+            | "acados"
+            | "acados_template"
+            | "rockit"
+            | "mpcpy"
+            | "matlab"
+            | "matlab_engine"
+            | "matlabengine"
+            | "underactuated"
+            | "pydy"
+            | "pydae"
+            | "assimulo"
+            | "sundials"
+            | "scikits_odes"
+            | "odespy"
+            | "diffeqpy"
+            | "jitcdde"
+            | "jitcode"
+            | "pydelay"
+            | "pyodesys"
+            | "pyfmi"
+            | "fmpy"
+            | "omc"
+            | "ompython"
+            | "modelica"
+            | "dymola"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5179,6 +5218,38 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("oct2py.")
         || full.starts_with("fricas.")
         || full.starts_with("openaxiom.")
+        || full.starts_with("control.")
+        || full.starts_with("python_control.")
+        || full.starts_with("pythoncontrol.")
+        || full.starts_with("slycot.")
+        || full.starts_with("harold.")
+        || full.starts_with("do_mpc.")
+        || full.starts_with("dompc.")
+        || full.starts_with("acados.")
+        || full.starts_with("acados_template.")
+        || full.starts_with("rockit.")
+        || full.starts_with("mpcpy.")
+        || full.starts_with("matlab.")
+        || full.starts_with("matlab_engine.")
+        || full.starts_with("matlabengine.")
+        || full.starts_with("underactuated.")
+        || full.starts_with("pydy.")
+        || full.starts_with("pydae.")
+        || full.starts_with("assimulo.")
+        || full.starts_with("sundials.")
+        || full.starts_with("scikits_odes.")
+        || full.starts_with("odespy.")
+        || full.starts_with("diffeqpy.")
+        || full.starts_with("jitcdde.")
+        || full.starts_with("jitcode.")
+        || full.starts_with("pydelay.")
+        || full.starts_with("pyodesys.")
+        || full.starts_with("pyfmi.")
+        || full.starts_with("fmpy.")
+        || full.starts_with("omc.")
+        || full.starts_with("ompython.")
+        || full.starts_with("modelica.")
+        || full.starts_with("dymola.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -5913,6 +5984,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `cadabra`, `cadabra2`, `polymake`, `pypolymake`, `normaliz`, \
                  `pynormaliz`, `wolfram`, `wolframclient`, `mathematica`, \
                  `octave`, `oct2py`, `fricas`, `openaxiom`, \
+                 `control`, `python_control`, `pythoncontrol`, `slycot`, \
+                 `harold`, `do_mpc`, `dompc`, `acados`, `acados_template`, \
+                 `rockit`, `mpcpy`, `matlab`, `matlab_engine`, `matlabengine`, \
+                 `underactuated`, `pydy`, `pydae`, `assimulo`, `sundials`, \
+                 `scikits_odes`, `odespy`, `diffeqpy`, `jitcdde`, `jitcode`, \
+                 `pydelay`, `pyodesys`, `pyfmi`, `fmpy`, `omc`, `ompython`, \
+                 `modelica`, `dymola`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -10515,6 +10593,110 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -msympy"
+        ));
+        // Control systems / dynamical systems / ODE-DAE forever leftovers after
+        // computer algebra / symbolic mathematics.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m control"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_control"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pythoncontrol"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m slycot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m harold"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m do_mpc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dompc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m acados"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m acados_template"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rockit"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mpcpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m matlab"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m matlab_engine"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m matlabengine"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m underactuated"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pydy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pydae"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m assimulo"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sundials"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m scikits_odes"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m odespy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m diffeqpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jitcdde"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jitcode"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pydelay"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyodesys"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyfmi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m fmpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m omc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ompython"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m modelica"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m dymola"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m control.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mcontrol"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m lean.__main__"

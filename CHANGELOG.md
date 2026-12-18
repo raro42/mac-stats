@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3374] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m control` / `python_control` / `pythoncontrol` / `slycot` / `harold` / `do_mpc` / `dompc` / `acados` / `acados_template` / `rockit` / `mpcpy` / `matlab` / `matlab_engine` / `matlabengine` / `underactuated` / `pydy` / `pydae` / `assimulo` / `sundials` / `scikits_odes` / `odespy` / `diffeqpy` / `jitcdde` / `jitcode` / `pydelay` / `pyodesys` / `pyfmi` / `fmpy` / `omc` / `ompython` / `modelica` / `dymola` (control systems / dynamical systems / ODE-DAE forever leftovers after computer algebra / symbolic mathematics hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3373] - 2026-12-18
 
 ### Changed
