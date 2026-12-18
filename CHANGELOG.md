@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3392] - 2026-12-18
+
+### Changed
+- AI Chat starter chips now say Enter / Space fills the composer. Space already filled them. Hover titles only said Send or Enter. After a starter lands, Send or Enter still sends, because Space in the composer types a space.
+
 ## [0.1.3391] - 2026-12-18
 
 ### Changed

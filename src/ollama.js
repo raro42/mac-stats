@@ -2471,8 +2471,13 @@ function flashChatEmptyChip(btn) {
   }, 1600);
 }
 
+const CHAT_EMPTY_CHIP_TITLE =
+  'Put this in the composer (Enter / Space), then Send or Enter';
+
 function wireChatEmptySuggestionChip(btn) {
-  if (!btn || btn.dataset.chatEmptyWired === '1') return;
+  if (!btn) return;
+  btn.title = CHAT_EMPTY_CHIP_TITLE;
+  if (btn.dataset.chatEmptyWired === '1') return;
   btn.dataset.chatEmptyWired = '1';
   if (!btn.dataset.idleLabel) {
     btn.dataset.idleLabel = (btn.textContent || '').trim();
@@ -2497,7 +2502,7 @@ function wireChatEmptyPane(empty) {
 }
 
 /**
- * Put a starter prompt in the composer (Load into AI Chat parity — user hits Enter).
+ * Put a starter prompt in the composer (Load into AI Chat parity; user hits Enter to send).
  * @param {string} prompt
  * @param {HTMLButtonElement | null | undefined} chipBtn
  */
@@ -2773,7 +2778,7 @@ function ensureChatEmptyHint() {
     btn.textContent = item.label;
     btn.dataset.prompt = item.prompt;
     btn.dataset.idleLabel = item.label;
-    btn.title = 'Put this in the composer — then Send or Enter';
+    btn.title = CHAT_EMPTY_CHIP_TITLE;
     row.appendChild(btn);
   });
   empty.appendChild(row);
