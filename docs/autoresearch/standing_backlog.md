@@ -1,3 +1,20 @@
+## 2026-12-18 ~22:45 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after filter-chip Enter / Space tips. Remaining activate controls already fired on Space. Hints only said Enter. Mixed text-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet; not another 3388/3389 or RUN_CMD hang-class clone.
+- Shipped **v0.1.3390**: leftover kb-hints name Enter / Space on rings, charts, icons, lists, Settings, Process Details, Disk Cleanup, AI Chat starters, and copy rows. Theme HTML seeds match.
+- Ratchet keep @ 45f2b5212; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo/payout/milestone; no like; no send.
+- Next fuel: neon/futuristic layout when day quota opens 2026-12-19. Mixed-field Enter tips stay Enter. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3390
+
+- Leftover keyboard tips name Space next to Enter after filter-chip tips v0.1.3389. Space already activated those controls. Design-review grace polish-without-capture. Layout-daily dark marked 2026-12-18. Next: neon/futuristic layout next day. Not another Quiet-*/Empty-*/3389/discord clone.
+
 ## 2026-12-18 ~22:08 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.

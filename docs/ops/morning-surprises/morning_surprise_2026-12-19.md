@@ -10,13 +10,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - **v0.1.3387**: RUN_CMD rejects modern chat / social bot SDK forever leftovers (discord / telegram / aiogram / telethon / slack_bolt / twitchio / matrix_nio / mastodon / tweepy / praw / …).
 - **v0.1.3388**: Agent Ops keyboard tips name Space next to Enter. Health cards, overview cards, tabs, filter Clear, Soul/Skill/Mood, Save/Load/Back, preview Copy/Load, and Refresh already activated on Space. Hints only said Enter. Insights still say Enter loads chat, because Space only previews the line.
 - **v0.1.3389**: Filter chip tips name Space next to Enter. Chips are real buttons, so Space already selected them. Hints only said Enter. Covers Processes, rings, Monitors, Perplexity, logs, Disk Cleanup, AI Chat, and Agent Ops kind chips. Theme HTML seeds match.
+- **v0.1.3390**: Leftover keyboard tips name Space next to Enter. Rings, charts, icons, lists, Settings, Process Details, Disk Cleanup, AI Chat starters, and copy rows already activated on Space. Hints only said Enter. Mixed text-field toolbars still say Enter, because Space types a space. Insights still say Enter loads chat.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-agent-ops still stale on age). This tick polished filter-chip tips without a Mac screenshot.
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick polished leftover Enter-only tips without a Mac screenshot.
 - Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still due next layout day).
-- Fuel latest tick: filter chip Enter / Space tip parity (not Quiet; not another hang-class list).
+- Fuel latest tick: leftover Enter / Space tip parity after filter chips (not Quiet; not another hang-class list).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -26,4 +27,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 
 - Neon / futuristic layout when day quota opens (2026-12-19).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Other Enter-only tips only if Space already activates the control. Not Quiet/Empty/freqtrade/discord clones.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones.
