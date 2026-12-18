@@ -1,3 +1,20 @@
+## 2026-12-19 ~00:53 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3394. Data Poster already showed full None yet. Other themes still clipped or spilled that first-paint label. Apple spilled past the card. Compact 520 clipped Dark too. Not Quiet; not another 3394 poster-only or keyboard-tip clone.
+- Shipped **v0.1.3395**: Ring tiles show the full None yet on first paint. Live numbers stay at theme size. Compact 520 also fits.
+- Ratchet keep @ 768989223; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3395
+
+- Ring tiles show full None yet after Data Poster first-paint clip v0.1.3394. 26-48px numbers clipped or spilled that empty label on Apple, Dark compact, Neon, Futuristic, Architect, Material, Swiss, and Light compact. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Not another Quiet-*/Empty-*/3394/discord clone.
+
 ## 2026-12-19 ~00:17 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
