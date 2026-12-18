@@ -1,3 +1,19 @@
+## 2026-12-18 ~20:30 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after lab instrumentation / DAQ / T&M — CNC / 3D-print / CAM / laser forever hang class (not Quiet; not pyvisa or firmata clone).
+- Shipped **v0.1.3385** — RUN_CMD rejects `python -m octoprint` / `octolapse` / `moonraker` / `klipper` / `klippy` / `klipperscreen` / `mainsail` / `fluidd` / `fluidnc` / `marlin` / `repetier` / `repetierhost` / `repetierserver` / `pronterface` / `pronsole` / `printrun` / `printcore` / `slic3r` / `cura` / `curaengine` / `prusaslicer` / `prusa_slicer` / `superslicer` / `orcaslicer` / `orca_slicer` / `bambustudio` / `bambu_studio` / `ideamaker` / `simplify3d` / `kisslicer` / `mattercontrol` / `linuxcnc` / `machinekit` / `pathpilot` / `grbl` / `grblhal` / `cncjs` / `bcnc` / `chilipeppr` / `pygcode` / `pycam` / `camotics` / `opencamlib` / `gcoordinator` / `fullcontrol` / `meerk40t` / `visicut` / `laserweb` / `prusalink` / `prusa_connect` / `octoeverywhere` / `obico` / `thespaghettidetective` / `spaghetti_detective` / `simplyprint` / `astroprint`.
+- Ratchet keep @ 35d2282c4; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops when enabled; no new follower this tick; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / laser-engraver leftover only if clearly distinct — SoftDisabled/host-env/hang-guards through lab-instrumentation-daq-tm + cnc-3dprint-cam-laser + Dark CRT closed; not another Quiet/pyvisa/octoprint clone.
+
+## Overnight merge — v0.1.3385
+
+- RUN_CMD python -m octoprint/octolapse/moonraker/klipper/klippy/klipperscreen/mainsail/fluidd/fluidnc/marlin/repetier/repetierhost/repetierserver/pronterface/pronsole/printrun/printcore/slic3r/cura/curaengine/prusaslicer/prusa_slicer/superslicer/orcaslicer/orca_slicer/bambustudio/bambu_studio/ideamaker/simplify3d/kisslicer/mattercontrol/linuxcnc/machinekit/pathpilot/grbl/grblhal/cncjs/bcnc/chilipeppr/pygcode/pycam/camotics/opencamlib/gcoordinator/fullcontrol/meerk40t/visicut/laserweb/prusalink/prusa_connect/octoeverywhere/obico/thespaghettidetective/spaghetti_detective/simplyprint/astroprint reject after lab instrumentation / DAQ / T&M hang-guards v0.1.3384 (closes forever CNC / 3D-print / CAM / laser leftovers that slipped past already-blocked parametric CAD, Firmata GPIO, and lab-automation protocol runs). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/pyvisa/octoprint clone.
 ## 2026-12-18 ~20:05 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
