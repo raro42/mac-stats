@@ -1,3 +1,20 @@
+## 2026-12-18 ~02:39 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after control systems / dynamical ODE-DAE — circuit SPICE / EDA / HDL forever hang class (not Quiet; not control clone).
+- Shipped **v0.1.3375** — RUN_CMD rejects `python -m pyspice` / `spice` / `spiceypy` / `ngspice` / `pyngspice` / `ahkab` / `lcapy` / `skidl` / `pyeda` / `gdsfactory` / `gdstk` / `gdspy` / `phidl` / `kicad` / `pcbnew` / `eeschema` / `pykicad` / `skrf` / `scikit_rf` / `qucs` / `qucsator` / `xyce` / `pyxyce` / `ltspice` / `pyltspice` / `hspice` / `myhdl` / `cocotb` / `amaranth` / `nmigen` / `pyrtl` / `pyverilog` / `siliconcompiler` / `openlane` / `openroad` / `yosys`.
+- Ratchet keep @ a2fd6ea44; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-18 + archive.
+- X: ensure-loops when enabled; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only — SoftDisabled/host-env/hang-guards through control-systems-dynamical-ode-dae + circuit-spice-eda-hdl + Dark CRT closed; not another Quiet/control/pyspice clone.
+
+## Overnight merge — v0.1.3375
+
+- RUN_CMD python -m pyspice/spice/spiceypy/ngspice/pyngspice/ahkab/lcapy/skidl/pyeda/gdsfactory/gdstk/gdspy/phidl/kicad/pcbnew/eeschema/pykicad/skrf/scikit_rf/qucs/qucsator/xyce/pyxyce/ltspice/pyltspice/hspice/myhdl/cocotb/amaranth/nmigen/pyrtl/pyverilog/siliconcompiler/openlane/openroad/yosys reject after control systems hang-guards v0.1.3374 (closes forever circuit SPICE / EDA / HDL leftovers that slipped past already-blocked python-control / Assimulo plant sims and Qiskit quantum circuit sims). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only — not another Quiet-*/Empty-*/control/pyspice clone.
+
 ## 2026-12-18 ~02:13 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
