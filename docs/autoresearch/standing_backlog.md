@@ -1,3 +1,20 @@
+## 2026-12-18 ~23:33 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3391. AI Chat starter chips already filled the composer on Space. Kb-hint already named Enter / Space. Hover titles still said Send or Enter. After a starter lands, Send or Enter still sends, because Space in the composer types a space. Insights stay Enter-only. Not Quiet; not another 3391 or RUN_CMD hang-class clone.
+- Shipped **v0.1.3392**: AI Chat starter chip hover titles name Enter / Space. Theme HTML seeds match. JS refreshes the title on wire.
+- Ratchet keep @ e39644110; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications CDP skim, no new follower (giutheginger already logged); Following skim skipped promo/RT/signup; no like; no send.
+- Next fuel: neon/futuristic layout when day quota opens 2026-12-19. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3392
+
+- AI Chat starter chip hover titles name Space next to Enter after Agent Ops load-into-chat tips v0.1.3391. Space already filled the composer. After fill, Send or Enter still sends. Design-review grace polish-without-capture (feature-ai-chat). Layout-daily dark marked 2026-12-18. Next: neon/futuristic layout next day. Not another Quiet-*/Empty-*/3391/discord clone.
+
 ## 2026-12-18 ~23:10 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
