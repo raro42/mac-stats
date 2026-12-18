@@ -4561,6 +4561,38 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "krakenex"
             | "easytrader"
             | "futu"
+            // Modern chat / social bot SDK forever leftovers after
+            // algorithmic trading / crypto-bot — Discord cannot drive
+            // discord.py / Telegram / Slack / Matrix / Twitch bots that
+            // sit forever on gateway websocket, long-poll, or stream
+            // hold loops (distinct from already-blocked IRC/XMPP chat
+            // bots and Freqtrade/Hummingbot market loops — these are
+            // continuous modern IM / social-bot event loops).
+            | "discord"
+            | "discord_py"
+            | "nextcord"
+            | "disnake"
+            | "hikari"
+            | "interactions"
+            | "pycord"
+            | "telegram"
+            | "telebot"
+            | "aiogram"
+            | "pyrogram"
+            | "hydrogram"
+            | "telethon"
+            | "slack_bolt"
+            | "slack_sdk"
+            | "twitchio"
+            | "nonebot"
+            | "nonebot2"
+            | "nio"
+            | "matrix_nio"
+            | "mautrix"
+            | "mastodon"
+            | "tweepy"
+            | "praw"
+            | "asyncpraw"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -6154,6 +6186,31 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("krakenex.")
         || full.starts_with("easytrader.")
         || full.starts_with("futu.")
+        || full.starts_with("discord.")
+        || full.starts_with("discord_py.")
+        || full.starts_with("nextcord.")
+        || full.starts_with("disnake.")
+        || full.starts_with("hikari.")
+        || full.starts_with("interactions.")
+        || full.starts_with("pycord.")
+        || full.starts_with("telegram.")
+        || full.starts_with("telebot.")
+        || full.starts_with("aiogram.")
+        || full.starts_with("pyrogram.")
+        || full.starts_with("hydrogram.")
+        || full.starts_with("telethon.")
+        || full.starts_with("slack_bolt.")
+        || full.starts_with("slack_sdk.")
+        || full.starts_with("twitchio.")
+        || full.starts_with("nonebot.")
+        || full.starts_with("nonebot2.")
+        || full.starts_with("nio.")
+        || full.starts_with("matrix_nio.")
+        || full.starts_with("mautrix.")
+        || full.starts_with("mastodon.")
+        || full.starts_with("tweepy.")
+        || full.starts_with("praw.")
+        || full.starts_with("asyncpraw.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6988,6 +7045,12 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `python_binance`, `binance`, \
                  `unicorn_binance_websocket_api`, `kucoin`, `krakenex`, \
                  `easytrader`, `futu`, \
+                 `discord`, `discord_py`, `nextcord`, `disnake`, \
+                 `hikari`, `interactions`, `pycord`, `telegram`, \
+                 `telebot`, `aiogram`, `pyrogram`, `hydrogram`, \
+                 `telethon`, `slack_bolt`, `slack_sdk`, `twitchio`, \
+                 `nonebot`, `nonebot2`, `nio`, `matrix_nio`, `mautrix`, \
+                 `mastodon`, `tweepy`, `praw`, `asyncpraw`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -12979,6 +13042,95 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mhummingbot"
         ));
+        // Modern chat / social bot SDK forever leftovers after
+        // algorithmic trading / crypto-bot.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m discord"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m discord_py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nextcord"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m disnake"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hikari"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m interactions"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pycord"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m telegram"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m telebot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m aiogram"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyrogram"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hydrogram"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m telethon"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m slack_bolt"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m slack_sdk"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m twitchio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nonebot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nonebot2"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m matrix_nio"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mautrix"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m mastodon"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tweepy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m praw"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m asyncpraw"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m discord.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mdiscord"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m telegram.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mtelegram"
+        ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"
         ));
@@ -14899,6 +15051,31 @@ mod run_cmd_stage_validate_tests {
             .expect_err("hanging hummingbot");
         assert!(
             err.contains("hummingbot")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Modern chat / social bot SDK forever leftovers after algorithmic trading.
+        let err = super::run_local_command("python3 -m discord")
+            .expect_err("hanging discord");
+        assert!(
+            err.contains("discord")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m telegram")
+            .expect_err("hanging telegram");
+        assert!(
+            err.contains("telegram")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m aiogram")
+            .expect_err("hanging aiogram");
+        assert!(
+            err.contains("aiogram")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

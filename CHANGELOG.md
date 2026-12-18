@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3387] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m discord` / `discord_py` / `nextcord` / `disnake` / `hikari` / `interactions` / `pycord` / `telegram` / `telebot` / `aiogram` / `pyrogram` / `hydrogram` / `telethon` / `slack_bolt` / `slack_sdk` / `twitchio` / `nonebot` / `nonebot2` / `nio` / `matrix_nio` / `mautrix` / `mastodon` / `tweepy` / `praw` / `asyncpraw` (modern chat / social bot SDK forever leftovers after algorithmic trading / crypto-bot hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3386] - 2026-12-18
 
 ### Changed
