@@ -1,3 +1,21 @@
+## 2026-12-19 ~00:17 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=true, recommended data-poster. AI Chat + Monitors chips and empty states stayed readable. Real bug: poster tiles clipped first-paint None yet to None.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout-daily Data Poster. Not Quiet; not another 3393 or keyboard-tip clone.
+- Shipped **v0.1.3394**: Data Poster metric tiles show the full None yet on first paint. Live numbers stay at poster size. Compact 520 also fits.
+- Ratchet keep @ a90e64ccb; push (UI; Linux rack no /Applications install/kickstart).
+- Layout daily marked data-poster 2026-12-19. Day quota used.
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo/directory spam; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3394
+
+- Data Poster metric tiles show full None yet after Insights Latency preview v0.1.3393. 48px poster numbers clipped that empty label to None. Layout-daily data-poster. Next: other dark themes next layout day. Not another Quiet-*/Empty-*/3393/discord clone.
+
 ## 2026-12-18 ~23:57 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d). Skill still allows polish-without-capture when digester is empty.
