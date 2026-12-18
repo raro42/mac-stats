@@ -1,3 +1,19 @@
+## 2026-12-18 ~21:20 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after algorithmic trading / crypto-bot: modern chat / social bot SDK forever hang class (not Quiet; not freqtrade or IRC/XMPP clone).
+- Shipped **v0.1.3387**: RUN_CMD rejects `python -m discord` / `discord_py` / `nextcord` / `disnake` / `hikari` / `interactions` / `pycord` / `telegram` / `telebot` / `aiogram` / `pyrogram` / `hydrogram` / `telethon` / `slack_bolt` / `slack_sdk` / `twitchio` / `nonebot` / `nonebot2` / `nio` / `matrix_nio` / `mautrix` / `mastodon` / `tweepy` / `praw` / `asyncpraw`.
+- Ratchet keep @ 3ad1b7003; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops when enabled; no new follower this tick; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / clear new hang class only. SoftDisabled/host-env/hang-guards through trading-crypto-bot + modern-chat-social-bot + Dark CRT closed; not another Quiet/freqtrade/discord clone.
+
+## Overnight merge: v0.1.3387
+
+- RUN_CMD python -m discord/discord_py/nextcord/disnake/hikari/interactions/pycord/telegram/telebot/aiogram/pyrogram/hydrogram/telethon/slack_bolt/slack_sdk/twitchio/nonebot/nonebot2/nio/matrix_nio/mautrix/mastodon/tweepy/praw/asyncpraw reject after algorithmic trading / crypto-bot hang-guards v0.1.3386 (closes forever modern chat / social bot SDK leftovers that slipped past already-blocked IRC/XMPP bots and Freqtrade/Hummingbot market loops). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / clear new hang class only. Not another Quiet-*/Empty-*/freqtrade/discord clone.
 ## 2026-12-18 ~20:55 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
