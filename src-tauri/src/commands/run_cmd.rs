@@ -4528,6 +4528,39 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "spaghetti_detective"
             | "simplyprint"
             | "astroprint"
+            // Algorithmic trading / crypto-bot forever leftovers after
+            // CNC / 3D-print / CAM / laser — Discord cannot drive
+            // Freqtrade / Hummingbot / Jesse / OctoBot / vn.py / …
+            // that sit forever on live trade loops, exchange websocket
+            // feeds, or broker hold sessions (distinct from already-blocked
+            // CNC printer hosts and lab-automation protocol runs — these
+            // are continuous market / order-loop hold loops).
+            | "freqtrade"
+            | "hummingbot"
+            | "jesse"
+            | "octobot"
+            | "passivbot"
+            | "cryptofeed"
+            | "ib_insync"
+            | "ibapi"
+            | "vnpy"
+            | "rqalpha"
+            | "blankly"
+            | "tensortrade"
+            | "qlib"
+            | "nautilus_trader"
+            | "nautilus"
+            | "enigma_catalyst"
+            | "quantconnect"
+            | "lean_cli"
+            | "alpaca_trade_api"
+            | "python_binance"
+            | "binance"
+            | "unicorn_binance_websocket_api"
+            | "kucoin"
+            | "krakenex"
+            | "easytrader"
+            | "futu"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -6095,6 +6128,32 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("spaghetti_detective.")
         || full.starts_with("simplyprint.")
         || full.starts_with("astroprint.")
+        || full.starts_with("freqtrade.")
+        || full.starts_with("hummingbot.")
+        || full.starts_with("jesse.")
+        || full.starts_with("octobot.")
+        || full.starts_with("passivbot.")
+        || full.starts_with("cryptofeed.")
+        || full.starts_with("ib_insync.")
+        || full.starts_with("ibapi.")
+        || full.starts_with("vnpy.")
+        || full.starts_with("rqalpha.")
+        || full.starts_with("blankly.")
+        || full.starts_with("tensortrade.")
+        || full.starts_with("qlib.")
+        || full.starts_with("nautilus_trader.")
+        || full.starts_with("nautilus.")
+        || full.starts_with("enigma_catalyst.")
+        || full.starts_with("quantconnect.")
+        || full.starts_with("lean_cli.")
+        || full.starts_with("alpaca_trade_api.")
+        || full.starts_with("python_binance.")
+        || full.starts_with("binance.")
+        || full.starts_with("unicorn_binance_websocket_api.")
+        || full.starts_with("kucoin.")
+        || full.starts_with("krakenex.")
+        || full.starts_with("easytrader.")
+        || full.starts_with("futu.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6921,6 +6980,14 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `laserweb`, `prusalink`, `prusa_connect`, \
                  `octoeverywhere`, `obico`, `thespaghettidetective`, \
                  `spaghetti_detective`, `simplyprint`, `astroprint`, \
+                 `freqtrade`, `hummingbot`, `jesse`, `octobot`, \
+                 `passivbot`, `cryptofeed`, `ib_insync`, `ibapi`, \
+                 `vnpy`, `rqalpha`, `blankly`, `tensortrade`, `qlib`, \
+                 `nautilus_trader`, `nautilus`, `enigma_catalyst`, \
+                 `quantconnect`, `lean_cli`, `alpaca_trade_api`, \
+                 `python_binance`, `binance`, \
+                 `unicorn_binance_websocket_api`, `kucoin`, `krakenex`, \
+                 `easytrader`, `futu`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -12820,6 +12887,98 @@ mod run_cmd_stage_validate_tests {
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mklippy"
         ));
+        // Algorithmic trading / crypto-bot forever leftovers after
+        // CNC / 3D-print / CAM / laser.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m freqtrade"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hummingbot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m jesse"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m octobot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m passivbot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m cryptofeed"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ib_insync"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m ibapi"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vnpy"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m rqalpha"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m blankly"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m tensortrade"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qlib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nautilus_trader"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nautilus"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m enigma_catalyst"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m quantconnect"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m lean_cli"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m alpaca_trade_api"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m python_binance"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m binance"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m unicorn_binance_websocket_api"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m kucoin"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m krakenex"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m easytrader"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m futu"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m freqtrade.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mfreqtrade"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m hummingbot.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mhummingbot"
+        ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"
         ));
@@ -14723,6 +14882,23 @@ mod run_cmd_stage_validate_tests {
             .expect_err("hanging tortoise_tts");
         assert!(
             err.contains("tortoise_tts")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        // Algorithmic trading / crypto-bot forever leftovers after CNC / 3D-print.
+        let err = super::run_local_command("python3 -m freqtrade")
+            .expect_err("hanging freqtrade");
+        assert!(
+            err.contains("freqtrade")
+                || err.contains("never end")
+                || err.contains("hanging"),
+            "unexpected err: {err}"
+        );
+        let err = super::run_local_command("python3 -m hummingbot")
+            .expect_err("hanging hummingbot");
+        assert!(
+            err.contains("hummingbot")
                 || err.contains("never end")
                 || err.contains("hanging"),
             "unexpected err: {err}"

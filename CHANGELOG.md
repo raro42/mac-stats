@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3386] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m freqtrade` / `hummingbot` / `jesse` / `octobot` / `passivbot` / `cryptofeed` / `ib_insync` / `ibapi` / `vnpy` / `rqalpha` / `blankly` / `tensortrade` / `qlib` / `nautilus_trader` / `nautilus` / `enigma_catalyst` / `quantconnect` / `lean_cli` / `alpaca_trade_api` / `python_binance` / `binance` / `unicorn_binance_websocket_api` / `kucoin` / `krakenex` / `easytrader` / `futu` (algorithmic trading / crypto-bot forever leftovers after CNC / 3D-print / CAM / laser hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3385] - 2026-12-18
 
 ### Changed
