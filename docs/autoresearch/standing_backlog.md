@@ -1,3 +1,19 @@
+## 2026-12-18 ~20:05 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops and kin).
+- Layout daily: due=false (dark marked 2026-12-18; neon/futuristic still DUE next layout day — day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: clear leftover after industrial PLC / SCADA / building automation — lab instrumentation / DAQ / T&M forever hang class (not Quiet; not pymodbus or firmata clone).
+- Shipped **v0.1.3384** — RUN_CMD rejects `python -m pyvisa` / `pyvisa_py` / `pyvisa_sim` / `pyvisa_shell` / `pyvxi11` / `vxi11` / `linuxgpib` / `usbtmc` / `nidaqmx` / `nidaq` / `daqmx` / `nidcpower` / `niswitch` / `nifgen` / `pymeasure` / `qcodes` / `zhinst` / `labjack` / `pydwf` / `picoscope` / `picotech` / `pymoku` / `pyrpl` / `pysigrok` / `sigrok` / `opentrons` / `pylabrobot` / `pyhamilton` / `redpitaya`.
+- Ratchet keep @ 2f0182c40; push (runtime; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops when enabled; new follower @giutheginger; draft-only, no send.
+- Next fuel: neon/futuristic layout when day quota / design-review next stale / CNC / 3D-print hang class if clear — SoftDisabled/host-env/hang-guards through industrial-plc-scada-building + lab-instrumentation-daq-tm + Dark CRT closed; not another Quiet/pymodbus/pyvisa clone.
+
+## Overnight merge — v0.1.3384
+
+- RUN_CMD python -m pyvisa/pyvisa_py/pyvisa_sim/pyvisa_shell/pyvxi11/vxi11/linuxgpib/usbtmc/nidaqmx/nidaq/daqmx/nidcpower/niswitch/nifgen/pymeasure/qcodes/zhinst/labjack/pydwf/picoscope/picotech/pymoku/pyrpl/pysigrok/sigrok/opentrons/pylabrobot/pyhamilton/redpitaya reject after industrial PLC / SCADA / building automation hang-guards v0.1.3383 (closes forever lab instrumentation / DAQ / T&M leftovers that slipped past already-blocked pyusb/hidapi USB I/O, Firmata GPIO, and pymodbus / OPC-UA PLC hold loops). Design-review grace; layout-daily dark marked 2026-12-18. Next: neon/futuristic / next design-review stale / CNC-3D-print hang class only — not another Quiet-*/Empty-*/pymodbus/pyvisa clone.
 ## 2026-12-18 ~05:50 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops and kin).
