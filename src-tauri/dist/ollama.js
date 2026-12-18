@@ -1624,7 +1624,7 @@ function flashChatMessageCopied(el) {
     el._msgCopiedTimer = null;
     el.title = prevTitle || 'Click to copy · ↑↓ / j k to move · Esc clears';
     const role = el.classList.contains('user') ? 'your' : 'assistant';
-    el.setAttribute('aria-label', `${role} message — copy with Enter or c`);
+    el.setAttribute('aria-label', `${role} message — copy with Enter / Space or c`);
   }, 1600);
 }
 
@@ -1674,7 +1674,7 @@ window.focusChatMessagesLast = focusChatMessagesLast;
 /* Design-review feature-ai-chat: shorter, warmer message-list tip (KISS; metrics kb-hint parity). */
 /** How to move across chat messages when the list has turns. */
 const CHAT_MESSAGES_KB_HINT =
-  'Filter All · You · Assistant · Errors · ↑↓ / j k · Home/End · Enter / c copies · ↓ to composer · Esc clears';
+  'Filter All · You · Assistant · Errors · ↑↓ / j k · Home/End · Enter / Space / c copies · ↓ to composer · Esc clears';
 
 /** Theme HTML ships the hint above the message list. It stays hidden until turns exist. Create it only on older shells. */
 function ensureChatMessagesKbHint(container, show) {
@@ -1888,7 +1888,7 @@ function decorateChatMessageForCopy(messageDiv, role, plainText) {
   messageDiv.title =
     'Click to copy · focus list then ↑↓ / j k / Home / End · Esc clears';
   const who = role === 'user' ? 'your' : 'assistant';
-  messageDiv.setAttribute('aria-label', `${who} message — copy with Enter or c`);
+  messageDiv.setAttribute('aria-label', `${who} message — copy with Enter / Space or c`);
 }
 
 /** Last-answer glance under AI Chat — click copies reply (Top Processes / Monitors parity). */
@@ -2571,7 +2571,7 @@ function ensureChatEmptySuggestionKbHint(row) {
   hint.hidden = chips.length < 2;
   /* Design-review feature-ai-chat: shorter, warmer starter-chip tip (KISS). */
   hint.textContent =
-    'Tab a starter · ← → / h l · Home/End · Enter fills the composer · last chip jumps to the input';
+    'Tab a starter · ← → / h l · Home/End · Enter / Space fills the composer · last chip jumps to the input';
 }
 
 /**

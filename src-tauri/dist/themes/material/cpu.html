@@ -91,7 +91,7 @@
 
           <div class="metric-hint" id="temperature-hint" style="display: none;">--</div>
         </div>
-        <div id="ring-gauge-kb-hint" class="ring-gauge-kb-hint" aria-hidden="true">Tab a ring · ← → / h l · Home/End · Enter copies · edges jump to Settings, Details, charts, or processes</div>
+        <div id="ring-gauge-kb-hint" class="ring-gauge-kb-hint" aria-hidden="true">Tab a ring · ← → / h l · Home/End · Enter / Space copies · edges jump to Settings, Details, charts, or processes</div>
       </section>
 
       <section class="history-section">
@@ -119,7 +119,7 @@
           <span class="history-chart-caption">Temp</span>
           <canvas class="history-chart" id="temperature-history-chart" width="1" height="1"></canvas>
         </div>
-        <div id="history-sparkline-kb-hint" class="history-sparkline-kb-hint" aria-hidden="true">Tab a chart · ← → / h l · Home/End · Enter opens the ring · edges jump to RAM, processes, or the battery strip</div>
+        <div id="history-sparkline-kb-hint" class="history-sparkline-kb-hint" aria-hidden="true">Tab a chart · ← → / h l · Home/End · Enter / Space opens the ring · edges jump to RAM, processes, or the battery strip</div>
       </section>
 
       <section class="battery-power-strip" id="battery-power-strip">
@@ -212,7 +212,7 @@
             <rect x="3" y="16" width="7" height="5" rx="1"></rect>
           </svg>
         </button>
-        <div id="icon-line-kb-hint" class="icon-line-kb-hint" aria-hidden="true">Tab an icon · ← → / h l · Home/End · Enter opens · ↓ into the section · edges jump to power strip or filter chips</div>
+        <div id="icon-line-kb-hint" class="icon-line-kb-hint" aria-hidden="true">Tab an icon · ← → / h l · Home/End · Enter / Space opens · ↓ into the section · edges jump to power strip or filter chips</div>
 
 
 <!-- Icons 4-15: Placeholders -->
@@ -237,7 +237,7 @@
             <span id="monitors-summary-text">None yet · monitors</span>
           </div>
           <div id="monitors-filter-chips" class="monitors-filter-chips" role="group" aria-label="Monitor status filter"><button type="button" class="monitors-filter-chip is-active" data-monitors-filter="all" aria-pressed="true" title="Show every monitor">All</button><button type="button" class="monitors-filter-chip" data-monitors-filter="up" aria-pressed="false" title="Show UP sites only">Up <span class="monitors-filter-count is-zero" data-monitors-filter-count="up">None yet</span></button><button type="button" class="monitors-filter-chip" data-monitors-filter="down" aria-pressed="false" title="Show DOWN sites only">Down <span class="monitors-filter-count is-zero" data-monitors-filter-count="down">None yet</span></button><button type="button" class="monitors-filter-chip" data-monitors-filter="slow" aria-pressed="false" title="Show UP sites that are slow (≥2000 ms)">Slow <span class="monitors-filter-count is-zero" data-monitors-filter-count="slow">None yet</span></button><button type="button" id="monitors-filter-clear" class="monitors-filter-clear" hidden data-idle-label="Clear" aria-label="Clear filter" title="Clear filter — show every monitor (All)">Clear</button><div class="toolbar-kb-hint filter-chip-kb-hint" aria-hidden="true">All · Up · Down · Slow · ← → / h l · Home/End · Enter / Space selects · edges jump to Monitors icon or the monitor list</div></div>
-          <div id="monitors-kb-hint" class="monitors-kb-hint" hidden aria-hidden="true">All · Up · Down · Slow · ↑↓ / j k · Enter checks · d opens · c copies · Delete removes · Esc clears</div>
+          <div id="monitors-kb-hint" class="monitors-kb-hint" hidden aria-hidden="true">All · Up · Down · Slow · ↑↓ / j k · Enter / Space checks · d opens · c copies · Delete removes · Esc clears</div>
           <div class="monitors-list" id="monitors-list" role="list"><div class="monitors-empty monitors-list-empty" role="status"><div class="monitors-empty-msg">Nothing watching yet</div><div class="monitors-empty-hint">Add a site to see uptime here.</div><button type="button" class="monitors-empty-cta">Add a monitor</button></div></div>
         </div>
       </section>
@@ -301,7 +301,7 @@
             <div id="perplexity-search-kb-hint" class="perplexity-search-kb-hint" aria-hidden="true">Tab query · Search · ← → / h l · Home/End · Enter searches</div>
           </div>
           <div id="perplexity-filter-chips" class="perplexity-filter-chips" role="group" aria-label="Search result filter"><button type="button" class="perplexity-filter-chip is-active" data-perplexity-filter="all" aria-pressed="true" title="Show every result">All</button><button type="button" class="perplexity-filter-chip" data-perplexity-filter="top" aria-pressed="false" title="Show top 3 results only">Top <span class="perplexity-filter-count is-zero" data-perplexity-filter-count="top">None yet</span></button><button type="button" class="perplexity-filter-chip" data-perplexity-filter="snippet" aria-pressed="false" title="Show results with preview text">Snippet <span class="perplexity-filter-count is-zero" data-perplexity-filter-count="snippet">None yet</span></button><button type="button" id="perplexity-filter-clear" class="perplexity-filter-clear" hidden data-idle-label="Clear" aria-label="Clear filter" title="Clear filter — show every result (All)">Clear</button><div class="toolbar-kb-hint filter-chip-kb-hint" aria-hidden="true">All · Top · Snippet · ← → / h l · Home/End · Enter / Space selects · edges jump to Perplexity icon or the result list</div></div>
-          <div id="perplexity-kb-hint" class="perplexity-kb-hint" hidden aria-hidden="true">Focus results then ↑↓ / j k / Home / End · last ↓ → search · PgUp/PgDn · Enter opens · c copies URL · Esc clears</div>
+          <div id="perplexity-kb-hint" class="perplexity-kb-hint" hidden aria-hidden="true">Focus results then ↑↓ / j k / Home / End · last ↓ → search · PgUp/PgDn · Enter / Space opens · c copies URL · Esc clears</div>
           <div class="perplexity-results" id="perplexity-results" role="region" aria-live="polite" aria-relevant="additions text"><div class="perplexity-empty perplexity-results-first-paint" role="status">Nothing here yet — search the web</div></div>
         </div>
       </section>
@@ -346,7 +346,7 @@
           <div class="ops-refresh-row ops-refresh-row-top">
             <button type="button" class="btn-secondary ops-refresh" id="ops-refresh-btn">Refresh</button>
             <button type="button" class="btn-secondary ops-refresh" id="ops-digest-refresh-btn">Refresh digest</button>
-            <span class="ops-row-meta ops-updated-ago" id="ops-updated-ago" role="button" tabindex="-1" aria-live="polite" title="No refresh yet · Enter refreshes">None yet</span>
+            <span class="ops-row-meta ops-updated-ago" id="ops-updated-ago" role="button" tabindex="-1" aria-live="polite" title="No refresh yet · Enter / Space refreshes">None yet</span>
             <div id="ops-refresh-row-kb-hint" class="ops-refresh-row-kb-hint" aria-hidden="true">Tab Refresh · digest · Updated · ← → / h l · Home/End · Enter / Space runs it</div>
           </div>
 
@@ -551,11 +551,11 @@
             <button type="button" id="logs-refresh-btn" class="popover-btn-secondary">Refresh</button>
             <button type="button" id="logs-open-btn" class="popover-btn-secondary">Open in editor</button>
             <label class="logs-autorefresh"><input type="checkbox" id="logs-autorefresh" /> Auto-refresh</label>
-            <div id="logs-toolbar-kb-hint" class="logs-toolbar-kb-hint" aria-hidden="true">Tab Refresh · Auto-refresh · ← → / h l · Home/End · Enter refreshes · Space toggles auto-refresh</div>
+            <div id="logs-toolbar-kb-hint" class="logs-toolbar-kb-hint" aria-hidden="true">Tab Refresh · Auto-refresh · ← → / h l · Home/End · Enter / Space refreshes · Space toggles auto-refresh</div>
             </div>
             <div id="logs-filter-chips" class="logs-filter-chips" role="group" aria-label="Log level filter"><button type="button" class="logs-filter-chip is-active" data-logs-filter="all" aria-pressed="true" title="Show the full log tail">All</button><button type="button" class="logs-filter-chip" data-logs-filter="error" aria-pressed="false" title="Show ERROR and panic lines">Error <span class="logs-filter-count is-zero" data-logs-filter-count="error">None yet</span></button><button type="button" class="logs-filter-chip" data-logs-filter="warn" aria-pressed="false" title="Show WARN lines">Warn <span class="logs-filter-count is-zero" data-logs-filter-count="warn">None yet</span></button><button type="button" id="logs-filter-clear" class="logs-filter-clear" hidden data-idle-label="Clear" aria-label="Clear filter" title="Clear filter — show the full log tail (All)">Clear</button><div class="toolbar-kb-hint filter-chip-kb-hint" aria-hidden="true">All · Error · Warn · ← → / h l · Home/End · Enter / Space selects · edges jump to Debug Log icon or the log viewer</div></div>
           </div>
-          <div id="logs-kb-hint" class="logs-kb-hint" hidden aria-hidden="true">↑↓ / j k · last line ↓ → Refresh toolbar · Enter / c copies line · Esc clears</div>
+          <div id="logs-kb-hint" class="logs-kb-hint" hidden aria-hidden="true">↑↓ / j k · last line ↓ → Refresh toolbar · Enter / Space / c copies line · Esc clears</div>
           <pre class="logs-viewer is-empty" id="logs-viewer">Nothing here yet — loads when you open Debug Log</pre>
         </div>
       </section>
@@ -586,13 +586,13 @@
               <div class="disk-cleanup-meta-label">Enabled scopes</div>
               <div class="disk-cleanup-meta-value" id="disk-cleanup-scope-summary">None yet</div>
             </div>
-            <div id="disk-cleanup-meta-kb-hint" class="disk-cleanup-meta-kb-hint" aria-hidden="true">Tab Reclaim · Next · Runs · Scopes · ← → / h l · Home/End · Enter opens</div>
+            <div id="disk-cleanup-meta-kb-hint" class="disk-cleanup-meta-kb-hint" aria-hidden="true">Tab Reclaim · Next · Runs · Scopes · ← → / h l · Home/End · Enter / Space opens</div>
           </div>
           <div class="disk-cleanup-toolbar logs-toolbar">
             <button type="button" id="disk-cleanup-run-btn" class="popover-btn-secondary disk-cleanup-primary">Clean now</button>
             <button type="button" id="disk-cleanup-refresh-btn" class="popover-btn-secondary">Refresh</button>
             <button type="button" id="disk-cleanup-save-scopes-btn" class="popover-btn-secondary">Save scopes</button>
-            <div id="disk-cleanup-toolbar-kb-hint" class="disk-cleanup-toolbar-kb-hint" aria-hidden="true">Tab Clean now · Refresh · Save · ← → / h l · Home/End · Enter activates</div>
+            <div id="disk-cleanup-toolbar-kb-hint" class="disk-cleanup-toolbar-kb-hint" aria-hidden="true">Tab Clean now · Refresh · Save · ← → / h l · Home/End · Enter / Space activates</div>
           </div>
           <label class="disk-cleanup-soft-delete">
             <input type="checkbox" id="disk-cleanup-soft-delete" checked />
@@ -608,7 +608,7 @@
             <button type="button" id="disk-cleanup-add-btn" class="popover-btn-secondary disk-cleanup-add-btn">Add scope</button>
             <div id="disk-cleanup-add-scope-toolbar-kb-hint" class="disk-cleanup-add-scope-toolbar-kb-hint" aria-hidden="true">Tab label · path · days · Recursive · Add · ← → / h l · Home/End · Enter adds · edges jump to scopes or categories</div>
           </div>
-          <div id="disk-cleanup-filter-chips" class="disk-cleanup-filter-chips" role="group" aria-label="Cleanup category filter"><button type="button" class="disk-cleanup-filter-chip is-active" data-disk-cleanup-filter="all" aria-pressed="true" title="Show every category">All</button><button type="button" class="disk-cleanup-filter-chip" data-disk-cleanup-filter="reclaim" aria-pressed="false" title="Show categories with reclaimable space">Reclaim <span class="disk-cleanup-filter-count is-zero" data-disk-cleanup-filter-count="reclaim">None yet</span></button><button type="button" class="disk-cleanup-filter-chip" data-disk-cleanup-filter="big" aria-pressed="false" title="Show categories with big reclaimable space (≥50.0 MB)">Big <span class="disk-cleanup-filter-count is-zero" data-disk-cleanup-filter-count="big">None yet</span></button><button type="button" class="disk-cleanup-filter-chip" data-disk-cleanup-filter="clean" aria-pressed="false" title="Show categories that are already clean">Clean <span class="disk-cleanup-filter-count is-zero" data-disk-cleanup-filter-count="clean">None yet</span></button><button type="button" id="disk-cleanup-filter-clear" class="disk-cleanup-filter-clear" hidden data-idle-label="Clear" aria-label="Clear filter" title="Clear filter — show every category (All)">Clear</button><div class="toolbar-kb-hint filter-chip-kb-hint" aria-hidden="true">All · Reclaim · Big · Clean · ← → / h l · Home/End · Enter / Space selects · edges jump to Disk Cleanup icon or the category list</div></div><div id="disk-cleanup-list-kb-hint" class="disk-cleanup-list-kb-hint" hidden aria-hidden="true">All · Reclaim · Big · Clean · ↑↓ / j k · Home/End · Enter cleans · c copies · Esc clears</div><ul class="disk-cleanup-list" id="disk-cleanup-list" aria-live="polite"><li class="disk-cleanup-empty disk-cleanup-list-empty" role="status"><div class="disk-cleanup-empty-msg">Nothing to reclaim yet</div><div class="disk-cleanup-empty-hint">Turn a scope on and Save, or add a custom path.</div><button type="button" class="disk-cleanup-empty-cta">Review scopes</button></li></ul>
+          <div id="disk-cleanup-filter-chips" class="disk-cleanup-filter-chips" role="group" aria-label="Cleanup category filter"><button type="button" class="disk-cleanup-filter-chip is-active" data-disk-cleanup-filter="all" aria-pressed="true" title="Show every category">All</button><button type="button" class="disk-cleanup-filter-chip" data-disk-cleanup-filter="reclaim" aria-pressed="false" title="Show categories with reclaimable space">Reclaim <span class="disk-cleanup-filter-count is-zero" data-disk-cleanup-filter-count="reclaim">None yet</span></button><button type="button" class="disk-cleanup-filter-chip" data-disk-cleanup-filter="big" aria-pressed="false" title="Show categories with big reclaimable space (≥50.0 MB)">Big <span class="disk-cleanup-filter-count is-zero" data-disk-cleanup-filter-count="big">None yet</span></button><button type="button" class="disk-cleanup-filter-chip" data-disk-cleanup-filter="clean" aria-pressed="false" title="Show categories that are already clean">Clean <span class="disk-cleanup-filter-count is-zero" data-disk-cleanup-filter-count="clean">None yet</span></button><button type="button" id="disk-cleanup-filter-clear" class="disk-cleanup-filter-clear" hidden data-idle-label="Clear" aria-label="Clear filter" title="Clear filter — show every category (All)">Clear</button><div class="toolbar-kb-hint filter-chip-kb-hint" aria-hidden="true">All · Reclaim · Big · Clean · ← → / h l · Home/End · Enter / Space selects · edges jump to Disk Cleanup icon or the category list</div></div><div id="disk-cleanup-list-kb-hint" class="disk-cleanup-list-kb-hint" hidden aria-hidden="true">All · Reclaim · Big · Clean · ↑↓ / j k · Home/End · Enter / Space cleans · c copies · Esc clears</div><ul class="disk-cleanup-list" id="disk-cleanup-list" aria-live="polite"><li class="disk-cleanup-empty disk-cleanup-list-empty" role="status"><div class="disk-cleanup-empty-msg">Nothing to reclaim yet</div><div class="disk-cleanup-empty-hint">Turn a scope on and Save, or add a custom path.</div><button type="button" class="disk-cleanup-empty-cta">Review scopes</button></li></ul>
           <div class="disk-cleanup-last" id="disk-cleanup-last"><strong>Last run</strong><br>Not yet this install — will run on launch.</div>
         </div>
       </section>
@@ -643,8 +643,8 @@
           <div class="ollama-chat" id="ollama-chat" style="display: none;">
             <div id="chat-offline-attention-glance" class="chat-offline-attention-glance is-not-set" role="button" tabindex="0" title="Click to configure the Ollama URL" aria-label="Ollama not configured — click to set URL"><span id="chat-offline-attention-glance-text">Chat · Not set · configure URL</span></div>
             <div id="chat-filter-chips" class="chat-filter-chips" role="group" aria-label="Chat message filter"><button type="button" class="chat-filter-chip is-active" data-chat-filter="all" aria-pressed="true" title="Show every message">All</button><button type="button" class="chat-filter-chip" data-chat-filter="you" aria-pressed="false" title="Show your messages only">You <span class="chat-filter-count is-zero" data-chat-filter-count="you">None yet</span></button><button type="button" class="chat-filter-chip" data-chat-filter="assistant" aria-pressed="false" title="Show assistant replies only">Assistant <span class="chat-filter-count is-zero" data-chat-filter-count="assistant">None yet</span></button><button type="button" class="chat-filter-chip" data-chat-filter="errors" aria-pressed="false" title="Show failed turns only (Error: …)">Errors <span class="chat-filter-count is-zero" data-chat-filter-count="errors">None yet</span></button><button type="button" id="chat-filter-clear" class="chat-filter-clear" hidden data-idle-label="Clear" aria-label="Clear filter" title="Clear filter — show every message (All)">Clear</button><div class="toolbar-kb-hint filter-chip-kb-hint" aria-hidden="true">All · You · Assistant · Errors · ← → / h l · Home/End · Enter / Space selects · edges jump to AI Chat icon or the message list</div></div>
-            <div id="chat-kb-hint" class="chat-kb-hint" hidden aria-hidden="true">Filter All · You · Assistant · Errors · ↑↓ / j k · Home/End · Enter / c copies · ↓ to composer · Esc clears</div>
-            <div class="chat-messages" id="chat-messages"><div class="chat-empty chat-messages-first-paint is-not-set" role="status" title="Ollama not configured — click the status light"><p class="chat-empty-title">Nothing here yet — set an Ollama URL</p><p class="chat-empty-copy">Click the status light to configure, then pick a model.</p><div class="chat-empty-suggestions"><button type="button" class="chat-empty-chip" data-prompt="What's using CPU?" data-idle-label="What's using CPU?" title="Put this in the composer — then Send or Enter">What's using CPU?</button><button type="button" class="chat-empty-chip" data-prompt="What's scheduled next?" data-idle-label="What's scheduled?" title="Put this in the composer — then Send or Enter">What's scheduled?</button><button type="button" class="chat-empty-chip" data-prompt="Are any website monitors down?" data-idle-label="Any sites down?" title="Put this in the composer — then Send or Enter">Any sites down?</button><div class="chat-empty-kb-hint" aria-hidden="true">Tab a starter · ← → / h l · Home/End · Enter fills the composer · last chip jumps to the input</div></div></div></div>
+            <div id="chat-kb-hint" class="chat-kb-hint" hidden aria-hidden="true">Filter All · You · Assistant · Errors · ↑↓ / j k · Home/End · Enter / Space / c copies · ↓ to composer · Esc clears</div>
+            <div class="chat-messages" id="chat-messages"><div class="chat-empty chat-messages-first-paint is-not-set" role="status" title="Ollama not configured — click the status light"><p class="chat-empty-title">Nothing here yet — set an Ollama URL</p><p class="chat-empty-copy">Click the status light to configure, then pick a model.</p><div class="chat-empty-suggestions"><button type="button" class="chat-empty-chip" data-prompt="What's using CPU?" data-idle-label="What's using CPU?" title="Put this in the composer — then Send or Enter">What's using CPU?</button><button type="button" class="chat-empty-chip" data-prompt="What's scheduled next?" data-idle-label="What's scheduled?" title="Put this in the composer — then Send or Enter">What's scheduled?</button><button type="button" class="chat-empty-chip" data-prompt="Are any website monitors down?" data-idle-label="Any sites down?" title="Put this in the composer — then Send or Enter">Any sites down?</button><div class="chat-empty-kb-hint" aria-hidden="true">Tab a starter · ← → / h l · Home/End · Enter / Space fills the composer · last chip jumps to the input</div></div></div></div>
             <div class="chat-input-container">
               <input type="text" id="chat-input" placeholder="Ask about metrics, tasks, or the web…" />
               <button type="button" id="chat-clear-btn" class="chat-clear-btn" disabled title="No messages to clear">Clear</button>
@@ -660,7 +660,7 @@
         <div class="popover-content">
           <div class="popover-header">
             <h3 id="ollama-settings-title">Ollama Settings</h3>
-            <div class="ollama-settings-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter closes · end jumps to prompt · start to Save</div>
+            <div class="ollama-settings-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter / Space closes · end jumps to prompt · start to Save</div>
             <button class="popover-close" id="ollama-settings-close">×</button>
           </div>
           <div class="popover-body">
@@ -679,7 +679,7 @@
 
       <section class="mat-details" id="details-section">
         <h2 class="section-title collapsible-header" id="details-header">Details</h2>
-        <div id="details-kb-hint" class="details-kb-hint" hidden aria-hidden="true">↑↓ / j k · Home/End · Enter / c copies · Esc clears · edges jump to Temp, processes, or footer</div>
+        <div id="details-kb-hint" class="details-kb-hint" hidden aria-hidden="true">↑↓ / j k · Home/End · Enter / Space / c copies · Esc clears · edges jump to Temp, processes, or footer</div>
         <div class="details-grid">
           <div class="detail-item">
             <div class="detail-label">Load 1m</div>
@@ -724,7 +724,7 @@
 
       <section class="mat-processes" id="processes-section">
         <h2 class="section-title collapsible-header" id="processes-header">Top Processes</h2>
-        <div id="processes-filter-chips" class="processes-filter-chips" role="group" aria-label="Process list filter"><button type="button" class="processes-filter-chip is-active" data-processes-filter="all" aria-pressed="true" title="Show every process in the list">All</button><button type="button" class="processes-filter-chip" data-processes-filter="pinned" aria-pressed="false" title="Show pinned favorites only">Pinned <span class="processes-filter-count is-zero" data-processes-filter-count="pinned">None yet</span></button><button type="button" class="processes-filter-chip" data-processes-filter="hot" aria-pressed="false" title="Show processes that are hot (CPU ≥15%, GPU ≥15%, or RAM ≥1 GiB)">Hot <span class="processes-filter-count is-zero" data-processes-filter-count="hot">None yet</span></button><button type="button" id="processes-filter-clear" class="processes-filter-clear" hidden data-idle-label="Clear" aria-label="Clear filter" title="Clear filter — show every process (All)">Clear</button><div class="toolbar-kb-hint filter-chip-kb-hint" aria-hidden="true">All · Pinned · Hot · ← → / h l · Home/End · Enter / Space selects · edges jump to temperature ring or the process list</div></div><div id="processes-kb-hint" class="processes-kb-hint" hidden aria-hidden="true">All · Pinned · Hot · ↑↓ / j k · Home/End · Enter / d opens · c copies · P pins · Esc clears</div><div class="process-table" id="process-list"><div class="process-empty" role="status">Nothing here yet — loads with this window</div></div>
+        <div id="processes-filter-chips" class="processes-filter-chips" role="group" aria-label="Process list filter"><button type="button" class="processes-filter-chip is-active" data-processes-filter="all" aria-pressed="true" title="Show every process in the list">All</button><button type="button" class="processes-filter-chip" data-processes-filter="pinned" aria-pressed="false" title="Show pinned favorites only">Pinned <span class="processes-filter-count is-zero" data-processes-filter-count="pinned">None yet</span></button><button type="button" class="processes-filter-chip" data-processes-filter="hot" aria-pressed="false" title="Show processes that are hot (CPU ≥15%, GPU ≥15%, or RAM ≥1 GiB)">Hot <span class="processes-filter-count is-zero" data-processes-filter-count="hot">None yet</span></button><button type="button" id="processes-filter-clear" class="processes-filter-clear" hidden data-idle-label="Clear" aria-label="Clear filter" title="Clear filter — show every process (All)">Clear</button><div class="toolbar-kb-hint filter-chip-kb-hint" aria-hidden="true">All · Pinned · Hot · ← → / h l · Home/End · Enter / Space selects · edges jump to temperature ring or the process list</div></div><div id="processes-kb-hint" class="processes-kb-hint" hidden aria-hidden="true">All · Pinned · Hot · ↑↓ / j k · Home/End · Enter / Space / d opens · c copies · P pins · Esc clears</div><div class="process-table" id="process-list"><div class="process-empty" role="status">Nothing here yet — loads with this window</div></div>
       </section>
 
       <footer class="theme-footer">
@@ -740,7 +740,7 @@
       <div class="settings-card">
         <div class="settings-header">
           <h2 id="settings-title">Settings</h2>
-          <div class="settings-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter closes · ← Credentials · → Appearance</div>
+          <div class="settings-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter / Space closes · ← Credentials · → Appearance</div>
           <button id="close-settings" class="icon-btn" aria-label="Close">×</button>
         </div>
         <div class="settings-body">
@@ -758,7 +758,7 @@
                 <button type="button" class="theme-item" data-theme="material">Material</button>
                 <button type="button" class="theme-item" data-theme="neon">Neon</button>
                 <button type="button" class="theme-item" data-theme="swiss-minimalistic">Swiss Minimalistic</button>
-                <div class="theme-list-kb-hint" hidden aria-hidden="true">Tab a theme · ← → / h l · Home/End · Enter applies</div>
+                <div class="theme-list-kb-hint" hidden aria-hidden="true">Tab a theme · ← → / h l · Home/End · Enter / Space applies</div>
               </div>
             </div>
             <div class="setting-item">
@@ -769,7 +769,7 @@
               </label>
               <div class="setting-note">Applies the next time the window is closed and reopened.</div>
             </div>
-            <div class="appearance-setting-kb-hint" hidden aria-hidden="true">Tab theme · frame · ← → / h l · Home/End · Enter theme or frame · ↑ header · → Product</div>
+            <div class="appearance-setting-kb-hint" hidden aria-hidden="true">Tab theme · frame · ← → / h l · Home/End · Enter / Space theme or frame · ↑ header · → Product</div>
           </section>
 
           <section class="settings-section" aria-labelledby="settings-product-heading">
@@ -823,7 +823,7 @@
                 <button type="button" class="settings-btn" id="settings-reset-defaults-btn">Reset to monitor defaults</button>
               </div>
               <pre id="settings-help-sheet" class="settings-help-sheet" hidden></pre>
-              <div class="product-setting-kb-hint" hidden aria-hidden="true">Tab toggles · Help · Reset · ← → / h l · Home/End · Space toggles · Enter Help / Reset · ← Appearance · → Credentials</div>
+              <div class="product-setting-kb-hint" hidden aria-hidden="true">Tab toggles · Help · Reset · ← → / h l · Home/End · Space toggles · Enter / Space Help / Reset · ← Appearance · → Credentials</div>
             </div>
           </section>
 
@@ -961,15 +961,15 @@
       <div class="settings-card">
         <div class="settings-header">
           <h2 id="process-details-title">Process Details</h2>
-          <div class="process-details-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter closes · edges jump to name or Force Quit</div>
+          <div class="process-details-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter / Space closes · edges jump to name or Force Quit</div>
           <button id="close-process-details" class="icon-btn" aria-label="Close">×</button>
         </div>
         <div class="settings-body" id="process-details-body">
           <div class="process-detail-hero" role="toolbar" aria-label="Process name and PID" hidden>
-            <div class="process-detail-hero-toolbar-kb-hint" hidden aria-hidden="true">Tab name · PID · ← → / h l · Home/End · Enter copies · edges jump to Close or Force Quit</div>
+            <div class="process-detail-hero-toolbar-kb-hint" hidden aria-hidden="true">Tab name · PID · ← → / h l · Home/End · Enter / Space copies · edges jump to Close or Force Quit</div>
           </div>
           <div class="force-quit-section" role="toolbar" aria-label="Force quit process" hidden>
-            <div class="force-quit-toolbar-kb-hint" hidden aria-hidden="true">Tab Advanced · Force Quit · ← → / h l · Home/End · Enter activates · edge jumps to PID</div>
+            <div class="force-quit-toolbar-kb-hint" hidden aria-hidden="true">Tab Advanced · Force Quit · ← → / h l · Home/End · Enter / Space activates · edge jumps to PID</div>
           </div>
         </div>
       </div>
@@ -979,7 +979,7 @@
       <div class="settings-card changelog-card">
         <div class="settings-header">
           <h2 id="changelog-modal-title">Changelog</h2>
-          <div class="changelog-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter closes · → versions · ← last version</div>
+          <div class="changelog-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter / Space closes · → versions · ← last version</div>
           <button id="close-changelog" class="icon-btn" aria-label="Close">×</button>
         </div>
         <div class="settings-body changelog-body" id="changelog-body">

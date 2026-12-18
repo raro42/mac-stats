@@ -304,7 +304,7 @@
     /* Design-review Settings: shorter, warmer modal-header tip (KISS; Agent Ops / Appearance parity). */
     hint.textContent =
       hintText ||
-      "Tab Close · ← → / h l · Home/End · Enter closes";
+      "Tab Close · ← → / h l · Home/End · Enter / Space closes";
   }
 
   /**
@@ -472,7 +472,7 @@
       wireKey: "settingsHeaderToolbarKbWired",
       /* Design-review Settings: shorter, warmer header tip (KISS; Ollama / modal-header parity). */
       hintText:
-        "Tab title · Close · ← → / h l · Home/End · Enter closes · ← Credentials · → Appearance",
+        "Tab title · Close · ← → / h l · Home/End · Enter / Space closes · ← Credentials · → Appearance",
       chainForwardFromEnd: () => tryChainSettingsHeaderToAppearance(),
       chainBackFromStart: () => tryChainSettingsHeaderToCredentials(),
     });
@@ -905,7 +905,7 @@
   /* Design-review Settings: shorter, warmer theme-list tip (KISS; Appearance / Agent Ops parity). */
   /** How to move across theme buttons when the Appearance section is missing. */
   const THEME_LIST_KB_HINT =
-    "Tab a theme · ← → / h l · Home/End · Enter applies";
+    "Tab a theme · ← → / h l · Home/End · Enter / Space applies";
 
   /**
    * Theme HTML ships the hint at the end of the theme list.
@@ -995,7 +995,7 @@
   /* Settings Appearance: shorter, warmer tip (KISS; theme-list / Credentials parity). */
   /** How to move across Appearance controls when Settings is open. */
   const APPEARANCE_SETTING_KB_HINT =
-    "Tab theme · frame · ← → / h l · Home/End · Enter theme or frame · ↑ header · → Product";
+    "Tab theme · frame · ← → / h l · Home/End · Enter / Space theme or frame · ↑ header · → Product";
 
   /**
    * Theme HTML ships the hint at the end of the Appearance section.
@@ -1167,7 +1167,7 @@
     if (!sheet.hasAttribute("tabindex")) sheet.tabIndex = -1;
     if (!sheet.getAttribute("role")) sheet.setAttribute("role", "region");
     if (!sheet.getAttribute("aria-label")) {
-      sheet.setAttribute("aria-label", "Help cheat sheet — Enter or c copies");
+      sheet.setAttribute("aria-label", "Help cheat sheet — Enter / Space or c copies");
     }
   }
 
@@ -1254,9 +1254,9 @@
   /* Settings Product: shorter, warmer tip (KISS; Appearance / Credentials parity). */
   /** How to move across Product controls when Settings is open. */
   const PRODUCT_SETTING_KB_HINT =
-    "Tab toggles · Help · Reset · ← → / h l · Home/End · Space toggles · Enter Help / Reset · ← Appearance · → Credentials";
+    "Tab toggles · Help · Reset · ← → / h l · Home/End · Space toggles · Enter / Space Help / Reset · ← Appearance · → Credentials";
   const PRODUCT_SETTING_KB_HINT_SHEET =
-    "Tab toggles · Help · Reset · ← → / h l · Home/End · Space toggles · Enter / c copies sheet · Esc closes · ← Appearance · → Credentials";
+    "Tab toggles · Help · Reset · ← → / h l · Home/End · Space toggles · Enter / Space / c copies sheet · Esc closes · ← Appearance · → Credentials";
 
   /**
    * Theme HTML ships the hint at the end of the Product setting.
@@ -1383,8 +1383,8 @@
     glance.setAttribute("role", "button");
     glance.tabIndex = 0;
     if (sheetOpen) {
-      if (text) text.textContent = "Help · open · Enter/c copies";
-      glance.title = "Cheat sheet is open — click to copy (Enter or c)";
+      if (text) text.textContent = "Help · open · Enter / Space / c copies";
+      glance.title = "Cheat sheet is open — click to copy (Enter / Space or c)";
       glance.setAttribute(
         "aria-label",
         "Help cheat sheet open — click to copy to clipboard"
@@ -5391,7 +5391,7 @@
       wireKey: "changelogHeaderToolbarKbWired",
       /* Design-review Changelog: shorter, warmer header tip (KISS; Settings / Ollama parity). */
       hintText:
-        "Tab title · Close · ← → / h l · Home/End · Enter closes · → versions · ← last version",
+        "Tab title · Close · ← → / h l · Home/End · Enter / Space closes · → versions · ← last version",
       chainForwardFromEnd: () => tryChainChangelogHeaderToBody(),
       chainBackFromStart: () => tryChainChangelogHeaderToBodyLast(),
     });

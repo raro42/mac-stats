@@ -4771,7 +4771,7 @@ function ensureRingGaugeKbHint() {
   }
   /* Design-review feature-cpu-metrics: shorter, warmer ring hint (KISS). */
   hint.textContent =
-    'Tab a ring · ← → / h l · Home/End · Enter copies · edges jump to Settings, Details, charts, or processes';
+    'Tab a ring · ← → / h l · Home/End · Enter / Space copies · edges jump to Settings, Details, charts, or processes';
 }
 
 /**
@@ -4935,7 +4935,7 @@ function ensureHistorySparklineKbHint() {
   }
   /* Design-review feature-cpu-metrics: shorter, warmer sparkline hint (KISS). */
   hint.textContent =
-    'Tab a chart · ← → / h l · Home/End · Enter opens the ring · edges jump to RAM, processes, or the battery strip';
+    'Tab a chart · ← → / h l · Home/End · Enter / Space opens the ring · edges jump to RAM, processes, or the battery strip';
 }
 
 /**
@@ -6986,7 +6986,7 @@ function wireProcessDetailsHeaderToolbarKeyboard(header) {
     wireKey: "processDetailsHeaderToolbarKbWired",
     /* Design-review feature-processes: Tab-first header tip (KISS; Settings / Ollama parity). */
     hintText:
-      "Tab title · Close · ← → / h l · Home/End · Enter closes · edges jump to name or Force Quit",
+      "Tab title · Close · ← → / h l · Home/End · Enter / Space closes · edges jump to name or Force Quit",
     chainForwardFromEnd: () => tryChainProcessDetailsHeaderToHero(),
     chainBackFromStart: () => tryChainProcessDetailsHeaderToForceQuitLast(),
   });
@@ -7243,11 +7243,11 @@ function refreshProcessDetailHeroToolbarRovingTabindex(hero, preferred) {
 /* Design-review feature-processes: Tab-first detail hero tips (KISS; Settings / Ollama parity). */
 /** Closed Process Details panel: how to move across name and PID. */
 const PROCESS_DETAIL_HERO_KB_HINT_CLOSED =
-  "Tab name · PID · ← → / h l · Home/End · Enter copies · edges jump to Close or Force Quit";
+  "Tab name · PID · ← → / h l · Home/End · Enter / Space copies · edges jump to Close or Force Quit";
 
 /** Open Process Details modal: how to move across name and PID. */
 const PROCESS_DETAIL_HERO_KB_HINT_OPEN =
-  "Tab name · PID · ← → / h l · Home/End · Enter copies · name jumps back to the row · Force Quit jumps to footer";
+  "Tab name · PID · ← → / h l · Home/End · Enter / Space copies · name jumps back to the row · Force Quit jumps to footer";
 
 function processDetailHeroKbHintText() {
   return isProcessDetailsModalOpen()
@@ -7389,11 +7389,11 @@ function refreshForceQuitToolbarRovingTabindex(section, preferred) {
 /* Design-review feature-processes: Tab-first Force Quit tips (KISS; Settings / Ollama parity). */
 /** Closed Process Details panel: how to move across Advanced and Force Quit. */
 const FORCE_QUIT_TOOLBAR_KB_HINT_CLOSED =
-  "Tab Advanced · Force Quit · ← → / h l · Home/End · Enter activates · edge jumps to PID";
+  "Tab Advanced · Force Quit · ← → / h l · Home/End · Enter / Space activates · edge jumps to PID";
 
 /** Open Process Details modal: how to move across Advanced and Force Quit. */
 const FORCE_QUIT_TOOLBAR_KB_HINT_OPEN =
-  "Tab Advanced · Force Quit · ← → / h l · Home/End · Enter activates · edges jump to PID or footer version";
+  "Tab Advanced · Force Quit · ← → / h l · Home/End · Enter / Space activates · edges jump to PID or footer version";
 
 function forceQuitToolbarKbHintText() {
   return isProcessDetailsModalOpen()
@@ -7804,7 +7804,7 @@ async function showProcessDetails(pid) {
         <div class="settings-card">
           <div class="settings-header">
             <h2 id="process-details-title">Process Details</h2>
-            <div class="process-details-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter closes · edges jump to name or Force Quit</div>
+            <div class="process-details-header-kb-hint" hidden aria-hidden="true">Tab title · Close · ← → / h l · Home/End · Enter / Space closes · edges jump to name or Force Quit</div>
             <button id="close-process-details" class="icon-btn" aria-label="Close">×</button>
           </div>
           <div class="settings-body" id="process-details-body">
@@ -9719,7 +9719,7 @@ function buildMonitorRowTooltip(monitorUrl, status, monitorId) {
     (!status.response_time_ms || String(status.error || '').includes('Waiting'));
   if (pending) {
     lines.push('Waiting for first check…');
-    lines.push('Click or d for details · Enter checks now · PgUp/PgDn');
+    lines.push('Click or d for details · Enter / Space checks now · PgUp/PgDn');
     return lines.join('\n');
   }
   if (status.is_up) {
@@ -9747,7 +9747,7 @@ function buildMonitorRowTooltip(monitorUrl, status, monitorId) {
     if (backoff) lines.push(backoff);
   }
   lines.push(
-    'Click or d for details · Enter checks now · Delete removes · PgUp/PgDn'
+    'Click or d for details · Enter / Space checks now · Delete removes · PgUp/PgDn'
   );
   return lines.join('\n');
 }
@@ -10525,7 +10525,7 @@ function refreshMonitorDetailActionsRovingTabindex(row, preferred) {
 /** How to move across Check now · Remove. */
 /* Design-review feature-monitors: Tab-first detail-toolbar tip (Settings/Ollama parity). */
 const MONITOR_DETAIL_TOOLBAR_KB_HINT =
-  'Tab Check now · Remove · ← → / h l · Home/End · Enter activates · edges jump to row or footer';
+  'Tab Check now · Remove · ← → / h l · Home/End · Enter / Space activates · edges jump to row or footer';
 
 /** Detail HTML ships the hint under Check now and Remove. Create it only on older shells. */
 function ensureMonitorDetailActionsKbHint(row) {
@@ -11242,7 +11242,7 @@ function syncMonitorsListTabOrder(monitorsList, preferId) {
 /* Design-review feature-processes: shorter, warmer list tip (KISS; AI Chat / metrics parity). */
 /** How to move across process rows when the list has rows. */
 const PROCESSES_LIST_KB_HINT =
-  'All · Pinned · Hot · ↑↓ / j k · Home/End · Enter / d opens · c copies · P pins · Esc clears';
+  'All · Pinned · Hot · ↑↓ / j k · Home/End · Enter / Space / d opens · c copies · P pins · Esc clears';
 
 /** Theme HTML ships the hint above the process list. It stays hidden until rows exist. Create it only on older shells. */
 function ensureProcessesListKbHint(processList, show) {
@@ -11276,7 +11276,7 @@ function ensureProcessesListKbHint(processList, show) {
 /* Design-review feature-monitors: shorter, warmer list tip (KISS; Top Processes parity).
  * Enter/Space force a check; d opens details (do not say “Enter opens”). */
 const MONITORS_LIST_KB_HINT =
-  'All · Up · Down · Slow · ↑↓ / j k · Enter checks · d opens · c copies · Delete removes · Esc clears';
+  'All · Up · Down · Slow · ↑↓ / j k · Enter / Space checks · d opens · c copies · Delete removes · Esc clears';
 
 /** Theme HTML ships the hint above the monitor list. It stays hidden until rows exist. Create it only on older shells. */
 function ensureMonitorsListKbHint(monitorsList, show) {
@@ -13026,7 +13026,7 @@ function wireOllamaSettingsHeaderToolbarKeyboard(header) {
     wireKey: 'ollamaSettingsHeaderToolbarKbWired',
     /* Design-review feature-ai-chat: shorter, warmer Ollama header tip (KISS). */
     hintText:
-      'Tab title · Close · ← → / h l · Home/End · Enter closes · end jumps to prompt · start to Save',
+      'Tab title · Close · ← → / h l · Home/End · Enter / Space closes · end jumps to prompt · start to Save',
     chainForwardFromEnd: () => tryChainOllamaSettingsHeaderToBody(),
     chainBackFromStart: () => tryChainOllamaSettingsHeaderToBodyLast(),
   });
@@ -13626,7 +13626,7 @@ function replaceThinkingWithResponse(thinkingId, content, durationMs) {
 /** How to move across Details values when the grid has values. */
 /* Design-review feature-cpu-metrics: shorter, warmer Details tip (KISS; rings parity). */
 const DETAILS_KB_HINT =
-  '↑↓ / j k · Home/End · Enter / c copies · Esc clears · edges jump to Temp, processes, or footer';
+  '↑↓ / j k · Home/End · Enter / Space / c copies · Esc clears · edges jump to Temp, processes, or footer';
 
 /** Theme HTML ships the hint above the Details grid. Hide it when the grid has no values. Create it only on older shells. */
 function ensureDetailsKbHint(grid, show) {
@@ -13742,7 +13742,7 @@ function flashDetailsValueCopied(el) {
     const title = prevTitle || `Click to copy ${label}`;
     el.title = title;
     el.setAttribute('data-copy-title', title);
-    el.setAttribute('aria-label', `${label} — Enter or c copies`);
+    el.setAttribute('aria-label', `${label} — Enter / Space or c copies`);
   }, 1600);
 }
 
@@ -13816,7 +13816,7 @@ function wireDetailsGridKeyboard(grid) {
     const title = `Click to copy ${label}`;
     el.title = title;
     el.setAttribute('data-copy-title', title);
-    el.setAttribute('aria-label', `${label} — Enter or c copies`);
+    el.setAttribute('aria-label', `${label} — Enter / Space or c copies`);
   });
   syncDetailsValuesTabOrder(grid, null);
 
@@ -17817,7 +17817,7 @@ function tryChainPerplexityFilterToIconLine() {
 
 /** How to move across results when a search has lines. */
 const PERPLEXITY_RESULTS_KB_HINT =
-  'Focus results then ↑↓ / j k / Home / End · last ↓ → search · PgUp/PgDn · Enter opens · c copies URL · Esc clears';
+  'Focus results then ↑↓ / j k / Home / End · last ↓ → search · PgUp/PgDn · Enter / Space opens · c copies URL · Esc clears';
 
 /** Theme HTML ships the hint above results. It stays hidden until results exist. Create it only on older shells. */
 function ensurePerplexityResultsKbHint(resultsEl, show) {
@@ -17902,7 +17902,7 @@ function flashPerplexityResultCopied(el) {
     const url = el.dataset.url || '';
     el.setAttribute(
       'aria-label',
-      url ? `Search result — Enter opens · c copies URL` : 'Search result'
+      url ? `Search result — Enter / Space opens · c copies URL` : 'Search result'
     );
   }, 1600);
 }
@@ -18151,10 +18151,10 @@ function decoratePerplexityResultItems(resultsEl) {
     el.setAttribute('role', 'option');
     if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
     el.setAttribute('aria-selected', 'false');
-    el.title = 'Enter opens · c copies URL · ↑↓ / j k to move · Esc clears';
+    el.title = 'Enter / Space opens · c copies URL · ↑↓ / j k to move · Esc clears';
     const url = el.dataset.url || el.querySelector?.('a')?.href || '';
     if (url && !el.dataset.url) el.dataset.url = url;
-    el.setAttribute('aria-label', 'Search result — Enter opens · c copies URL');
+    el.setAttribute('aria-label', 'Search result — Enter / Space opens · c copies URL');
   });
   syncPerplexityResultsTabOrder(resultsEl);
 }
@@ -19747,7 +19747,7 @@ function initPerplexitySection() {
           const itemClasses = ['perplexity-result-item'];
           if (snippetHtml) itemClasses.push('has-snippet');
           if (i < PERPLEXITY_TOP_N) itemClasses.push('is-top');
-          return '<article class="' + itemClasses.join(' ') + '" role="option" tabindex="-1" aria-selected="false" data-url="' + url + '" title="Enter opens · c copies URL · ↑↓ / j k to move · Esc clears" aria-label="Search result — Enter opens · c copies URL">' +
+          return '<article class="' + itemClasses.join(' ') + '" role="option" tabindex="-1" aria-selected="false" data-url="' + url + '" title="Enter / Space opens · c copies URL · ↑↓ / j k to move · Esc clears" aria-label="Search result — Enter / Space opens · c copies URL">' +
             '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + title + '</a>' +
             (meta ? '<div class="perplexity-result-meta">' + esc(meta) + '</div>' : '') +
             snippetHtml +
@@ -20385,7 +20385,7 @@ function refreshLogsToolbarRovingTabindex(row, preferred) {
 /* Design-review Debug Log: shorter, warmer toolbar tip (KISS; Perplexity / Settings parity). */
 /** How to move across Refresh · Open in editor · Auto-refresh before a log load. */
 const LOGS_TOOLBAR_KB_HINT_EMPTY =
-  'Tab Refresh · Auto-refresh · ← → / h l · Home/End · Enter refreshes · Space toggles auto-refresh';
+  'Tab Refresh · Auto-refresh · ← → / h l · Home/End · Enter / Space refreshes · Space toggles auto-refresh';
 
 /** How to move across Refresh · Open in editor · Auto-refresh after lines exist. */
 const LOGS_TOOLBAR_KB_HINT_LINES =
@@ -20643,11 +20643,11 @@ function setLogsFilterMode(mode) {
 
 /** How to move across log lines when the viewer has a toolbar. */
 const LOGS_VIEWER_KB_HINT_TOOLBAR =
-  '↑↓ / j k · last line ↓ → Refresh toolbar · Enter / c copies line · Esc clears';
+  '↑↓ / j k · last line ↓ → Refresh toolbar · Enter / Space / c copies line · Esc clears';
 
 /** How to move across log lines when the viewer has no toolbar. */
 const LOGS_VIEWER_KB_HINT_PLAIN =
-  '↑↓ / j k · PgUp/PgDn · Home/End select · Enter / c copies line · Esc clears';
+  '↑↓ / j k · PgUp/PgDn · Home/End select · Enter / Space / c copies line · Esc clears';
 
 /** Theme HTML ships the hint above the log viewer. It stays hidden until lines exist. Create it only on older shells. */
 function ensureLogsKbHint(viewer, show) {
@@ -20777,7 +20777,7 @@ function flashLogsLineCopied(el) {
     el._logsCopiedTimer = null;
     if (prevTitle) el.title = prevTitle;
     else el.removeAttribute('title');
-    el.setAttribute('aria-label', 'Log line — Enter or c copies');
+    el.setAttribute('aria-label', 'Log line — Enter / Space or c copies');
   }, 1600);
 }
 
@@ -20915,8 +20915,8 @@ function renderLogsViewerLines(viewer, prefix, text, preferScrollEnd) {
     el.setAttribute('aria-selected', 'false');
     el.dataset.lineText = raw;
     el.textContent = raw || ' ';
-    el.title = 'Enter / c copies · ↑↓ / j k to move · Esc clears';
-    el.setAttribute('aria-label', 'Log line — Enter or c copies');
+    el.title = 'Enter / Space / c copies · ↑↓ / j k to move · Esc clears';
+    el.setAttribute('aria-label', 'Log line — Enter / Space or c copies');
     frag.appendChild(el);
   }
   viewer.appendChild(frag);
@@ -21818,7 +21818,7 @@ function ensureDiskCleanupMetaKbStyles() {
 /** How to move across Reclaim · Next · Runs when · Enabled scopes. */
 /* Design-review feature-disk-cleanup: Tab-first meta tip (Settings/Monitors parity). */
 const DISK_CLEANUP_META_KB_HINT =
-  'Tab Reclaim · Next · Runs · Scopes · ← → / h l · Home/End · Enter opens';
+  'Tab Reclaim · Next · Runs · Scopes · ← → / h l · Home/End · Enter / Space opens';
 
 /** Theme HTML ships the hint under the meta cards. Create it only on older shells. */
 function ensureDiskCleanupMetaKbHint() {
@@ -21939,7 +21939,7 @@ function refreshDiskCleanupToolbarRovingTabindex(row, preferred) {
 /** How to move across Clean now · Refresh · Save scopes. */
 /* Design-review feature-disk-cleanup: Tab-first toolbar tip (Settings/Monitors parity). */
 const DISK_CLEANUP_TOOLBAR_KB_HINT =
-  'Tab Clean now · Refresh · Save · ← → / h l · Home/End · Enter activates';
+  'Tab Clean now · Refresh · Save · ← → / h l · Home/End · Enter / Space activates';
 
 /** Theme HTML ships the hint under the action buttons. Create it only on older shells. */
 function ensureDiskCleanupToolbarKbHint(row) {
@@ -22372,7 +22372,7 @@ function ensureDiskCleanupScopeKbHint(scopesEl, show) {
 /** How to move across Disk Cleanup category rows when the list has rows. */
 /* Standing-backlog feature-disk-cleanup: filter-aware category tip (Monitors list parity). */
 const DISK_CLEANUP_LIST_KB_HINT =
-  'All · Reclaim · Big · Clean · ↑↓ / j k · Home/End · Enter cleans · c copies · Esc clears';
+  'All · Reclaim · Big · Clean · ↑↓ / j k · Home/End · Enter / Space cleans · c copies · Esc clears';
 
 /** Theme HTML ships the hint above the category list. It stays hidden until rows exist. Create it only on older shells. */
 function ensureDiskCleanupListKbHint(list, show) {
@@ -23428,8 +23428,8 @@ async function refreshDiskCleanupPanel(opts) {
           const catPolicy =
             String(c.policy || '').trim() || 'None yet';
           const title = has
-            ? '↑↓ / j k · PgUp/PgDn select · click path / c copies · Enter Clean now · Esc clears'
-            : '↑↓ / j k · PgUp/PgDn select · click path / c copies · Enter focuses Clean now · Esc clears';
+            ? '↑↓ / j k · PgUp/PgDn select · click path / c copies · Enter / Space Clean now · Esc clears'
+            : '↑↓ / j k · PgUp/PgDn select · click path / c copies · Enter / Space focuses Clean now · Esc clears';
           const pathBtn = pathEsc
             ? `<button type="button" class="disk-cleanup-item-path" data-copy-path="${pathEsc}" title="Click to copy path">${pathEsc}</button>`
             : '';
@@ -25904,7 +25904,7 @@ function ensureIconLineKbHint() {
   }
   /* Design-review feature-cpu-metrics: shorter, warmer icon-line tip (KISS; rings parity). */
   hint.textContent =
-    'Tab an icon · ← → / h l · Home/End · Enter opens · ↓ into the section · edges jump to power strip or filter chips';
+    'Tab an icon · ← → / h l · Home/End · Enter / Space opens · ↓ into the section · edges jump to power strip or filter chips';
 }
 
 /**

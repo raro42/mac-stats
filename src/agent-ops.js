@@ -7777,7 +7777,7 @@ function getOpsRefreshRowItems() {
         if (!updated.getAttribute('role')) updated.setAttribute('role', 'button');
         if (!updated.getAttribute('tabindex')) updated.tabIndex = -1;
         if (!updated.title || updated.title.indexOf('Enter') < 0) {
-            updated.title = `${updated.title || 'Last refresh'} · Enter refreshes`;
+            updated.title = `${updated.title || 'Last refresh'} · Enter / Space refreshes`;
         }
         items.push(updated);
     }
@@ -7920,7 +7920,7 @@ function ensureOpsUpdatedAgo() {
     el.setAttribute('role', 'button');
     el.tabIndex = -1;
     el.textContent = 'None yet';
-    el.title = 'No refresh yet · Enter refreshes';
+    el.title = 'No refresh yet · Enter / Space refreshes';
     row.appendChild(el);
     return el;
 }
@@ -7933,7 +7933,7 @@ function paintOpsUpdatedAgo() {
     if (!opsLastRefreshMs) {
         el.hidden = false;
         el.textContent = 'None yet';
-        el.title = 'No refresh yet · Enter refreshes';
+        el.title = 'No refresh yet · Enter / Space refreshes';
         refreshOpsRefreshRowRovingTabindex();
         return;
     }
@@ -7941,7 +7941,7 @@ function paintOpsUpdatedAgo() {
     el.hidden = false;
     el.textContent = `Updated ${age}`;
     const when = new Date(opsLastRefreshMs).toLocaleTimeString();
-    el.title = `Last refresh ${when} · Enter refreshes`;
+    el.title = `Last refresh ${when} · Enter / Space refreshes`;
     refreshOpsRefreshRowRovingTabindex();
 }
 

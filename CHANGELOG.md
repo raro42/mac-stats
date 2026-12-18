@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3390] - 2026-12-18
+
+### Changed
+- Keyboard tips now name Space next to Enter on the remaining controls that already activate on Space. Rings, charts, icons, lists, Settings, Process Details, Disk Cleanup, AI Chat starters, and copy rows. Text fields still say Enter, because Space types a space. Insights still say Enter loads chat, because Space only previews the line.
+
 ## [0.1.3389] - 2026-12-18
 
 ### Changed
