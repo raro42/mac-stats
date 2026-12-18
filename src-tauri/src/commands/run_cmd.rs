@@ -4426,6 +4426,43 @@ fn is_hanging_python_module(module: &str) -> bool {
             | "etherip"
             | "pyfirmata"
             | "firmata"
+            // lab instrumentation / DAQ / T&M forever leftovers after
+            // industrial PLC / SCADA / building automation — Discord cannot
+            // drive PyVISA / NI-DAQmx / QCoDeS / PyMeasure / Opentrons / …
+            // that sit forever on scope capture, DAQ sample loops, VISA
+            // polls, or lab-robot protocol runs (distinct from already-
+            // blocked pyusb/hidapi USB I/O, Firmata GPIO, and pymodbus /
+            // OPC-UA PLC hold loops — these are continuous bench-instrument
+            // / DAQ / lab-automation hold loops).
+            | "pyvisa"
+            | "pyvisa_py"
+            | "pyvisa_sim"
+            | "pyvisa_shell"
+            | "pyvxi11"
+            | "vxi11"
+            | "linuxgpib"
+            | "usbtmc"
+            | "nidaqmx"
+            | "nidaq"
+            | "daqmx"
+            | "nidcpower"
+            | "niswitch"
+            | "nifgen"
+            | "pymeasure"
+            | "qcodes"
+            | "zhinst"
+            | "labjack"
+            | "pydwf"
+            | "picoscope"
+            | "picotech"
+            | "pymoku"
+            | "pyrpl"
+            | "pysigrok"
+            | "sigrok"
+            | "opentrons"
+            | "pylabrobot"
+            | "pyhamilton"
+            | "redpitaya"
     ) || // Forever servers (exact or submodules).
         full == "http.server"
         || full.starts_with("http.server.")
@@ -5908,6 +5945,35 @@ fn is_hanging_python_module(module: &str) -> bool {
         || full.starts_with("etherip.")
         || full.starts_with("pyfirmata.")
         || full.starts_with("firmata.")
+        || full.starts_with("pyvisa.")
+        || full.starts_with("pyvisa_py.")
+        || full.starts_with("pyvisa_sim.")
+        || full.starts_with("pyvisa_shell.")
+        || full.starts_with("pyvxi11.")
+        || full.starts_with("vxi11.")
+        || full.starts_with("linuxgpib.")
+        || full.starts_with("usbtmc.")
+        || full.starts_with("nidaqmx.")
+        || full.starts_with("nidaq.")
+        || full.starts_with("daqmx.")
+        || full.starts_with("nidcpower.")
+        || full.starts_with("niswitch.")
+        || full.starts_with("nifgen.")
+        || full.starts_with("pymeasure.")
+        || full.starts_with("qcodes.")
+        || full.starts_with("zhinst.")
+        || full.starts_with("labjack.")
+        || full.starts_with("pydwf.")
+        || full.starts_with("picoscope.")
+        || full.starts_with("picotech.")
+        || full.starts_with("pymoku.")
+        || full.starts_with("pyrpl.")
+        || full.starts_with("pysigrok.")
+        || full.starts_with("sigrok.")
+        || full.starts_with("opentrons.")
+        || full.starts_with("pylabrobot.")
+        || full.starts_with("pyhamilton.")
+        || full.starts_with("redpitaya.")
 }
 
 /// True when `python` / `python3` asks for a hanging `-m` module (REPL or forever-server).
@@ -6712,6 +6778,13 @@ pub fn run_local_command(arg: &str) -> Result<String, String> {
                  `zigbee`, `zwave`, `zwave_js`, `python_openzwave`, \
                  `openzwave`, `openhab`, `pylogix`, `pycomm3`, `cpppo`, \
                  `etherip`, `pyfirmata`, `firmata`, \
+                 `pyvisa`, `pyvisa_py`, `pyvisa_sim`, `pyvisa_shell`, \
+                 `pyvxi11`, `vxi11`, `linuxgpib`, `usbtmc`, `nidaqmx`, \
+                 `nidaq`, `daqmx`, `nidcpower`, `niswitch`, `nifgen`, \
+                 `pymeasure`, `qcodes`, `zhinst`, `labjack`, `pydwf`, \
+                 `picoscope`, `picotech`, `pymoku`, `pyrpl`, `pysigrok`, \
+                 `sigrok`, `opentrons`, `pylabrobot`, `pyhamilton`, \
+                 `redpitaya`, \
                  `code`, `asyncio`, \
                  `pdb`, …) \
                  stay out of Discord (they never end / open a browser Discord cannot drive). Try \
@@ -12327,6 +12400,107 @@ mod run_cmd_stage_validate_tests {
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -mhomeassistant"
+        ));
+        // lab instrumentation / DAQ / T&M forever leftovers after
+        // industrial PLC / SCADA / building automation.
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyvisa"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyvisa_py"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyvisa_sim"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyvisa_shell"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyvxi11"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m vxi11"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m linuxgpib"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m usbtmc"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nidaqmx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nidaq"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m daqmx"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nidcpower"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m niswitch"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m nifgen"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymeasure"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m qcodes"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m zhinst"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m labjack"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pydwf"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m picoscope"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m picotech"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pymoku"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyrpl"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pysigrok"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m sigrok"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opentrons"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pylabrobot"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyhamilton"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m redpitaya"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m pyvisa.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mpyvisa"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -m opentrons.__main__"
+        ));
+        assert!(super::stage_requests_hanging_python_module(
+            "python3 -mopentrons"
         ));
         assert!(super::stage_requests_hanging_python_module(
             "python3 -m pandapower.__main__"

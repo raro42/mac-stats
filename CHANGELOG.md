@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3384] - 2026-12-18
+
+### Changed
+- **RUN_CMD** rejects `python -m pyvisa` / `pyvisa_py` / `pyvisa_sim` / `pyvisa_shell` / `pyvxi11` / `vxi11` / `linuxgpib` / `usbtmc` / `nidaqmx` / `nidaq` / `daqmx` / `nidcpower` / `niswitch` / `nifgen` / `pymeasure` / `qcodes` / `zhinst` / `labjack` / `pydwf` / `picoscope` / `picotech` / `pymoku` / `pyrpl` / `pysigrok` / `sigrok` / `opentrons` / `pylabrobot` / `pyhamilton` / `redpitaya` (lab instrumentation / DAQ / T&M forever leftovers after industrial PLC / SCADA / building automation hang-guards; tip stays `python3 -c 'print(1)'` / `python3 -m json.tool` / short script path).
+
 ## [0.1.3383] - 2026-12-18
 
 ### Changed
