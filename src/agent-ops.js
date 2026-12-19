@@ -2805,10 +2805,10 @@ function applyOpsDigestAttentionGlanceState() {
     }
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
-    glance.title = 'Open Runs · preview first digester open hint';
+    glance.title = 'Open Runs · preview first open hint';
     glance.setAttribute(
         'aria-label',
-        `Agent Ops digester has ${countLabel} — click to preview first hint on Runs`
+        `Agent Ops has ${countLabel} to look at — click to preview first hint on Runs`
     );
 }
 
@@ -6547,7 +6547,7 @@ function wireOpsHealthCardNavigation() {
                 'Open Schedules · preview last delivery · load into AI Chat from that tab';
         } else if (key === 'digest') {
             card.title =
-                'Open Runs · preview first digest-open hint · load into AI Chat from that tab';
+                'Open Runs · preview first open hint · load into AI Chat from that tab';
         } else if (key === 'version') {
             card.title =
                 'Open Agents · open primary agent · load soul/skill/mood into AI Chat from that tab';
@@ -6743,7 +6743,7 @@ function setOverviewRunsStatus(insights) {
     }
     if (openN > 0) {
         card.classList.add('ops-health-warn');
-        card.title = `${openN} digester open candidate${openN === 1 ? '' : 's'}`;
+        card.title = `${openN} open candidate${openN === 1 ? '' : 's'}`;
         return;
     }
     card.classList.add('ops-health-ok');
@@ -6901,14 +6901,14 @@ function renderOverviewDigest(insights) {
         const title = text.length > 72 ? `${text.slice(0, 72)}…` : text;
         btn.innerHTML =
             `<div><div class="ops-row-title">${escapeHtml(title)}</div>` +
-            `<div class="ops-row-meta">Digester open candidate</div></div>`;
+            `<div class="ops-row-meta">Open candidate</div></div>`;
         btn.addEventListener('click', () => {
             body.querySelectorAll('.ops-row.is-selected').forEach((el) => el.classList.remove('is-selected'));
             btn.classList.add('is-selected');
             openOpsDigestHintPreviewNavigate(text);
         });
         btn.title =
-            'Open in Runs · preview digester hint · load into AI Chat from that tab';
+            'Open in Runs · preview this hint · load into AI Chat from that tab';
         body.appendChild(btn);
     });
 }
@@ -10346,7 +10346,7 @@ function formatOpsDigestHintAsSummary(hint) {
         ok: true,
         request_id: '',
         _candidateKind: 'digest-open',
-        _candidateReason: 'Digester open candidate',
+        _candidateReason: 'Open candidate',
     };
 }
 
@@ -10362,7 +10362,7 @@ function formatOpsDigestStaleHintAsSummary(hint) {
         ok: true,
         request_id: '',
         _candidateKind: 'digest-stale',
-        _candidateReason: 'Digester stale / already shipped',
+        _candidateReason: 'Skipped · already handled',
     };
 }
 
@@ -10517,7 +10517,9 @@ function formatOpsRunPreview(r) {
     const rid = String(r?.request_id || '').trim() || 'Unknown';
     // Candidate rows always carry _candidateKind (even when Unknown).
     const isCandidate = r && Object.prototype.hasOwnProperty.call(r, '_candidateKind');
-    const kind = String(r?._candidateKind || '').trim() || 'Unknown';
+    const kindRaw = String(r?._candidateKind || '').trim() || 'Unknown';
+    const kind =
+        kindRaw === 'digest-open' ? 'open' : kindRaw === 'digest-stale' ? 'stale' : kindRaw;
     const reason = String(r?._candidateReason || '').trim() || 'None yet';
     const head = isCandidate
         ? `Candidate (${kind})\nWhy: ${reason}\n`
@@ -10711,7 +10713,7 @@ function renderOpsRuns(insights) {
                 empty.title = 'Source mix appears after Discord or chat turns land';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">No sources yet</div>` +
-                    `<div class="ops-empty-tab-hint">Source mix (discord · agent_router · …) appears after turns land</div>`;
+                    `<div class="ops-empty-tab-hint">Source mix appears after Discord or chat turns land</div>`;
                 card.appendChild(empty);
             }
         }
@@ -10743,7 +10745,7 @@ function renderOpsRuns(insights) {
                 empty.className =
                     'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
-                empty.title = 'Channels appear after Discord turns record channel_id';
+                empty.title = 'Channels appear after Discord turns land';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">No channels yet</div>` +
                     `<div class="ops-empty-tab-hint">Distinct channel count appears after Discord turns land</div>`;
@@ -10840,7 +10842,7 @@ function renderOpsRuns(insights) {
                 empty.title = 'Tool call totals appear after Discord or chat turns land';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">No tools yet</div>` +
-                    `<div class="ops-empty-tab-hint">Total tool_steps appear after turns land</div>`;
+                    `<div class="ops-empty-tab-hint">Tool totals appear after Discord or chat turns land</div>`;
                 card.appendChild(empty);
             }
         }
@@ -11002,7 +11004,7 @@ function renderOpsRuns(insights) {
                 empty.className =
                     'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
-                empty.title = 'Longest turn appears after wall_ms lands on a turn';
+                empty.title = 'Longest turn appears after a timed turn lands';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">No time yet</div>` +
                     `<div class="ops-empty-tab-hint">Longest wall appears after turns land</div>`;
@@ -11050,10 +11052,10 @@ function renderOpsRuns(insights) {
                 empty.className =
                     'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
-                empty.title = 'Most reply appears after turns record reply_chars';
+                empty.title = 'Most reply appears after a reply lands';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">No replies yet</div>` +
-                    `<div class="ops-empty-tab-hint">Most reply turn appears after reply_chars land</div>`;
+                    `<div class="ops-empty-tab-hint">Most reply turn appears after replies land</div>`;
                 card.appendChild(empty);
             } else {
                 const empty = document.createElement('div');
@@ -11130,7 +11132,7 @@ function renderOpsRuns(insights) {
                 empty.className =
                     'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
-                empty.title = 'Reply sizes appear after turns record reply_chars';
+                empty.title = 'Reply sizes appear after replies land';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">No replies yet</div>` +
                     `<div class="ops-empty-tab-hint">Mean · p50 · max reply size appears after turns land</div>`;
@@ -11175,7 +11177,7 @@ function renderOpsRuns(insights) {
                 empty.className =
                     'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
-                empty.title = 'Active time appears after turns record wall_ms';
+                empty.title = 'Active time appears after timed turns land';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">No time yet</div>` +
                     `<div class="ops-empty-tab-hint">Total · avg turn wall time appears after turns land</div>`;
@@ -11219,7 +11221,7 @@ function renderOpsRuns(insights) {
                 empty.className =
                     'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
-                empty.title = 'Period appears after turns record timestamps';
+                empty.title = 'Period appears after dated turns land';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">No dates yet</div>` +
                     `<div class="ops-empty-tab-hint">First → last day appears after turns land</div>`;
@@ -11278,10 +11280,10 @@ function renderOpsRuns(insights) {
                     'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
                 empty.title =
-                    'Latency n/a — remaining turns are fast instant or already filtered as shipped noise';
+                    'Quiet for now. Remaining turns are fast enough that latency does not need a look.';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">Nothing to measure</div>` +
-                    `<div class="ops-empty-tab-hint">Latency n/a — turns are noise-filtered or too fast</div>`;
+                    `<div class="ops-empty-tab-hint">Quiet for now. Turns are too fast to measure.</div>`;
                 card.appendChild(empty);
             }
         }

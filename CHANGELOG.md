@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3401] - 2026-12-19
+
+### Changed
+- Agent Ops leftover hover titles, digest rows, and Insights hints now speak to you. Digest used to say “digester open candidate” and “digest-open”. Insights empties used field names such as `tool_steps`, `reply_chars`, `wall_ms`, `channel_id`, and `agent_router`. They now say open candidate, skipped, tool totals, replies, timed turns, and Discord or chat.
+
 ## [0.1.3400] - 2026-12-19
 
 ### Changed
