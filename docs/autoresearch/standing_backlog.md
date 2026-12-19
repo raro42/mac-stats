@@ -1,3 +1,20 @@
+## 2026-12-19 ~23:58 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3417. Collapsed glance reply-in-flight hover still said Open AI Chat, then an em dash, then reply in flight. Collapsed glance paused aria already closed. Not Quiet; not another 3417 or keyboard-tip clone.
+- Shipped **v0.1.3418**: Collapsed AI Chat glance reply-in-flight hover says Open AI Chat. Reply in flight. Collapsed glance paused hover already says Open AI Chat. Ollama paused. Retry soon.
+- Ratchet keep @ 424c1a8; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Chat status hover keeps Ollama is not available. Check if Ollama is running. Not-connected hover keeps Not connected. Click to configure the Ollama URL. Glance offline hover keeps Ollama is not available. Click to set the URL. Paused hover keeps Ollama paused. Chat resting. Retry soon. Not-set aria keeps Ollama is not configured. Click to set the URL. Agent Ops Ollama glance aria keeps Ollama is not configured. Click to set the URL. Collapsed glance aria keeps Ollama is not configured. Click to set the URL. Agent Ops Ollama glance hover keeps Ollama needs a URL. Click to configure. Collapsed glance hover keeps Open AI Chat. Configure Ollama. Collapsed glance paused hover keeps Open AI Chat. Ollama paused. Retry soon. Collapsed glance paused aria keeps Ollama paused. Click to expand. Collapsed glance reply-in-flight hover keeps Open AI Chat. Reply in flight. Collapsed glance reply-in-flight aria still says the glance line, then an em dash, then click to expand and watch the reply. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3418
+
+- Collapsed AI Chat glance reply-in-flight hover drops the em dash after collapsed glance paused aria v0.1.3417. Hover used to say Open AI Chat, then an em dash, then reply in flight. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Collapsed glance reply-in-flight aria still uses an em dash. Collapsed glance offline aria still uses an em dash. Not another Quiet-*/Empty-*/3418/discord clone.
+
 ## 2026-12-19 ~23:36 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
