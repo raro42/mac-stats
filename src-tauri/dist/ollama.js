@@ -288,7 +288,7 @@ async function checkOllamaConnection() {
         statusEl.classList.add('connected');
         if (chat) chat.style.display = 'block';
       } else if (connectionFailed) {
-        statusEl.textContent = 'Error: Ollama not available - Check if Ollama is running';
+        statusEl.textContent = 'Ollama is not available. Check if Ollama is running';
         statusEl.classList.remove('connected');
       } else {
         statusEl.textContent = 'Not connected - Configure in settings';
@@ -304,7 +304,7 @@ async function checkOllamaConnection() {
         if (chat) chat.style.display = 'block';
       } else if (connectionFailed) {
         connectionIndicator.classList.remove('connected');
-        connectionIndicator.title = 'Error: Ollama not available - Check if Ollama is running';
+        connectionIndicator.title = 'Ollama is not available. Check if Ollama is running';
       } else {
         connectionIndicator.classList.remove('connected');
         connectionIndicator.title = 'Not connected - Click to configure Ollama URL';
@@ -368,12 +368,12 @@ async function checkOllamaConnection() {
     }
     
     if (statusEl) {
-      statusEl.textContent = 'Error: Ollama not available - Check if Ollama is running';
+      statusEl.textContent = 'Ollama is not available. Check if Ollama is running';
       statusEl.classList.remove('connected');
     }
     if (connectionIndicator) {
       connectionIndicator.classList.remove('connected');
-      connectionIndicator.title = 'Error: Ollama not available - Check if Ollama is running';
+      connectionIndicator.title = 'Ollama is not available. Check if Ollama is running';
     }
     const circuitOpen = await readOllamaCircuitOpen();
     if (ollamaWorkPaused()) {

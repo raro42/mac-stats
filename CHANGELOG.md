@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3407] - 2026-12-19
+
+### Fixed
+- AI Chat status hover now says **Ollama is not available. Check if Ollama is running**. It used to start with `Error:`. The status line matches.
+
 ## [0.1.3406] - 2026-12-19
 
 ### Fixed
