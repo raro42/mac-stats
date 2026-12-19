@@ -10126,7 +10126,7 @@ function loadOpsRunIntoChat() {
     }
 }
 
-/** Clickable Runs Insights lines in DOM order (Discord · Digest · mix · Notable · Slowest · Candidates). */
+/** Clickable Runs Insights lines in DOM order (header · Discord · Digest · mix · Notable · Slowest · Candidates). */
 function getOpsInsightsToolbarItems() {
     const card = document.getElementById('ops-runs-insights');
     if (!card || card.hidden) return [];
@@ -10182,7 +10182,7 @@ function ensureOpsInsightsKbHint(parked) {
 }
 
 /**
- * Runs Insights toolbar keyboard — focus Discord · Digest open · mix · Notable ·
+ * Runs Insights toolbar keyboard — focus header · Discord · Digest open · mix · Notable ·
  * Slowest · Candidates lines, then ←→ / h l / Home/End (filter-row / preview-row parity).
  * Enter/Space keeps line preview; Enter also loads into AI Chat.
  */
@@ -10405,6 +10405,37 @@ function formatOpsInsightsMixAsSummary(kind, reason, heading, text) {
     };
 }
 
+/** Insights header meta (ok/fail · Digest) used to sit as dead text. */
+function wireOpsInsightsHeaderMeta(lineEl, kind, heading, insights) {
+    if (!lineEl) return;
+    const label = String(lineEl.textContent || '').trim() || 'None yet';
+    lineEl.classList.add('ops-insight-line');
+    const hints = Array.isArray(insights?.digest_open_hints)
+        ? insights.digest_open_hints.map((h) => String(h || '').trim()).filter(Boolean)
+        : [];
+    if (kind === 'digest-header' && hints[0]) {
+        lineEl.dataset.digestHint = hints[0];
+        wireOpsInsightRunLine(lineEl, formatOpsDigestHintAsSummary(hints[0]));
+        return;
+    }
+    if (kind === 'runs-header') {
+        const fail = (insights?.recent || []).find((r) => r && r.ok === false);
+        if (fail) {
+            wireOpsInsightRunLine(lineEl, fail);
+            return;
+        }
+    }
+    wireOpsInsightRunLine(
+        lineEl,
+        formatOpsInsightsMixAsSummary(
+            kind,
+            `Agent Ops Runs ${heading} header`,
+            heading,
+            label
+        )
+    );
+}
+
 /** Discord gateway status → run preview shape (Load into AI Chat). */
 function formatOpsDiscordGatewayAsSummary(gateway) {
     const text = String(gateway || '').trim();
@@ -10520,7 +10551,8 @@ function renderOpsRuns(insights) {
             appendOpsDiscordGatewayLine(card, gateway);
             const digestMeta = document.createElement('div');
             digestMeta.className = 'ops-row-meta';
-            digestMeta.textContent = `Digest: ${formatOpsDigestOpenBit(insights.digest_open_count)} · ${formatOpsDigestStaleBit(insights.digest_stale_count)}${insights.digest_source ? ` · ${insights.digest_source}` : ''}`;
+            digestMeta.textContent = `Digest: ${formatOpsDigestOpenBit(insights?.digest_open_count)} · ${formatOpsDigestStaleBit(insights?.digest_stale_count)}${insights?.digest_source ? ` · ${insights.digest_source}` : ''}`;
+            wireOpsInsightsHeaderMeta(digestMeta, 'digest-header', 'Digest', insights);
             card.appendChild(digestMeta);
             const empty = document.createElement('div');
             empty.className =
@@ -10573,6 +10605,9 @@ function renderOpsRuns(insights) {
             <div class="ops-row-meta">${insights.ok_count}/${insights.turns} ok · ${formatOpsFailBit(insights.fail_count)} · tools ${formatToolCallsInsightsLine(insights)} · ${headerLat}</div>
             <div class="ops-row-meta">Digest: ${formatOpsDigestOpenBit(insights.digest_open_count)} · ${formatOpsDigestStaleBit(insights.digest_stale_count)}${insights.digest_source ? ` · ${escapeHtml(insights.digest_source)}` : ''}${insights.digest_generated_at ? ` · ${escapeHtml(String(insights.digest_generated_at).slice(0, 19))}` : ''}</div>
         `;
+        const headerMetas = card.querySelectorAll(':scope > .ops-row-meta');
+        wireOpsInsightsHeaderMeta(headerMetas[0], 'runs-header', 'Runs', insights);
+        wireOpsInsightsHeaderMeta(headerMetas[1], 'digest-header', 'Digest', insights);
         appendOpsDiscordGatewayLine(card, gateway);
         const digestHints = insights.digest_open_hints || [];
         if (digestHints.length) {

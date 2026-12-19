@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3398] - 2026-12-19
+
+### Fixed
+- Runs Insights header lines now preview. The **ok / fail / tools / latency** line and the **Digest** line used to sit as dead text. Click opens the same preview pane as the mix lines. A fail header previews the first failed turn. A Digest header with an open hint previews that hint. Enter still loads the summary into chat, because Space only previews the line.
+
 ## [0.1.3397] - 2026-12-19
 
 ### Fixed
