@@ -1323,12 +1323,12 @@ function applyChatModelGlanceState() {
     }
     glance.title = circuit
       ? 'Ollama paused — chat resting; retry soon'
-      : 'Ollama is not available — click to set the URL';
+      : 'Ollama is not available. Click to set the URL';
     glance.setAttribute(
       'aria-label',
       circuit
         ? 'Ollama paused — retry soon'
-        : 'Ollama offline — click to configure URL'
+        : 'Ollama is not available. Click to set the URL'
     );
   } else {
     glance.classList.remove('is-no-model', 'is-circuit');
@@ -2253,10 +2253,10 @@ function applyChatOfflineAttentionGlanceState() {
       );
     } else {
       if (text) text.textContent = 'Chat · Offline · check Ollama';
-      glance.title = 'Ollama is not available — click to set the URL';
+      glance.title = 'Ollama is not available. Click to set the URL';
       glance.setAttribute(
         'aria-label',
-        'AI Chat offline — click to configure Ollama URL'
+        'Ollama is not available. Click to set the URL'
       );
     }
     return;
