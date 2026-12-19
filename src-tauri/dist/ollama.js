@@ -1122,7 +1122,7 @@ function syncOllamaCollapsedGlance() {
     glance.title = `Open AI Chat. Reply in flight · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `${line} — click to expand and watch the reply · ↑ AI Chat icon · ↓ footer`
+      'Reply in flight. Click to expand and watch the reply · ↑ AI Chat icon · ↓ footer'
     );
   } else if (wash === 'has-errors') {
     glance.title = `Show failed turns · ${chainHint}`;

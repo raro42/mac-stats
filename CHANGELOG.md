@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3420] - 2026-12-20
+
+### Fixed
+- Collapsed AI Chat glance reply-in-flight aria now says **Reply in flight. Click to expand and watch the reply**. It used to join the glance line with an em dash and **click to expand and watch the reply**. The collapsed glance reply-in-flight hover already says **Open AI Chat. Reply in flight**.
+
 ## [0.1.3419] - 2026-12-20
 
 ### Fixed
