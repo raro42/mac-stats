@@ -10126,7 +10126,7 @@ function loadOpsRunIntoChat() {
     }
 }
 
-/** Clickable Runs Insights lines in DOM order (Discord · Digest · Notable · Slowest · Candidates). */
+/** Clickable Runs Insights lines in DOM order (Discord · Digest · mix · Notable · Slowest · Candidates). */
 function getOpsInsightsToolbarItems() {
     const card = document.getElementById('ops-runs-insights');
     if (!card || card.hidden) return [];
@@ -10182,8 +10182,8 @@ function ensureOpsInsightsKbHint(parked) {
 }
 
 /**
- * Runs Insights toolbar keyboard — focus Discord · Digest open · Slowest ·
- * Candidates lines, then ←→ / h l / Home/End (filter-row / preview-row parity).
+ * Runs Insights toolbar keyboard — focus Discord · Digest open · mix · Notable ·
+ * Slowest · Candidates lines, then ←→ / h l / Home/End (filter-row / preview-row parity).
  * Enter/Space keeps line preview; Enter also loads into AI Chat.
  */
 function ensureOpsInsightsToolbarKeyboard(parked) {
@@ -10385,6 +10385,23 @@ function formatOpsLatencyAsSummary(p50Ms, meanMs, maxMs, latSample, turns) {
         request_id: '',
         _candidateKind: 'latency',
         _candidateReason: 'Agent Ops Runs latency summary',
+    };
+}
+
+/** Mix / glance Insights line → run preview shape (Latency parity). */
+function formatOpsInsightsMixAsSummary(kind, reason, heading, text) {
+    const label = String(text || '').trim() || 'None yet';
+    const head = String(heading || '').trim();
+    const kindLabel = String(kind || '').trim() || 'insights';
+    return {
+        ts: '',
+        lane: kindLabel,
+        tools: [],
+        question_preview: head ? `${head}\n${label}` : label,
+        ok: true,
+        request_id: '',
+        _candidateKind: kindLabel,
+        _candidateReason: String(reason || '').trim() || 'Agent Ops Runs insights summary',
     };
 }
 
@@ -10598,10 +10615,20 @@ function renderOpsRuns(insights) {
             const laneRows = insights.by_lane || [];
             if (laneRows.length) {
                 const lanesEl = document.createElement('div');
-                lanesEl.className = 'ops-row-meta';
-                lanesEl.textContent = laneRows
+                lanesEl.className = 'ops-insight-line';
+                const lanesText = laneRows
                     .map(([k, v]) => `${k}:${v}`)
                     .join(' · ');
+                lanesEl.textContent = lanesText;
+                wireOpsInsightRunLine(
+                    lanesEl,
+                    formatOpsInsightsMixAsSummary(
+                        'lanes',
+                        'Agent Ops Runs lane mix',
+                        'Lanes',
+                        lanesText
+                    )
+                );
                 card.appendChild(lanesEl);
             } else {
                 const empty = document.createElement('div');
@@ -10624,10 +10651,20 @@ function renderOpsRuns(insights) {
             const entryRows = insights.by_entry || [];
             if (entryRows.length) {
                 const entriesEl = document.createElement('div');
-                entriesEl.className = 'ops-row-meta';
-                entriesEl.textContent = entryRows
+                entriesEl.className = 'ops-insight-line';
+                const entriesText = entryRows
                     .map(([k, v]) => `${k}:${v}`)
                     .join(' · ');
+                entriesEl.textContent = entriesText;
+                wireOpsInsightRunLine(
+                    entriesEl,
+                    formatOpsInsightsMixAsSummary(
+                        'sources',
+                        'Agent Ops Runs source mix',
+                        'Sources',
+                        entriesText
+                    )
+                );
                 card.appendChild(entriesEl);
             } else {
                 const empty = document.createElement('div');
@@ -10651,10 +10688,18 @@ function renderOpsRuns(insights) {
             const chN = Number(insights.channel_count) || 0;
             if (turnsN > 0 && chN > 0) {
                 const chEl = document.createElement('div');
-                chEl.className = 'ops-row-meta';
-                chEl.textContent = formatChannelsInsightsLine(insights);
-                chEl.title =
-                    'Distinct Discord channel_id from runs.jsonl — Hermes Platforms depth (after Sources)';
+                chEl.className = 'ops-insight-line';
+                const chText = formatChannelsInsightsLine(insights);
+                chEl.textContent = chText;
+                wireOpsInsightRunLine(
+                    chEl,
+                    formatOpsInsightsMixAsSummary(
+                        'channels',
+                        'Agent Ops Runs Discord channel mix',
+                        'Channels',
+                        chText
+                    )
+                );
                 card.appendChild(chEl);
             } else if (turnsN > 0) {
                 const empty = document.createElement('div');
@@ -10701,8 +10746,18 @@ function renderOpsRuns(insights) {
                 if (activeDays > 0) bits.push(`${activeDays} active day${activeDays === 1 ? '' : 's'}`);
                 if (streak > 1) bits.push(`streak ${streak}`);
                 const actEl = document.createElement('div');
-                actEl.className = 'ops-row-meta';
-                actEl.textContent = bits.join(' · ');
+                actEl.className = 'ops-insight-line';
+                const actText = bits.join(' · ');
+                actEl.textContent = actText;
+                wireOpsInsightRunLine(
+                    actEl,
+                    formatOpsInsightsMixAsSummary(
+                        'activity',
+                        'Agent Ops Runs activity mix',
+                        'Activity',
+                        actText
+                    )
+                );
                 card.appendChild(actEl);
             } else {
                 const empty = document.createElement('div');
@@ -10726,9 +10781,19 @@ function renderOpsRuns(insights) {
             const totalTools = Number(insights.total_tool_calls) || 0;
             if (turnsN > 0) {
                 const toolsTotalEl = document.createElement('div');
-                toolsTotalEl.className = 'ops-row-meta';
-                toolsTotalEl.textContent =
+                toolsTotalEl.className = 'ops-insight-line';
+                const toolsTotalText =
                     totalTools > 0 ? String(totalTools) : 'none yet';
+                toolsTotalEl.textContent = toolsTotalText;
+                wireOpsInsightRunLine(
+                    toolsTotalEl,
+                    formatOpsInsightsMixAsSummary(
+                        'tool-calls',
+                        'Agent Ops Runs tool call total',
+                        'Tool calls',
+                        toolsTotalText
+                    )
+                );
                 card.appendChild(toolsTotalEl);
             } else {
                 const empty = document.createElement('div');
@@ -10751,12 +10816,12 @@ function renderOpsRuns(insights) {
             const toolRows = insights.by_tool || [];
             if (toolRows.length) {
                 const toolsEl = document.createElement('div');
-                toolsEl.className = 'ops-row-meta';
+                toolsEl.className = 'ops-insight-line';
                 const toolTotal = toolRows.reduce(
                     (sum, pair) => sum + (Number(Array.isArray(pair) ? pair[1] : 0) || 0),
                     0
                 );
-                toolsEl.textContent = toolRows
+                const toolsText = toolRows
                     .slice(0, 6)
                     .map((pair) => {
                         const k = Array.isArray(pair) ? pair[0] : String(pair);
@@ -10764,6 +10829,16 @@ function renderOpsRuns(insights) {
                         return formatToolShare(k, v, toolTotal);
                     })
                     .join(', ');
+                toolsEl.textContent = toolsText;
+                wireOpsInsightRunLine(
+                    toolsEl,
+                    formatOpsInsightsMixAsSummary(
+                        'top-tools',
+                        'Agent Ops Runs top tools share',
+                        'Top tools',
+                        toolsText
+                    )
+                );
                 card.appendChild(toolsEl);
             } else {
                 const empty = document.createElement('div');
@@ -10786,8 +10861,18 @@ function renderOpsRuns(insights) {
             const turnsN = Number(insights.turns) || 0;
             if (turnsN > 0) {
                 const routeEl = document.createElement('div');
-                routeEl.className = 'ops-row-meta';
-                routeEl.textContent = formatRoutingInsightsLine(insights);
+                routeEl.className = 'ops-insight-line';
+                const routeText = formatRoutingInsightsLine(insights);
+                routeEl.textContent = routeText;
+                wireOpsInsightRunLine(
+                    routeEl,
+                    formatOpsInsightsMixAsSummary(
+                        'routing',
+                        'Agent Ops Runs routing summary',
+                        'Routing',
+                        routeText
+                    )
+                );
                 card.appendChild(routeEl);
             } else {
                 const empty = document.createElement('div');
@@ -10954,10 +11039,18 @@ function renderOpsRuns(insights) {
             const turnsN = Number(insights.turns) || 0;
             if (turnsN > 0) {
                 const skipsEl = document.createElement('div');
-                skipsEl.className = 'ops-row-meta';
-                skipsEl.textContent = formatLlmSkipsInsightsLine(insights);
-                skipsEl.title =
-                    'Share of turns that skipped plan / verify / criteria / topic LLM (CapEx)';
+                skipsEl.className = 'ops-insight-line';
+                const skipsText = formatLlmSkipsInsightsLine(insights);
+                skipsEl.textContent = skipsText;
+                wireOpsInsightRunLine(
+                    skipsEl,
+                    formatOpsInsightsMixAsSummary(
+                        'llm-skips',
+                        'Agent Ops Runs LLM skip shares',
+                        'LLM skips',
+                        skipsText
+                    )
+                );
                 card.appendChild(skipsEl);
             } else {
                 const empty = document.createElement('div');
@@ -10982,9 +11075,18 @@ function renderOpsRuns(insights) {
             const replyMean = Number(insights.reply_chars_mean) || 0;
             if (turnsN > 0 && (replyMax > 0 || replyMean > 0)) {
                 const repliesEl = document.createElement('div');
-                repliesEl.className = 'ops-row-meta';
-                repliesEl.textContent = formatRepliesInsightsLine(insights);
-                repliesEl.title = 'Reply size in characters (mean · p50 · max) from runs.jsonl';
+                repliesEl.className = 'ops-insight-line';
+                const repliesText = formatRepliesInsightsLine(insights);
+                repliesEl.textContent = repliesText;
+                wireOpsInsightRunLine(
+                    repliesEl,
+                    formatOpsInsightsMixAsSummary(
+                        'replies',
+                        'Agent Ops Runs reply size summary',
+                        'Replies',
+                        repliesText
+                    )
+                );
                 card.appendChild(repliesEl);
             } else if (turnsN > 0) {
                 const empty = document.createElement('div');
@@ -11018,10 +11120,18 @@ function renderOpsRuns(insights) {
             const activeMs = Number(insights.active_wall_ms) || 0;
             if (turnsN > 0 && activeMs > 0) {
                 const activeEl = document.createElement('div');
-                activeEl.className = 'ops-row-meta';
-                activeEl.textContent = formatActiveTimeInsightsLine(insights);
-                activeEl.title =
-                    'Burned wall clock from runs.jsonl wall_ms (total · avg turn) — Hermes Active time';
+                activeEl.className = 'ops-insight-line';
+                const activeText = formatActiveTimeInsightsLine(insights);
+                activeEl.textContent = activeText;
+                wireOpsInsightRunLine(
+                    activeEl,
+                    formatOpsInsightsMixAsSummary(
+                        'active',
+                        'Agent Ops Runs active wall time',
+                        'Active',
+                        activeText
+                    )
+                );
                 card.appendChild(activeEl);
             } else if (turnsN > 0) {
                 const empty = document.createElement('div');
@@ -11055,10 +11165,17 @@ function renderOpsRuns(insights) {
             const periodLabel = formatPeriodInsightsLine(insights);
             if (turnsN > 0 && periodLabel !== 'no dates yet') {
                 const periodEl = document.createElement('div');
-                periodEl.className = 'ops-row-meta';
+                periodEl.className = 'ops-insight-line';
                 periodEl.textContent = periodLabel;
-                periodEl.title =
-                    'First → last local calendar day from runs.jsonl ts — Hermes Period';
+                wireOpsInsightRunLine(
+                    periodEl,
+                    formatOpsInsightsMixAsSummary(
+                        'period',
+                        'Agent Ops Runs period span',
+                        'Period',
+                        periodLabel
+                    )
+                );
                 card.appendChild(periodEl);
             } else if (turnsN > 0) {
                 const empty = document.createElement('div');

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3397] - 2026-12-19
+
+### Fixed
+- Runs Insights **Lanes**, **Sources**, **Channels**, **Activity**, **Tool calls**, **Top tools**, **Routing**, **LLM skips**, **Replies**, **Active**, and **Period** now preview the summary. Those lines used to sit as dead text. Click opens the same preview pane as Latency. Enter still loads the summary into chat, because Space only previews the line.
+
 ## [0.1.3396] - 2026-12-19
 
 ### Fixed
