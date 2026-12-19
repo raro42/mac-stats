@@ -1119,7 +1119,7 @@ function syncOllamaCollapsedGlance() {
           : `${line} — click to configure · ↑ AI Chat icon · ↓ footer`
     );
   } else if (wash === 'is-active' && chatSendInFlight) {
-    glance.title = `Open AI Chat — reply in flight · ${chainHint}`;
+    glance.title = `Open AI Chat. Reply in flight · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
       `${line} — click to expand and watch the reply · ↑ AI Chat icon · ↓ footer`
