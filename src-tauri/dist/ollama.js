@@ -1108,7 +1108,7 @@ function syncOllamaCollapsedGlance() {
   if (wash === 'is-offline') {
     const circuit = !!chatModelGlanceState.circuitOpen;
     glance.title = circuit
-      ? `Open AI Chat — paused, retry soon · ${chainHint}`
+      ? `Open AI Chat. Ollama paused. Retry soon · ${chainHint}`
       : `Open AI Chat. Configure Ollama. · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
