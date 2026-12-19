@@ -1,3 +1,20 @@
+## 2026-12-19 ~20:07 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3407. Not connected hover still said Not connected - Click to configure Ollama URL. Status line said Not connected - Configure in settings. Chat status hover already closed. Not Quiet; not another 3407 or keyboard-tip clone.
+- Shipped **v0.1.3408**: AI Chat not-connected hover says Not connected. Click to configure the Ollama URL. Status line matches.
+- Ratchet keep @ 7107f3c; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, new follower @Zzouf (Y.Z.); Following skim skipped promo/directory; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Chat status hover keeps Ollama is not available. Check if Ollama is running. Not-connected hover keeps Not connected. Click to configure the Ollama URL. Chat glance offline hover still says Ollama is not available, then an em dash, then click to set the URL. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3408
+
+- AI Chat not-connected hover drops hyphen fragments after Chat status hover Error: v0.1.3407. Hover used to say Not connected - Click to configure Ollama URL. Status line used to say Not connected - Configure in settings. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Chat glance offline hover still uses an em dash. Not another Quiet-*/Empty-*/3408/discord clone.
+
 ## 2026-12-19 ~05:39 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
