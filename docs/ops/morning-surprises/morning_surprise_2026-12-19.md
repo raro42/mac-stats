@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-19
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes, then Notable / Longest / Most reply preview, then leftover Insights mix lines, then the Insights header lines.
+Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes, then Notable / Longest / Most reply preview, then leftover Insights mix lines, then the Insights header lines, then header ink so those lines look clickable.
 
 ## Shipped (keep)
 
@@ -19,13 +19,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - **v0.1.3396**: Runs Insights Notable, Longest, and Most reply now preview the real turn. Those lines used to sit as dead text. Click opens the same run preview as Slowest. Enter still loads the question into chat, because Space only previews the line.
 - **v0.1.3397**: Runs Insights Lanes, Sources, Channels, Activity, Tool calls, Top tools, Routing, LLM skips, Replies, Active, and Period now preview the summary. Those lines used to sit as dead text. Click opens the same preview pane as Latency. Enter still loads the summary into chat, because Space only previews the line.
 - **v0.1.3398**: Runs Insights header lines now preview. The ok / fail / tools / latency line and the Digest line used to sit as dead text. Click opens the same preview pane as the mix lines. A fail header previews the first failed turn. A Digest header with an open hint previews that hint. Enter still loads the summary into chat, because Space only previews the line.
+- **v0.1.3399**: Runs Insights header lines now look clickable. After they started previewing, the ok / fail / tools / latency line and the Digest line still used muted list-meta ink. Theme remaps beat the clickable insight color, so the lines still read as dead text. Dark theme kept dim CRT green. They now use the same insight-line ink as Lanes and Slowest. Click still opens the preview pane. Enter still loads the summary into chat, because Space only previews the line.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-agent-ops still stale on age). This tick made leftover Insights header lines clickable without a Mac window capture.
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick made leftover Insights header lines look clickable without a Mac window capture.
 - Layout daily: data-poster marked 2026-12-19. Day quota used. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: leftover Insights header ok / fail / tools / latency and Digest meta were not clickable after mix-line preview (not Quiet; not another hang-class list or keyboard-tip clone).
+- Fuel latest tick: leftover Insights header lines still used muted list-meta ink after preview wiring (not Quiet; not another hang-class list or keyboard-tip clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -35,4 +36,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-19 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint. Notable / Longest / Most reply should keep previewing the real turn. Mix lines should keep previewing the summary. Header lines should keep previewing the summary.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint. Notable / Longest / Most reply should keep previewing the real turn. Mix lines should keep previewing the summary. Header lines should keep previewing the summary and keep clickable insight-line ink.

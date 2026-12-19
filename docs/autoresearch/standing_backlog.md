@@ -1,3 +1,20 @@
+## 2026-12-19 ~02:31 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3398. Header ok / fail / tools / latency and Digest previewed, but still wore muted ops-row-meta ink. Theme remaps beat clickable insight color, so the lines still read as dead text. Dark kept dim CRT green. Insights stay Enter-only because Space only previews. Not Quiet; not another 3398 or keyboard-tip clone.
+- Shipped **v0.1.3399**: Runs Insights header lines look clickable. They drop ops-row-meta and use the same insight-line ink as Lanes and Slowest. Click still opens the preview pane. Enter still loads the summary into chat.
+- Ratchet keep @ a19f9b7; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3399
+
+- Runs Insights header lines look clickable after preview wiring v0.1.3398. Muted ops-row-meta ink used to beat clickable insight color. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Not another Quiet-*/Empty-*/3398/discord clone.
+
 ## 2026-12-19 ~02:03 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
