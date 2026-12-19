@@ -304,9 +304,6 @@ pub fn format_runs_insights_gateway(insights: &RunsInsights) -> String {
             digest_open_status_bit(insights.digest_open_count),
             digest_stale_status_bit(insights.digest_stale_count)
         );
-        if !insights.digest_source.is_empty() {
-            digest.push_str(&format!(" · {}", insights.digest_source));
-        }
         if !insights.digest_generated_at.is_empty() {
             digest.push_str(&format!(" · {}", insights.digest_generated_at));
         }

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3402] - 2026-12-19
+
+### Fixed
+- Runs Insights Digest header no longer appends `python` or `rust-native`. Discord status and Insights skip that provenance too. Digest and Discord previews no longer paint a fake **0 ms** turn. Empty request says **None yet**. Lane says Digest or Discord, not `digest` or `discord`. The Insights list title says Open candidates.
+
 ## [0.1.3401] - 2026-12-19
 
 ### Changed

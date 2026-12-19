@@ -227,14 +227,9 @@ pub fn format_status_gateway() -> String {
         format!("**mac-stats v{version}**"),
         crate::discord::format_discord_gateway_insights_line(),
         format!(
-            "Digest: {} · {}{}",
+            "Digest: {} · {}",
             digest_open_status_bit(digest.open_count),
             digest_stale_status_bit(digest.stale_count),
-            if digest.source.is_empty() {
-                String::new()
-            } else {
-                format!(" · {}", digest.source)
-            }
         ),
     ];
     let mut sched = format!("Schedules: **{}**", snap.total_entries);

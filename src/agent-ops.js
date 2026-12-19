@@ -6826,6 +6826,19 @@ function formatOpsDigestStaleBit(staleN) {
     return count === 1 ? '1 stale' : `${count} stale`;
 }
 
+/** Insights Digest header: open · stale · when. Provenance (python / rust-native) stays internal. */
+function formatOpsDigestHeaderLine(insights, withWhen) {
+    const bits = [
+        formatOpsDigestOpenBit(insights?.digest_open_count),
+        formatOpsDigestStaleBit(insights?.digest_stale_count),
+    ];
+    if (withWhen) {
+        const gen = String(insights?.digest_generated_at || '').trim();
+        if (gen) bits.push(gen.slice(0, 19));
+    }
+    return `Digest: ${bits.join(' · ')}`;
+}
+
 /** Overview Digest card: ok/warn/bad wash (health Digest fail/open parity). */
 function setOverviewDigestStatus(insights) {
     const card = document.getElementById('ops-overview-digest');
@@ -10340,7 +10353,6 @@ function formatOpsDigestHintAsSummary(hint) {
     return {
         ts: '',
         lane: 'digest',
-        wall_ms: 0,
         tools: [],
         question_preview: text,
         ok: true,
@@ -10356,7 +10368,6 @@ function formatOpsDigestStaleHintAsSummary(hint) {
     return {
         ts: '',
         lane: 'digest',
-        wall_ms: 0,
         tools: [],
         question_preview: text,
         ok: true,
@@ -10444,7 +10455,6 @@ function formatOpsDiscordGatewayAsSummary(gateway) {
     return {
         ts: '',
         lane: 'discord',
-        wall_ms: 0,
         tools: [],
         question_preview: text
             ? `Discord gateway status:\n${text}`
@@ -10509,17 +10519,34 @@ function formatOpsRunPreview(r) {
     // Empty question: match Overview / Runs list "None yet".
     const q = String(r?.question_preview || '').trim() || 'None yet';
     // Empty run meta: match health strip "None yet" (bare Unknown reads cold).
-    const lane = r?.lane || 'None yet';
+    const laneRaw = String(r?.lane || '').trim();
+    const lane =
+        laneRaw === 'digest'
+            ? 'Digest'
+            : laneRaw === 'discord'
+              ? 'Discord'
+              : laneRaw === 'latency'
+                ? 'Latency'
+                : laneRaw || 'None yet';
     const wall = typeof r?.wall_ms === 'number' ? `${r.wall_ms} ms` : 'None yet';
     const tools = (r?.tools || []).length ? (r.tools || []).join(', ') : 'None yet';
     const ok = r?.ok ? 'ok' : 'FAIL';
     const ts = r?.ts || 'None yet';
-    const rid = String(r?.request_id || '').trim() || 'Unknown';
+    // Empty request: match other preview meta "None yet" (bare Unknown reads cold).
+    const rid = String(r?.request_id || '').trim() || 'None yet';
     // Candidate rows always carry _candidateKind (even when Unknown).
     const isCandidate = r && Object.prototype.hasOwnProperty.call(r, '_candidateKind');
     const kindRaw = String(r?._candidateKind || '').trim() || 'Unknown';
     const kind =
-        kindRaw === 'digest-open' ? 'open' : kindRaw === 'digest-stale' ? 'stale' : kindRaw;
+        kindRaw === 'digest-open'
+            ? 'open'
+            : kindRaw === 'digest-stale'
+              ? 'stale'
+              : kindRaw === 'discord-gateway'
+                ? 'Discord'
+                : kindRaw === 'latency'
+                  ? 'Latency'
+                  : kindRaw;
     const reason = String(r?._candidateReason || '').trim() || 'None yet';
     const head = isCandidate
         ? `Candidate (${kind})\nWhy: ${reason}\n`
@@ -10555,7 +10582,7 @@ function renderOpsRuns(insights) {
             appendOpsDiscordGatewayLine(card, gateway);
             const digestMeta = document.createElement('div');
             digestMeta.className = 'ops-insight-line';
-            digestMeta.textContent = `Digest: ${formatOpsDigestOpenBit(insights?.digest_open_count)} · ${formatOpsDigestStaleBit(insights?.digest_stale_count)}${insights?.digest_source ? ` · ${insights.digest_source}` : ''}`;
+            digestMeta.textContent = formatOpsDigestHeaderLine(insights, false);
             wireOpsInsightsHeaderMeta(digestMeta, 'digest-header', 'Digest', insights);
             card.appendChild(digestMeta);
             const empty = document.createElement('div');
@@ -10607,7 +10634,7 @@ function renderOpsRuns(insights) {
         card.innerHTML = `
             <div class="ops-insight-title">Insights</div>
             <div class="ops-row-meta">${insights.ok_count}/${insights.turns} ok · ${formatOpsFailBit(insights.fail_count)} · tools ${formatToolCallsInsightsLine(insights)} · ${headerLat}</div>
-            <div class="ops-row-meta">Digest: ${formatOpsDigestOpenBit(insights.digest_open_count)} · ${formatOpsDigestStaleBit(insights.digest_stale_count)}${insights.digest_source ? ` · ${escapeHtml(insights.digest_source)}` : ''}${insights.digest_generated_at ? ` · ${escapeHtml(String(insights.digest_generated_at).slice(0, 19))}` : ''}</div>
+            <div class="ops-row-meta">${escapeHtml(formatOpsDigestHeaderLine(insights, true))}</div>
         `;
         const headerMetas = card.querySelectorAll(':scope > .ops-row-meta');
         wireOpsInsightsHeaderMeta(headerMetas[0], 'runs-header', 'Runs', insights);
@@ -10617,7 +10644,7 @@ function renderOpsRuns(insights) {
         if (digestHints.length) {
             const sub = document.createElement('div');
             sub.className = 'ops-insight-sub';
-            sub.textContent = 'Digest open';
+            sub.textContent = 'Open candidates';
             card.appendChild(sub);
             digestHints.slice(0, 3).forEach((h) => {
                 const text = String(h || '').trim();
@@ -10632,7 +10659,7 @@ function renderOpsRuns(insights) {
         } else if (Number(insights.digest_open_count) === 0) {
             const sub = document.createElement('div');
             sub.className = 'ops-insight-sub';
-            sub.textContent = 'Digest open';
+            sub.textContent = 'Open candidates';
             card.appendChild(sub);
             const empty = document.createElement('div');
             empty.className =
