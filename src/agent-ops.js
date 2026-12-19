@@ -3197,7 +3197,7 @@ function applyOpsOllamaAttentionGlanceState() {
         glance.title = 'Ollama needs a URL — click to configure';
         glance.setAttribute(
             'aria-label',
-            'Ollama not configured — click to set URL'
+            'Ollama is not configured. Click to set the URL'
         );
     } else if (parsed.st === 'degraded') {
         glance.title = 'Ollama reachable but model issue — click to open AI Chat';

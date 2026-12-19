@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3412] - 2026-12-19
+
+### Fixed
+- Agent Ops Ollama glance aria now says **Ollama is not configured. Click to set the URL**. It used to join those with an em dash. AI Chat not-set aria already used that line.
+
 ## [0.1.3411] - 2026-12-19
 
 ### Fixed
