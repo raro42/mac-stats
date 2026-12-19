@@ -987,7 +987,7 @@ function ensureOllamaCollapsedGlance() {
     glance.hidden = true;
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
-    glance.title = 'Open AI Chat — configure Ollama';
+    glance.title = 'Open AI Chat. Configure Ollama.';
     glance.setAttribute(
       'aria-label',
       'Ollama is not configured. Click to set the URL'
@@ -1109,7 +1109,7 @@ function syncOllamaCollapsedGlance() {
     const circuit = !!chatModelGlanceState.circuitOpen;
     glance.title = circuit
       ? `Open AI Chat — paused, retry soon · ${chainHint}`
-      : `Open AI Chat — configure Ollama · ${chainHint}`;
+      : `Open AI Chat. Configure Ollama. · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
       circuit
