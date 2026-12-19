@@ -1,3 +1,19 @@
+## 2026-12-19 ~03:40 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3401. Digest header still appended python / rust-native. Digest and Discord previews still painted Wall: 0 ms and Lane: digest / discord. Empty request still said Unknown. Insights list title still said Digest open. Not Quiet; not another 3401 or keyboard-tip clone.
+- Shipped **v0.1.3402**: Runs Insights Digest header drops provenance. Discord status and Insights skip python / rust-native too. Digest and Discord previews say Wall: None yet, Lane: Digest or Discord, Request: None yet. Insights list title says Open candidates.
+- Ratchet keep @ f8e3811; push (UI+Rust Discord copy; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Digest header keeps open / stale / when. Digest and Discord previews keep Wall: None yet. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3402
+
+- Runs Insights Digest header drops python / rust-native after leftover copy v0.1.3401. Digest and Discord previews used to paint a fake 0 ms turn. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Not another Quiet-*/Empty-*/3402/discord clone.
+
 ## 2026-12-19 ~03:20 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
