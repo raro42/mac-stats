@@ -1123,7 +1123,7 @@ function syncOllamaCollapsedGlance() {
       `${line} — click to expand and watch the reply · ↑ AI Chat icon · ↓ footer`
     );
   } else if (wash === 'has-errors') {
-    glance.title = `Show AI Chat Errors filter · ${chainHint}`;
+    glance.title = `Show failed turns · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
       `${line} — click to expand and show Errors · ↑ AI Chat icon · ↓ footer`
@@ -1950,7 +1950,7 @@ function applyChatAnswerGlanceState() {
   glance.setAttribute('role', 'button');
   glance.tabIndex = 0;
   if (isErr) {
-    glance.title = 'Show failed turns (Errors filter)';
+    glance.title = 'Show failed turns';
     glance.setAttribute('aria-label', `Last error: ${preview} — click to show Errors`);
   } else {
     glance.title = 'Copy last answer';
@@ -2009,7 +2009,7 @@ function ensureChatErrorsGlance() {
     glance.hidden = true;
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
-    glance.title = 'Show failed turns only (Errors filter)';
+    glance.title = 'Show failed turns only';
     glance.setAttribute('aria-label', 'No failed turns yet');
     glance.innerHTML = '<span id="chat-errors-glance-text">None yet</span>';
     anchor.insertAdjacentElement('afterend', glance);
@@ -2051,10 +2051,10 @@ function applyChatErrorsGlanceState() {
   if (text) text.textContent = `Errors · ${label}`;
   glance.setAttribute('role', 'button');
   glance.tabIndex = 0;
-  glance.title = 'Show failed turns only (Errors filter)';
+  glance.title = 'Show failed turns only';
   glance.setAttribute(
     'aria-label',
-    `AI Chat has ${label} — click to show Errors filter`
+    `AI Chat has ${label} — click to show failed turns`
   );
   applyChatOfflineAttentionGlanceState();
 }
@@ -2177,7 +2177,7 @@ function applyChatOfflineAttentionGlanceState() {
     clearModeClasses();
     glance.classList.add('is-errors');
     if (text) text.textContent = `Chat · Errors · ${errLabel}`;
-    glance.title = `${errLabel} turn${errCount === 1 ? '' : 's'} — click to show Errors filter`;
+    glance.title = `${errLabel} turn${errCount === 1 ? '' : 's'} — click to show failed turns`;
     glance.setAttribute(
       'aria-label',
       `AI Chat has ${errLabel} — click to show failed turns`
