@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-19
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes.
+Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes, then Notable / Longest / Most reply preview.
 
 ## Shipped (keep)
 
@@ -16,13 +16,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - **v0.1.3393**: Runs Insights Latency now previews p50 / mean / max. Clicking the line used to store a raw string, so the preview painted a fake FAIL run with None yet fields. Enter still loads the latency summary into chat, because Space only previews the line.
 - **v0.1.3394**: Data Poster metric tiles now show the full **None yet** on first paint. The 48px poster numbers clipped that label to **None**. Live numbers stay at poster size.
 - **v0.1.3395**: Ring tiles now show the full **None yet** on first paint. 26-48px numbers clipped or spilled that label on Apple, Dark compact, Neon, Futuristic, Architect, Material, Swiss, and Light compact. Live numbers stay at theme size.
+- **v0.1.3396**: Runs Insights Notable, Longest, and Most reply now preview the real turn. Those lines used to sit as dead text. Click opens the same run preview as Slowest. Enter still loads the question into chat, because Space only previews the line.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-agent-ops still stale on age). This tick fixed remaining ring-tile None yet clips without a Mac window capture.
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick made Notable / Longest / Most reply clickable without a Mac window capture.
 - Layout daily: data-poster marked 2026-12-19. Day quota used. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: leftover ring tiles still clipped or spilled first-paint None yet after the Data Poster fix (not Quiet; not another hang-class list or keyboard-tip clone).
+- Fuel latest tick: leftover Insights Notable / Longest / Most reply lines were not clickable after Latency preview (not Quiet; not another hang-class list or keyboard-tip clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -32,4 +33,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-19 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint. Notable / Longest / Most reply should keep previewing the real turn.
