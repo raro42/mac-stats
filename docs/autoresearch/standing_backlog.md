@@ -1,3 +1,20 @@
+## 2026-12-20 ~00:46 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3419. Collapsed glance reply-in-flight aria still said the glance line, then an em dash, then click to expand and watch the reply. Collapsed glance reply-in-flight hover already closed. Not Quiet; not another 3419 or keyboard-tip clone.
+- Shipped **v0.1.3420**: Collapsed AI Chat glance reply-in-flight aria says Reply in flight. Click to expand and watch the reply. Collapsed glance reply-in-flight hover already says Open AI Chat. Reply in flight.
+- Ratchet keep @ b14283a; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: collapsed glance offline aria still says the glance line, then an em dash, then click to configure. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3420
+
+- Collapsed AI Chat glance reply-in-flight aria drops the em dash after Top Processes resting pin contrast v0.1.3419. Aria used to say the glance line, then an em dash, then click to expand and watch the reply. Layout-daily day quota used on data-poster. Collapsed glance offline aria still uses an em dash. Collapsed glance has-errors aria still uses an em dash. Not another Quiet-*/Empty-*/3420/discord clone.
+
 ## 2026-12-20 ~00:23 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
