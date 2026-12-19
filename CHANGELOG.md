@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3405] - 2026-12-19
+
+### Fixed
+- AI Chat Errors chip hover now says **Show failed turns only**. It used to append `Error: …`.
+
 ## [0.1.3404] - 2026-12-19
 
 ### Fixed

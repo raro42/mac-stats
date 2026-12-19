@@ -653,7 +653,7 @@ function ensureChatFilterChips() {
       '<button type="button" class="chat-filter-chip is-active" data-chat-filter="all" aria-pressed="true" title="Show every message">All</button>' +
       '<button type="button" class="chat-filter-chip" data-chat-filter="you" aria-pressed="false" title="Show your messages only">You <span class="chat-filter-count is-zero" data-chat-filter-count="you">None yet</span></button>' +
       '<button type="button" class="chat-filter-chip" data-chat-filter="assistant" aria-pressed="false" title="Show assistant replies only">Assistant <span class="chat-filter-count is-zero" data-chat-filter-count="assistant">None yet</span></button>' +
-      '<button type="button" class="chat-filter-chip" data-chat-filter="errors" aria-pressed="false" title="Show failed turns only (Error: …)">Errors <span class="chat-filter-count is-zero" data-chat-filter-count="errors">None yet</span></button>';
+      '<button type="button" class="chat-filter-chip" data-chat-filter="errors" aria-pressed="false" title="Show failed turns only">Errors <span class="chat-filter-count is-zero" data-chat-filter-count="errors">None yet</span></button>';
     messages.parentNode.insertBefore(wrap, messages);
   } else if (!wrap.querySelector('[data-chat-filter="errors"]')) {
     const errBtn = document.createElement('button');
@@ -661,7 +661,7 @@ function ensureChatFilterChips() {
     errBtn.className = 'chat-filter-chip';
     errBtn.setAttribute('data-chat-filter', 'errors');
     errBtn.setAttribute('aria-pressed', 'false');
-    errBtn.title = 'Show failed turns only (Error: …)';
+    errBtn.title = 'Show failed turns only';
     errBtn.innerHTML =
       'Errors <span class="chat-filter-count is-zero" data-chat-filter-count="errors">None yet</span>';
     const clearBtn = wrap.querySelector('#chat-filter-clear, .chat-filter-clear');
