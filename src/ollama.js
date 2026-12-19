@@ -1266,7 +1266,7 @@ function ensureChatModelGlance() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     glance.title = 'Click to configure the Ollama URL';
-    glance.setAttribute('aria-label', 'Ollama not configured — click to set URL');
+    glance.setAttribute('aria-label', 'Ollama is not configured. Click to set the URL');
     glance.innerHTML = '<span id="chat-model-glance-text">Not set · configure URL</span>';
     const collapsed = ensureOllamaCollapsedGlance();
     const anchor = collapsed || header;
@@ -1334,7 +1334,7 @@ function applyChatModelGlanceState() {
     glance.classList.remove('is-no-model', 'is-circuit');
     if (text) text.textContent = 'Not set · configure URL';
     glance.title = 'Click to configure the Ollama URL';
-    glance.setAttribute('aria-label', 'Ollama not configured — click to set URL');
+    glance.setAttribute('aria-label', 'Ollama is not configured. Click to set the URL');
   }
   applyChatOfflineAttentionGlanceState();
   syncChatEmptyCalmState();
@@ -2078,7 +2078,7 @@ function ensureChatOfflineAttentionGlance() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     glance.title = 'Click to configure the Ollama URL';
-    glance.setAttribute('aria-label', 'Ollama not configured — click to set URL');
+    glance.setAttribute('aria-label', 'Ollama is not configured. Click to set the URL');
     glance.innerHTML =
       '<span id="chat-offline-attention-glance-text">Chat · Not set · configure URL</span>';
     if (chips) {
@@ -2265,7 +2265,7 @@ function applyChatOfflineAttentionGlanceState() {
   glance.title = 'Click to configure the Ollama URL';
   glance.setAttribute(
     'aria-label',
-    'Ollama not configured — click to set URL'
+    'Ollama is not configured. Click to set the URL'
   );
 }
 
@@ -2728,7 +2728,7 @@ function syncChatEmptyCalmState(emptyEl) {
     copy.textContent =
       'Click the status light to configure, then pick a model.';
   }
-  empty.title = 'Ollama not configured — click the status light';
+  empty.title = 'Ollama is not configured. Click the status light';
 }
 
 /**
