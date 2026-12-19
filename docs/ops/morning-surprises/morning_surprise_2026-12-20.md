@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-20
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-19 20:00 to 2026-12-20 06:00) opened with leftover AI Chat not-connected copy, then leftover glance offline hover that still used an em dash, then leftover paused hover that still used an em dash, then leftover not-set aria that still used an em dash, then leftover Agent Ops Ollama glance aria that still used an em dash, then leftover collapsed AI Chat glance aria that still used an em dash, then leftover Agent Ops Ollama glance hover that still used an em dash, then leftover collapsed AI Chat glance hover that still used an em dash, then leftover collapsed AI Chat glance paused hover that still used an em dash, then leftover collapsed AI Chat glance paused aria that still used an em dash, then leftover collapsed AI Chat glance reply-in-flight hover that still used an em dash.
+Overnight Track B (mac-stats product ratchet, window 2026-12-19 20:00 to 2026-12-20 06:00) opened with leftover AI Chat not-connected copy, then leftover glance offline hover that still used an em dash, then leftover paused hover that still used an em dash, then leftover not-set aria that still used an em dash, then leftover Agent Ops Ollama glance aria that still used an em dash, then leftover collapsed AI Chat glance aria that still used an em dash, then leftover Agent Ops Ollama glance hover that still used an em dash, then leftover collapsed AI Chat glance hover that still used an em dash, then leftover collapsed AI Chat glance paused hover that still used an em dash, then leftover collapsed AI Chat glance paused aria that still used an em dash, then leftover collapsed AI Chat glance reply-in-flight hover that still used an em dash, then Data Poster layout-daily found Top Processes resting pins still in Apple dark ink.
 
 ## Shipped (keep)
 
@@ -15,13 +15,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-19 20:00 to 2026-12
 - **v0.1.3416**: Collapsed AI Chat glance paused hover now says **Open AI Chat. Ollama paused. Retry soon**. It used to join **Open AI Chat** with an em dash and **paused, retry soon**. The expanded paused hover already says **Ollama paused. Chat resting. Retry soon**.
 - **v0.1.3417**: Collapsed AI Chat glance paused aria now says **Ollama paused. Click to expand**. It used to join **Paused · retry soon** with an em dash and **click to expand**. The collapsed glance paused hover already says **Open AI Chat. Ollama paused. Retry soon**.
 - **v0.1.3418**: Collapsed AI Chat glance reply-in-flight hover now says **Open AI Chat. Reply in flight**. It used to join those with an em dash. The collapsed glance paused hover already says **Open AI Chat. Ollama paused. Retry soon**.
+- **v0.1.3419**: Top Processes resting pin now uses light type on Data Poster, Dark, Neon, and Futuristic. The star glyph used to keep Apple dark ink, so it nearly vanished on the dark rows. Hover and focus already used light type. The header pin already used muted light type on the same list.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed leftover collapsed AI Chat glance reply-in-flight hover without a Mac window capture.
-- Layout daily: due=false on 2026-12-19. Day quota used on data-poster. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: leftover after 3417. Collapsed glance reply-in-flight hover still said Open AI Chat, then an em dash, then reply in flight (not Quiet; not another 3417 or keyboard-tip clone).
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed Data Poster Top Processes resting pin contrast without a Mac window capture.
+- Layout daily: due=true on 2026-12-20. Marked data-poster. Day quota used. Dark / neon / futuristic stay due next layout day.
+- Fuel latest tick: layout-daily data-poster. Top Processes resting pin still used Apple dark ink (not Quiet; not another 3418 or keyboard-tip clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -29,6 +30,6 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-19 20:00 to 2026-12
 
 ## Next
 
-- Dark / neon / futuristic layout next layout day (quota used 2026-12-19 on data-poster).
+- Dark / neon / futuristic layout next layout day (quota used 2026-12-20 on data-poster). Resting pin light type already shipped for those themes in 3419.
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
 - Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Chat status hover should keep Ollama is not available. Check if Ollama is running, not Error:. Not-connected hover should keep Not connected. Click to configure the Ollama URL. Glance offline hover should keep Ollama is not available. Click to set the URL. Paused hover should keep Ollama paused. Chat resting. Retry soon. Not-set aria should keep Ollama is not configured. Click to set the URL. Agent Ops Ollama glance aria should keep Ollama is not configured. Click to set the URL. Collapsed glance aria should keep Ollama is not configured. Click to set the URL. Agent Ops Ollama glance hover should keep Ollama needs a URL. Click to configure. Collapsed glance hover should keep Open AI Chat. Configure Ollama. Collapsed glance paused hover should keep Open AI Chat. Ollama paused. Retry soon. Collapsed glance paused aria should keep Ollama paused. Click to expand. Collapsed glance reply-in-flight hover should keep Open AI Chat. Reply in flight. Collapsed glance reply-in-flight aria still says the glance line, then an em dash, then click to expand and watch the reply.

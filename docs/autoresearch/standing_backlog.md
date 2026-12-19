@@ -1,3 +1,20 @@
+## 2026-12-20 ~00:23 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=true recommended data-poster (screen 17.95d; remaps none). Dark/neon/futuristic still DUE after this day quota.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout-daily data-poster. Top Processes resting pin still used Apple dark ink, so the star almost vanished on dark rows. Hover/focus already used light type. Header pin already used muted light type. Not Quiet; not another 3418 or keyboard-tip clone.
+- Shipped **v0.1.3419**: Top Processes resting pin uses light type on Data Poster, Dark, Neon, and Futuristic. Hover and focus already used light type. Header pin already used muted light type.
+- Ratchet keep @ 27a33ee; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: collapsed glance reply-in-flight aria still says the glance line, then an em dash, then click to expand and watch the reply. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3419
+
+- Top Processes resting pin uses light type on Data Poster / Dark / Neon / Futuristic after collapsed glance reply-in-flight hover v0.1.3418. Resting star used to keep Apple dark ink on dark rows. Layout-daily day quota used on data-poster. Collapsed glance reply-in-flight aria still uses an em dash. Collapsed glance offline aria still uses an em dash. Not another Quiet-*/Empty-*/3419/discord clone.
+
 ## 2026-12-19 ~23:58 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
