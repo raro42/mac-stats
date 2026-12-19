@@ -1113,7 +1113,7 @@ function syncOllamaCollapsedGlance() {
     glance.setAttribute(
       'aria-label',
       circuit
-        ? `${line} — click to expand · ↑ AI Chat icon · ↓ footer`
+        ? 'Ollama paused. Click to expand · ↑ AI Chat icon · ↓ footer'
         : status === 'unknown'
           ? 'Ollama is not configured. Click to set the URL · ↑ AI Chat icon · ↓ footer'
           : `${line} — click to configure · ↑ AI Chat icon · ↓ footer`

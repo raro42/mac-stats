@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3417] - 2026-12-19
+
+### Fixed
+- Collapsed AI Chat glance paused aria now says **Ollama paused. Click to expand**. It used to join **Paused · retry soon** with an em dash and **click to expand**. The collapsed glance paused hover already says **Open AI Chat. Ollama paused. Retry soon**.
+
 ## [0.1.3416] - 2026-12-19
 
 ### Fixed
