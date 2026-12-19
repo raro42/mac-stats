@@ -1,3 +1,20 @@
+## 2026-12-19 ~05:13 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3405. Chat Errors glance hover still said Errors filter. Errors chip already closed. Not Quiet; not another 3405 or keyboard-tip clone.
+- Shipped **v0.1.3406**: AI Chat Errors glance hover says Show failed turns. Theme seeds match.
+- Ratchet keep @ 4f80116; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo/directory; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Fail chip keeps Show failed runs only. Errors chip keeps Show failed turns only. Errors glance keeps Show failed turns. Chat status hover still says Error: Ollama not available. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3406
+
+- AI Chat Errors glance hover drops Errors filter after Errors chip Error: … v0.1.3405. Hover used to say Show failed turns only (Errors filter). Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Chat status hover still says Error: Ollama not available. Not another Quiet-*/Empty-*/3406/discord clone.
+
 ## 2026-12-19 ~04:52 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
