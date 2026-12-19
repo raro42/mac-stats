@@ -1,3 +1,20 @@
+## 2026-12-19 ~04:52 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3404. Chat Errors chip hover still said Error: …. Fail chip already closed. Not Quiet; not another 3404 or keyboard-tip clone.
+- Shipped **v0.1.3405**: AI Chat Errors chip hover says Show failed turns only. Theme seeds match.
+- Ratchet keep @ 9e941dc; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); home feed showed This page is down, Following skim waited; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Fail chip keeps Show failed runs only. Errors chip keeps Show failed turns only. Chat Errors glance hover still says Errors filter. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3405
+
+- AI Chat Errors chip hover drops Error: … after Fail chip ok=false v0.1.3404. Hover used to say Show failed turns only (Error: …). Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Chat Errors glance hover still says Errors filter. Not another Quiet-*/Empty-*/3405/discord clone.
+
 ## 2026-12-19 ~04:29 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
