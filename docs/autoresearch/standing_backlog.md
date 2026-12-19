@@ -8,7 +8,7 @@
 - Shipped **v0.1.3405**: AI Chat Errors chip hover says Show failed turns only. Theme seeds match.
 - Ratchet keep @ 9e941dc; push (UI; Linux rack no /Applications install/kickstart).
 - Morning surprise: refresh 2026-12-19 + archive.
-- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); home feed showed This page is down, Following skim waited; no like; no send.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); home recovered after Retry; Following skim skipped connect/promo; no like; no send.
 - Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Fail chip keeps Show failed runs only. Errors chip keeps Show failed turns only. Chat Errors glance hover still says Errors filter. Not another Quiet/discord clone.
 
 ## Overnight merge: v0.1.3405

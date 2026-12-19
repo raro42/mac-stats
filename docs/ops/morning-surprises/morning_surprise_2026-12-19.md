@@ -36,7 +36,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops live. Notifications skim, no new follower. Home feed showed “This page is down”, so Following skim waited.
+- X: loops live. Notifications skim, no new follower. Home recovered after Retry. Following skim skipped connect/promo. No like. No send.
 
 ## Next
 
