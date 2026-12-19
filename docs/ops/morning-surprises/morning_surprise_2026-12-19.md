@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-19
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes, then Notable / Longest / Most reply preview, then leftover Insights mix lines, then the Insights header lines, then header ink so those lines look clickable, then Agent Ops empty states that had been speaking overnight harness copy, then leftover Digest and Insights copy that still used field names, then Digest header provenance and fake 0 ms Digest / Discord previews, then Digest refresh that still flashed a python script path or rust-native.
+Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes, then Notable / Longest / Most reply preview, then leftover Insights mix lines, then the Insights header lines, then header ink so those lines look clickable, then Agent Ops empty states that had been speaking overnight harness copy, then leftover Digest and Insights copy that still used field names, then Digest header provenance and fake 0 ms Digest / Discord previews, then Digest refresh that still flashed a python script path or rust-native, then a Fail chip hover that still said ok=false.
 
 ## Shipped (keep)
 
@@ -24,13 +24,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - **v0.1.3401**: Agent Ops leftover hover titles, digest rows, and Insights hints now speak to you. Digest used to say “digester open candidate” and “digest-open”. Insights empties used field names such as `tool_steps`, `reply_chars`, `wall_ms`, `channel_id`, and `agent_router`. They now say open candidate, skipped, tool totals, replies, timed turns, and Discord or chat.
 - **v0.1.3402**: Runs Insights Digest header no longer appends `python` or `rust-native`. Discord status and Insights skip that provenance too. Digest and Discord previews no longer paint a fake **0 ms** turn. Empty request says **None yet**. Lane says Digest or Discord, not `digest` or `discord`. The Insights list title says Open candidates.
 - **v0.1.3403**: Digest refresh no longer says `python` plus a script path, or `rust-native`. Agent Ops, Discord `/digest`, and the digest note now say **Digest refreshed** with open / stale / turns.
+- **v0.1.3404**: Agent Ops Runs Fail chip hover now says **Show failed runs only**. It used to append `ok=false`. Theme seeds match.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed leftover Digest refresh provenance without a Mac window capture.
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed leftover Fail chip hover copy without a Mac window capture.
 - Layout daily: data-poster marked 2026-12-19. Day quota used. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: leftover after 3402. Digest refresh still said python plus a script path, or rust-native (not Quiet; not another 3402 or keyboard-tip clone).
+- Fuel latest tick: leftover after 3403. Fail chip hover still said ok=false (not Quiet; not another 3403 or keyboard-tip clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -40,4 +41,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-19 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint. Notable / Longest / Most reply should keep previewing the real turn. Mix lines should keep previewing the summary. Header lines should keep previewing the summary and keep clickable insight-line ink. Empty states should keep user copy, not harness copy. Leftover Digest and Insights hints should keep user copy, not field names. Digest header should keep open / stale / when, not python or rust-native. Digest and Discord previews should keep Wall: None yet, not 0 ms. Digest refresh should keep Digest refreshed, not a python path or rust-native. Fail chip hover still says ok=false.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint. Notable / Longest / Most reply should keep previewing the real turn. Mix lines should keep previewing the summary. Header lines should keep previewing the summary and keep clickable insight-line ink. Empty states should keep user copy, not harness copy. Leftover Digest and Insights hints should keep user copy, not field names. Digest header should keep open / stale / when, not python or rust-native. Digest and Discord previews should keep Wall: None yet, not 0 ms. Digest refresh should keep Digest refreshed, not a python path or rust-native. Fail chip hover should keep Show failed runs only, not ok=false. Chat Errors chip hover still says Error: ….

@@ -1,3 +1,20 @@
+## 2026-12-19 ~04:29 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3403. Fail chip hover still said ok=false. Digest refresh already closed. Not Quiet; not another 3403 or keyboard-tip clone.
+- Shipped **v0.1.3404**: Agent Ops Runs Fail chip hover says Show failed runs only. Theme seeds match.
+- Ratchet keep @ 08ca51c; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Fail chip keeps Show failed runs only. Chat Errors chip hover still says Error: …. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3404
+
+- Agent Ops Runs Fail chip hover drops ok=false after Digest refresh provenance v0.1.3403. Hover used to say Show failed runs only (ok=false). Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Chat Errors chip hover still says Error: …. Not another Quiet-*/Empty-*/3404/discord clone.
+
 ## 2026-12-19 ~04:04 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
