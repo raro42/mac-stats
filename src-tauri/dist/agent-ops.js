@@ -2220,7 +2220,7 @@ function ensureOpsRunsLaneChips() {
             '<button type="button" class="ops-runs-lane-chip" data-ops-runs-lane="lite" aria-pressed="false" title="Show lite-lane runs only">Lite <span class="ops-runs-lane-count is-zero" data-ops-runs-lane-count="lite">None yet</span></button>' +
             '<button type="button" class="ops-runs-lane-chip" data-ops-runs-lane="direct" aria-pressed="false" title="Show direct-lane runs only">Direct <span class="ops-runs-lane-count is-zero" data-ops-runs-lane-count="direct">None yet</span></button>' +
             `<button type="button" class="ops-runs-lane-chip" data-ops-runs-lane="slow" aria-pressed="false" title="Show slow runs (≥${OPS_RUNS_SLOW_MS} ms)">Slow <span class="ops-runs-lane-count is-zero" data-ops-runs-lane-count="slow">None yet</span></button>` +
-            '<button type="button" class="ops-runs-lane-chip" data-ops-runs-lane="fail" aria-pressed="false" title="Show failed runs only (ok=false)">Fail <span class="ops-runs-lane-count is-zero" data-ops-runs-lane-count="fail">None yet</span></button>';
+            '<button type="button" class="ops-runs-lane-chip" data-ops-runs-lane="fail" aria-pressed="false" title="Show failed runs only">Fail <span class="ops-runs-lane-count is-zero" data-ops-runs-lane-count="fail">None yet</span></button>';
         filterRow.insertAdjacentElement('afterend', wrap);
     }
     if (wrap.dataset.opsRunsLaneClearBound !== '1') {
@@ -2283,7 +2283,7 @@ function ensureOpsRunsLaneChips() {
         failBtn.className = 'ops-runs-lane-chip';
         failBtn.setAttribute('data-ops-runs-lane', 'fail');
         failBtn.setAttribute('aria-pressed', 'false');
-        failBtn.title = 'Show failed runs only (ok=false)';
+        failBtn.title = 'Show failed runs only';
         failBtn.innerHTML =
             'Fail <span class="ops-runs-lane-count is-zero" data-ops-runs-lane-count="fail">None yet</span>';
         const failHint = wrap.querySelector(
@@ -2292,6 +2292,8 @@ function ensureOpsRunsLaneChips() {
         if (failHint) wrap.insertBefore(failBtn, failHint);
         else wrap.appendChild(failBtn);
     }
+    const failTitleBtn = wrap.querySelector('[data-ops-runs-lane="fail"]');
+    if (failTitleBtn) failTitleBtn.title = 'Show failed runs only';
     ensureOpsRunsLaneFilterClearBtn(wrap);
     syncOpsRunsLaneFilterClearBtn();
     if (typeof window.wireFilterChipToolbarKeyboard === 'function') {
