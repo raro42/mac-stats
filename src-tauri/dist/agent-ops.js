@@ -6870,7 +6870,7 @@ function renderOverviewDigest(insights) {
     if (!hints.length && openLabel === 0) {
         paintOpsOverviewHeadCount('ops-overview-digest', 'Queue clear', { zero: true });
         body.innerHTML = opsOverviewEmptyHtml(
-            'Overnight still ships design review or standing backlog — quiet is a fail',
+            'Quiet for now. Open candidates land here when a turn needs a look.',
             'runs',
             'Open Runs',
             'Queue clear'
@@ -10637,10 +10637,10 @@ function renderOpsRuns(insights) {
               'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
             empty.setAttribute('role', 'status');
             empty.title =
-              'Overnight still ships design review or standing backlog — quiet is a fail';
+              'Quiet for now. Open candidates land here when a turn needs a look.';
             empty.innerHTML =
               `<div class="ops-empty-filter-title">Queue clear</div>` +
-              `<div class="ops-empty-tab-hint">Overnight still ships design review or standing backlog — quiet is a fail</div>`;
+              `<div class="ops-empty-tab-hint">Quiet for now. Open candidates land here when a turn needs a look.</div>`;
             card.appendChild(empty);
         }
         {
@@ -10882,10 +10882,10 @@ function renderOpsRuns(insights) {
                 empty.className =
                     'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
-                empty.title = 'Recent turns used no tools or digester has none yet';
+                empty.title = 'Quiet for now. Tools show up when a turn uses them.';
                 empty.innerHTML =
                     `<div class="ops-empty-filter-title">No tools yet</div>` +
-                    `<div class="ops-empty-tab-hint">Recent turns used no tools — digester Top tools is clear</div>`;
+                    `<div class="ops-empty-tab-hint">Quiet for now. Tools show up when a turn uses them.</div>`;
                 card.appendChild(empty);
             }
         }
@@ -11310,10 +11310,10 @@ function renderOpsRuns(insights) {
                 empty.className =
                   'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
-                empty.title = 'Recent turns are fast or already filtered as shipped noise';
+                empty.title = 'Quiet for now. Slow turns land here when they show up.';
                 empty.innerHTML =
                   `<div class="ops-empty-filter-title">Nothing slow</div>` +
-                  `<div class="ops-empty-tab-hint">Recent turns are fast — digester Slowest is clear</div>`;
+                  `<div class="ops-empty-tab-hint">Quiet for now. Slow turns land here when they show up.</div>`;
                 card.appendChild(empty);
             }
         }
@@ -11344,10 +11344,10 @@ function renderOpsRuns(insights) {
                   'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
                 empty.title =
-                  'Digester open is empty — overnight still pulls design review or standing backlog';
+                  'Quiet for now. Slow or failed turns land here when they need a look.';
                 empty.innerHTML =
                   `<div class="ops-empty-filter-title">Nothing open</div>` +
-                  `<div class="ops-empty-tab-hint">Digester open is clear — design review and standing backlog still count</div>`;
+                  `<div class="ops-empty-tab-hint">Quiet for now. Slow or failed turns land here when they need a look.</div>`;
                 card.appendChild(empty);
             }
         }
@@ -11387,10 +11387,10 @@ function renderOpsRuns(insights) {
                   'ops-empty ops-empty-compact ops-empty-filter-miss is-calm';
                 empty.setAttribute('role', 'status');
                 empty.title =
-                  'No stale digester rows — nothing ignored as already shipped';
+                  'Quiet for now. Skipped hints land here after a refresh.';
                 empty.innerHTML =
                   `<div class="ops-empty-filter-title">Nothing stale</div>` +
-                  `<div class="ops-empty-tab-hint">No stale digester rows — nothing ignored as already shipped</div>`;
+                  `<div class="ops-empty-tab-hint">Quiet for now. Skipped hints land here after a refresh.</div>`;
                 card.appendChild(empty);
             }
         }

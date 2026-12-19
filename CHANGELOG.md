@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3400] - 2026-12-19
+
+### Changed
+- Agent Ops empty states now speak to you. Queue clear, Nothing open, Nothing slow, No tools yet, and Nothing stale used to show overnight harness copy such as “quiet is a fail” and “standing backlog”. They now say the list is quiet and what will land there later.
+
 ## [0.1.3399] - 2026-12-19
 
 ### Fixed
