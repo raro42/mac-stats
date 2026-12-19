@@ -9244,6 +9244,33 @@ mod tests {
     }
 
     #[test]
+    fn notable_longest_most_reply_keep_run_identity() {
+        let mut insights = compute_runs_insights(1);
+        insights.turns = 3;
+        insights.most_tools_steps = 4;
+        insights.most_tools_request_id = "rid-tools".into();
+        insights.most_tools_ok = false;
+        insights.most_tools_ts = "2026-12-19T00:00:00Z".into();
+        insights.most_tools_tools = vec!["RUN_CMD".into()];
+        insights.longest_wall_ms = 9_000;
+        insights.longest_wall_request_id = "rid-long".into();
+        insights.longest_wall_ok = true;
+        insights.longest_wall_ts = "2026-12-19T00:01:00Z".into();
+        insights.longest_wall_tools = vec!["FETCH_URL".into()];
+        insights.most_reply_chars = 80;
+        insights.most_reply_request_id = "rid-reply".into();
+        insights.most_reply_ok = true;
+        insights.most_reply_ts = "2026-12-19T00:02:00Z".into();
+        insights.most_reply_tools = vec!["READ_FILE".into()];
+        let json = serde_json::to_value(&insights).expect("serialize insights");
+        assert_eq!(json["most_tools_request_id"], "rid-tools");
+        assert_eq!(json["most_tools_ok"], false);
+        assert_eq!(json["longest_wall_request_id"], "rid-long");
+        assert_eq!(json["most_reply_request_id"], "rid-reply");
+        assert_eq!(json["most_tools_tools"][0], "RUN_CMD");
+    }
+
+    #[test]
     fn format_longest_insights_hermes_notable() {
         let mut insights = compute_runs_insights(1);
         insights.turns = 4;

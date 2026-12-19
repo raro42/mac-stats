@@ -122,12 +122,28 @@ pub struct RunsInsights {
     pub most_tools_wall_ms: u64,
     /// Lane of the most-tools turn.
     pub most_tools_lane: String,
+    /// Request id of the most-tools turn (Agent Ops preview / Load into AI Chat).
+    pub most_tools_request_id: String,
+    /// Whether the most-tools turn succeeded.
+    pub most_tools_ok: bool,
+    /// Timestamp of the most-tools turn.
+    pub most_tools_ts: String,
+    /// Tools used on the most-tools turn.
+    pub most_tools_tools: Vec<String>,
     /// Hermes Notable leftover: max `wall_ms` on any turn (Longest session → longest turn).
     pub longest_wall_ms: u64,
     /// Preview of the longest-wall turn (truncated question).
     pub longest_wall_preview: String,
     /// Lane of the longest-wall turn.
     pub longest_wall_lane: String,
+    /// Request id of the longest-wall turn (Agent Ops preview / Load into AI Chat).
+    pub longest_wall_request_id: String,
+    /// Whether the longest-wall turn succeeded.
+    pub longest_wall_ok: bool,
+    /// Timestamp of the longest-wall turn.
+    pub longest_wall_ts: String,
+    /// Tools used on the longest-wall turn.
+    pub longest_wall_tools: Vec<String>,
     /// Turns that skipped plan LLM (`skipped_plan_llm` in runs.jsonl) — CapEx glance.
     pub skipped_plan_count: usize,
     /// Turns that skipped verify LLM.
@@ -150,6 +166,14 @@ pub struct RunsInsights {
     pub most_reply_lane: String,
     /// Wall ms of the most-reply turn.
     pub most_reply_wall_ms: u64,
+    /// Request id of the most-reply turn (Agent Ops preview / Load into AI Chat).
+    pub most_reply_request_id: String,
+    /// Whether the most-reply turn succeeded.
+    pub most_reply_ok: bool,
+    /// Timestamp of the most-reply turn.
+    pub most_reply_ts: String,
+    /// Tools used on the most-reply turn.
+    pub most_reply_tools: Vec<String>,
     /// Hermes Active time leftover: sum of all `wall_ms` (burned wall clock).
     pub active_wall_ms: u64,
     /// Mean `wall_ms` across all turns (Hermes avg session / avg turn analogue).
@@ -538,9 +562,17 @@ pub fn compute_runs_insights_for(limit: u32, days: Option<u32>) -> RunsInsights 
         most_tools_preview: String::new(),
         most_tools_wall_ms: 0,
         most_tools_lane: String::new(),
+        most_tools_request_id: String::new(),
+        most_tools_ok: true,
+        most_tools_ts: String::new(),
+        most_tools_tools: vec![],
         longest_wall_ms: 0,
         longest_wall_preview: String::new(),
         longest_wall_lane: String::new(),
+        longest_wall_request_id: String::new(),
+        longest_wall_ok: true,
+        longest_wall_ts: String::new(),
+        longest_wall_tools: vec![],
         skipped_plan_count: 0,
         skipped_verify_count: 0,
         skipped_criteria_count: 0,
@@ -552,6 +584,10 @@ pub fn compute_runs_insights_for(limit: u32, days: Option<u32>) -> RunsInsights 
         most_reply_preview: String::new(),
         most_reply_lane: String::new(),
         most_reply_wall_ms: 0,
+        most_reply_request_id: String::new(),
+        most_reply_ok: true,
+        most_reply_ts: String::new(),
+        most_reply_tools: vec![],
         active_wall_ms: 0,
         avg_wall_ms: 0,
         period_start: None,
@@ -600,13 +636,25 @@ pub fn compute_runs_insights_for(limit: u32, days: Option<u32>) -> RunsInsights 
     let mut most_tools_preview = String::new();
     let mut most_tools_wall_ms = 0u64;
     let mut most_tools_lane = String::new();
+    let mut most_tools_request_id = String::new();
+    let mut most_tools_ok = true;
+    let mut most_tools_ts = String::new();
+    let mut most_tools_tools: Vec<String> = Vec::new();
     let mut longest_wall_ms = 0u64;
     let mut longest_wall_preview = String::new();
     let mut longest_wall_lane = String::new();
+    let mut longest_wall_request_id = String::new();
+    let mut longest_wall_ok = true;
+    let mut longest_wall_ts = String::new();
+    let mut longest_wall_tools: Vec<String> = Vec::new();
     let mut most_reply_chars = 0u64;
     let mut most_reply_preview = String::new();
     let mut most_reply_lane = String::new();
     let mut most_reply_wall_ms = 0u64;
+    let mut most_reply_request_id = String::new();
+    let mut most_reply_ok = true;
+    let mut most_reply_ts = String::new();
+    let mut most_reply_tools: Vec<String> = Vec::new();
     let mut skipped_plan_count = 0usize;
     let mut skipped_verify_count = 0usize;
     let mut skipped_criteria_count = 0usize;
@@ -709,6 +757,11 @@ pub fn compute_runs_insights_for(limit: u32, days: Option<u32>) -> RunsInsights 
             .and_then(|x| x.as_str())
             .unwrap_or("")
             .to_string();
+        let ts = v
+            .get("ts")
+            .and_then(|x| x.as_str())
+            .unwrap_or("")
+            .to_string();
         // Hermes Notable: prefer tool_steps; fall back to tools.len() when steps missing.
         let notable_steps = (tool_steps as usize).max(tools.len());
         if notable_steps > most_tools_steps {
@@ -716,12 +769,20 @@ pub fn compute_runs_insights_for(limit: u32, days: Option<u32>) -> RunsInsights 
             most_tools_wall_ms = wall;
             most_tools_lane = lane.clone();
             most_tools_preview = question_preview.chars().take(48).collect();
+            most_tools_request_id = request_id.clone();
+            most_tools_ok = ok;
+            most_tools_ts = ts.clone();
+            most_tools_tools = tools.clone();
         }
         // Hermes Notable leftover: Longest session → longest turn by wall_ms.
         if wall > longest_wall_ms {
             longest_wall_ms = wall;
             longest_wall_lane = lane.clone();
             longest_wall_preview = question_preview.chars().take(48).collect();
+            longest_wall_request_id = request_id.clone();
+            longest_wall_ok = ok;
+            longest_wall_ts = ts.clone();
+            longest_wall_tools = tools.clone();
         }
         if v
             .get("skipped_plan_llm")
@@ -767,16 +828,16 @@ pub fn compute_runs_insights_for(limit: u32, days: Option<u32>) -> RunsInsights 
             most_reply_wall_ms = wall;
             most_reply_lane = lane.clone();
             most_reply_preview = question_preview.chars().take(48).collect();
+            most_reply_request_id = request_id.clone();
+            most_reply_ok = ok;
+            most_reply_ts = ts.clone();
+            most_reply_tools = tools.clone();
         }
         if let Some(c) = classify_candidate(&lane, wall, &tools, &question_preview, &request_id) {
             candidates.push(c);
         }
         let summary = RunTurnSummary {
-            ts: v
-                .get("ts")
-                .and_then(|x| x.as_str())
-                .unwrap_or("")
-                .to_string(),
+            ts: ts.clone(),
             lane: lane.clone(),
             wall_ms: wall,
             tools: tools.clone(),
@@ -890,9 +951,17 @@ pub fn compute_runs_insights_for(limit: u32, days: Option<u32>) -> RunsInsights 
         most_tools_preview,
         most_tools_wall_ms,
         most_tools_lane,
+        most_tools_request_id,
+        most_tools_ok,
+        most_tools_ts,
+        most_tools_tools,
         longest_wall_ms,
         longest_wall_preview,
         longest_wall_lane,
+        longest_wall_request_id,
+        longest_wall_ok,
+        longest_wall_ts,
+        longest_wall_tools,
         skipped_plan_count,
         skipped_verify_count,
         skipped_criteria_count,
@@ -904,6 +973,10 @@ pub fn compute_runs_insights_for(limit: u32, days: Option<u32>) -> RunsInsights 
         most_reply_preview,
         most_reply_lane,
         most_reply_wall_ms,
+        most_reply_request_id,
+        most_reply_ok,
+        most_reply_ts,
+        most_reply_tools,
         active_wall_ms,
         avg_wall_ms,
         period_start,

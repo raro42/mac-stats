@@ -5617,6 +5617,21 @@ function formatChannelsInsightsLine(insights) {
     return `Channels: ${n}`;
 }
 
+/** Notable / Longest / Most reply → run preview shape (Slowest / Latency parity). */
+function formatOpsInsightTurnAsSummary(opts) {
+    const preview = String(opts?.preview || '').trim() || 'None yet';
+    const wall = Number(opts?.wall_ms);
+    return {
+        ts: String(opts?.ts || '').trim(),
+        lane: String(opts?.lane || '').trim() || 'None yet',
+        wall_ms: Number.isFinite(wall) ? wall : 0,
+        tools: Array.isArray(opts?.tools) ? opts.tools : [],
+        question_preview: preview,
+        ok: opts?.ok !== false,
+        request_id: String(opts?.request_id || '').trim(),
+    };
+}
+
 /** Compact wall duration for Active time / avg turn (`450ms` / `3.2s` / `12m` / `2h`). */
 function formatWallDurationMs(ms) {
     const n = Math.max(0, Math.floor(Number(ms) || 0));
@@ -10111,7 +10126,7 @@ function loadOpsRunIntoChat() {
     }
 }
 
-/** Clickable Runs Insights lines in DOM order (Discord · Digest open · Slowest · Candidates). */
+/** Clickable Runs Insights lines in DOM order (Discord · Digest · Notable · Slowest · Candidates). */
 function getOpsInsightsToolbarItems() {
     const card = document.getElementById('ops-runs-insights');
     if (!card || card.hidden) return [];
@@ -10796,9 +10811,21 @@ function renderOpsRuns(insights) {
             const mostSteps = Number(insights.most_tools_steps) || 0;
             if (turnsN > 0 && mostSteps > 0) {
                 const notableEl = document.createElement('div');
-                notableEl.className = 'ops-row-meta';
+                notableEl.className = 'ops-insight-line';
                 notableEl.textContent = formatNotableInsightsLine(insights);
-                notableEl.title = 'Hermes Notable — turn with the most tool steps';
+                notableEl.title = 'Click to preview · Enter to load into AI Chat';
+                wireOpsInsightRunLine(
+                    notableEl,
+                    formatOpsInsightTurnAsSummary({
+                        preview: insights.most_tools_preview,
+                        lane: insights.most_tools_lane,
+                        wall_ms: insights.most_tools_wall_ms,
+                        ts: insights.most_tools_ts,
+                        tools: insights.most_tools_tools,
+                        ok: insights.most_tools_ok,
+                        request_id: insights.most_tools_request_id,
+                    })
+                );
                 card.appendChild(notableEl);
             } else if (turnsN > 0) {
                 const empty = document.createElement('div');
@@ -10832,9 +10859,21 @@ function renderOpsRuns(insights) {
             const longestMs = Number(insights.longest_wall_ms) || 0;
             if (turnsN > 0 && longestMs > 0) {
                 const longestEl = document.createElement('div');
-                longestEl.className = 'ops-row-meta';
+                longestEl.className = 'ops-insight-line';
                 longestEl.textContent = formatLongestInsightsLine(insights);
-                longestEl.title = 'Hermes Notable — turn with the longest wall time';
+                longestEl.title = 'Click to preview · Enter to load into AI Chat';
+                wireOpsInsightRunLine(
+                    longestEl,
+                    formatOpsInsightTurnAsSummary({
+                        preview: insights.longest_wall_preview,
+                        lane: insights.longest_wall_lane,
+                        wall_ms: insights.longest_wall_ms,
+                        ts: insights.longest_wall_ts,
+                        tools: insights.longest_wall_tools,
+                        ok: insights.longest_wall_ok,
+                        request_id: insights.longest_wall_request_id,
+                    })
+                );
                 card.appendChild(longestEl);
             } else if (turnsN > 0) {
                 const empty = document.createElement('div');
@@ -10868,10 +10907,21 @@ function renderOpsRuns(insights) {
             const mostReply = Number(insights.most_reply_chars) || 0;
             if (turnsN > 0 && mostReply > 0) {
                 const replyEl = document.createElement('div');
-                replyEl.className = 'ops-row-meta';
+                replyEl.className = 'ops-insight-line';
                 replyEl.textContent = formatMostReplyInsightsLine(insights);
-                replyEl.title =
-                    'Hermes Notable — turn with the most reply characters (Most messages)';
+                replyEl.title = 'Click to preview · Enter to load into AI Chat';
+                wireOpsInsightRunLine(
+                    replyEl,
+                    formatOpsInsightTurnAsSummary({
+                        preview: insights.most_reply_preview,
+                        lane: insights.most_reply_lane,
+                        wall_ms: insights.most_reply_wall_ms,
+                        ts: insights.most_reply_ts,
+                        tools: insights.most_reply_tools,
+                        ok: insights.most_reply_ok,
+                        request_id: insights.most_reply_request_id,
+                    })
+                );
                 card.appendChild(replyEl);
             } else if (turnsN > 0) {
                 const empty = document.createElement('div');

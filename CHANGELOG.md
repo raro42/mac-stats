@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3396] - 2026-12-19
+
+### Fixed
+- Runs Insights **Notable**, **Longest**, and **Most reply** now preview the real turn. Those lines used to sit as dead text. Click opens the same run preview as Slowest. Enter still loads the question into chat, because Space only previews the line.
+
 ## [0.1.3395] - 2026-12-19
 
 ### Fixed
