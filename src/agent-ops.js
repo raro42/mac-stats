@@ -3194,7 +3194,7 @@ function applyOpsOllamaAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (parsed.st === 'notconfigured') {
-        glance.title = 'Ollama needs a URL — click to configure';
+        glance.title = 'Ollama needs a URL. Click to configure.';
         glance.setAttribute(
             'aria-label',
             'Ollama is not configured. Click to set the URL'
