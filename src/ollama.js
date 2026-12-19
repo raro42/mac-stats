@@ -332,12 +332,12 @@ async function checkOllamaConnection() {
         window.updateOllamaIconStatus('error');
       }
       if (statusEl) {
-        statusEl.textContent = 'Ollama paused — retry soon';
+        statusEl.textContent = 'Ollama paused. Chat resting. Retry soon';
         statusEl.classList.remove('connected');
       }
       if (connectionIndicator) {
         connectionIndicator.classList.remove('connected');
-        connectionIndicator.title = 'Ollama paused — chat resting; retry soon';
+        connectionIndicator.title = 'Ollama paused. Chat resting. Retry soon';
       }
       chatModelGlanceState = {
         status: 'error',
@@ -1322,12 +1322,12 @@ function applyChatModelGlanceState() {
         : 'Offline · check Ollama';
     }
     glance.title = circuit
-      ? 'Ollama paused — chat resting; retry soon'
+      ? 'Ollama paused. Chat resting. Retry soon'
       : 'Ollama is not available. Click to set the URL';
     glance.setAttribute(
       'aria-label',
       circuit
-        ? 'Ollama paused — retry soon'
+        ? 'Ollama paused. Chat resting. Retry soon'
         : 'Ollama is not available. Click to set the URL'
     );
   } else {
@@ -2246,10 +2246,10 @@ function applyChatOfflineAttentionGlanceState() {
   if (status === 'error') {
     if (circuit) {
       if (text) text.textContent = 'Chat · Paused · retry soon';
-      glance.title = 'Ollama paused — chat resting; retry soon';
+      glance.title = 'Ollama paused. Chat resting. Retry soon';
       glance.setAttribute(
         'aria-label',
-        'AI Chat paused — Ollama resting; retry soon'
+        'AI Chat paused. Ollama resting. Retry soon'
       );
     } else {
       if (text) text.textContent = 'Chat · Offline · check Ollama';
@@ -2709,7 +2709,7 @@ function syncChatEmptyCalmState(emptyEl) {
       copy.textContent =
         'Chat is resting for a moment. Retry soon, then try a starter.';
     }
-    empty.title = 'Ollama paused — retry soon';
+    empty.title = 'Ollama paused. Chat resting. Retry soon';
     return;
   }
   if (status === 'error') {
