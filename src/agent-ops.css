@@ -1973,6 +1973,10 @@ body.theme-dark .process-name.is-just-saved {
  * fuel (feature-processes) + standing P2 #14 after Neon/Futuristic v0.1.2364
  * (Data Poster / Neon parity). Mac capture deferred (Screen Recording TCC).
  */
+body.theme-dark .process-pin {
+  /* Resting pin still used Apple dark-ink-on-#ffffff after hover/focus light type. */
+  color: color-mix(in srgb, #ffffff 48%, #0a0a0a);
+}
 body.theme-dark .process-pin:hover {
   /* Opaque light type — was Apple dark-ink-on-#ffffff hover (#14). */
   color: color-mix(in srgb, #ffffff 84%, #0a0a0a);
@@ -16090,6 +16094,10 @@ body.theme-neon .process-row:active {
 body.theme-neon .process-row:focus-visible {
   outline-color: color-mix(in srgb, var(--accent, #6dff7b) 55%, #08120c);
 }
+body.theme-neon .process-pin {
+  /* Resting pin still used Apple dark-ink-on-#ffffff after hover/focus light type. */
+  color: color-mix(in srgb, #ffffff 48%, #08120c);
+}
 body.theme-neon .process-pin:hover {
   background: color-mix(in srgb, currentColor 12%, #08120c);
   /* Opaque light type — was Apple dark-ink-on-#ffffff hover (#14). */
@@ -16347,6 +16355,10 @@ body.theme-futuristic .process-row:active {
 }
 body.theme-futuristic .process-row:focus-visible {
   outline-color: color-mix(in srgb, var(--accent, #3bd6ff) 55%, #0b0b10);
+}
+body.theme-futuristic .process-pin {
+  /* Resting pin still used Apple dark-ink-on-#ffffff after hover/focus light type. */
+  color: color-mix(in srgb, #ffffff 48%, #0b0b10);
 }
 body.theme-futuristic .process-pin:hover {
   background: color-mix(in srgb, currentColor 12%, #0b0b10);
@@ -18001,6 +18013,11 @@ body.theme-data-poster .process-row:focus-visible {
  * (v0.1.2364 / v0.1.2365). Design-review fuel (feature-processes) + standing
  * P2 #14; layout-daily Data Poster adjacent. Mac capture deferred (TCC).
  */
+body.theme-data-poster .process-pin {
+  /* Resting pin still used Apple dark-ink-on-#ffffff after hover/focus light type.
+   * Header pin already sits at 48% white on the same list. */
+  color: color-mix(in srgb, #ffffff 48%, #0b0b10);
+}
 body.theme-data-poster .process-pin:hover {
   background: color-mix(in srgb, currentColor 12%, #0b0b10);
   /* Opaque light type — was Apple dark-ink-on-#ffffff hover (#14). */

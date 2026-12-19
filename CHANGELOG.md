@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3419] - 2026-12-20
+
+### Fixed
+- Top Processes resting pin now uses light type on Data Poster, Dark, Neon, and Futuristic. The star glyph used to keep Apple dark ink, so it nearly vanished on the dark rows. Hover and focus already used light type. The header pin already used muted light type on the same list.
+
 ## [0.1.3418] - 2026-12-19
 
 ### Fixed
