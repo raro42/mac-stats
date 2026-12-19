@@ -10409,6 +10409,8 @@ function formatOpsInsightsMixAsSummary(kind, reason, heading, text) {
 function wireOpsInsightsHeaderMeta(lineEl, kind, heading, insights) {
     if (!lineEl) return;
     const label = String(lineEl.textContent || '').trim() || 'None yet';
+    /* ops-row-meta remaps beat clickable insight ink (esp. Dark CRT green 51%). */
+    lineEl.classList.remove('ops-row-meta');
     lineEl.classList.add('ops-insight-line');
     const hints = Array.isArray(insights?.digest_open_hints)
         ? insights.digest_open_hints.map((h) => String(h || '').trim()).filter(Boolean)
@@ -10550,7 +10552,7 @@ function renderOpsRuns(insights) {
             card.innerHTML = `<div class="ops-insight-title">Insights</div>`;
             appendOpsDiscordGatewayLine(card, gateway);
             const digestMeta = document.createElement('div');
-            digestMeta.className = 'ops-row-meta';
+            digestMeta.className = 'ops-insight-line';
             digestMeta.textContent = `Digest: ${formatOpsDigestOpenBit(insights?.digest_open_count)} · ${formatOpsDigestStaleBit(insights?.digest_stale_count)}${insights?.digest_source ? ` · ${insights.digest_source}` : ''}`;
             wireOpsInsightsHeaderMeta(digestMeta, 'digest-header', 'Digest', insights);
             card.appendChild(digestMeta);

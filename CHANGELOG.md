@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3399] - 2026-12-19
+
+### Fixed
+- Runs Insights header lines now look clickable. After they started previewing, the **ok / fail / tools / latency** line and the **Digest** line still used muted list-meta ink. Theme remaps beat the clickable insight color, so the lines still read as dead text. Dark theme kept dim CRT green. They now use the same insight-line ink as Lanes and Slowest. Click still opens the preview pane. Enter still loads the summary into chat, because Space only previews the line.
+
 ## [0.1.3398] - 2026-12-19
 
 ### Fixed
