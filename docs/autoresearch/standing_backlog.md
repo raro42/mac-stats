@@ -1,3 +1,20 @@
+## 2026-12-19 ~21:37 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3411. Agent Ops Ollama glance aria still said Ollama not configured, then an em dash, then click to set URL. Not-set aria already closed. Not Quiet; not another 3411 or keyboard-tip clone.
+- Shipped **v0.1.3412**: Agent Ops Ollama glance aria says Ollama is not configured. Click to set the URL. AI Chat not-set aria already used that line.
+- Ratchet keep @ e1dc9a8; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Chat status hover keeps Ollama is not available. Check if Ollama is running. Not-connected hover keeps Not connected. Click to configure the Ollama URL. Glance offline hover keeps Ollama is not available. Click to set the URL. Paused hover keeps Ollama paused. Chat resting. Retry soon. Not-set aria keeps Ollama is not configured. Click to set the URL. Agent Ops Ollama glance aria keeps Ollama is not configured. Click to set the URL. Collapsed glance aria still says Not set · configure URL, then an em dash, then click to configure. Agent Ops Ollama glance hover still says Ollama needs a URL, then an em dash, then click to configure. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3412
+
+- Agent Ops Ollama glance aria drops the em dash after not-set aria v0.1.3411. Aria used to say Ollama not configured, then an em dash, then click to set URL. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Collapsed glance aria still uses an em dash. Agent Ops Ollama glance hover still uses an em dash. Not another Quiet-*/Empty-*/3412/discord clone.
+
 ## 2026-12-19 ~21:14 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).

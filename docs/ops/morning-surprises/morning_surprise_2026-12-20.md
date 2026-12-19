@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-20
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-19 20:00 to 2026-12-20 06:00) opened with leftover AI Chat not-connected copy, then leftover glance offline hover that still used an em dash, then leftover paused hover that still used an em dash, then leftover not-set aria that still used an em dash.
+Overnight Track B (mac-stats product ratchet, window 2026-12-19 20:00 to 2026-12-20 06:00) opened with leftover AI Chat not-connected copy, then leftover glance offline hover that still used an em dash, then leftover paused hover that still used an em dash, then leftover not-set aria that still used an em dash, then leftover Agent Ops Ollama glance aria that still used an em dash.
 
 ## Shipped (keep)
 
@@ -8,13 +8,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-19 20:00 to 2026-12
 - **v0.1.3409**: AI Chat glance offline hover now says **Ollama is not available. Click to set the URL**. It used to join those with an em dash. The model glance and the chat glance match.
 - **v0.1.3410**: AI Chat paused hover now says **Ollama paused. Chat resting. Retry soon**. It used to join those with an em dash. The status line and empty-state hover match.
 - **v0.1.3411**: AI Chat not-set aria now says **Ollama is not configured. Click to set the URL**. It used to join those with an em dash. The model glance, chat glance, empty-state hover, and theme seeds match.
+- **v0.1.3412**: Agent Ops Ollama glance aria now says **Ollama is not configured. Click to set the URL**. It used to join those with an em dash. AI Chat not-set aria already used that line.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed leftover not-set aria without a Mac window capture.
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed leftover Agent Ops Ollama glance aria without a Mac window capture.
 - Layout daily: due=false on 2026-12-19. Day quota used on data-poster. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: leftover after 3410. Not-set aria still said Ollama not configured, then an em dash, then click to set URL (not Quiet; not another 3410 or keyboard-tip clone).
+- Fuel latest tick: leftover after 3411. Agent Ops Ollama glance aria still said Ollama not configured, then an em dash, then click to set URL (not Quiet; not another 3411 or keyboard-tip clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -24,4 +25,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-19 20:00 to 2026-12
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-19 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Chat status hover should keep Ollama is not available. Check if Ollama is running, not Error:. Not-connected hover should keep Not connected. Click to configure the Ollama URL. Glance offline hover should keep Ollama is not available. Click to set the URL. Paused hover should keep Ollama paused. Chat resting. Retry soon. Not-set aria should keep Ollama is not configured. Click to set the URL. Agent Ops Ollama glance aria still says Ollama not configured, then an em dash, then click to set URL. Collapsed glance aria still says Not set · configure URL, then an em dash, then click to configure.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Chat status hover should keep Ollama is not available. Check if Ollama is running, not Error:. Not-connected hover should keep Not connected. Click to configure the Ollama URL. Glance offline hover should keep Ollama is not available. Click to set the URL. Paused hover should keep Ollama paused. Chat resting. Retry soon. Not-set aria should keep Ollama is not configured. Click to set the URL. Agent Ops Ollama glance aria should keep Ollama is not configured. Click to set the URL. Collapsed glance aria still says Not set · configure URL, then an em dash, then click to configure. Agent Ops Ollama glance hover still says Ollama needs a URL, then an em dash, then click to configure.
