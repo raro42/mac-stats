@@ -1254,6 +1254,16 @@ pub(super) fn digest_script_candidates() -> Vec<PathBuf> {
 }
 
 
+/// User-facing digest refresh line. Provenance (python path / rust-native) stays internal.
+pub(super) fn format_digest_refreshed_line(open: usize, stale: usize, turns: usize) -> String {
+    format!("Digest refreshed: {open} open · {stale} stale · {turns} turns")
+}
+
+/// User-facing digest refresh fail line. Provenance stays internal.
+pub(super) fn format_digest_refresh_failed_line(err: &str) -> String {
+    format!("Digest refresh failed: {err}")
+}
+
 /// Refresh `~/.mac-stats/improvements/latest.{md,json}` via Python digester when available,
 /// otherwise a Rust-native fallback that writes `latest.json` (Agent Ops still works offline).
 #[tauri::command]
@@ -1275,12 +1285,10 @@ pub fn refresh_agent_digest() -> String {
         {
             Ok(o) if o.status.success() => {
                 let summary = load_digest_summary();
-                return format!(
-                    "Digest refreshed (python {}): {} open · {} stale · {} turns",
-                    script.display(),
+                return format_digest_refreshed_line(
                     summary.open_count,
                     summary.stale_count,
-                    summary.turns
+                    summary.turns,
                 );
             }
             Ok(o) => {
@@ -1303,11 +1311,12 @@ pub fn refresh_agent_digest() -> String {
     }
 
     match write_digest_native(7) {
-        Ok(summary) => format!(
-            "Digest refreshed (rust-native): {} open · {} stale · {} turns",
-            summary.open_count, summary.stale_count, summary.turns
+        Ok(summary) => format_digest_refreshed_line(
+            summary.open_count,
+            summary.stale_count,
+            summary.turns,
         ),
-        Err(e) => format!("Digest refresh failed (rust-native): {}", e),
+        Err(e) => format_digest_refresh_failed_line(&e),
     }
 }
 
@@ -1586,7 +1595,7 @@ pub(super) fn write_digest_native(days: i64) -> Result<DigestSummary, String> {
 
     let md_path = json_path.with_extension("md");
     let md = format!(
-        "# Agent run digest ({days}d)\n\nGenerated: {generated} (rust-native)\nTurns: **{turns}**\n\n## Improvement candidates\n{}\n\n## Stale / already shipped\n{}\n",
+        "# Agent run digest ({days}d)\n\nGenerated: {generated}\nTurns: **{turns}**\n\n## Improvement candidates\n{}\n\n## Stale / already shipped\n{}\n",
         if open.is_empty() {
             "_None this window (open)._".to_string()
         } else {

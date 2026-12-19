@@ -9424,4 +9424,16 @@ mod tests {
         let empty = format_tool_calls_insights_line(&insights);
         assert!(empty.contains("none yet"), "got: {empty}");
     }
+
+    #[test]
+    fn digest_refresh_copy_skips_provenance() {
+        let line = format_digest_refreshed_line(0, 1, 3);
+        assert_eq!(line, "Digest refreshed: 0 open · 1 stale · 3 turns");
+        assert!(!line.contains("python"), "got: {line}");
+        assert!(!line.contains("rust-native"), "got: {line}");
+        let fail = format_digest_refresh_failed_line("disk full");
+        assert_eq!(fail, "Digest refresh failed: disk full");
+        assert!(!fail.contains("rust-native"), "got: {fail}");
+        assert!(!fail.contains("python"), "got: {fail}");
+    }
 }

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3403] - 2026-12-19
+
+### Fixed
+- Digest refresh no longer says `python` plus a script path, or `rust-native`. Agent Ops, Discord `/digest`, and the digest note now say **Digest refreshed** with open / stale / turns.
+
 ## [0.1.3402] - 2026-12-19
 
 ### Fixed
