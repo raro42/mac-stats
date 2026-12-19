@@ -1,3 +1,20 @@
+## 2026-12-19 ~22:27 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3413. Agent Ops Ollama glance hover still said Ollama needs a URL, then an em dash, then click to configure. Collapsed glance aria already closed. Not Quiet; not another 3413 or keyboard-tip clone.
+- Shipped **v0.1.3414**: Agent Ops Ollama glance hover says Ollama needs a URL. Click to configure. Glance aria already says Ollama is not configured. Click to set the URL.
+- Ratchet keep @ 2e63e91; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Chat status hover keeps Ollama is not available. Check if Ollama is running. Not-connected hover keeps Not connected. Click to configure the Ollama URL. Glance offline hover keeps Ollama is not available. Click to set the URL. Paused hover keeps Ollama paused. Chat resting. Retry soon. Not-set aria keeps Ollama is not configured. Click to set the URL. Agent Ops Ollama glance aria keeps Ollama is not configured. Click to set the URL. Collapsed glance aria keeps Ollama is not configured. Click to set the URL. Agent Ops Ollama glance hover keeps Ollama needs a URL. Click to configure. Collapsed glance hover still says Open AI Chat, then an em dash, then configure Ollama. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3414
+
+- Agent Ops Ollama glance hover drops the em dash after collapsed glance aria v0.1.3413. Hover used to say Ollama needs a URL, then an em dash, then click to configure. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Collapsed glance hover still uses an em dash. Not another Quiet-*/Empty-*/3414/discord clone.
+
 ## 2026-12-19 ~22:08 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
