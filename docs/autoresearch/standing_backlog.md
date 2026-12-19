@@ -1,3 +1,20 @@
+## 2026-12-19 ~02:03 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3397. Insights header ok / fail / tools / latency and Digest meta sat as dead text. Mix lines already preview. Insights stay Enter-only because Space only previews. Not Quiet; not another 3397 or keyboard-tip clone.
+- Shipped **v0.1.3398**: Runs Insights header lines preview the summary. Click opens the same preview pane as the mix lines. A fail header previews the first failed turn. A Digest header with an open hint previews that hint. Enter still loads the summary into chat.
+- Ratchet keep @ 18c4e94; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3398
+
+- Runs Insights header ok / fail / tools / latency and Digest meta preview the summary after mix lines v0.1.3397. Those header lines used to sit as dead text. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Not another Quiet-*/Empty-*/3397/discord clone.
+
 ## 2026-12-19 ~01:50 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
