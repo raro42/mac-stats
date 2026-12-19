@@ -990,7 +990,7 @@ function ensureOllamaCollapsedGlance() {
     glance.title = 'Open AI Chat — configure Ollama';
     glance.setAttribute(
       'aria-label',
-      'Not set · configure URL — click to configure'
+      'Ollama is not configured. Click to set the URL'
     );
     glance.innerHTML =
       '<span id="ollama-collapsed-glance-text">Not set · configure URL</span>';
@@ -1114,7 +1114,9 @@ function syncOllamaCollapsedGlance() {
       'aria-label',
       circuit
         ? `${line} — click to expand · ↑ AI Chat icon · ↓ footer`
-        : `${line} — click to configure · ↑ AI Chat icon · ↓ footer`
+        : status === 'unknown'
+          ? 'Ollama is not configured. Click to set the URL · ↑ AI Chat icon · ↓ footer'
+          : `${line} — click to configure · ↑ AI Chat icon · ↓ footer`
     );
   } else if (wash === 'is-active' && chatSendInFlight) {
     glance.title = `Open AI Chat — reply in flight · ${chainHint}`;
