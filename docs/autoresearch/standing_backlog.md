@@ -1,3 +1,20 @@
+## 2026-12-19 ~20:51 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3409. Chat paused hover still said Ollama paused, then an em dash, then retry soon. Glance offline hover already closed. Not Quiet; not another 3409 or keyboard-tip clone.
+- Shipped **v0.1.3410**: AI Chat paused hover says Ollama paused. Chat resting. Retry soon. Status line and empty-state hover match.
+- Ratchet keep @ b4adf26; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Chat status hover keeps Ollama is not available. Check if Ollama is running. Not-connected hover keeps Not connected. Click to configure the Ollama URL. Glance offline hover keeps Ollama is not available. Click to set the URL. Paused hover keeps Ollama paused. Chat resting. Retry soon. Not-set aria still says Ollama not configured, then an em dash, then click to set URL. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3410
+
+- AI Chat paused hover drops the em dash after glance offline hover v0.1.3409. Hover used to say Ollama paused, then an em dash, then retry soon. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Not-set aria still uses an em dash. Not another Quiet-*/Empty-*/3410/discord clone.
+
 ## 2026-12-19 ~20:30 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
