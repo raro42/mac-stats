@@ -38,6 +38,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
+- GitHub Release: cut **v0.1.3407** (Latest was v0.1.3387, 20 patches). CI attaches the DMG. Homebrew cask SHA waits for that asset.
 - X: loops live. Notifications skim, new follower @ibesora (Isaac Besora). Following skim skipped promo/ads. No like. No send.
 
 ## Next
