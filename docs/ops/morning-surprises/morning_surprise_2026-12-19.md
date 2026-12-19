@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-19
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes, then Notable / Longest / Most reply preview, then leftover Insights mix lines, then the Insights header lines, then header ink so those lines look clickable, then Agent Ops empty states that had been speaking overnight harness copy, then leftover Digest and Insights copy that still used field names, then Digest header provenance and fake 0 ms Digest / Discord previews, then Digest refresh that still flashed a python script path or rust-native, then a Fail chip hover that still said ok=false, then a Chat Errors chip hover that still said Error: …, then a Chat Errors glance hover that still said Errors filter.
+Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes, then Notable / Longest / Most reply preview, then leftover Insights mix lines, then the Insights header lines, then header ink so those lines look clickable, then Agent Ops empty states that had been speaking overnight harness copy, then leftover Digest and Insights copy that still used field names, then Digest header provenance and fake 0 ms Digest / Discord previews, then Digest refresh that still flashed a python script path or rust-native, then a Fail chip hover that still said ok=false, then a Chat Errors chip hover that still said Error: …, then a Chat Errors glance hover that still said Errors filter, then a Chat status hover that still said Error: Ollama not available.
 
 ## Shipped (keep)
 
@@ -27,20 +27,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - **v0.1.3404**: Agent Ops Runs Fail chip hover now says **Show failed runs only**. It used to append `ok=false`. Theme seeds match.
 - **v0.1.3405**: AI Chat Errors chip hover now says **Show failed turns only**. It used to append `Error: …`. Theme seeds match.
 - **v0.1.3406**: AI Chat Errors glance hover now says **Show failed turns**. It used to append `Errors filter`. Theme seeds match.
+- **v0.1.3407**: AI Chat status hover now says **Ollama is not available. Check if Ollama is running**. It used to start with `Error:`. The status line matches.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed leftover Chat Errors glance hover copy without a Mac window capture.
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed leftover Chat status hover copy without a Mac window capture.
 - Layout daily: data-poster marked 2026-12-19. Day quota used. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: leftover after 3405. Chat Errors glance hover still said Errors filter (not Quiet; not another 3405 or keyboard-tip clone).
+- Fuel latest tick: leftover after 3406. Chat status hover still said Error: Ollama not available (not Quiet; not another 3406 or keyboard-tip clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops live. Notifications skim, no new follower. Following skim skipped promo/directory. No like. No send.
+- X: loops live. Notifications skim, new follower @ibesora (Isaac Besora). Following skim skipped promo/ads. No like. No send.
 
 ## Next
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-19 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint. Notable / Longest / Most reply should keep previewing the real turn. Mix lines should keep previewing the summary. Header lines should keep previewing the summary and keep clickable insight-line ink. Empty states should keep user copy, not harness copy. Leftover Digest and Insights hints should keep user copy, not field names. Digest header should keep open / stale / when, not python or rust-native. Digest and Discord previews should keep Wall: None yet, not 0 ms. Digest refresh should keep Digest refreshed, not a python path or rust-native. Fail chip hover should keep Show failed runs only, not ok=false. Chat Errors chip hover should keep Show failed turns only, not Error: …. Chat Errors glance hover should keep Show failed turns, not Errors filter. Chat status hover still says Error: Ollama not available.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint. Notable / Longest / Most reply should keep previewing the real turn. Mix lines should keep previewing the summary. Header lines should keep previewing the summary and keep clickable insight-line ink. Empty states should keep user copy, not harness copy. Leftover Digest and Insights hints should keep user copy, not field names. Digest header should keep open / stale / when, not python or rust-native. Digest and Discord previews should keep Wall: None yet, not 0 ms. Digest refresh should keep Digest refreshed, not a python path or rust-native. Fail chip hover should keep Show failed runs only, not ok=false. Chat Errors chip hover should keep Show failed turns only, not Error: …. Chat Errors glance hover should keep Show failed turns, not Errors filter. Chat status hover should keep Ollama is not available. Check if Ollama is running, not Error:. Not connected hover still says Not connected - Click to configure Ollama URL.

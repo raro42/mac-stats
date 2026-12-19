@@ -1,3 +1,20 @@
+## 2026-12-19 ~05:39 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3406. Chat status hover still said Error: Ollama not available. Errors glance already closed. Not Quiet; not another 3406 or keyboard-tip clone.
+- Shipped **v0.1.3407**: AI Chat status hover says Ollama is not available. Check if Ollama is running. Status line matches.
+- Ratchet keep @ e8c7f13; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, new follower @ibesora (Isaac Besora); Following skim skipped promo/ads; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Fail chip keeps Show failed runs only. Errors chip keeps Show failed turns only. Errors glance keeps Show failed turns. Chat status hover keeps Ollama is not available. Check if Ollama is running. Not connected hover still says Not connected - Click to configure Ollama URL. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3407
+
+- AI Chat status hover drops Error: after Errors glance Errors filter v0.1.3406. Hover used to say Error: Ollama not available - Check if Ollama is running. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Not connected hover still says Not connected - Click to configure Ollama URL. Not another Quiet-*/Empty-*/3407/discord clone.
+
 ## 2026-12-19 ~05:13 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
