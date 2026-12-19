@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-19
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes, then Notable / Longest / Most reply preview, then leftover Insights mix lines, then the Insights header lines, then header ink so those lines look clickable, then Agent Ops empty states that had been speaking overnight harness copy.
+Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12-19 06:00) opened with lab / CNC / trading / chat-bot RUN_CMD hang-guards, then switched to real keyboard-tip polish, then a real Insights preview bug, then first-paint None yet clips on Data Poster and the other ring themes, then Notable / Longest / Most reply preview, then leftover Insights mix lines, then the Insights header lines, then header ink so those lines look clickable, then Agent Ops empty states that had been speaking overnight harness copy, then leftover Digest and Insights copy that still used field names.
 
 ## Shipped (keep)
 
@@ -21,13 +21,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 - **v0.1.3398**: Runs Insights header lines now preview. The ok / fail / tools / latency line and the Digest line used to sit as dead text. Click opens the same preview pane as the mix lines. A fail header previews the first failed turn. A Digest header with an open hint previews that hint. Enter still loads the summary into chat, because Space only previews the line.
 - **v0.1.3399**: Runs Insights header lines now look clickable. After they started previewing, the ok / fail / tools / latency line and the Digest line still used muted list-meta ink. Theme remaps beat the clickable insight color, so the lines still read as dead text. Dark theme kept dim CRT green. They now use the same insight-line ink as Lanes and Slowest. Click still opens the preview pane. Enter still loads the summary into chat, because Space only previews the line.
 - **v0.1.3400**: Agent Ops empty states now speak to you. Queue clear, Nothing open, Nothing slow, No tools yet, and Nothing stale used to show overnight harness copy such as “quiet is a fail” and “standing backlog”. They now say the list is quiet and what will land there later.
+- **v0.1.3401**: Agent Ops leftover hover titles, digest rows, and Insights hints now speak to you. Digest used to say “digester open candidate” and “digest-open”. Insights empties used field names such as `tool_steps`, `reply_chars`, `wall_ms`, `channel_id`, and `agent_router`. They now say open candidate, skipped, tool totals, replies, timed turns, and Discord or chat.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed leftover Agent Ops empty copy without a Mac window capture.
+- Design review: due=false (grace; feature-agent-ops still stale on age). This tick warmed leftover Agent Ops digest and Insights copy without a Mac window capture.
 - Layout daily: data-poster marked 2026-12-19. Day quota used. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: leftover Agent Ops empty states still leaked overnight harness copy after Insights header ink (not Quiet; not another Insights preview or keyboard-tip clone).
+- Fuel latest tick: leftover Digest rows, hover titles, and Insights empties still leaked internals after empty-state copy (not Quiet; not another 3400 or keyboard-tip clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -37,4 +38,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-18 20:00 to 2026-12
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-19 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint. Notable / Longest / Most reply should keep previewing the real turn. Mix lines should keep previewing the summary. Header lines should keep previewing the summary and keep clickable insight-line ink. Empty states should keep user copy, not harness copy.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Not Quiet/Empty/freqtrade/discord clones. Ring tiles should keep full None yet on first paint. Notable / Longest / Most reply should keep previewing the real turn. Mix lines should keep previewing the summary. Header lines should keep previewing the summary and keep clickable insight-line ink. Empty states should keep user copy, not harness copy. Leftover Digest and Insights hints should keep user copy, not field names.

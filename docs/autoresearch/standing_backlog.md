@@ -1,3 +1,20 @@
+## 2026-12-19 ~03:20 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 94d).
+- Layout daily: due=false (data-poster marked 2026-12-19; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3400. Digest rows, hover titles, and Insights empties still leaked internals (digester open candidate, digest-open, tool_steps, reply_chars, wall_ms, channel_id, agent_router, noise-filtered). Empty-state titles already closed. Not Quiet; not another 3400 or keyboard-tip clone.
+- Shipped **v0.1.3401**: Agent Ops leftover copy speaks to you. Digest rows say Open candidate. Preview says open / stale. Insights hints say tool totals, replies, timed turns, and Discord or chat.
+- Ratchet keep @ b2d6c9b; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-19 + archive.
+- X: ensure-loops live; notifications skim, no new follower (giutheginger already logged); Following skim skipped promo; no like; no send.
+- Next fuel: dark/neon/futuristic layout next day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Empty states and leftover Insights hints keep user copy. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3401
+
+- Agent Ops leftover hover titles, digest rows, and Insights hints drop internals after empty-state copy v0.1.3400. Digest used to say digester open candidate. Layout-daily day quota used. Next: dark/neon/futuristic layout next day. Not another Quiet-*/Empty-*/3401/discord clone.
+
 ## 2026-12-19 ~02:52 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 94d).
