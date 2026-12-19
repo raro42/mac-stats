@@ -291,7 +291,7 @@ async function checkOllamaConnection() {
         statusEl.textContent = 'Ollama is not available. Check if Ollama is running';
         statusEl.classList.remove('connected');
       } else {
-        statusEl.textContent = 'Not connected - Configure in settings';
+        statusEl.textContent = 'Not connected. Click to configure the Ollama URL';
         statusEl.classList.remove('connected');
       }
     }
@@ -307,7 +307,7 @@ async function checkOllamaConnection() {
         connectionIndicator.title = 'Ollama is not available. Check if Ollama is running';
       } else {
         connectionIndicator.classList.remove('connected');
-        connectionIndicator.title = 'Not connected - Click to configure Ollama URL';
+        connectionIndicator.title = 'Not connected. Click to configure the Ollama URL';
       }
     }
     

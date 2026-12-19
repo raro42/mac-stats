@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3408] - 2026-12-19
+
+### Fixed
+- AI Chat not-connected hover now says **Not connected. Click to configure the Ollama URL**. It used to say `Not connected - Click to configure Ollama URL`. The status line matches.
+
 ## [0.1.3407] - 2026-12-19
 
 ### Fixed
