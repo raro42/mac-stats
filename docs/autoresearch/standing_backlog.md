@@ -1,3 +1,21 @@
+## 2026-12-20 ~23:57 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3443. Settings Credentials Telegram empty aria still said Telegram not set, then an em dash, then click to focus the bot token field. Settings Credentials Telegram empty hover already closed. Not Quiet; not another 3443 or keyboard-tip clone.
+- Shipped **v0.1.3444**: Settings Credentials Telegram empty glance aria says Telegram needs a bot token and chat id. Click to focus the bot token field. Empty hover already says Telegram needs a bot token and chat id. Click to add them. Partial hover already says Telegram needs the missing field. Click to focus it. Partial aria already says Telegram needs the missing field. Click to focus the missing field. Slack Settings glance hover still says Slack needs an incoming webhook URL, then an em dash, then click to add it.
+- Ratchet keep @ 48cf4ee; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- 23:00 flush already ran: clean tree; CI workflow_dispatch at v0.1.3441; release skip (already cut today).
+- X: ensure-loops live; notifications skim, no new follower (RShmider / pathtofreedom_1 / thomas_rehmer / lewington already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Slack Settings glance hover still says Slack needs an incoming webhook URL, then an em dash, then click to add it. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3444
+
+- Settings Credentials Telegram empty glance aria drops the em dash after Settings Credentials Telegram empty glance hover v0.1.3443. Aria used to say Telegram not set, then an em dash, then click to focus the bot token field. Layout-daily day quota used on data-poster. Slack Settings glance hover still uses an em dash. Slack Settings glance aria still uses an em dash. Not another Quiet-*/Empty-*/3444/discord clone.
+
 ## 2026-12-20 ~23:36 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
