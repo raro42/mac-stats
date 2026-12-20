@@ -1149,11 +1149,31 @@ function syncOllamaCollapsedGlance() {
       'aria-label',
       'Ready. Try a starter. Click to expand and try a starter · ↑ AI Chat icon · ↓ footer'
     );
+  } else if (line === 'Ready · pick a model') {
+    glance.title = `Show AI Chat · ${chainHint}`;
+    glance.setAttribute(
+      'aria-label',
+      'Ready. Pick a model. Click to expand · ↑ AI Chat icon · ↓ footer'
+    );
+  } else if (chatFilterAttentionLabel()) {
+    const filterLabel = chatFilterAttentionLabel();
+    glance.title = `Show AI Chat · ${chainHint}`;
+    glance.setAttribute(
+      'aria-label',
+      `${filterLabel} filter. Click to expand · ↑ AI Chat icon · ↓ footer`
+    );
+  } else if (turns) {
+    glance.title = `Show AI Chat and focus composer · ${chainHint}`;
+    const turnLabel = turns === 1 ? '1 turn' : `${turns} turns`;
+    glance.setAttribute(
+      'aria-label',
+      `${turnLabel}. Click to expand and focus composer · ↑ AI Chat icon · ↓ footer`
+    );
   } else {
     glance.title = `Show AI Chat · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `${line} — click to expand · ↑ AI Chat icon · ↓ footer`
+      'AI Chat. Click to expand · ↑ AI Chat icon · ↓ footer'
     );
   }
 }
