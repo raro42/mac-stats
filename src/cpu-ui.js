@@ -1769,7 +1769,7 @@
     glance.setAttribute(
       "aria-label",
       partial
-        ? "Redmine partially configured — click to focus the missing field"
+        ? "Redmine needs the missing field. Click to focus the missing field"
         : "Redmine needs a URL and API key. Click to focus the URL field"
     );
   }
