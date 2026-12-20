@@ -1,3 +1,20 @@
+## 2026-12-20 ~03:32 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3426. Agent Ops Ollama offline glance aria still said the glance line, then an em dash, then click to configure Ollama. Collapsed glance empty expand aria already closed. Not Quiet; not another 3426 or keyboard-tip clone.
+- Shipped **v0.1.3427**: Agent Ops Ollama offline glance aria says Ollama is not available. Click to set the URL. Other Agent Ops Ollama warn glances in that fallback now use a period. Collapsed AI Chat glance offline aria already says Ollama is not available. Click to set the URL.
+- Ratchet keep @ bb794e3; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora / giutheginger / sunilmehta_si / DavidxGstrein / MohakBajaj5 / fsuaterdogan / aminikxs already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: Agent Ops Ollama offline glance hover still says Ollama offline, then an em dash, then click to check endpoint. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3427
+
+- Agent Ops Ollama offline glance aria drops the em dash after collapsed glance empty expand aria v0.1.3426. Aria used to say the glance line, then an em dash, then click to configure Ollama. Layout-daily day quota used on data-poster. Agent Ops Ollama offline glance hover still uses an em dash. Agent Ops Ollama degraded glance aria still uses an em dash. Not another Quiet-*/Empty-*/3427/discord clone.
+
 ## 2026-12-20 ~03:08 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
