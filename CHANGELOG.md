@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3433] - 2026-12-20
+
+### Fixed
+- Settings Credentials Redmine glance hover now says **Redmine needs a URL and API key. Click to add them**. It used to join **Redmine needs URL + API key** with an em dash and **click to add them**. The glance aria still joins **Redmine not set** with an em dash and **click to focus the URL field**. Agent Ops Redmine not-configured glance hover already says **Redmine needs a URL and API key. Click to open Settings**.
+
 ## [0.1.3432] - 2026-12-20
 
 ### Fixed

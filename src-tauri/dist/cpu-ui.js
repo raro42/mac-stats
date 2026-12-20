@@ -1765,7 +1765,7 @@
     if (text) text.textContent = label;
     glance.title = partial
       ? "Redmine needs the missing field — click to focus it"
-      : "Redmine needs URL + API key — click to add them";
+      : "Redmine needs a URL and API key. Click to add them";
     glance.setAttribute(
       "aria-label",
       partial
