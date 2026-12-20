@@ -3054,7 +3054,7 @@ function applyOpsRedmineAttentionGlanceState() {
         glance.title = 'Redmine needs a URL and API key. Click to open Settings.';
         glance.setAttribute(
             'aria-label',
-            'Redmine not configured — click to open Settings Credentials'
+            'Redmine needs a URL and API key. Click to open Settings Credentials'
         );
     } else {
         glance.title = 'Open Agents · preview Redmine agent';
