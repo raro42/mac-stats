@@ -1128,7 +1128,7 @@ function syncOllamaCollapsedGlance() {
     glance.title = `Show failed turns · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `${line} — click to expand and show Errors · ↑ AI Chat icon · ↓ footer`
+      'Failed turns. Click to expand and show Errors · ↑ AI Chat icon · ↓ footer'
     );
   } else if (line.startsWith('Last answer ·')) {
     glance.title = `Copy last answer · ${chainHint}`;

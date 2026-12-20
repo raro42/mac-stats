@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3422] - 2026-12-20
+
+### Fixed
+- Collapsed AI Chat glance has-errors aria now says **Failed turns. Click to expand and show Errors**. It used to join the glance line with an em dash and **click to expand and show Errors**. The collapsed glance has-errors hover already says **Show failed turns**. Collapsed glance offline aria already says **Ollama is not available. Click to set the URL**.
+
 ## [0.1.3421] - 2026-12-20
 
 ### Fixed
