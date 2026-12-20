@@ -1138,9 +1138,10 @@ function syncOllamaCollapsedGlance() {
     );
   } else if (turns && preview) {
     glance.title = `Show AI Chat and focus composer · ${chainHint}`;
+    const turnLabel = turns === 1 ? '1 turn' : `${turns} turns`;
     glance.setAttribute(
       'aria-label',
-      `${line} — click to expand and focus composer · ↑ AI Chat icon · ↓ footer`
+      `${turnLabel}. Click to expand and focus composer · ↑ AI Chat icon · ↓ footer`
     );
   } else if (modelName && !turns) {
     glance.title = `Show AI Chat and focus a starter · ${chainHint}`;
