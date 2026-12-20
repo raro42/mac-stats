@@ -1880,7 +1880,7 @@
     glance.classList.add(partial ? "is-partial" : "is-not-set");
     if (text) text.textContent = label;
     glance.title = partial
-      ? "Mastodon needs the missing field — click to focus it"
+      ? "Mastodon needs the missing field. Click to focus it"
       : "Mastodon needs URL + access token — click to add them";
     glance.setAttribute(
       "aria-label",
