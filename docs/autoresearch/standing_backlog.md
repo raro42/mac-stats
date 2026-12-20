@@ -1,3 +1,20 @@
+## 2026-12-21 ~00:25 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=true recommended data-poster (new calendar day). Marked data-poster 2026-12-21. Dark / neon / futuristic stay DUE next layout day. Day quota used.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout-daily Data Poster. AI Chat messages pane still rested on a 5% white lift while the composer field already sat on solid CRT #0b0b10. Slack Settings glance hover leftover waits. Not Quiet; not another 3444 or keyboard-tip clone.
+- Shipped **v0.1.3445**: Data Poster AI Chat messages pane rests on solid CRT #0b0b10. Focus wash still uses a soft poster accent fill. Composer field already sat on #0b0b10. Slack Settings glance hover still says Slack needs an incoming webhook URL, then an em dash, then click to add it.
+- Ratchet keep @ 15ca41f; push (UI; Linux rack no /Applications install/kickstart). Local CSS preview: pane and composer both rgb(11, 11, 16).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, logged new follower fawadhsdev; RShmider / pathtofreedom_1 / thomas_rehmer / lewington already logged; Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Slack Settings glance hover still says Slack needs an incoming webhook URL, then an em dash, then click to add it. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3445
+
+- Data Poster AI Chat messages pane drops the 5% white lift after Settings Credentials Telegram empty glance aria v0.1.3444. Pane used to sit muddy next to the composer field. Layout-daily day quota used on data-poster. Slack Settings glance hover still uses an em dash. Slack Settings glance aria still uses an em dash. Not another Quiet-*/Empty-*/3445/discord clone.
+
 ## 2026-12-20 ~23:57 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
