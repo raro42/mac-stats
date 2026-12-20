@@ -1,3 +1,20 @@
+## 2026-12-20 ~05:07 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3430. Agent Ops Redmine not-configured glance hover still said Redmine needs URL + API key, then an em dash, then click to open Settings. Agent Ops Ollama degraded glance aria already closed. Not Quiet; not another 3430 or keyboard-tip clone.
+- Shipped **v0.1.3431**: Agent Ops Redmine not-configured glance hover says Redmine needs a URL and API key. Click to open Settings. Glance aria still says Redmine not configured, then an em dash, then click to open Settings Credentials.
+- Ratchet keep @ 0308b4a; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Y.Z. / Isaac Besora / giulia de oliveira camargo / Sunil Mehta already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: Redmine not-configured glance aria still says Redmine not configured, then an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3431
+
+- Agent Ops Redmine not-configured glance hover drops the em dash after Agent Ops Ollama degraded glance aria v0.1.3430. Hover used to say Redmine needs URL + API key, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Redmine not-configured glance aria still uses an em dash. Settings Credentials Redmine glance hover still uses an em dash. Not another Quiet-*/Empty-*/3431/discord clone.
+
 ## 2026-12-20 ~04:46 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
