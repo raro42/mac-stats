@@ -3206,7 +3206,7 @@ function applyOpsOllamaAttentionGlanceState() {
             `${parsed.glanceLine} — click to open AI Chat and pick a model`
         );
     } else {
-        glance.title = 'Ollama offline — click to check endpoint';
+        glance.title = 'Ollama is not available. Click to set the URL';
         glance.setAttribute(
             'aria-label',
             parsed.st === 'unavailable'
