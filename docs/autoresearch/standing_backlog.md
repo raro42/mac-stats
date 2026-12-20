@@ -1,3 +1,20 @@
+## 2026-12-20 ~02:17 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3423. Collapsed glance turns aria still said the glance line, then an em dash, then click to expand and focus composer. Collapsed glance last-answer aria already closed. Not Quiet; not another 3423 or keyboard-tip clone.
+- Shipped **v0.1.3424**: Collapsed AI Chat glance turns aria says 1 turn. Click to expand and focus composer (or N turns). Collapsed glance turns hover already says Show AI Chat and focus composer. Collapsed glance last-answer aria already says Last answer. Click to expand and copy last answer.
+- Ratchet keep @ 60d0906; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: collapsed glance starter aria still says the glance line, then an em dash, then click to expand and try a starter. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3424
+
+- Collapsed AI Chat glance turns aria drops the em dash after collapsed glance last-answer aria v0.1.3423. Aria used to say the glance line, then an em dash, then click to expand and focus composer. Layout-daily day quota used on data-poster. Collapsed glance starter aria still uses an em dash. Collapsed glance empty expand aria still uses an em dash. Not another Quiet-*/Empty-*/3424/discord clone.
+
 ## 2026-12-20 ~01:56 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
