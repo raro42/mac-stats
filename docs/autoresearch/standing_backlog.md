@@ -1,3 +1,21 @@
+## 2026-12-20 ~23:36 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3442. Settings Credentials Telegram empty hover still said Telegram needs bot token + chat id, then an em dash, then click to add them. Settings Credentials Telegram partial aria already closed. Not Quiet; not another 3442 or keyboard-tip clone.
+- Shipped **v0.1.3443**: Settings Credentials Telegram empty glance hover says Telegram needs a bot token and chat id. Click to add them. Partial hover already says Telegram needs the missing field. Click to focus it. Partial aria already says Telegram needs the missing field. Click to focus the missing field. Empty aria still says Telegram not set, then an em dash, then click to focus the bot token field. Mastodon empty hover already says Mastodon needs a URL and access token. Click to add them.
+- Ratchet keep @ ff0f642; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- 23:00 flush already ran: clean tree; CI workflow_dispatch at v0.1.3441; release skip (already cut today).
+- X: ensure-loops live; notifications skim, no new follower (RShmider / pathtofreedom_1 / thomas_rehmer / lewington already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Telegram Settings empty aria still says Telegram not set, then an em dash, then click to focus the bot token field. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3443
+
+- Settings Credentials Telegram empty glance hover drops the em dash after Settings Credentials Telegram partial glance aria v0.1.3442. Hover used to say Telegram needs bot token + chat id, then an em dash, then click to add them. Layout-daily day quota used on data-poster. Telegram Settings empty aria still uses an em dash. Not another Quiet-*/Empty-*/3443/discord clone.
+
 ## 2026-12-20 ~23:12 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
