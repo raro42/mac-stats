@@ -2266,7 +2266,7 @@
     glance.classList.add(partial ? "is-partial" : "is-not-set");
     if (text) text.textContent = label;
     glance.title = partial
-      ? "Telegram needs the missing field — click to focus it"
+      ? "Telegram needs the missing field. Click to focus it"
       : "Telegram needs bot token + chat id — click to add them";
     glance.setAttribute(
       "aria-label",

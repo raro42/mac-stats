@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3441] - 2026-12-20
+
+### Fixed
+- Settings Credentials Telegram partial glance hover now says **Telegram needs the missing field. Click to focus it**. It used to join **Telegram needs the missing field** with an em dash and **click to focus it**. The empty glance hover still joins **Telegram needs bot token + chat id** with an em dash. Partial glance aria still joins **Telegram partially configured** with an em dash.
+
 ## [0.1.3440] - 2026-12-20
 
 ### Fixed
