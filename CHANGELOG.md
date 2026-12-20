@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3423] - 2026-12-20
+
+### Fixed
+- Collapsed AI Chat glance last-answer aria now says **Last answer. Click to expand and copy last answer**. It used to join the glance line with an em dash and **click to expand and copy last answer**. The collapsed glance last-answer hover already says **Copy last answer**. Collapsed glance has-errors aria already says **Failed turns. Click to expand and show Errors**.
+
 ## [0.1.3422] - 2026-12-20
 
 ### Fixed

@@ -1134,7 +1134,7 @@ function syncOllamaCollapsedGlance() {
     glance.title = `Copy last answer · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `${line} — click to expand and copy last answer · ↑ AI Chat icon · ↓ footer`
+      'Last answer. Click to expand and copy last answer · ↑ AI Chat icon · ↓ footer'
     );
   } else if (turns && preview) {
     glance.title = `Show AI Chat and focus composer · ${chainHint}`;
