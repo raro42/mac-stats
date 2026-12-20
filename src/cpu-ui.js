@@ -2365,7 +2365,7 @@
     glance.tabIndex = 0;
     const label = "Slack · Not set · add webhook URL";
     if (text) text.textContent = label;
-    glance.title = "Slack needs an incoming webhook URL — click to add it";
+    glance.title = "Slack needs an incoming webhook URL. Click to add it";
     glance.setAttribute(
       "aria-label",
       "Slack not set — click to focus the webhook field"

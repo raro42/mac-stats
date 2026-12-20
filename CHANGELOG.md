@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3446] - 2026-12-21
+
+### Fixed
+- Settings Credentials Slack glance hover now says **Slack needs an incoming webhook URL. Click to add it**. It used to join **Slack needs an incoming webhook URL** with an em dash and **click to add it**. Glance aria still joins **Slack not set** with an em dash. Telegram empty glance hover already says **Telegram needs a bot token and chat id. Click to add them**.
+
 ## [0.1.3445] - 2026-12-21
 
 ### Fixed
