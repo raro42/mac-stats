@@ -2272,7 +2272,7 @@
       "aria-label",
       partial
         ? "Telegram needs the missing field. Click to focus the missing field"
-        : "Telegram not set — click to focus the bot token field"
+        : "Telegram needs a bot token and chat id. Click to focus the bot token field"
     );
   }
 

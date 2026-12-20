@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3444] - 2026-12-20
+
+### Fixed
+- Settings Credentials Telegram empty glance aria now says **Telegram needs a bot token and chat id. Click to focus the bot token field**. It used to join **Telegram not set** with an em dash and **click to focus the bot token field**. The empty glance hover already says **Telegram needs a bot token and chat id. Click to add them**. The partial glance hover already says **Telegram needs the missing field. Click to focus it**. The partial glance aria already says **Telegram needs the missing field. Click to focus the missing field**.
+
 ## [0.1.3443] - 2026-12-20
 
 ### Fixed
