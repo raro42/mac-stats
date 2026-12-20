@@ -1,3 +1,20 @@
+## 2026-12-20 ~22:25 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3439. Settings Credentials Mastodon empty aria still said Mastodon not set, then an em dash, then click to focus the instance URL field. Settings Credentials Mastodon empty hover already closed. Not Quiet; not another 3439 or keyboard-tip clone.
+- Shipped **v0.1.3440**: Settings Credentials Mastodon empty glance aria says Mastodon needs a URL and access token. Click to focus the instance URL field. Empty hover already says Mastodon needs a URL and access token. Click to add them. Partial hover already says Mastodon needs the missing field. Click to focus it. Partial aria already says Mastodon needs the missing field. Click to focus the missing field. Telegram Settings partial hover still says Telegram needs the missing field, then an em dash, then click to focus it.
+- Ratchet keep @ d61fc6a; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (pathtofreedom_1 / Josh Ligon already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Telegram Settings partial hover still says Telegram needs the missing field, then an em dash, then click to focus it. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3440
+
+- Settings Credentials Mastodon empty glance aria drops the em dash after Settings Credentials Mastodon empty glance hover v0.1.3439. Aria used to say Mastodon not set, then an em dash, then click to focus the instance URL field. Layout-daily day quota used on data-poster. Telegram Settings partial hover still uses an em dash. Telegram Settings partial aria still uses an em dash. Not another Quiet-*/Empty-*/3440/discord clone.
+
 ## 2026-12-20 ~22:02 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
