@@ -3209,7 +3209,9 @@ function applyOpsOllamaAttentionGlanceState() {
         glance.title = 'Ollama offline — click to check endpoint';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to configure Ollama`
+            parsed.st === 'unavailable'
+                ? 'Ollama is not available. Click to set the URL'
+                : `${parsed.glanceLine}. Click to set the URL`
         );
     }
 }
