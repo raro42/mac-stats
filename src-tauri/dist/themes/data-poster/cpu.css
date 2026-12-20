@@ -2299,12 +2299,14 @@ body {
 }
 
 /* Opaque wash — glass alpha stays in Graphics and Media (#14). */
+/* Resting pane was 5% white lift while #chat-input / empty already sit on
+ * solid CRT #0b0b10 — messages pane must match composer solid-field (#14 / layout-daily). */
 .chat-messages {
   max-height: 200px;
   overflow-y: auto;
   margin-bottom: 12px;
   padding: 12px;
-  background: color-mix(in srgb, #ffffff 5%, #0b0b10);
+  background: #0b0b10;
   border: 1px solid color-mix(in srgb, #ffffff 14%, #0b0b10);
   border-radius: 8px;
   font-size: 13px;

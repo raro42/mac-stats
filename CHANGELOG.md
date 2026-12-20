@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3445] - 2026-12-21
+
+### Fixed
+- Data Poster AI Chat messages pane now rests on solid CRT `#0b0b10`. It used to sit on a 5% white lift, so the list looked muddy next to the composer field. Focus wash still uses a soft poster accent fill. Dark / Neon / Futuristic keep their own pane washes.
+
 ## [0.1.3444] - 2026-12-20
 
 ### Fixed
