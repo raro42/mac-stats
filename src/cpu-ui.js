@@ -2271,7 +2271,7 @@
     glance.setAttribute(
       "aria-label",
       partial
-        ? "Telegram partially configured — click to focus the missing field"
+        ? "Telegram needs the missing field. Click to focus the missing field"
         : "Telegram not set — click to focus the bot token field"
     );
   }
