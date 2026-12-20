@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3421] - 2026-12-20
+
+### Fixed
+- Collapsed AI Chat glance offline aria now says **Ollama is not available. Click to set the URL**. It used to join **Offline · check Ollama** with an em dash and **click to configure**. Expanded glance offline aria already used that line. Collapsed glance reply-in-flight aria already says **Reply in flight. Click to expand and watch the reply**.
+
 ## [0.1.3420] - 2026-12-20
 
 ### Fixed

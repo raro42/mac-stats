@@ -1116,7 +1116,7 @@ function syncOllamaCollapsedGlance() {
         ? 'Ollama paused. Click to expand · ↑ AI Chat icon · ↓ footer'
         : status === 'unknown'
           ? 'Ollama is not configured. Click to set the URL · ↑ AI Chat icon · ↓ footer'
-          : `${line} — click to configure · ↑ AI Chat icon · ↓ footer`
+          : 'Ollama is not available. Click to set the URL · ↑ AI Chat icon · ↓ footer'
     );
   } else if (wash === 'is-active' && chatSendInFlight) {
     glance.title = `Open AI Chat. Reply in flight · ${chainHint}`;
