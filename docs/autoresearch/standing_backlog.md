@@ -1,3 +1,20 @@
+## 2026-12-20 ~04:46 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3429. Agent Ops Ollama degraded glance aria still said the glance line, then an em dash, then click to open AI Chat and pick a model. Agent Ops Ollama degraded glance hover already closed. Not Quiet; not another 3429 or keyboard-tip clone.
+- Shipped **v0.1.3430**: Agent Ops Ollama degraded glance aria says Ollama is reachable. The model needs a look. Click to open AI Chat and pick a model. Glance hover already says Ollama is reachable. The model needs a look. Click to open AI Chat.
+- Ratchet keep @ bc016f2; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora / giutheginger / sunilmehta_si / DavidxGstrein / MohakBajaj5 / fsuaterdogan / aminikxs / sofiaaac5gh / Web4Report already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: Redmine not-configured glance hover still says Redmine needs URL + API key, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3430
+
+- Agent Ops Ollama degraded glance aria drops the em dash after Agent Ops Ollama degraded glance hover v0.1.3429. Aria used to say the glance line, then an em dash, then click to open AI Chat and pick a model. Layout-daily day quota used on data-poster. Redmine not-configured glance hover still uses an em dash. Redmine not-configured glance aria still uses an em dash. Not another Quiet-*/Empty-*/3430/discord clone.
+
 ## 2026-12-20 ~04:19 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
