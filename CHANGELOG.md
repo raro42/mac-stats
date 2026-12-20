@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3429] - 2026-12-20
+
+### Fixed
+- Agent Ops Ollama degraded glance hover now says **Ollama is reachable. The model needs a look. Click to open AI Chat**. It used to join **Ollama reachable but model issue** with an em dash and **click to open AI Chat**. The glance aria still joins the glance line with an em dash.
+
 ## [0.1.3428] - 2026-12-20
 
 ### Fixed
