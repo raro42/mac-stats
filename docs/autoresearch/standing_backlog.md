@@ -1,3 +1,20 @@
+## 2026-12-20 ~05:55 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3432. Settings Credentials Redmine glance hover still said Redmine needs URL + API key, then an em dash, then click to add them. Agent Ops Redmine not-configured glance aria already closed. Not Quiet; not another 3432 or keyboard-tip clone.
+- Shipped **v0.1.3433**: Settings Credentials Redmine glance hover says Redmine needs a URL and API key. Click to add them. Glance aria still says Redmine not set, then an em dash, then click to focus the URL field.
+- Ratchet keep @ 1420054; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (no followed-you rows on the one notifications tab); Following skim skipped connect/promo; no like; no send.
+- Next fuel: Settings Credentials Redmine glance aria still says Redmine not set, then an em dash, then click to focus the URL field. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3433
+
+- Settings Credentials Redmine glance hover drops the em dash after Agent Ops Redmine not-configured glance aria v0.1.3432. Hover used to say Redmine needs URL + API key, then an em dash, then click to add them. Layout-daily day quota used on data-poster. Settings Credentials Redmine glance aria still uses an em dash. Settings Credentials Redmine partial hover still uses an em dash. Not another Quiet-*/Empty-*/3433/discord clone.
+
 ## 2026-12-20 ~05:32 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
