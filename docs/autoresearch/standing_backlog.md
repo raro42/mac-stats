@@ -1,3 +1,20 @@
+## 2026-12-20 ~01:10 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3420. Collapsed glance offline aria still said the glance line, then an em dash, then click to configure. Collapsed glance reply-in-flight aria already closed. Not Quiet; not another 3420 or keyboard-tip clone.
+- Shipped **v0.1.3421**: Collapsed AI Chat glance offline aria says Ollama is not available. Click to set the URL. Expanded glance offline aria already used that line. Collapsed glance reply-in-flight aria already says Reply in flight. Click to expand and watch the reply.
+- Ratchet keep @ 8d66417; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: collapsed glance has-errors aria still says the glance line, then an em dash, then click to expand and show Errors. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3421
+
+- Collapsed AI Chat glance offline aria drops the em dash after collapsed glance reply-in-flight aria v0.1.3420. Aria used to say Offline · check Ollama, then an em dash, then click to configure. Layout-daily day quota used on data-poster. Collapsed glance has-errors aria still uses an em dash. Agent Ops Ollama offline glance aria still uses an em dash. Not another Quiet-*/Empty-*/3421/discord clone.
+
 ## 2026-12-20 ~00:46 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
