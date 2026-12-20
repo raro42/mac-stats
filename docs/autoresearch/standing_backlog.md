@@ -1,3 +1,20 @@
+## 2026-12-20 ~04:19 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3428. Agent Ops Ollama degraded glance hover still said Ollama reachable but model issue, then an em dash, then click to open AI Chat. Agent Ops Ollama offline glance hover already closed. Not Quiet; not another 3428 or keyboard-tip clone.
+- Shipped **v0.1.3429**: Agent Ops Ollama degraded glance hover says Ollama is reachable. The model needs a look. Click to open AI Chat. Glance aria still joins the glance line with an em dash and click to open AI Chat and pick a model.
+- Ratchet keep @ 1dd9cb2; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora / giutheginger / sunilmehta_si / DavidxGstrein / MohakBajaj5 / fsuaterdogan / aminikxs / sofiaaac5gh already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: Agent Ops Ollama degraded glance aria still says the glance line, then an em dash, then click to open AI Chat and pick a model. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3429
+
+- Agent Ops Ollama degraded glance hover drops the em dash after Agent Ops Ollama offline glance hover v0.1.3428. Hover used to say Ollama reachable but model issue, then an em dash, then click to open AI Chat. Layout-daily day quota used on data-poster. Agent Ops Ollama degraded glance aria still uses an em dash. Redmine not-configured glance hover still uses an em dash. Not another Quiet-*/Empty-*/3429/discord clone.
+
 ## 2026-12-20 ~03:55 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
