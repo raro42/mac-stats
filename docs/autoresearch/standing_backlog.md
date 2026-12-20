@@ -1,3 +1,20 @@
+## 2026-12-20 ~20:06 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3433. Settings Credentials Redmine glance aria still said Redmine not set, then an em dash, then click to focus the URL field. Settings Credentials Redmine glance hover already closed. Not Quiet; not another 3433 or keyboard-tip clone.
+- Shipped **v0.1.3434**: Settings Credentials Redmine glance aria says Redmine needs a URL and API key. Click to focus the URL field. Glance hover already says Redmine needs a URL and API key. Click to add them. Partial hover still says Redmine needs the missing field, then an em dash, then click to focus it. Partial aria still says Redmine partially configured, then an em dash, then click to focus the missing field.
+- Ratchet keep @ 78f363b; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (no followed-you rows on the one notifications tab); Following skim skipped connect/promo; no like; no send.
+- Next fuel: Settings Credentials Redmine partial hover still says Redmine needs the missing field, then an em dash, then click to focus it. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3434
+
+- Settings Credentials Redmine glance aria drops the em dash after Settings Credentials Redmine glance hover v0.1.3433. Aria used to say Redmine not set, then an em dash, then click to focus the URL field. Layout-daily day quota used on data-poster. Settings Credentials Redmine partial hover still uses an em dash. Settings Credentials Redmine partial aria still uses an em dash. Not another Quiet-*/Empty-*/3434/discord clone.
+
 ## 2026-12-20 ~05:55 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
