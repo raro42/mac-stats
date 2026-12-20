@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3438] - 2026-12-20
+
+### Fixed
+- Settings Credentials Mastodon partial glance aria now says **Mastodon needs the missing field. Click to focus the missing field**. It used to join **Mastodon partially configured** with an em dash and **click to focus the missing field**. The partial glance hover already says **Mastodon needs the missing field. Click to focus it**. The empty glance hover still joins **Mastodon needs URL + access token** with an em dash. Empty glance aria still joins **Mastodon not set** with an em dash.
+
 ## [0.1.3437] - 2026-12-20
 
 ### Fixed

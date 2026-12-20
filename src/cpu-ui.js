@@ -1885,7 +1885,7 @@
     glance.setAttribute(
       "aria-label",
       partial
-        ? "Mastodon partially configured — click to focus the missing field"
+        ? "Mastodon needs the missing field. Click to focus the missing field"
         : "Mastodon not set — click to focus the instance URL field"
     );
   }
