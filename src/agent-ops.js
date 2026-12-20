@@ -3051,7 +3051,7 @@ function applyOpsRedmineAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (parsed.st === 'notconfigured') {
-        glance.title = 'Redmine needs URL + API key — click to open Settings';
+        glance.title = 'Redmine needs a URL and API key. Click to open Settings.';
         glance.setAttribute(
             'aria-label',
             'Redmine not configured — click to open Settings Credentials'
