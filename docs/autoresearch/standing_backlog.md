@@ -1,3 +1,20 @@
+## 2026-12-20 ~22:02 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3438. Settings Credentials Mastodon empty hover still said Mastodon needs URL + access token, then an em dash, then click to add them. Settings Credentials Mastodon partial aria already closed. Not Quiet; not another 3438 or keyboard-tip clone.
+- Shipped **v0.1.3439**: Settings Credentials Mastodon empty glance hover says Mastodon needs a URL and access token. Click to add them. Partial hover already says Mastodon needs the missing field. Click to focus it. Partial aria already says Mastodon needs the missing field. Click to focus the missing field. Empty glance aria still says Mastodon not set, then an em dash, then click to focus the instance URL field.
+- Ratchet keep @ 3226b30; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (pathtofreedom_1, thomas_rehmer, and lewington already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Mastodon Settings empty aria still says Mastodon not set, then an em dash, then click to focus the instance URL field. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3439
+
+- Settings Credentials Mastodon empty glance hover drops the em dash after Settings Credentials Mastodon partial glance aria v0.1.3438. Hover used to say Mastodon needs URL + access token, then an em dash, then click to add them. Layout-daily day quota used on data-poster. Mastodon Settings empty aria still uses an em dash. Telegram Settings partial hover still uses an em dash. Not another Quiet-*/Empty-*/3439/discord clone.
+
 ## 2026-12-20 ~21:39 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
