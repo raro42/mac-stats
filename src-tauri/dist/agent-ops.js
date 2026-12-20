@@ -3203,7 +3203,7 @@ function applyOpsOllamaAttentionGlanceState() {
         glance.title = 'Ollama is reachable. The model needs a look. Click to open AI Chat.';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to open AI Chat and pick a model`
+            'Ollama is reachable. The model needs a look. Click to open AI Chat and pick a model'
         );
     } else {
         glance.title = 'Ollama is not available. Click to set the URL';
