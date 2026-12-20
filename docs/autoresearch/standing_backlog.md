@@ -1,3 +1,20 @@
+## 2026-12-20 ~21:39 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3437. Settings Credentials Mastodon partial aria still said Mastodon partially configured, then an em dash, then click to focus the missing field. Settings Credentials Mastodon partial hover already closed. Not Quiet; not another 3437 or keyboard-tip clone.
+- Shipped **v0.1.3438**: Settings Credentials Mastodon partial glance aria says Mastodon needs the missing field. Click to focus the missing field. Partial hover already says Mastodon needs the missing field. Click to focus it. Empty glance hover still says Mastodon needs URL + access token, then an em dash, then click to add them. Empty glance aria still says Mastodon not set, then an em dash, then click to focus the instance URL field.
+- Ratchet keep @ b363830; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, new follower logged (pathtofreedom_1); thomas_rehmer and lewington already logged; Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Mastodon Settings empty hover still says Mastodon needs URL + access token, then an em dash, then click to add them. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3438
+
+- Settings Credentials Mastodon partial glance aria drops the em dash after Settings Credentials Mastodon partial glance hover v0.1.3437. Aria used to say Mastodon partially configured, then an em dash, then click to focus the missing field. Layout-daily day quota used on data-poster. Mastodon Settings empty hover still uses an em dash. Mastodon Settings empty aria still uses an em dash. Telegram Settings partial hover still uses an em dash. Not another Quiet-*/Empty-*/3438/discord clone.
+
 ## 2026-12-20 ~21:15 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
