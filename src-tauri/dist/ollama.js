@@ -1147,7 +1147,7 @@ function syncOllamaCollapsedGlance() {
     glance.title = `Show AI Chat and focus a starter · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `${line} — click to expand and try a starter · ↑ AI Chat icon · ↓ footer`
+      'Ready. Try a starter. Click to expand and try a starter · ↑ AI Chat icon · ↓ footer'
     );
   } else {
     glance.title = `Show AI Chat · ${chainHint}`;

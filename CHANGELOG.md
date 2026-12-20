@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3425] - 2026-12-20
+
+### Fixed
+- Collapsed AI Chat glance starter aria now says **Ready. Try a starter. Click to expand and try a starter**. It used to join the glance line with an em dash and **click to expand and try a starter**. The collapsed glance starter hover already says **Show AI Chat and focus a starter**. Collapsed glance turns aria already says **1 turn. Click to expand and focus composer**.
+
 ## [0.1.3424] - 2026-12-20
 
 ### Fixed
