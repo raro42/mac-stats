@@ -1,3 +1,20 @@
+## 2026-12-20 ~21:15 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3436. Settings Credentials Mastodon partial hover still said Mastodon needs the missing field, then an em dash, then click to focus it. Settings Credentials Redmine partial aria already closed. Not Quiet; not another 3436 or keyboard-tip clone.
+- Shipped **v0.1.3437**: Settings Credentials Mastodon partial glance hover says Mastodon needs the missing field. Click to focus it. Empty glance hover still says Mastodon needs URL + access token, then an em dash, then click to add them. Partial aria still says Mastodon partially configured, then an em dash, then click to focus the missing field.
+- Ratchet keep @ 4cee6cb; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, new follower logged (thomas_rehmer); lewington already logged; Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Mastodon Settings partial aria still says Mastodon partially configured, then an em dash, then click to focus the missing field. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3437
+
+- Settings Credentials Mastodon partial glance hover drops the em dash after Settings Credentials Redmine partial glance aria v0.1.3436. Hover used to say Mastodon needs the missing field, then an em dash, then click to focus it. Layout-daily day quota used on data-poster. Mastodon Settings partial aria still uses an em dash. Mastodon Settings empty hover still uses an em dash. Telegram Settings partial hover still uses an em dash. Not another Quiet-*/Empty-*/3437/discord clone.
+
 ## 2026-12-20 ~20:50 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
