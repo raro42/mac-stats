@@ -1,3 +1,20 @@
+## 2026-12-20 ~01:56 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3422. Collapsed glance last-answer aria still said the glance line, then an em dash, then click to expand and copy last answer. Collapsed glance has-errors aria already closed. Not Quiet; not another 3422 or keyboard-tip clone.
+- Shipped **v0.1.3423**: Collapsed AI Chat glance last-answer aria says Last answer. Click to expand and copy last answer. Collapsed glance last-answer hover already says Copy last answer. Collapsed glance has-errors aria already says Failed turns. Click to expand and show Errors.
+- Ratchet keep @ 7b86e94; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: collapsed glance turns aria still says the glance line, then an em dash, then click to expand and focus composer. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3423
+
+- Collapsed AI Chat glance last-answer aria drops the em dash after collapsed glance has-errors aria v0.1.3422. Aria used to say the glance line, then an em dash, then click to expand and copy last answer. Layout-daily day quota used on data-poster. Collapsed glance turns aria still uses an em dash. Agent Ops Ollama offline glance aria still uses an em dash. Not another Quiet-*/Empty-*/3423/discord clone.
+
 ## 2026-12-20 ~01:33 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
