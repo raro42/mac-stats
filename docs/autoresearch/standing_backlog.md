@@ -1,3 +1,20 @@
+## 2026-12-20 ~02:43 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 95d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3424. Collapsed glance starter aria still said the glance line, then an em dash, then click to expand and try a starter. Collapsed glance turns aria already closed. Not Quiet; not another 3424 or keyboard-tip clone.
+- Shipped **v0.1.3425**: Collapsed AI Chat glance starter aria says Ready. Try a starter. Click to expand and try a starter. Collapsed glance starter hover already says Show AI Chat and focus a starter. Collapsed glance turns aria already says 1 turn. Click to expand and focus composer.
+- Ratchet keep @ 1f5a8cb; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-20 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Zzouf / ibesora already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: collapsed glance empty expand aria still says the glance line, then an em dash, then click to expand. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3425
+
+- Collapsed AI Chat glance starter aria drops the em dash after collapsed glance turns aria v0.1.3424. Aria used to say the glance line, then an em dash, then click to expand and try a starter. Layout-daily day quota used on data-poster. Collapsed glance empty expand aria still uses an em dash. Agent Ops Ollama offline glance aria still uses an em dash. Not another Quiet-*/Empty-*/3425/discord clone.
+
 ## 2026-12-20 ~02:17 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 95d).
