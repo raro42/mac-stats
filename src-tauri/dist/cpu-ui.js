@@ -1886,7 +1886,7 @@
       "aria-label",
       partial
         ? "Mastodon needs the missing field. Click to focus the missing field"
-        : "Mastodon not set — click to focus the instance URL field"
+        : "Mastodon needs a URL and access token. Click to focus the instance URL field"
     );
   }
 
