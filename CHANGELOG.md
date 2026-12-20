@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3435] - 2026-12-20
+
+### Fixed
+- Settings Credentials Redmine partial glance hover now says **Redmine needs the missing field. Click to focus it**. It used to join **Redmine needs the missing field** with an em dash and **click to focus it**. The empty glance hover already says **Redmine needs a URL and API key. Click to add them**. Partial glance aria still joins **Redmine partially configured** with an em dash.
+
 ## [0.1.3434] - 2026-12-20
 
 ### Fixed
