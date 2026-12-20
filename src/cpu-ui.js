@@ -1881,7 +1881,7 @@
     if (text) text.textContent = label;
     glance.title = partial
       ? "Mastodon needs the missing field. Click to focus it"
-      : "Mastodon needs URL + access token — click to add them";
+      : "Mastodon needs a URL and access token. Click to add them";
     glance.setAttribute(
       "aria-label",
       partial
