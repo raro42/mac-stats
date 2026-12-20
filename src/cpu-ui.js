@@ -1770,7 +1770,7 @@
       "aria-label",
       partial
         ? "Redmine partially configured — click to focus the missing field"
-        : "Redmine not set — click to focus the URL field"
+        : "Redmine needs a URL and API key. Click to focus the URL field"
     );
   }
 
