@@ -1,3 +1,20 @@
+## 2026-12-20 ~20:50 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-20; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3435. Settings Credentials Redmine partial aria still said Redmine partially configured, then an em dash, then click to focus the missing field. Settings Credentials Redmine partial hover already closed. Not Quiet; not another 3435 or keyboard-tip clone.
+- Shipped **v0.1.3436**: Settings Credentials Redmine partial glance aria says Redmine needs the missing field. Click to focus the missing field. Partial hover already says Redmine needs the missing field. Click to focus it. Empty glance aria already says Redmine needs a URL and API key. Click to focus the URL field.
+- Ratchet keep @ 2af578e; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (lewington already logged); Following skim skipped connect/promo; no like; no send.
+- Next fuel: Mastodon Settings partial hover still says Mastodon needs the missing field, then an em dash, then click to focus it. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3436
+
+- Settings Credentials Redmine partial glance aria drops the em dash after Settings Credentials Redmine partial glance hover v0.1.3435. Aria used to say Redmine partially configured, then an em dash, then click to focus the missing field. Layout-daily day quota used on data-poster. Mastodon / Telegram Settings partial hover still use an em dash. Mastodon / Telegram Settings partial aria still use an em dash. Not another Quiet-*/Empty-*/3436/discord clone.
+
 ## 2026-12-20 ~20:29 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
