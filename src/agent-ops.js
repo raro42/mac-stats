@@ -4381,7 +4381,7 @@ function applyOpsSlackAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (parsed.st === 'notconfigured') {
-        glance.title = 'Slack needs an incoming webhook URL — click to open Settings';
+        glance.title = 'Slack needs an incoming webhook URL. Click to open Settings';
         glance.setAttribute(
             'aria-label',
             'Slack not configured — click to open Settings Credentials'
