@@ -4057,7 +4057,7 @@ function applyOpsMastodonAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (parsed.st === 'notconfigured') {
-        glance.title = 'Mastodon needs instance URL + access token — click to open Settings';
+        glance.title = 'Mastodon needs a URL and access token. Click to open Settings';
         glance.setAttribute(
             'aria-label',
             'Mastodon not configured — click to open Settings Credentials'
