@@ -4069,7 +4069,7 @@ function applyOpsMastodonAttentionGlanceState() {
             `${parsed.glanceLine} — click to open Settings Credentials`
         );
     } else {
-        glance.title = 'Mastodon probe failed — click to check credentials in Settings';
+        glance.title = 'Mastodon probe failed. Click to check credentials in Settings';
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine} — click to open Settings Credentials`
