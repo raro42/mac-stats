@@ -4551,7 +4551,7 @@ function applyOpsSignalAttentionGlanceState() {
         glance.title = 'Signal alerts are not set up yet. Click to open Settings';
         glance.setAttribute(
             'aria-label',
-            'Signal not set yet — click to open Settings Credentials'
+            'Signal alerts are not set up yet. Click to open Settings Credentials'
         );
     } else if (isPartial) {
         glance.title = 'Signal REST API is coming soon — click to open Settings';

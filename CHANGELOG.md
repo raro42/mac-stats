@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3467] - 2026-12-21
+
+### Fixed
+- Agent Ops Signal not-set glance aria now says **Signal alerts are not set up yet. Click to open Settings Credentials**. It used to join **Signal not set yet** with an em dash and **click to open Settings Credentials**. The Signal not-set glance hover already says **Signal alerts are not set up yet. Click to open Settings**. The Telegram probe-failed glance aria already says **Telegram probe failed. Click to open Settings Credentials**. The Telegram probe-failed glance hover already says **Telegram probe failed. Click to check credentials in Settings**.
+
 ## [0.1.3466] - 2026-12-21
 
 ### Fixed
