@@ -1,3 +1,21 @@
+## 2026-12-22 ~00:20 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=true (new calendar day 2026-12-22; recommended data-poster).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout-daily data-poster. Model select and dropdown still sat on 5% white lift while #chat-input / .chat-messages already rest on solid CRT #0b0b10. Not Quiet; not another Signal glance or keyboard-tip clone.
+- Shipped **v0.1.3470**: Data Poster AI Chat model select and dropdown rest on solid CRT #0b0b10. Focus fill matches #chat-input accent wash. Signal probe-failed glance hover still says Signal probe failed, then an em dash, then click to check Settings.
+- Ratchet keep @ 23e488f; push (UI theme CSS; Linux rack no /Applications install/kickstart).
+- Layout marked: data-poster (2026-12-22). Dark / neon / futuristic still DUE next layout day.
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: ensure-loops deferred this tick; no send.
+- Next fuel: Agent Ops Signal probe-failed glance hover still says Signal probe failed, then an em dash, then click to check Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3470
+
+- Data Poster AI Chat model select rests on solid CRT after Agent Ops Signal partial glance aria v0.1.3469. Select and dropdown used to sit on 5% white lift next to the solid composer and messages pane. Layout-daily data-poster for 2026-12-22. Signal probe-failed hover still uses an em dash. Not another Quiet-*/Empty-*/3470/discord clone.
+
 ## 2026-12-21 ~23:55 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).

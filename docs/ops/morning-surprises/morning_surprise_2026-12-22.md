@@ -14,13 +14,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-21 20:00 to 2026-12
 - **v0.1.3467**: Agent Ops Signal not-set glance aria now says **Signal alerts are not set up yet. Click to open Settings Credentials**. It used to join **Signal not set yet** with an em dash and **click to open Settings Credentials**. The Signal not-set glance hover already says **Signal alerts are not set up yet. Click to open Settings**. The Telegram probe-failed glance aria already says **Telegram probe failed. Click to open Settings Credentials**. The Telegram probe-failed glance hover already says **Telegram probe failed. Click to check credentials in Settings**.
 - **v0.1.3468**: Agent Ops Signal partial glance hover now says **Signal REST API is coming soon. Click to open Settings**. It used to join **Signal REST API is coming soon** with an em dash and **click to open Settings**. The Signal not-set glance aria already says **Signal alerts are not set up yet. Click to open Settings Credentials**. The Signal not-set glance hover already says **Signal alerts are not set up yet. Click to open Settings**. Partial glance aria still joins the glance line with an em dash.
 - **v0.1.3469**: Agent Ops Signal partial glance aria now says **Signal REST API is coming soon. Click to open Settings Credentials**. It used to join the glance line with an em dash and **click to open Settings Credentials**. The Signal partial glance hover already says **Signal REST API is coming soon. Click to open Settings**. The Signal not-set glance aria already says **Signal alerts are not set up yet. Click to open Settings Credentials**. The Signal not-set glance hover already says **Signal alerts are not set up yet. Click to open Settings**. Signal probe-failed glance hover still uses an em dash.
+- **v0.1.3470**: Data Poster AI Chat model select and dropdown now rest on solid CRT **#0b0b10**. They used to sit on a 5% white lift next to the solid composer and messages pane. Focus fill matches **#chat-input** (accent wash on the CRT shell). Signal probe-failed glance hover still uses an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops still stale on age).
-- Layout daily: due=false on 2026-12-21. Data Poster already marked today. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: leftover after v0.1.3468. Agent Ops Signal partial glance aria still used an em dash (not Quiet; not another 3468 or keyboard-tip clone).
+- Layout daily: due=true on 2026-12-22. Data Poster marked after v0.1.3470. Dark / neon / futuristic stay due next layout day.
+- Fuel latest tick: layout-daily data-poster. Model select still used a 5% white lift next to solid composer (not Quiet; not another Signal glance clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -28,6 +29,6 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-21 20:00 to 2026-12
 
 ## Next
 
-- Dark / neon / futuristic layout next layout day (quota used 2026-12-21 on data-poster).
+- Dark / neon / futuristic layout next layout day (quota used 2026-12-22 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
 - Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops Telegram not-configured glance hover should keep Telegram needs a bot token and chat id. Click to open Settings. Agent Ops Telegram not-configured glance aria should keep Telegram needs a bot token and chat id. Click to open Settings Credentials. Agent Ops Telegram partial glance hover should keep Telegram needs the missing field. Click to open Settings. Agent Ops Telegram partial glance aria should keep Telegram needs the missing field. Click to open Settings Credentials. Agent Ops Telegram probe-failed glance hover should keep Telegram probe failed. Click to check credentials in Settings. Agent Ops Telegram probe-failed glance aria should keep Telegram probe failed. Click to open Settings Credentials. Agent Ops Signal not-set glance hover should keep Signal alerts are not set up yet. Click to open Settings. Agent Ops Signal not-set glance aria should keep Signal alerts are not set up yet. Click to open Settings Credentials. Agent Ops Signal partial glance hover should keep Signal REST API is coming soon. Click to open Settings. Agent Ops Signal partial glance aria should keep Signal REST API is coming soon. Click to open Settings Credentials. Agent Ops Signal probe-failed glance hover still uses an em dash.
