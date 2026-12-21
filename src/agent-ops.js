@@ -4548,7 +4548,7 @@ function applyOpsSignalAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (isNotSetYet) {
-        glance.title = 'Signal alerts are not set up yet — click to open Settings';
+        glance.title = 'Signal alerts are not set up yet. Click to open Settings';
         glance.setAttribute(
             'aria-label',
             'Signal not set yet — click to open Settings Credentials'
