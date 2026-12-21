@@ -1,3 +1,20 @@
+## 2026-12-21 ~05:28 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3457. Agent Ops Mastodon partial glance hover still said Mastodon needs the missing field, then an em dash, then click to open Settings. Agent Ops Mastodon not-configured glance aria already closed. Not Quiet; not another 3457 or keyboard-tip clone.
+- Shipped **v0.1.3458**: Agent Ops Mastodon partial glance hover says Mastodon needs the missing field. Click to open Settings. Not-configured glance aria already says Mastodon needs a URL and access token. Click to open Settings Credentials. Not-configured glance hover already says Mastodon needs a URL and access token. Click to open Settings. Mastodon partial glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ 3c46dbb; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Tmeister / RShmider / Josh Ligon / fawadhsdev / SamVale29 already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Agent Ops Mastodon partial glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3458
+
+- Agent Ops Mastodon partial glance hover drops the em dash after Agent Ops Mastodon not-configured glance aria v0.1.3457. Hover used to say Mastodon needs the missing field, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Mastodon partial aria still uses an em dash. Not another Quiet-*/Empty-*/3458/discord clone.
+
 ## 2026-12-21 ~05:05 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
