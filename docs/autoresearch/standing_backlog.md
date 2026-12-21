@@ -1,3 +1,20 @@
+## 2026-12-21 ~03:07 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3451. Agent Ops Slack probe-failed hover still said Slack probe failed, then an em dash, then click to check credentials in Settings. Agent Ops Slack partial glance aria already closed. Not Quiet; not another 3451 or keyboard-tip clone.
+- Shipped **v0.1.3452**: Agent Ops Slack probe-failed glance hover says Slack probe failed. Click to check credentials in Settings. Partial glance aria already says Slack needs the webhook saved. Click to open Settings Credentials. Partial glance hover already says Slack needs the webhook saved. Click to open Settings. Probe-failed glance aria still joins the glance line with an em dash.
+- Ratchet keep @ 3b581b0; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Tmeister / RShmider / Josh Ligon / fawadhsdev / SamVale29 already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Agent Ops Slack probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3452
+
+- Agent Ops Slack probe-failed glance hover drops the em dash after Agent Ops Slack partial glance aria v0.1.3451. Hover used to say Slack probe failed, then an em dash, then click to check credentials in Settings. Layout-daily day quota used on data-poster. Probe-failed glance aria still uses an em dash. Mastodon probe-failed hover still uses an em dash. Not another Quiet-*/Empty-*/3452/discord clone.
+
 ## 2026-12-21 ~02:42 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
