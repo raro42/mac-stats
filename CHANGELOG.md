@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3460] - 2026-12-21
+
+### Fixed
+- Agent Ops Telegram not-configured glance hover now says **Telegram needs a bot token and chat id. Click to open Settings**. It used to join **Telegram needs bot token + chat id** with an em dash and **click to open Settings**. The Mastodon partial glance aria already says **Mastodon needs the missing field. Click to open Settings Credentials**. The Mastodon partial glance hover already says **Mastodon needs the missing field. Click to open Settings**. Not-configured glance aria still joins **Telegram not configured** with an em dash.
+
 ## [0.1.3459] - 2026-12-21
 
 ### Fixed
