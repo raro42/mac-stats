@@ -1,3 +1,21 @@
+## 2026-12-21 ~23:09 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3466. Agent Ops Signal not-set glance aria still joined Signal not set yet with an em dash, then click to open Settings Credentials. Agent Ops Signal not-set glance hover already closed. Not Quiet; not another 3466 or keyboard-tip clone.
+- Shipped **v0.1.3467**: Agent Ops Signal not-set glance aria says Signal alerts are not set up yet. Click to open Settings Credentials. Signal not-set glance hover already says Signal alerts are not set up yet. Click to open Settings. Telegram probe-failed glance aria already says Telegram probe failed. Click to open Settings Credentials. Telegram probe-failed glance hover already says Telegram probe failed. Click to check credentials in Settings. Signal partial glance hover still says Signal REST API is coming soon, then an em dash, then click to open Settings.
+- Ratchet keep @ c4c94b5; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- 23:00 backstop: overnight_git_flush clean; maybe_run_ci skip (already today); maybe_cut_github_release skip (already today).
+- X: ensure-loops live; notifications skim deferred this tick; no send.
+- Next fuel: Agent Ops Signal partial glance hover still says Signal REST API is coming soon, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3467
+
+- Agent Ops Signal not-set glance aria drops the em dash after Agent Ops Signal not-set glance hover v0.1.3466. Aria used to join Signal not set yet with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Signal partial hover still uses an em dash. Not another Quiet-*/Empty-*/3467/discord clone.
+
 ## 2026-12-21 ~22:50 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
