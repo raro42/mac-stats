@@ -4233,7 +4233,7 @@ function applyOpsTelegramAttentionGlanceState() {
         glance.title = 'Telegram probe failed. Click to check credentials in Settings';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to open Settings Credentials`
+            'Telegram probe failed. Click to open Settings Credentials'
         );
     }
 }
