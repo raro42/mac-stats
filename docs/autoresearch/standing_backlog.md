@@ -1,3 +1,21 @@
+## 2026-12-21 ~23:55 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3468. Agent Ops Signal partial glance aria still joined the glance line with an em dash, then click to open Settings Credentials. Agent Ops Signal partial glance hover already closed. Not Quiet; not another 3468 or keyboard-tip clone.
+- Shipped **v0.1.3469**: Agent Ops Signal partial glance aria says Signal REST API is coming soon. Click to open Settings Credentials. Partial glance hover already says Signal REST API is coming soon. Click to open Settings. Signal not-set glance aria already says Signal alerts are not set up yet. Click to open Settings Credentials. Signal not-set glance hover already says Signal alerts are not set up yet. Click to open Settings. Signal probe-failed glance hover still says Signal probe failed, then an em dash, then click to check Settings.
+- Ratchet keep @ ab26d43; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- 23:00 backstop: overnight_git_flush after ship; maybe_run_ci / maybe_cut_github_release as gated.
+- X: ensure-loops live; notifications skim deferred this tick; no send.
+- Next fuel: Agent Ops Signal probe-failed glance hover still says Signal probe failed, then an em dash, then click to check Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3469
+
+- Agent Ops Signal partial glance aria drops the em dash after Agent Ops Signal partial glance hover v0.1.3468. Aria used to join the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Signal probe-failed hover still uses an em dash. Not another Quiet-*/Empty-*/3469/discord clone.
+
 ## 2026-12-21 ~23:34 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
