@@ -1,3 +1,20 @@
+## 2026-12-21 ~05:52 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3458. Agent Ops Mastodon partial glance aria still joined the glance line with an em dash, then click to open Settings Credentials. Agent Ops Mastodon partial glance hover already closed. Not Quiet; not another 3458 or keyboard-tip clone.
+- Shipped **v0.1.3459**: Agent Ops Mastodon partial glance aria says Mastodon needs the missing field. Click to open Settings Credentials. Partial glance hover already says Mastodon needs the missing field. Click to open Settings. Not-configured glance aria already says Mastodon needs a URL and access token. Click to open Settings Credentials. Not-configured glance hover already says Mastodon needs a URL and access token. Click to open Settings. Telegram not-configured glance hover still says Telegram needs bot token + chat id, then an em dash, then click to open Settings.
+- Ratchet keep @ f2393a5; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Tmeister / RShmider / Josh Ligon / fawadhsdev / SamVale29 already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Agent Ops Telegram not-configured glance hover still says Telegram needs bot token + chat id, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3459
+
+- Agent Ops Mastodon partial glance aria drops the em dash after Agent Ops Mastodon partial glance hover v0.1.3458. Aria used to join the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Telegram not-configured hover still uses an em dash. Not another Quiet-*/Empty-*/3459/discord clone.
+
 ## 2026-12-21 ~05:28 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
