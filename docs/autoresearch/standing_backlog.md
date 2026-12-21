@@ -1,3 +1,20 @@
+## 2026-12-21 ~22:05 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3464. Agent Ops Telegram probe-failed glance aria still joined the glance line with an em dash, then click to open Settings Credentials. Agent Ops Telegram probe-failed glance hover already closed. Not Quiet; not another 3464 or keyboard-tip clone.
+- Shipped **v0.1.3465**: Agent Ops Telegram probe-failed glance aria says Telegram probe failed. Click to open Settings Credentials. Probe-failed glance hover already says Telegram probe failed. Click to check credentials in Settings. Partial glance aria already says Telegram needs the missing field. Click to open Settings Credentials. Partial glance hover already says Telegram needs the missing field. Click to open Settings. Signal not-set glance hover still says Signal alerts are not set up yet, then an em dash, then click to open Settings.
+- Ratchet keep @ 3747a85; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Alan/localllmrig already logged); Following skim skipped Opus 5.6 launch hype; no like; no send.
+- Next fuel: Agent Ops Signal not-set glance hover still says Signal alerts are not set up yet, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3465
+
+- Agent Ops Telegram probe-failed glance aria drops the em dash after Agent Ops Telegram probe-failed glance hover v0.1.3464. Aria used to join the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Signal not-set glance hover still uses an em dash. Not another Quiet-*/Empty-*/3465/discord clone.
+
 ## 2026-12-21 ~21:41 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
