@@ -1,3 +1,20 @@
+## 2026-12-21 ~05:05 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3456. Agent Ops Mastodon not-configured glance aria still joined Mastodon not configured with an em dash, then click to open Settings Credentials. Agent Ops Mastodon not-configured glance hover already closed. Not Quiet; not another 3456 or keyboard-tip clone.
+- Shipped **v0.1.3457**: Agent Ops Mastodon not-configured glance aria says Mastodon needs a URL and access token. Click to open Settings Credentials. Not-configured glance hover already says Mastodon needs a URL and access token. Click to open Settings. Probe-failed glance aria already says Mastodon probe failed. Click to open Settings Credentials. Probe-failed glance hover already says Mastodon probe failed. Click to check credentials in Settings. Mastodon partial glance hover still says Mastodon needs the missing field, then an em dash, then click to open Settings.
+- Ratchet keep @ 4d69e72; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Tmeister / RShmider / Josh Ligon / fawadhsdev / SamVale29 already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Agent Ops Mastodon partial glance hover still says Mastodon needs the missing field, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3457
+
+- Agent Ops Mastodon not-configured glance aria drops the em dash after Agent Ops Mastodon not-configured glance hover v0.1.3456. Aria used to join Mastodon not configured with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mastodon partial hover still uses an em dash. Mastodon partial aria still uses an em dash. Not another Quiet-*/Empty-*/3457/discord clone.
+
 ## 2026-12-21 ~04:41 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
