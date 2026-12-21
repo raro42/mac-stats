@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3464] - 2026-12-21
+
+### Fixed
+- Agent Ops Telegram probe-failed glance hover now says **Telegram probe failed. Click to check credentials in Settings**. It used to join **Telegram probe failed** with an em dash and **click to check credentials in Settings**. The partial glance aria already says **Telegram needs the missing field. Click to open Settings Credentials**. The partial glance hover already says **Telegram needs the missing field. Click to open Settings**. Probe-failed glance aria still joins the glance line with an em dash.
+
 ## [0.1.3463] - 2026-12-21
 
 ### Fixed

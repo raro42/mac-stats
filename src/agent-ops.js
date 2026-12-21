@@ -4230,7 +4230,7 @@ function applyOpsTelegramAttentionGlanceState() {
             'Telegram needs the missing field. Click to open Settings Credentials'
         );
     } else {
-        glance.title = 'Telegram probe failed — click to check credentials in Settings';
+        glance.title = 'Telegram probe failed. Click to check credentials in Settings';
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine} — click to open Settings Credentials`
