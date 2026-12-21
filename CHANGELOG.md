@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3468] - 2026-12-21
+
+### Fixed
+- Agent Ops Signal partial glance hover now says **Signal REST API is coming soon. Click to open Settings**. It used to join **Signal REST API is coming soon** with an em dash and **click to open Settings**. The Signal not-set glance aria already says **Signal alerts are not set up yet. Click to open Settings Credentials**. The Signal not-set glance hover already says **Signal alerts are not set up yet. Click to open Settings**. Partial glance aria still joins the glance line with an em dash.
+
 ## [0.1.3467] - 2026-12-21
 
 ### Fixed
