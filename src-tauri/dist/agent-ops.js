@@ -4387,7 +4387,7 @@ function applyOpsSlackAttentionGlanceState() {
             'Slack needs an incoming webhook URL. Click to open Settings Credentials'
         );
     } else if (isPartial) {
-        glance.title = 'Slack needs the webhook saved — click to open Settings';
+        glance.title = 'Slack needs the webhook saved. Click to open Settings';
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine} — click to open Settings Credentials`
