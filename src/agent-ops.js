@@ -4221,7 +4221,7 @@ function applyOpsTelegramAttentionGlanceState() {
         glance.title = 'Telegram needs a bot token and chat id. Click to open Settings';
         glance.setAttribute(
             'aria-label',
-            'Telegram not configured — click to open Settings Credentials'
+            'Telegram needs a bot token and chat id. Click to open Settings Credentials'
         );
     } else if (isPartial) {
         glance.title = 'Telegram needs the missing field — click to open Settings';
