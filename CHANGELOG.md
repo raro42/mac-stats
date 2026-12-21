@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3449] - 2026-12-21
+
+### Fixed
+- Agent Ops Slack glance aria now says **Slack needs an incoming webhook URL. Click to open Settings Credentials**. It used to join **Slack not configured** with an em dash and **click to open Settings Credentials**. The glance hover already says **Slack needs an incoming webhook URL. Click to open Settings**. Settings Credentials Slack glance hover already says **Slack needs an incoming webhook URL. Click to add it**. Settings Credentials Slack glance aria already says **Slack needs an incoming webhook URL. Click to focus the webhook field**.
+
 ## [0.1.3448] - 2026-12-21
 
 ### Fixed
