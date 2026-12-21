@@ -4224,7 +4224,7 @@ function applyOpsTelegramAttentionGlanceState() {
             'Telegram needs a bot token and chat id. Click to open Settings Credentials'
         );
     } else if (isPartial) {
-        glance.title = 'Telegram needs the missing field — click to open Settings';
+        glance.title = 'Telegram needs the missing field. Click to open Settings';
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine} — click to open Settings Credentials`
