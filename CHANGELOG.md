@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3452] - 2026-12-21
+
+### Fixed
+- Agent Ops Slack probe-failed glance hover now says **Slack probe failed. Click to check credentials in Settings**. It used to join **Slack probe failed** with an em dash and **click to check credentials in Settings**. The partial glance aria already says **Slack needs the webhook saved. Click to open Settings Credentials**. The partial glance hover already says **Slack needs the webhook saved. Click to open Settings**. Probe-failed glance aria still joins the glance line with an em dash.
+
 ## [0.1.3451] - 2026-12-21
 
 ### Fixed
