@@ -1,3 +1,20 @@
+## 2026-12-21 ~21:41 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3463. Agent Ops Telegram probe-failed glance hover still joined Telegram probe failed with an em dash, then click to check credentials in Settings. Agent Ops Telegram partial glance aria already closed. Not Quiet; not another 3463 or keyboard-tip clone.
+- Shipped **v0.1.3464**: Agent Ops Telegram probe-failed glance hover says Telegram probe failed. Click to check credentials in Settings. Partial glance aria already says Telegram needs the missing field. Click to open Settings Credentials. Partial glance hover already says Telegram needs the missing field. Click to open Settings. Not-configured glance aria already says Telegram needs a bot token and chat id. Click to open Settings Credentials. Telegram probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ 9637184; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Alan/localllmrig already logged); Following skim skipped Opus 5.6 launch hype; no like; no send.
+- Next fuel: Agent Ops Telegram probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3464
+
+- Agent Ops Telegram probe-failed glance hover drops the em dash after Agent Ops Telegram partial glance aria v0.1.3463. Hover used to say Telegram probe failed, then an em dash, then click to check credentials in Settings. Layout-daily day quota used on data-poster. Telegram probe-failed aria still uses an em dash. Not another Quiet-*/Empty-*/3464/discord clone.
+
 ## 2026-12-21 ~21:18 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
