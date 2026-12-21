@@ -1,3 +1,20 @@
+## 2026-12-22 ~00:45 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3470. Agent Ops Signal probe-failed glance hover still joined Signal probe failed with an em dash, then click to check Settings. Agent Ops Signal partial glance aria already closed. Not Quiet; not another 3470 or keyboard-tip clone.
+- Shipped **v0.1.3471**: Agent Ops Signal probe-failed glance hover says Signal probe failed. Click to check Settings. Partial glance aria already says Signal REST API is coming soon. Click to open Settings Credentials. Partial glance hover already says Signal REST API is coming soon. Click to open Settings. Signal probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ f448365; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: ensure-loops deferred this tick; no send.
+- Next fuel: Agent Ops Signal probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3471
+
+- Agent Ops Signal probe-failed glance hover drops the em dash after Data Poster AI Chat model select CRT v0.1.3470. Hover used to join Signal probe failed with an em dash, then click to check Settings. Layout-daily day quota used on data-poster. Signal probe-failed aria still uses an em dash. Not another Quiet-*/Empty-*/3471/discord clone.
+
 ## 2026-12-22 ~00:20 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
