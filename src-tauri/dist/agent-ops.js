@@ -4560,7 +4560,7 @@ function applyOpsSignalAttentionGlanceState() {
             'Signal REST API is coming soon. Click to open Settings Credentials'
         );
     } else {
-        glance.title = 'Signal probe failed — click to check Settings';
+        glance.title = 'Signal probe failed. Click to check Settings';
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine} — click to open Settings Credentials`
