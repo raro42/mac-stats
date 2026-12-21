@@ -1,3 +1,20 @@
+## 2026-12-21 ~01:13 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3446. Settings Credentials Slack glance aria still said Slack not set, then an em dash, then click to focus the webhook field. Settings Credentials Slack glance hover already closed. Not Quiet; not another 3446 or keyboard-tip clone.
+- Shipped **v0.1.3447**: Settings Credentials Slack glance aria says Slack needs an incoming webhook URL. Click to focus the webhook field. Glance hover already says Slack needs an incoming webhook URL. Click to add it. Telegram empty hover already says Telegram needs a bot token and chat id. Click to add them. Telegram empty aria already says Telegram needs a bot token and chat id. Click to focus the bot token field.
+- Ratchet keep @ 2879b72; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, logged new follower Tmeister (Enrique Chavez); RShmider / Josh Ligon / fawadhsdev already logged; Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Agent Ops Slack glance hover still says Slack needs an incoming webhook URL, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3447
+
+- Settings Credentials Slack glance aria drops the em dash after Settings Credentials Slack glance hover v0.1.3446. Aria used to say Slack not set, then an em dash, then click to focus the webhook field. Layout-daily day quota used on data-poster. Agent Ops Slack glance hover still uses an em dash. Agent Ops Slack glance aria still uses an em dash. Not another Quiet-*/Empty-*/3447/discord clone.
+
 ## 2026-12-21 ~00:49 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
