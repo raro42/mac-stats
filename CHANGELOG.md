@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3455] - 2026-12-21
+
+### Fixed
+- Agent Ops Mastodon probe-failed glance aria now says **Mastodon probe failed. Click to open Settings Credentials**. It used to join the glance line with an em dash and **click to open Settings Credentials**. The probe-failed glance hover already says **Mastodon probe failed. Click to check credentials in Settings**. The Slack probe-failed glance aria already says **Slack probe failed. Click to open Settings Credentials**. The Slack probe-failed glance hover already says **Slack probe failed. Click to check credentials in Settings**.
+
 ## [0.1.3454] - 2026-12-21
 
 ### Fixed
