@@ -1,3 +1,20 @@
+## 2026-12-21 ~02:20 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3449. Agent Ops Slack partial glance hover still said Slack needs the webhook saved, then an em dash, then click to open Settings. Agent Ops Slack glance aria already closed. Not Quiet; not another 3449 or keyboard-tip clone.
+- Shipped **v0.1.3450**: Agent Ops Slack partial glance hover says Slack needs the webhook saved. Click to open Settings. Glance hover already says Slack needs an incoming webhook URL. Click to open Settings. Glance aria already says Slack needs an incoming webhook URL. Click to open Settings Credentials. Partial glance aria still joins the glance line with an em dash.
+- Ratchet keep @ ad8e119; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Tmeister / RShmider / Josh Ligon / fawadhsdev / SamVale29 already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Agent Ops Slack partial glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3450
+
+- Agent Ops Slack partial glance hover drops the em dash after Agent Ops Slack glance aria v0.1.3449. Hover used to say Slack needs the webhook saved, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Agent Ops Slack partial glance aria still uses an em dash. Slack probe-failed hover still uses an em dash. Not another Quiet-*/Empty-*/3450/discord clone.
+
 ## 2026-12-21 ~01:58 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
