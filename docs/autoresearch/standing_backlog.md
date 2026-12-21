@@ -1,3 +1,21 @@
+## 2026-12-21 ~23:34 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3467. Agent Ops Signal not-set glance aria already closed. Agent Ops Signal partial glance hover still joined Signal REST API is coming soon with an em dash, then click to open Settings. Not Quiet; not another 3467 or keyboard-tip clone.
+- Shipped **v0.1.3468**: Agent Ops Signal partial glance hover says Signal REST API is coming soon. Click to open Settings. Signal not-set glance aria already says Signal alerts are not set up yet. Click to open Settings Credentials. Signal not-set glance hover already says Signal alerts are not set up yet. Click to open Settings. Signal partial glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ 4ac2db6; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- 23:00 backstop: overnight_git_flush clean; maybe_run_ci skip (already today); maybe_cut_github_release skip (already today).
+- X: ensure-loops live; notifications skim deferred this tick; no send.
+- Next fuel: Agent Ops Signal partial glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3468
+
+- Agent Ops Signal partial glance hover drops the em dash after Agent Ops Signal not-set glance aria v0.1.3467. Hover used to join Signal REST API is coming soon with an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Signal partial aria still uses an em dash. Not another Quiet-*/Empty-*/3468/discord clone.
+
 ## 2026-12-21 ~23:09 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
