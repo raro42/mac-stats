@@ -4390,7 +4390,7 @@ function applyOpsSlackAttentionGlanceState() {
         glance.title = 'Slack needs the webhook saved. Click to open Settings';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to open Settings Credentials`
+            'Slack needs the webhook saved. Click to open Settings Credentials'
         );
     } else {
         glance.title = 'Slack probe failed — click to check credentials in Settings';
