@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3457] - 2026-12-21
+
+### Fixed
+- Agent Ops Mastodon not-configured glance aria now says **Mastodon needs a URL and access token. Click to open Settings Credentials**. It used to join **Mastodon not configured** with an em dash and **click to open Settings Credentials**. The not-configured glance hover already says **Mastodon needs a URL and access token. Click to open Settings**. The Mastodon probe-failed glance aria already says **Mastodon probe failed. Click to open Settings Credentials**. The Mastodon probe-failed glance hover already says **Mastodon probe failed. Click to check credentials in Settings**.
+
 ## [0.1.3456] - 2026-12-21
 
 ### Fixed

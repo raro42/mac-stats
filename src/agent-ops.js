@@ -4060,7 +4060,7 @@ function applyOpsMastodonAttentionGlanceState() {
         glance.title = 'Mastodon needs a URL and access token. Click to open Settings';
         glance.setAttribute(
             'aria-label',
-            'Mastodon not configured — click to open Settings Credentials'
+            'Mastodon needs a URL and access token. Click to open Settings Credentials'
         );
     } else if (isPartial) {
         glance.title = 'Mastodon needs the missing field — click to open Settings';
