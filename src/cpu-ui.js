@@ -2368,7 +2368,7 @@
     glance.title = "Slack needs an incoming webhook URL. Click to add it";
     glance.setAttribute(
       "aria-label",
-      "Slack not set — click to focus the webhook field"
+      "Slack needs an incoming webhook URL. Click to focus the webhook field"
     );
   }
 
