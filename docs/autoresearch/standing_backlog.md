@@ -1,3 +1,20 @@
+## 2026-12-21 ~01:58 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 96d).
+- Layout daily: due=false (data-poster marked 2026-12-21; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3448. Agent Ops Slack glance aria still said Slack not configured, then an em dash, then click to open Settings Credentials. Agent Ops Slack glance hover already closed. Not Quiet; not another 3448 or keyboard-tip clone.
+- Shipped **v0.1.3449**: Agent Ops Slack glance aria says Slack needs an incoming webhook URL. Click to open Settings Credentials. Glance hover already says Slack needs an incoming webhook URL. Click to open Settings. Settings Credentials Slack glance hover already says Slack needs an incoming webhook URL. Click to add it. Settings Credentials Slack glance aria already says Slack needs an incoming webhook URL. Click to focus the webhook field. Partial glance hover still says Slack needs the webhook saved, then an em dash, then click to open Settings.
+- Ratchet keep @ 304c57e; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-21 + archive.
+- X: ensure-loops live; notifications skim, no new follower (Tmeister / RShmider / Josh Ligon / fawadhsdev / SamVale29 already logged); Following skim skipped connect/promo/polls; no like; no send.
+- Next fuel: Agent Ops Slack partial glance hover still says Slack needs the webhook saved, then an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3449
+
+- Agent Ops Slack glance aria drops the em dash after Agent Ops Slack glance hover v0.1.3448. Aria used to say Slack not configured, then an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Agent Ops Slack partial glance hover still uses an em dash. Agent Ops Slack partial glance aria still uses an em dash. Not another Quiet-*/Empty-*/3449/discord clone.
+
 ## 2026-12-21 ~01:35 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 96d).
