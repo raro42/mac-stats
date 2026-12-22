@@ -1,3 +1,16 @@
+## 2026-12-22 ~23:13 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3493. Agent Ops Redmine attention glance aria still joined the glance line with an em dash, then click to open Redmine agent preview. Not Quiet; not another 3493 or keyboard-tip clone.
+- Shipped **v0.1.3494**: Agent Ops Redmine attention glance aria says the live glance line, then Click to open Redmine agent preview. Redmine glance hover still says Open Agents · preview Redmine agent. Discord attention glance aria already says the live glance line, then Click to preview Discord gateway on Runs. Collapsed Discord glance aria still joins the glance line with an em dash, then click to expand and preview gateway.
+- Ratchet keep @ dfb4633; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi already logged); Following skim skipped AutoMerge warranty promo / SaaStr Ask10k promo / Local LLM Leaderboard launch / JosephJacks biology reverse-engineer claim / Naval AI consciousness / GergelyOrosz Anthropic constitution rant / BasedTorba constitution rant; like controls not visible; no like; no send.
+- Next fuel: Agent Ops collapsed Discord glance aria still joins the glance line with an em dash, then click to expand and preview gateway. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-22 ~22:51 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
