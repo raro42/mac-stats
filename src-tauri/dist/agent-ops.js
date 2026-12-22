@@ -3632,7 +3632,7 @@ function applyOpsMcpAttentionGlanceState() {
         glance.title = 'MCP needs an HTTP/SSE URL or stdio cmd|args. Click to open Settings';
         glance.setAttribute(
             'aria-label',
-            'MCP not configured — click to open Settings Credentials'
+            'MCP needs an HTTP/SSE URL or stdio cmd|args. Click to open Settings Credentials'
         );
     } else {
         glance.title = 'MCP probe failed — click to check URL or stdio in Settings';
