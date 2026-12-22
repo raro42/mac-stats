@@ -4563,7 +4563,7 @@ function applyOpsSignalAttentionGlanceState() {
         glance.title = 'Signal probe failed. Click to check Settings';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to open Settings Credentials`
+            'Signal probe failed. Click to open Settings Credentials'
         );
     }
 }

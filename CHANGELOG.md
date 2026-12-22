@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3472] - 2026-12-22
+
+### Fixed
+- Agent Ops Signal probe-failed glance aria now says **Signal probe failed. Click to open Settings Credentials**. It used to join the glance line with an em dash and **click to open Settings Credentials**. The Signal probe-failed glance hover already says **Signal probe failed. Click to check Settings**. The Signal partial glance aria already says **Signal REST API is coming soon. Click to open Settings Credentials**. The Signal partial glance hover already says **Signal REST API is coming soon. Click to open Settings**. Brave Search probe-failed glance hover still uses an em dash.
+
 ## [0.1.3471] - 2026-12-22
 
 ### Fixed
