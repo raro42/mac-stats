@@ -3493,7 +3493,7 @@ function applyOpsBrowserAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (parsed.pathMissing || parsed.glanceLine.includes('Not set')) {
-        glance.title = 'Browser needs a Chromium executable — click to open Settings';
+        glance.title = 'Browser needs a Chromium executable. Click to open Settings';
         glance.setAttribute(
             'aria-label',
             'Browser not configured — click to open Settings Credentials'
