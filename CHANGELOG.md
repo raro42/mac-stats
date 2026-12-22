@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3489] - 2026-12-22
+
+### Fixed
+- Agent Ops Perplexity Search not-configured glance hover now says **Perplexity Search needs an API key. Click to open Settings**. It used to join **Perplexity Search needs an API key** with an em dash and **click to open Settings**. The Cursor agent probe-failed glance aria already says **Cursor agent probe failed. Click to open Settings Credentials**. Perplexity Search not-configured glance aria still uses an em dash.
+
 ## [0.1.3488] - 2026-12-22
 
 ### Fixed

@@ -3907,7 +3907,7 @@ function applyOpsPerplexityAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (parsed.st === 'notconfigured') {
-        glance.title = 'Perplexity Search needs an API key — click to open Settings';
+        glance.title = 'Perplexity Search needs an API key. Click to open Settings';
         glance.setAttribute(
             'aria-label',
             'Perplexity Search not configured — click to open Settings Credentials'
