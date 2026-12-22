@@ -1,3 +1,16 @@
+## 2026-12-22 ~22:04 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3490. Agent Ops Perplexity probe-failed glance hover still joined Perplexity probe failed with an em dash, then click to check API key in Settings. Not Quiet; not another 3490 or keyboard-tip clone.
+- Shipped **v0.1.3491**: Agent Ops Perplexity probe-failed glance hover says Perplexity probe failed. Click to check API key in Settings. Perplexity Search not-configured glance aria already says Perplexity Search needs an API key. Click to open Settings Credentials. Perplexity probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ d88147a; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi already logged); Following skim skipped Aaron Levie software future / Boris Cherny software era / YC age rant / Emad wot / Amanda Askell Claude constitution / indie app promo question / distributed systems agents talk / holiday customers / LangChain Grok safety report; no like; no send.
+- Next fuel: Agent Ops Perplexity probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-22 ~21:41 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
