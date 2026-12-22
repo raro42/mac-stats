@@ -1,3 +1,20 @@
+## 2026-12-22 ~01:05 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3471. Agent Ops Signal probe-failed glance aria still joined the glance line with an em dash, then click to open Settings Credentials. Agent Ops Signal probe-failed glance hover already closed. Not Quiet; not another 3471 or keyboard-tip clone.
+- Shipped **v0.1.3472**: Agent Ops Signal probe-failed glance aria says Signal probe failed. Click to open Settings Credentials. Probe-failed glance hover already says Signal probe failed. Click to check Settings. Partial glance aria already says Signal REST API is coming soon. Click to open Settings Credentials. Partial glance hover already says Signal REST API is coming soon. Click to open Settings. Brave Search probe-failed glance hover still says Brave Search probe failed, then an em dash, then click to check API key in Settings.
+- Ratchet keep @ 44e6a77; ship landed via overnight_git_flush race (message Flush pending work) then push already on origin (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: ensure-loops deferred this tick; no send.
+- Next fuel: Agent Ops Brave Search probe-failed glance hover still says Brave Search probe failed, then an em dash, then click to check API key in Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3472
+
+- Agent Ops Signal probe-failed glance aria drops the em dash after Signal probe-failed glance hover v0.1.3471. Aria used to join the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Brave Search probe-failed hover still uses an em dash. Not another Quiet-*/Empty-*/3472/discord clone.
+
 ## 2026-12-22 ~00:45 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).

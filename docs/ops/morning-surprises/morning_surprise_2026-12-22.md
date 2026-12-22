@@ -16,20 +16,22 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-21 20:00 to 2026-12
 - **v0.1.3469**: Agent Ops Signal partial glance aria now says **Signal REST API is coming soon. Click to open Settings Credentials**. It used to join the glance line with an em dash and **click to open Settings Credentials**. The Signal partial glance hover already says **Signal REST API is coming soon. Click to open Settings**. The Signal not-set glance aria already says **Signal alerts are not set up yet. Click to open Settings Credentials**. The Signal not-set glance hover already says **Signal alerts are not set up yet. Click to open Settings**. Signal probe-failed glance hover still uses an em dash.
 - **v0.1.3470**: Data Poster AI Chat model select and dropdown now rest on solid CRT **#0b0b10**. They used to sit on a 5% white lift next to the solid composer and messages pane. Focus fill matches **#chat-input** (accent wash on the CRT shell). Signal probe-failed glance hover still uses an em dash.
 - **v0.1.3471**: Agent Ops Signal probe-failed glance hover now says **Signal probe failed. Click to check Settings**. It used to join **Signal probe failed** with an em dash and **click to check Settings**. The Signal partial glance aria already says **Signal REST API is coming soon. Click to open Settings Credentials**. The Signal partial glance hover already says **Signal REST API is coming soon. Click to open Settings**. Signal probe-failed glance aria still joins the glance line with an em dash.
+- **v0.1.3472**: Agent Ops Signal probe-failed glance aria now says **Signal probe failed. Click to open Settings Credentials**. It used to join the glance line with an em dash and **click to open Settings Credentials**. The Signal probe-failed glance hover already says **Signal probe failed. Click to check Settings**. The Signal partial glance aria already says **Signal REST API is coming soon. Click to open Settings Credentials**. The Signal partial glance hover already says **Signal REST API is coming soon. Click to open Settings**. Brave Search probe-failed glance hover still uses an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops still stale on age).
 - Layout daily: due=false after data-poster marked 2026-12-22. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: Agent Ops Signal probe-failed glance hover still used an em dash after v0.1.3470 (not Quiet; not another data-poster clone).
+- Fuel latest tick: Agent Ops Signal probe-failed glance aria still used an em dash after v0.1.3471 (not Quiet; not another Signal hover clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
+- Ship commit message raced overnight_git_flush (Flush pending work) while verify was finishing; tree stayed clean on origin.
 - X: loops deferred this tick. No send.
 
 ## Next
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-22 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops Signal probe-failed glance hover should keep Signal probe failed. Click to check Settings. Agent Ops Signal probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops Signal probe-failed glance aria should keep Signal probe failed. Click to open Settings Credentials. Agent Ops Brave Search probe-failed glance hover still says Brave Search probe failed, then an em dash, then click to check API key in Settings.
