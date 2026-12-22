@@ -2540,6 +2540,8 @@ body {
 }
 
 /* Opaque wash — glass alpha stays in Graphics and Media (#14). */
+/* Resting shell was 4% currentColor lift while #chat-input / .chat-messages
+ * already sit on solid CRT #0b0b10 — composer bar must match solid-field (#14 / layout-daily). */
 .chat-input-container {
   display: flex;
   gap: 8px;
@@ -2547,7 +2549,7 @@ body {
   padding: 8px;
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, currentColor 12%, #0b0b10);
-  background: color-mix(in srgb, currentColor 4%, #0b0b10);
+  background: #0b0b10;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
