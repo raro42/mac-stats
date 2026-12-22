@@ -3773,7 +3773,7 @@ function applyOpsCursorAttentionGlanceState() {
             'Cursor agent needs cursor-agent on PATH or a binary path. Click to open Settings Credentials'
         );
     } else {
-        glance.title = 'Cursor agent probe failed — click to check binary path in Settings';
+        glance.title = 'Cursor agent probe failed. Click to check binary path in Settings';
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine} — click to open Settings Credentials`
