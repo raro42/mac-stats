@@ -1,3 +1,16 @@
+## 2026-12-23 ~00:02 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=true after midnight (today=2026-12-23; data-poster / dark / neon / futuristic DUE). This tick already started the leftover aria fix while the calendar day was still 2026-12-22.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3495. Agent Ops collapsed Discord glance aria, when Discord is Ready, still joined the glance line with an em dash, then click to expand and preview. Not Quiet; not another 3495 or keyboard-tip clone.
+- Shipped **v0.1.3496**: Agent Ops collapsed Discord glance aria, when Discord is Ready, says the live glance line, then Click to expand and preview. Reconnecting collapsed glance aria already says the live glance line, then Click to expand and preview gateway. Collapsed Discord glance aria when Discord is offline still joins the glance line with an em dash.
+- Ratchet keep @ 89cf5a5; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi already logged); Following skim skipped ollama Clef 2 promo / nabendu82 connect spam / Opus 5.6 usage rant / Anthropic encryption listicle / Tom Reilly physics demo; like controls not visible; no like; no send.
+- Next fuel: layout daily data-poster on 2026-12-23 (new calendar day). If Mac still unreachable, leftover collapsed Discord glance aria when Discord is offline still joins the glance line with an em dash. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-22 ~23:35 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
