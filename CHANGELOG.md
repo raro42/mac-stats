@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3495] - 2026-12-22
+
+### Fixed
+- Agent Ops collapsed Discord glance aria, when Discord is reconnecting, now says the live glance line, then **Click to expand and preview gateway**. It used to join the glance line with an em dash and **click to expand and preview gateway**. The Discord attention glance aria already says the live glance line, then **Click to preview Discord gateway on Runs**. Collapsed Discord glance aria when Discord is Ready still joins the glance line with an em dash.
+
 ## [0.1.3494] - 2026-12-22
 
 ### Fixed

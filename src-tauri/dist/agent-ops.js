@@ -5263,7 +5263,7 @@ function syncOpsCollapsedGlance() {
         glance.title = `Open Agent Ops — Discord reconnect noise${chainHint}`;
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to expand and preview gateway${chainAria}`
+            `${parsed.glanceLine}. Click to expand and preview gateway${chainAria}`
         );
     } else if (parsed.wash === 'ready') {
         glance.title = `Show Agent Ops Discord gateway${chainHint}`;
