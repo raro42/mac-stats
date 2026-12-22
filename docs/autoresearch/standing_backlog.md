@@ -1,3 +1,20 @@
+## 2026-12-22 ~05:15 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3482. Agent Ops MCP probe-failed glance hover still joined MCP probe failed with an em dash, then click to check URL or stdio in Settings. Not Quiet; not another 3482 or keyboard-tip clone.
+- Shipped **v0.1.3483**: Agent Ops MCP probe-failed glance hover says MCP probe failed. Click to check URL or stdio in Settings. MCP not-configured glance aria already says MCP needs an HTTP/SSE URL or stdio cmd|args. Click to open Settings Credentials. MCP probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ 85f318e; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: loops already live; notifications skim deferred until after ship; no send.
+- Next fuel: Agent Ops MCP probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3483
+
+- Agent Ops MCP probe-failed glance hover drops the em dash after MCP not-configured glance aria v0.1.3482. Hover used to join MCP probe failed with an em dash, then click to check URL or stdio in Settings. Layout-daily day quota used on data-poster. MCP probe-failed aria still uses an em dash. Not another Quiet-*/Empty-*/3483/discord clone.
+
 ## 2026-12-22 ~04:50 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
