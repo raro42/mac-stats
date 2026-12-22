@@ -5269,7 +5269,7 @@ function syncOpsCollapsedGlance() {
         glance.title = `Show Agent Ops Discord gateway${chainHint}`;
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to expand and preview${chainAria}`
+            `${parsed.glanceLine}. Click to expand and preview${chainAria}`
         );
     } else {
         glance.title = `Show Agent Ops${chainHint}`;
