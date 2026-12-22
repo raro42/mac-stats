@@ -3916,7 +3916,7 @@ function applyOpsPerplexityAttentionGlanceState() {
         glance.title = 'Perplexity probe failed. Click to check API key in Settings';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to open Settings Credentials`
+            'Perplexity probe failed. Click to open Settings Credentials'
         );
     }
 }
