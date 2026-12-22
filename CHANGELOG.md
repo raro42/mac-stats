@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3479] - 2026-12-22
+
+### Fixed
+- Agent Ops Browser probe-failed glance hover now says **Browser (CDP) probe failed. Click to check path and port in Settings**. It used to join **Browser (CDP) probe failed** with an em dash and **click to check path and port in Settings**. Browser probe-failed glance aria still uses an em dash.
+
 ## [0.1.3478] - 2026-12-22
 
 ### Fixed
