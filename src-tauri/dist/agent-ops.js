@@ -3767,7 +3767,7 @@ function applyOpsCursorAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (parsed.st === 'notconfigured') {
-        glance.title = 'Cursor agent needs cursor-agent on PATH or a binary path — click to open Settings';
+        glance.title = 'Cursor agent needs cursor-agent on PATH or a binary path. Click to open Settings';
         glance.setAttribute(
             'aria-label',
             'Cursor agent not configured — click to open Settings Credentials'

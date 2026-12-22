@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3485] - 2026-12-22
+
+### Fixed
+- Agent Ops Cursor agent not-configured glance hover now says **Cursor agent needs cursor-agent on PATH or a binary path. Click to open Settings**. It used to join **Cursor agent needs cursor-agent on PATH or a binary path** with an em dash and **click to open Settings**. The MCP probe-failed glance aria already says **MCP probe failed. Click to open Settings Credentials**. Cursor agent not-configured glance aria still uses an em dash.
+
 ## [0.1.3484] - 2026-12-22
 
 ### Fixed
