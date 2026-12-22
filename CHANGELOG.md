@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3483] - 2026-12-22
+
+### Fixed
+- Agent Ops MCP probe-failed glance hover now says **MCP probe failed. Click to check URL or stdio in Settings**. It used to join **MCP probe failed** with an em dash and **click to check URL or stdio in Settings**. The MCP not-configured glance aria already says **MCP needs an HTTP/SSE URL or stdio cmd|args. Click to open Settings Credentials**. MCP probe-failed glance aria still uses an em dash.
+
 ## [0.1.3482] - 2026-12-22
 
 ### Fixed
