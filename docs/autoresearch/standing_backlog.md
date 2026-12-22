@@ -1,3 +1,16 @@
+## 2026-12-22 ~20:10 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 98d).
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3485. Agent Ops Cursor agent not-configured glance aria still joined Cursor agent not configured with an em dash, then click to open Settings Credentials. Not Quiet; not another 3485 or keyboard-tip clone.
+- Shipped **v0.1.3486**: Agent Ops Cursor agent not-configured glance aria says Cursor agent needs cursor-agent on PATH or a binary path. Click to open Settings Credentials. Cursor agent not-configured glance hover already says Cursor agent needs cursor-agent on PATH or a binary path. Click to open Settings. Cursor agent probe-failed glance hover still joins Cursor agent probe failed with an em dash, then click to check binary path in Settings.
+- Ratchet keep @ a60b2b6; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower; Following skim skipped Anthropic rant/Juno Band promo/Windows listicle/Shane Mac MCP promo/Perplexity Windows promo; no like; no send.
+- Next fuel: Agent Ops Cursor agent probe-failed glance hover still joins Cursor agent probe failed with an em dash, then click to check binary path in Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
 ## 2026-12-22 ~06:02 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
