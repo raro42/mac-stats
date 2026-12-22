@@ -3776,7 +3776,7 @@ function applyOpsCursorAttentionGlanceState() {
         glance.title = 'Cursor agent probe failed. Click to check binary path in Settings';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to open Settings Credentials`
+            'Cursor agent probe failed. Click to open Settings Credentials'
         );
     }
 }

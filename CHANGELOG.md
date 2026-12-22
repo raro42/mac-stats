@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3488] - 2026-12-22
+
+### Fixed
+- Agent Ops Cursor agent probe-failed glance aria now says **Cursor agent probe failed. Click to open Settings Credentials**. It used to join the glance line with an em dash and **click to open Settings Credentials**. The Cursor agent probe-failed glance hover already says **Cursor agent probe failed. Click to check binary path in Settings**. The Cursor agent not-configured glance aria already says **Cursor agent needs cursor-agent on PATH or a binary path. Click to open Settings Credentials**. Perplexity glance copy still uses an em dash.
+
 ## [0.1.3487] - 2026-12-22
 
 ### Fixed
