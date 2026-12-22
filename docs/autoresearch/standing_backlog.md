@@ -1,3 +1,16 @@
+## 2026-12-22 ~22:51 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3492. Agent Ops Discord attention glance aria still joined the glance line with an em dash, then click to preview Discord gateway on Runs. Not Quiet; not another 3492 or keyboard-tip clone.
+- Shipped **v0.1.3493**: Agent Ops Discord attention glance aria says the live glance line, then Click to preview Discord gateway on Runs. Discord glance hover still says Open Runs · preview Discord gateway. Perplexity probe-failed glance aria already says Perplexity probe failed. Click to open Settings Credentials. Redmine glance aria still joins the glance line with an em dash, then click to open Redmine agent preview.
+- Ratchet keep @ e426912; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi already logged); Following skim skipped ashxhart GPU inference promo / TarunShipIt subscription-app count / GergelyOrosz Anthropic constitution rant / testRigor promo / PaulKlay free-alternatives list; like controls not visible; no like; no send.
+- Next fuel: Agent Ops Redmine glance aria still joins the glance line with an em dash, then click to open Redmine agent preview. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-22 ~22:27 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
