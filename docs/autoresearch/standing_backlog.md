@@ -1,3 +1,20 @@
+## 2026-12-22 ~01:27 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3472. Agent Ops Brave Search probe-failed glance hover still joined Brave Search probe failed with an em dash, then click to check API key in Settings. Not Quiet; not another 3472 or keyboard-tip clone.
+- Shipped **v0.1.3473**: Agent Ops Brave Search probe-failed glance hover says Brave Search probe failed. Click to check API key in Settings. Brave Search probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ d8aa868; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: ensure-loops deferred this tick; no send.
+- Next fuel: Agent Ops Brave Search probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3473
+
+- Agent Ops Brave Search probe-failed glance hover drops the em dash after Signal probe-failed glance aria v0.1.3472. Hover used to join Brave Search probe failed with an em dash, then click to check API key in Settings. Layout-daily day quota used on data-poster. Brave Search probe-failed aria still uses an em dash. Not another Quiet-*/Empty-*/3473/discord clone.
+
 ## 2026-12-22 ~01:05 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
