@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3481] - 2026-12-22
+
+### Fixed
+- Agent Ops MCP not-configured glance hover now says **MCP needs an HTTP/SSE URL or stdio cmd|args. Click to open Settings**. It used to join **MCP needs an HTTP/SSE URL or stdio cmd|args** with an em dash and **click to open Settings**. The Browser probe-failed glance aria already says **Browser (CDP) probe failed. Click to open Settings Credentials**. MCP not-configured glance aria still uses an em dash.
+
 ## [0.1.3480] - 2026-12-22
 
 ### Fixed

@@ -3629,7 +3629,7 @@ function applyOpsMcpAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (parsed.st === 'notconfigured') {
-        glance.title = 'MCP needs an HTTP/SSE URL or stdio cmd|args — click to open Settings';
+        glance.title = 'MCP needs an HTTP/SSE URL or stdio cmd|args. Click to open Settings';
         glance.setAttribute(
             'aria-label',
             'MCP not configured — click to open Settings Credentials'
