@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3494] - 2026-12-22
+
+### Fixed
+- Agent Ops Redmine attention glance aria now says the live glance line, then **Click to open Redmine agent preview**. It used to join the glance line with an em dash and **click to open Redmine agent preview**. The Redmine glance hover still says **Open Agents · preview Redmine agent**. The Redmine not-configured glance aria already says **Redmine needs a URL and API key. Click to open Settings Credentials**. Collapsed Discord glance aria still joins the glance line with an em dash.
+
 ## [0.1.3493] - 2026-12-22
 
 ### Fixed

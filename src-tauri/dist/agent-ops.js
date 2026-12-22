@@ -3060,7 +3060,7 @@ function applyOpsRedmineAttentionGlanceState() {
         glance.title = 'Open Agents · preview Redmine agent';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to open Redmine agent preview`
+            `${parsed.glanceLine}. Click to open Redmine agent preview`
         );
     }
 }
