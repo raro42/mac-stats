@@ -1,3 +1,16 @@
+## 2026-12-22 ~22:27 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3491. Agent Ops Perplexity probe-failed glance aria still joined the glance line with an em dash, then click to open Settings Credentials. Not Quiet; not another 3491 or keyboard-tip clone.
+- Shipped **v0.1.3492**: Agent Ops Perplexity probe-failed glance aria says Perplexity probe failed. Click to open Settings Credentials. Perplexity probe-failed glance hover already says Perplexity probe failed. Click to check API key in Settings. Perplexity Search not-configured glance aria already says Perplexity Search needs an API key. Click to open Settings Credentials. Discord glance aria still joins the glance line with an em dash, then click to preview Discord gateway on Runs.
+- Ratchet keep @ f7720d2; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi already logged); Following skim skipped KettlebellDan data centers / XecutiveM follow promo / free-alternatives list / SaaStr CRM / Copycat Cafe App Store / Mistral science access; no like; no send.
+- Next fuel: Agent Ops Discord attention glance aria still joins the glance line with an em dash, then click to preview Discord gateway on Runs. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-22 ~22:04 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
