@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3475] - 2026-12-22
+
+### Fixed
+- Agent Ops Brave Search not-configured glance aria now says **Brave Search needs an API key. Click to open Settings Credentials**. It used to join **Brave Search not configured** with an em dash and **click to open Settings Credentials**. Brave Search not-configured glance hover still uses an em dash.
+
 ## [0.1.3474] - 2026-12-22
 
 ### Fixed

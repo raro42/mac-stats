@@ -3350,7 +3350,7 @@ function applyOpsBraveAttentionGlanceState() {
         glance.title = 'Brave Search needs an API key — click to open Settings';
         glance.setAttribute(
             'aria-label',
-            'Brave Search not configured — click to open Settings Credentials'
+            'Brave Search needs an API key. Click to open Settings Credentials'
         );
     } else {
         glance.title = 'Brave Search probe failed. Click to check API key in Settings';
