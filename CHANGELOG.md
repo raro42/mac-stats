@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3474] - 2026-12-22
+
+### Fixed
+- Agent Ops Brave Search probe-failed glance aria now says **Brave Search probe failed. Click to open Settings Credentials**. It used to join the glance line with an em dash and **click to open Settings Credentials**. The Brave Search probe-failed glance hover already says **Brave Search probe failed. Click to check API key in Settings**. Brave Search not-configured glance aria still uses an em dash.
+
 ## [0.1.3473] - 2026-12-22
 
 ### Fixed
