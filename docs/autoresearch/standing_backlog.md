@@ -1,3 +1,20 @@
+## 2026-12-22 ~02:56 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3476. Agent Ops Browser not-configured glance hover still joined Browser needs a Chromium executable with an em dash, then click to open Settings. Not Quiet; not another 3476 or keyboard-tip clone.
+- Shipped **v0.1.3477**: Agent Ops Browser not-configured glance hover says Browser needs a Chromium executable. Click to open Settings. Browser not-configured glance aria still joins Browser not configured with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ 3bfad5b; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: ensure-loops deferred this tick; no send.
+- Next fuel: Agent Ops Browser not-configured glance aria still joins Browser not configured with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3477
+
+- Agent Ops Browser not-configured glance hover drops the em dash after Brave Search not-configured glance hover v0.1.3476. Hover used to join Browser needs a Chromium executable with an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Browser not-configured aria still uses an em dash. Not another Quiet-*/Empty-*/3477/discord clone.
+
 ## 2026-12-22 ~02:34 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).

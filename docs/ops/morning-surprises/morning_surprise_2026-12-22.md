@@ -22,12 +22,13 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-21 20:00 to 2026-12
 - **v0.1.3475**: Agent Ops Brave Search not-configured glance aria now says **Brave Search needs an API key. Click to open Settings Credentials**. It used to join **Brave Search not configured** with an em dash and **click to open Settings Credentials**. Brave Search not-configured glance hover still uses an em dash.
 - **v0.1.3476**: Agent Ops Brave Search not-configured glance hover now says **Brave Search needs an API key. Click to open Settings**. It used to join **Brave Search needs an API key** with an em dash and **click to open Settings**. The Brave Search not-configured glance aria already says **Brave Search needs an API key. Click to open Settings Credentials**. Browser not-configured glance hover still uses an em dash.
 
+- **v0.1.3477**: Agent Ops Browser not-configured glance hover now says **Browser needs a Chromium executable. Click to open Settings**. It used to join **Browser needs a Chromium executable** with an em dash and **click to open Settings**. Browser not-configured glance aria still uses an em dash.
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops still stale on age).
 - Layout daily: due=false after data-poster marked 2026-12-22. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: Agent Ops Brave Search not-configured glance hover still used an em dash after v0.1.3475 (not Quiet; not another Brave not-configured aria clone).
+- Fuel latest tick: Agent Ops Browser not-configured glance hover still used an em dash after v0.1.3476 (not Quiet; not another Brave not-configured hover clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -37,4 +38,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-21 20:00 to 2026-12
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-22 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops Browser not-configured glance hover still says Browser needs a Chromium executable, then an em dash, then click to open Settings.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops Browser not-configured glance aria still says Browser not configured, then an em dash, then click to open Settings Credentials.
