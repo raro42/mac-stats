@@ -3913,7 +3913,7 @@ function applyOpsPerplexityAttentionGlanceState() {
             'Perplexity Search needs an API key. Click to open Settings Credentials'
         );
     } else {
-        glance.title = 'Perplexity probe failed — click to check API key in Settings';
+        glance.title = 'Perplexity probe failed. Click to check API key in Settings';
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine} — click to open Settings Credentials`
