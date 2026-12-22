@@ -3496,7 +3496,7 @@ function applyOpsBrowserAttentionGlanceState() {
         glance.title = 'Browser needs a Chromium executable. Click to open Settings';
         glance.setAttribute(
             'aria-label',
-            'Browser not configured — click to open Settings Credentials'
+            'Browser needs a Chromium executable. Click to open Settings Credentials'
         );
     } else {
         glance.title = 'Browser (CDP) probe failed — click to check path and port in Settings';

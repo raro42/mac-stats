@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3478] - 2026-12-22
+
+### Fixed
+- Agent Ops Browser not-configured glance aria now says **Browser needs a Chromium executable. Click to open Settings Credentials**. It used to join **Browser not configured** with an em dash and **click to open Settings Credentials**. The Browser not-configured glance hover already says **Browser needs a Chromium executable. Click to open Settings**. Browser probe-failed glance hover still uses an em dash.
+
 ## [0.1.3477] - 2026-12-22
 
 ### Fixed
