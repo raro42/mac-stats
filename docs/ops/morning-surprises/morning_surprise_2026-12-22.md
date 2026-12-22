@@ -25,19 +25,20 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-21 20:00 to 2026-12
 - **v0.1.3477**: Agent Ops Browser not-configured glance hover now says **Browser needs a Chromium executable. Click to open Settings**. It used to join **Browser needs a Chromium executable** with an em dash and **click to open Settings**. Browser not-configured glance aria still uses an em dash.
 - **v0.1.3478**: Agent Ops Browser not-configured glance aria now says **Browser needs a Chromium executable. Click to open Settings Credentials**. It used to join **Browser not configured** with an em dash and **click to open Settings Credentials**. The Browser not-configured glance hover already says **Browser needs a Chromium executable. Click to open Settings**. Browser probe-failed glance hover still uses an em dash.
 - **v0.1.3479**: Agent Ops Browser probe-failed glance hover now says **Browser (CDP) probe failed. Click to check path and port in Settings**. It used to join **Browser (CDP) probe failed** with an em dash and **click to check path and port in Settings**. Browser probe-failed glance aria still uses an em dash.
+- **v0.1.3480**: Agent Ops Browser probe-failed glance aria now says **Browser (CDP) probe failed. Click to open Settings Credentials**. It used to join the glance line with an em dash and **click to open Settings Credentials**. The Browser probe-failed glance hover already says **Browser (CDP) probe failed. Click to check path and port in Settings**. MCP not-configured glance hover still uses an em dash.
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops still stale on age).
 - Layout daily: due=false after data-poster marked 2026-12-22. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: Agent Ops Browser probe-failed glance hover still used an em dash after v0.1.3478 (not Quiet; not another Browser not-configured aria clone).
+- Fuel latest tick: Agent Ops Browser probe-failed glance aria still used an em dash after v0.1.3479 (not Quiet; not another Browser probe-failed hover clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops deferred this tick. No send.
+- X: loops already live. No send.
 
 ## Next
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-22 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops Browser probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops MCP not-configured glance hover still joins MCP needs an HTTP/SSE URL or stdio cmd|args with an em dash, then click to open Settings.
