@@ -1,3 +1,20 @@
+## 2026-12-22 ~03:43 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3478. Agent Ops Browser probe-failed glance hover still joined Browser (CDP) probe failed with an em dash, then click to check path and port in Settings. Not Quiet; not another 3478 or keyboard-tip clone.
+- Shipped **v0.1.3479**: Agent Ops Browser probe-failed glance hover says Browser (CDP) probe failed. Click to check path and port in Settings. Browser probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ 8413387; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: ensure-loops deferred this tick; no send.
+- Next fuel: Agent Ops Browser probe-failed glance aria still joins the glance line with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3479
+
+- Agent Ops Browser probe-failed glance hover drops the em dash after Browser not-configured glance aria v0.1.3478. Hover used to join Browser (CDP) probe failed with an em dash, then click to check path and port in Settings. Layout-daily day quota used on data-poster. Browser probe-failed aria still uses an em dash. Not another Quiet-*/Empty-*/3479/discord clone.
+
 ## 2026-12-22 ~03:20 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
