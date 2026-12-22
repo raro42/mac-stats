@@ -20,13 +20,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-21 20:00 to 2026-12
 - **v0.1.3473**: Agent Ops Brave Search probe-failed glance hover now says **Brave Search probe failed. Click to check API key in Settings**. It used to join **Brave Search probe failed** with an em dash and **click to check API key in Settings**. Brave Search probe-failed glance aria still joins the glance line with an em dash.
 - **v0.1.3474**: Agent Ops Brave Search probe-failed glance aria now says **Brave Search probe failed. Click to open Settings Credentials**. It used to join the glance line with an em dash and **click to open Settings Credentials**. The Brave Search probe-failed glance hover already says **Brave Search probe failed. Click to check API key in Settings**. Brave Search not-configured glance aria still uses an em dash.
 - **v0.1.3475**: Agent Ops Brave Search not-configured glance aria now says **Brave Search needs an API key. Click to open Settings Credentials**. It used to join **Brave Search not configured** with an em dash and **click to open Settings Credentials**. Brave Search not-configured glance hover still uses an em dash.
+- **v0.1.3476**: Agent Ops Brave Search not-configured glance hover now says **Brave Search needs an API key. Click to open Settings**. It used to join **Brave Search needs an API key** with an em dash and **click to open Settings**. The Brave Search not-configured glance aria already says **Brave Search needs an API key. Click to open Settings Credentials**. Browser not-configured glance hover still uses an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=false (grace; feature-agent-ops still stale on age).
 - Layout daily: due=false after data-poster marked 2026-12-22. Dark / neon / futuristic stay due next layout day.
-- Fuel latest tick: Agent Ops Brave Search not-configured glance aria still used an em dash after v0.1.3474 (not Quiet; not another Brave probe-failed aria clone).
+- Fuel latest tick: Agent Ops Brave Search not-configured glance hover still used an em dash after v0.1.3475 (not Quiet; not another Brave not-configured aria clone).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -36,4 +37,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-21 20:00 to 2026-12
 
 - Dark / neon / futuristic layout next layout day (quota used 2026-12-22 on data-poster).
 - Mac feature-* / theme-dark window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops Brave Search not-configured glance hover still says Brave Search needs an API key, then an em dash, then click to open Settings.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops Browser not-configured glance hover still says Browser needs a Chromium executable, then an em dash, then click to open Settings.
