@@ -1,3 +1,20 @@
+## 2026-12-22 ~06:02 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=false (grace; feature-agent-ops 97d).
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3484. Agent Ops Cursor agent not-configured glance hover still joined cursor-agent on PATH with an em dash, then click to open Settings. Not Quiet; not another 3484 or keyboard-tip clone.
+- Shipped **v0.1.3485**: Agent Ops Cursor agent not-configured glance hover says Cursor agent needs cursor-agent on PATH or a binary path. Click to open Settings. MCP probe-failed glance aria already says MCP probe failed. Click to open Settings Credentials. Cursor agent not-configured glance aria still joins Cursor agent not configured with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ a0bbeb2; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-22 + archive.
+- X: loops already live; notifications skim deferred until after ship; no send.
+- Next fuel: Agent Ops Cursor agent not-configured glance aria still joins Cursor agent not configured with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
+## Overnight merge: v0.1.3485
+
+- Agent Ops Cursor agent not-configured glance hover drops the em dash after MCP probe-failed glance aria v0.1.3484. Hover used to join cursor-agent on PATH or a binary path with an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Cursor agent not-configured aria still uses an em dash. Not another Quiet-*/Empty-*/3485/discord clone.
+
 ## 2026-12-22 ~05:38 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=false (grace; feature-agent-ops 97d).
