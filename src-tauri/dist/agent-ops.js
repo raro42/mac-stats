@@ -2929,7 +2929,7 @@ function applyOpsDiscordAttentionGlanceState() {
     glance.title = 'Open Runs · preview Discord gateway';
     glance.setAttribute(
         'aria-label',
-        `${parsed.glanceLine} — click to preview Discord gateway on Runs`
+        `${parsed.glanceLine}. Click to preview Discord gateway on Runs`
     );
 }
 

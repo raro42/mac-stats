@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3493] - 2026-12-22
+
+### Fixed
+- Agent Ops Discord attention glance aria now says the live glance line, then **Click to preview Discord gateway on Runs**. It used to join the glance line with an em dash and **click to preview Discord gateway on Runs**. The Discord glance hover still says **Open Runs · preview Discord gateway**. Redmine glance aria still joins the glance line with an em dash.
+
 ## [0.1.3492] - 2026-12-22
 
 ### Fixed
