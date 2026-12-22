@@ -3502,7 +3502,7 @@ function applyOpsBrowserAttentionGlanceState() {
         glance.title = 'Browser (CDP) probe failed. Click to check path and port in Settings';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to open Settings Credentials`
+            'Browser (CDP) probe failed. Click to open Settings Credentials'
         );
     }
 }
