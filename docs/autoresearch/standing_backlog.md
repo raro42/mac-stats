@@ -1,3 +1,16 @@
+## 2026-12-22 ~20:55 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3487. Agent Ops Cursor agent probe-failed glance aria still joined the glance line with an em dash, then click to open Settings Credentials. Not Quiet; not another 3487 or keyboard-tip clone.
+- Shipped **v0.1.3488**: Agent Ops Cursor agent probe-failed glance aria says Cursor agent probe failed. Click to open Settings Credentials. Cursor agent probe-failed glance hover already says Cursor agent probe failed. Click to check binary path in Settings. Cursor agent not-configured glance aria already says Cursor agent needs cursor-agent on PATH or a binary path. Click to open Settings Credentials. Perplexity Search not-configured glance hover still joins Perplexity Search needs an API key with an em dash, then click to open Settings.
+- Ratchet keep @ 8b6f242; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi already logged); Following skim skipped Opus 5.6 slow / thdxr tuesday / Shreyas optics / Tom Reilly YouTube / Jasonlk bot traffic / Tarun 4K film / Taelin filter rant / Arc goodbye / Vara treasury promo / AI Stack event promo / testRigor promo; no like (like controls not visible on skim); no send.
+- Next fuel: Agent Ops Perplexity Search not-configured glance hover still joins Perplexity Search needs an API key with an em dash, then click to open Settings. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Not another Quiet/discord clone.
+
 ## 2026-12-22 ~20:27 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-agent-ops 98d; grace from 2026-12-15 expired). Mac 192.168.2.20 unreachable, polish-without-capture, marked grace.
