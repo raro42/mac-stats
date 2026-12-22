@@ -3638,7 +3638,7 @@ function applyOpsMcpAttentionGlanceState() {
         glance.title = 'MCP probe failed. Click to check URL or stdio in Settings';
         glance.setAttribute(
             'aria-label',
-            `${parsed.glanceLine} — click to open Settings Credentials`
+            'MCP probe failed. Click to open Settings Credentials'
         );
     }
 }
