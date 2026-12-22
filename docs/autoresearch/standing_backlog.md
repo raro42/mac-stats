@@ -1,3 +1,16 @@
+## 2026-12-22 ~21:18 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-22; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3488. Agent Ops Perplexity Search not-configured glance hover still joined Perplexity Search needs an API key with an em dash, then click to open Settings.
+- Shipped **v0.1.3489**: Agent Ops Perplexity Search not-configured glance hover says Perplexity Search needs an API key. Click to open Settings. Cursor agent probe-failed glance aria already says Cursor agent probe failed. Click to open Settings Credentials. Perplexity Search not-configured glance aria still joins Perplexity Search not configured with an em dash, then click to open Settings Credentials.
+- Ratchet keep @ 3e1bb8e; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi already logged); Following skim skipped SaaS Google impressions / Antigravity migrate promo / connect spam / already-liked peer_rich tokens / subscription-app stats / Catalan language rant / Three.js Granollers portfolio / LinkedIn roast promo; no like (like controls not visible on skim); no send.
+- Next fuel: Agent Ops Perplexity Search not-configured glance aria still joins Perplexity Search not configured with an em dash, then click to open Settings Credentials. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-22 ~20:55 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
