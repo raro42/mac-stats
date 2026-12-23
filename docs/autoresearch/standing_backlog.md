@@ -1,3 +1,16 @@
+## 2026-12-23 ~01:52 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3499. Agent Ops collapsed Discord glance hover, when Discord is offline, still joined Open Agent Ops with an em dash, then Discord is offline. Not Quiet; not another 3499 or keyboard-tip clone.
+- Shipped **v0.1.3500**: Agent Ops collapsed Discord glance hover, when Discord is offline, says Open Agent Ops. Discord is offline. Offline collapsed glance aria already says the live glance line, then Click to expand and preview gateway. Collapsed Discord glance hover, when Discord is reconnecting, still joins Open Agent Ops with an em dash.
+- Ratchet keep @ dfbb4a8; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi / Alan already logged); Following skim skipped Sam Ongaro launch poll / Hugging Face local LLM leaderboard promo / xQc Opus clip / MITNC Anthropic license rant / airline rating poll; no like; no send.
+- Next fuel: Agent Ops collapsed Discord glance hover, when Discord is reconnecting, still joins Open Agent Ops with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-23 ~01:29 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
