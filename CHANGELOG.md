@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3521] - 2026-12-23
+
+### Changed
+- Settings Perplexity glance hover now says **Perplexity needs an API key. Click to paste one**. It used to join **Perplexity needs an API key** with an em dash and **click to paste one**. The Discord glance hover already says **Discord needs a bot token. Click to paste one**. The Perplexity glance aria still joins **Perplexity API key not set** with an em dash.
+
 ## [0.1.3520] - 2026-12-23
 
 ### Changed
