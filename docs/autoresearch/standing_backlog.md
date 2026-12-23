@@ -1,3 +1,16 @@
+## 2026-12-23 ~05:33 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3508. Settings Help cheat sheet aria still joined Help cheat sheet with an em dash, then Enter / Space or c copies. Not Quiet; not another 3508 or keyboard-tip clone.
+- Shipped **v0.1.3509**: Settings Help cheat sheet aria says Help cheat sheet. Enter / Space or c copies. Open glance hover already says Cheat sheet is open. Click to copy (Enter / Space or c). Settings Discord glance hover still joins Discord needs a bot token with an em dash.
+- Ratchet keep @ 5402d02; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi / Alan already logged); Following skim skipped Taelin Anthropic alive rant / woogawogga Anthropic grave rant / eliebakouch INTELLECT-5-mini / SaaStr Muse QA promo / Florin indie hacking dying / tecstoic coding agent poll / BOYA Christmas build bait / Igor Carron moon skylights; no like; no send.
+- Next fuel: Settings Discord glance hover still joins Discord needs a bot token with an em dash, then click to paste one. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-23 ~04:59 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.

@@ -27,20 +27,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-22 20:00 to 2026-12
 - **v0.1.3506**: Settings Help cheat sheet glance aria now says **Help cheat sheet. Click to open**. It used to join **Help cheat sheet** with an em dash and **click to open**. The glance hover already says **Open the Help cheat sheet**. The Agent Ops Digest attention glance aria already says **Agent Ops has 1 open to look at. Click to preview first hint on Runs**. Help cheat sheet open glance aria still joins the glance line with an em dash.
 - **v0.1.3507**: Settings Help cheat sheet open glance aria now says **Help cheat sheet open. Click to copy to clipboard**. It used to join **Help cheat sheet open** with an em dash and **click to copy to clipboard**. The glance aria when the sheet is closed already says **Help cheat sheet. Click to open**. The open glance hover still says **Cheat sheet is open** with an em dash, then **click to copy**.
 - **v0.1.3508**: Settings Help cheat sheet open glance hover now says **Cheat sheet is open. Click to copy (Enter / Space or c)**. It used to join **Cheat sheet is open** with an em dash and **click to copy**. The open glance aria already says **Help cheat sheet open. Click to copy to clipboard**. The Help sheet aria still joins **Help cheat sheet** with an em dash.
+- **v0.1.3509**: Settings Help cheat sheet aria now says **Help cheat sheet. Enter / Space or c copies**. It used to join **Help cheat sheet** with an em dash and **Enter / Space or c copies**. The open glance hover already says **Cheat sheet is open. Click to copy (Enter / Space or c)**. Settings Discord glance hover still joins **Discord needs a bot token** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~20:27 for feature-agent-ops (98d). Mac 192.168.2.20 unreachable, so no window-only recapture. Polish grace marked after the hover copy fix. At ~20:55, ~21:15, ~21:38, ~22:02, ~22:25, ~22:48, ~23:13, ~23:35, ~00:02, ~01:05, ~01:29, ~01:52, ~02:13, ~02:38, ~03:05, ~03:23, ~03:47, ~04:10, ~04:38 and ~04:59 design review is due again for feature-ai-chat (130d). Night already used the one design-review slot.
+- Design review: due=true at ~20:27 for feature-agent-ops (98d). Mac 192.168.2.20 unreachable, so no window-only recapture. Polish grace marked after the hover copy fix. At ~20:55, ~21:15, ~21:38, ~22:02, ~22:25, ~22:48, ~23:13, ~23:35, ~00:02, ~01:05, ~01:29, ~01:52, ~02:13, ~02:38, ~03:05, ~03:23, ~03:47, ~04:10, ~04:38, ~04:59 and ~05:33 design review is due again for feature-ai-chat (130d). Night already used the one design-review slot.
 - Layout daily: data-poster marked 2026-12-23 after AI Chat + Monitors HTML preview on this Linux rack (Mac unreachable). Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover Settings Help cheat sheet open glance hover. Hover used to join Cheat sheet is open with an em dash.
+- Fuel latest tick: leftover Settings Help cheat sheet aria. Aria used to join Help cheat sheet with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. Notifications skim, no new follower (purpleprompt, kenoqqi, and Alan already logged). Following skim skipped Figure The Loop promo, staysaasy year-end revenue, Vercel hosting question, Maziyar open models health record, Univer office suite, Monid travel booking promo, blood_lang playdate game. No like. No send.
+- X: loops already live. Notifications skim, no new follower (purpleprompt, kenoqqi, and Alan already logged). Following skim skipped Taelin Anthropic alive rant, woogawogga Anthropic grave rant, eliebakouch INTELLECT-5-mini, SaaStr Muse QA promo, Florin indie hacking dying, tecstoic coding agent poll, BOYA Christmas build bait, Igor Carron moon skylights. No like. No send.
 
 ## Next
 
 - Layout-daily day quota used on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows. Next design-review night can take AI Chat.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Help cheat sheet aria still joins Help cheat sheet with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Settings Discord glance hover still joins Discord needs a bot token with an em dash.
