@@ -15,20 +15,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 - **v0.1.3519**: AI Chat sending glance hover now says **Reply in flight. Click to scroll to latest**. It used to join **Reply in flight** with an em dash and **click to scroll to latest**. The live turn glance hover already says **Reply in flight. Scroll to latest**.
 - **v0.1.3520**: AI Chat sending glance aria now says **AI Chat is sending. Click to watch the reply**. It used to join **AI Chat is sending** with an em dash and **click to watch the reply**. The sending glance hover already says **Reply in flight. Click to scroll to latest**.
 - **v0.1.3521**: Settings Perplexity glance hover now says **Perplexity needs an API key. Click to paste one**. It used to join **Perplexity needs an API key** with an em dash and **click to paste one**. The Discord glance hover already says **Discord needs a bot token. Click to paste one**.
+- **v0.1.3522**: Data Poster Monitor Settings rows now rest on solid CRT **#0b0b10**. They used to sit on a 5% white lift next to the solid popover shell and URL field. Hover still uses a soft poster accent wash. Layout-daily `data-poster`.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~23:58 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
-- Layout daily: due=false on 2026-12-23 after data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after v0.1.3520. Settings Perplexity glance hover used to join Perplexity needs an API key with an em dash.
+- Design review: due=true at ~00:23 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
+- Layout daily: due=true after midnight on 2026-12-24. Shipped data-poster Monitor Settings row fill. Marked data-poster 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
+- Fuel latest tick: layout-daily data-poster. Monitor Settings rows used to sit on a 5% white lift.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Ben AI-video venture promo. JJ/Naval IP, Wes/Sam Altman federal AI, Igor/Serena agent builder, Volodarsky FDE roles, staysaasy founder notebooks, and Nathan CAD follow seen. Like controls not visible. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Review already done this tick. No like. No send.
 
 ## Next
 
-- Layout-daily day quota used on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
+- Layout-daily day quota used on data-poster for 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
 - Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Settings Perplexity glance aria still joins Perplexity API key not set with an em dash, then click to focus the key field. CPU window Perplexity glance hover still joins Perplexity needs an API key with an em dash. AI Chat filter-row glance hover still joins filter active with an em dash.

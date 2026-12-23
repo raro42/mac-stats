@@ -1,3 +1,16 @@
+## 2026-12-24 ~00:25 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=true after midnight (data-poster recommended; screen 21.95d; missing_remaps=none). Marked data-poster 2026-12-24 after ship.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout-daily data-poster. Monitor Settings rows still sat on a 5% white lift next to the solid CRT popover shell and URL field. Not Quiet; not another 3521 or keyboard-tip clone.
+- Shipped **v0.1.3522**: Data Poster Monitor Settings rows rest on solid CRT #0b0b10. They used to sit on a 5% white lift. Hover still uses a soft poster accent wash. Ollama settings textarea already rests on #0b0b10. Dark / Neon / Futuristic keep their own row washes. Settings Perplexity glance aria still joins Perplexity API key not set with an em dash. CPU window Perplexity glance hover still joins the same line with an em dash.
+- Ratchet keep @ e6e6bde; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-24 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Review already done this tick (notifications skim, no new follower). No like. No send.
+- Next fuel: Settings Perplexity glance aria still joins Perplexity API key not set with an em dash, then click to focus the key field. CPU window Perplexity glance hover still joins Perplexity needs an API key with an em dash. AI Chat filter-row glance hover still joins filter active with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-23 ~23:58 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
