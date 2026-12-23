@@ -2174,7 +2174,7 @@ function applyChatOfflineAttentionGlanceState() {
     glance.title = 'Reply in flight. Click to scroll to latest';
     glance.setAttribute(
       'aria-label',
-      'AI Chat is sending — click to watch the reply'
+      'AI Chat is sending. Click to watch the reply'
     );
     return;
   }

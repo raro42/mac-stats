@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3520] - 2026-12-23
+
+### Changed
+- AI Chat sending glance aria now says **AI Chat is sending. Click to watch the reply**. It used to join **AI Chat is sending** with an em dash and **click to watch the reply**. The sending glance hover already says **Reply in flight. Click to scroll to latest**. Settings Perplexity glance hover still joins **Perplexity needs an API key** with an em dash.
+
 ## [0.1.3519] - 2026-12-23
 
 ### Changed
