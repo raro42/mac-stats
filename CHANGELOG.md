@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3501] - 2026-12-23
+
+### Fixed
+- Agent Ops collapsed Discord glance hover, when Discord is reconnecting, now says **Open Agent Ops. Discord reconnect noise**. It used to join **Open Agent Ops** with an em dash and **Discord reconnect noise**. The reconnecting collapsed glance aria already says the live glance line, then **Click to expand and preview gateway**. The offline collapsed glance hover already says **Open Agent Ops. Discord is offline**.
+
 ## [0.1.3500] - 2026-12-23
 
 ### Fixed
