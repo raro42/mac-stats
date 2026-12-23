@@ -1,3 +1,16 @@
+## 2026-12-23 ~20:52 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3512. AI Chat Clear filter hover still joined Clear filter with an em dash, then show every message (All). Not Quiet; not another 3512 or keyboard-tip clone.
+- Shipped **v0.1.3513**: AI Chat Clear filter hover says Clear filter. Show every message (All). Filter-miss hover already says No failed turns. Click Clear filter for All. Settings Discord glance aria still joins Discord bot token not set with an em dash.
+- Ratchet keep @ 1f0e711; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-24 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Ehsan self-host poll / tyd3n SEO bait / maaaxritz tab poll / jasonlk SaaStr agents promo / i2cjak Backplane / Nikhil Claude saved logins promo / Murable browser promo / Tom Reilly Opus Blender. No like. No send.
+- Next fuel: Settings Discord glance aria still joins Discord bot token not set with an em dash, then click to focus the token field. AI Chat turn glance aria still says No turns yet — scroll to latest. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-23 ~20:31 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
