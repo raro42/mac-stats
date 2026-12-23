@@ -16,20 +16,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-22 20:00 to 2026-12
 - **v0.1.3495**: Agent Ops collapsed Discord glance aria, when Discord is reconnecting, now says the live glance line, then **Click to expand and preview gateway**. It used to join the glance line with an em dash and **click to expand and preview gateway**. The Discord attention glance aria already says the live glance line, then **Click to preview Discord gateway on Runs**. Collapsed Discord glance aria when Discord is Ready still uses an em dash.
 - **v0.1.3496**: Agent Ops collapsed Discord glance aria, when Discord is Ready, now says the live glance line, then **Click to expand and preview**. It used to join the glance line with an em dash and **click to expand and preview**. The reconnecting collapsed glance aria already says the live glance line, then **Click to expand and preview gateway**. Collapsed Discord glance aria when Discord is offline still uses an em dash.
 - **v0.1.3497**: Data Poster AI Chat composer shell now rests on solid CRT **#0b0b10**. It used to sit on a 4% currentColor lift around **#chat-input**, Clear, and Send. The input and messages pane already sat on the solid CRT shell. Focus wash still uses a soft poster accent fill.
+- **v0.1.3498**: Agent Ops collapsed Discord glance aria, when Discord is offline, now says the live glance line, then **Click to expand and preview gateway**. It used to join **Discord offline** with an em dash and **click to expand Agent Ops and preview gateway**. The Ready collapsed glance aria already says the live glance line, then **Click to expand and preview**. Collapsed Discord glance aria when Discord is empty still joins **Discord · None yet** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~20:27 for feature-agent-ops (98d). Mac 192.168.2.20 unreachable, so no window-only recapture. Polish grace marked after the hover copy fix. At ~20:55, ~21:15, ~21:38, ~22:02, ~22:25, ~22:48, ~23:13, ~23:35 and ~00:02 design review is due again for feature-ai-chat (130d). Night already used the one design-review slot.
+- Design review: due=true at ~20:27 for feature-agent-ops (98d). Mac 192.168.2.20 unreachable, so no window-only recapture. Polish grace marked after the hover copy fix. At ~20:55, ~21:15, ~21:38, ~22:02, ~22:25, ~22:48, ~23:13, ~23:35, ~00:02 and ~01:05 design review is due again for feature-ai-chat (130d). Night already used the one design-review slot.
 - Layout daily: data-poster marked 2026-12-23 after AI Chat + Monitors HTML preview on this Linux rack (Mac unreachable). Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: layout-daily data-poster. Composer shell still sat on a 4% currentColor lift next to the solid CRT input and messages pane.
+- Fuel latest tick: leftover collapsed Discord glance aria when Discord is offline. Aria used to join **Discord offline** with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. Notifications skim, no new follower (purpleprompt and kenoqqi already logged). Following skim skipped bike domain promo, Opus Manhattan hype, Omarchy 4.6.2 release promo, local AI meme, AdamSkouad Claude Code 100%, Astra 6.3 hype. No like. No send.
+- X: loops already live. Notifications skim, no new follower (purpleprompt and kenoqqi already logged). Following skim skipped Opus 5.6 effort, personal site redesign, AdamSkouad Claude Code 100%, Lex Anthropic interview, Turing-Agent Lean proof promo, coding-agent instructions, Mario 64 paint ripple. No like. No send.
 
 ## Next
 
 - Layout-daily day quota used on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows. Next design-review night can take AI Chat.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops collapsed Discord glance aria, when Discord is offline, still joins the glance line with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops collapsed Discord glance aria, when Discord is empty, still joins **Discord · None yet** with an em dash.
