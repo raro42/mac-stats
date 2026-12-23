@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3511] - 2026-12-23
+
+### Changed
+- AI Chat empty titles now say **Nothing here yet. Set an Ollama URL** (same period pattern for Ready, pick a model, paused, and offline). They used to join **Nothing here yet** with an em dash. Ready copy now says **Ask about CPU, RAM, schedules, or tasks. Answers stay on this Mac**. Design-review `feature-ai-chat` polish-without-capture. Filter-miss titles still use an em dash.
+
 ## [0.1.3510] - 2026-12-23
 
 ### Fixed

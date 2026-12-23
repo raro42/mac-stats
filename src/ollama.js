@@ -2707,27 +2707,27 @@ function syncChatEmptyCalmState(emptyEl) {
 
   if (status === 'connected' && model) {
     empty.classList.add('is-ready');
-    if (title) title.textContent = 'Nothing here yet — glad you\'re here';
+    if (title) title.textContent = 'Nothing here yet. Glad you\'re here';
     if (copy) {
       copy.textContent =
-        'Ask about CPU, RAM, schedules, or tasks — answers stay on this Mac.';
+        'Ask about CPU, RAM, schedules, or tasks. Answers stay on this Mac.';
     }
-    empty.title = 'Ready — try a starter or type below';
+    empty.title = 'Ready. Try a starter or type below';
     return;
   }
   if (status === 'connected' && !model) {
     empty.classList.add('is-no-model');
-    if (title) title.textContent = 'Nothing here yet — pick a model';
+    if (title) title.textContent = 'Nothing here yet. Pick a model';
     if (copy) {
       copy.textContent =
         'Choose a model in the header, then try a starter below.';
     }
-    empty.title = 'Connected — choose an Ollama model';
+    empty.title = 'Connected. Choose an Ollama model';
     return;
   }
   if (circuit) {
     empty.classList.add('is-circuit');
-    if (title) title.textContent = 'Nothing here yet — paused a moment';
+    if (title) title.textContent = 'Nothing here yet. Paused a moment';
     if (copy) {
       copy.textContent =
         'Chat is resting for a moment. Retry soon, then try a starter.';
@@ -2737,16 +2737,16 @@ function syncChatEmptyCalmState(emptyEl) {
   }
   if (status === 'error') {
     empty.classList.add('is-offline');
-    if (title) title.textContent = 'Nothing here yet — Ollama is offline';
+    if (title) title.textContent = 'Nothing here yet. Ollama is offline';
     if (copy) {
       copy.textContent =
         'Check the connection cue above, then try a starter.';
     }
-    empty.title = 'Ollama offline — click the status light to set the URL';
+    empty.title = 'Ollama offline. Click the status light to set the URL';
     return;
   }
   empty.classList.add('is-not-set');
-  if (title) title.textContent = 'Nothing here yet — set an Ollama URL';
+  if (title) title.textContent = 'Nothing here yet. Set an Ollama URL';
   if (copy) {
     copy.textContent =
       'Click the status light to configure, then pick a model.';
@@ -2783,13 +2783,13 @@ function ensureChatEmptyHint() {
 
   const title = document.createElement('p');
   title.className = 'chat-empty-title';
-  title.textContent = 'Nothing here yet — glad you\'re here';
+  title.textContent = 'Nothing here yet. Glad you\'re here';
   empty.appendChild(title);
 
   const copy = document.createElement('p');
   copy.className = 'chat-empty-copy';
   copy.textContent =
-    'Ask about CPU, RAM, schedules, or tasks — answers stay on this Mac.';
+    'Ask about CPU, RAM, schedules, or tasks. Answers stay on this Mac.';
   empty.appendChild(copy);
 
   const row = document.createElement('div');
