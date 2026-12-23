@@ -1492,7 +1492,7 @@ function applyChatTurnGlanceState() {
   glance.setAttribute('role', 'button');
   glance.tabIndex = 0;
   glance.title = chatSendInFlight
-    ? 'Reply in flight — scroll to latest'
+    ? 'Reply in flight. Scroll to latest'
     : 'Scroll to latest message and focus composer';
   glance.setAttribute(
     'aria-label',
