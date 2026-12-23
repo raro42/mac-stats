@@ -2448,7 +2448,7 @@ function applyOpsPanelFilterAttentionGlanceState(opts) {
     glance.title = `${filterLabel} filter active. Click to show All`;
     glance.setAttribute(
         'aria-label',
-        `${opts.ariaScope} ${filterLabel} filter — click to clear`
+        `${opts.ariaScope} ${filterLabel} filter. Click to clear`
     );
     return true;
 }

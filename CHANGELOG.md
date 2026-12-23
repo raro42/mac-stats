@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3503] - 2026-12-23
+
+### Fixed
+- Agent Ops filter-row glance aria now says **Runs Fail filter. Click to clear** (same pattern for the other scopes and labels). It used to join the filter label with an em dash and **click to clear**. The filter-row glance hover already says **Fail filter active. Click to show All**.
+
 ## [0.1.3502] - 2026-12-23
 
 ### Fixed
