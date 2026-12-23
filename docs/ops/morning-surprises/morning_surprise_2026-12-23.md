@@ -20,21 +20,22 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-22 20:00 to 2026-12
 - **v0.1.3499**: Agent Ops collapsed Discord glance aria, when Discord is empty, now says **Discord · None yet. Click to expand Agent Ops**. It used to join **Discord · None yet** with an em dash and **click to expand Agent Ops**. The offline collapsed glance aria already says the live glance line, then **Click to expand and preview gateway**. Collapsed Discord glance hover titles still join some states with an em dash.
 - **v0.1.3500**: Agent Ops collapsed Discord glance hover, when Discord is offline, now says **Open Agent Ops. Discord is offline**. It used to join **Open Agent Ops** with an em dash and **Discord is offline**. The offline collapsed glance aria already says the live glance line, then **Click to expand and preview gateway**. Collapsed Discord glance hover, when Discord is reconnecting, still joins **Open Agent Ops** with an em dash.
 - **v0.1.3501**: Agent Ops collapsed Discord glance hover, when Discord is reconnecting, now says **Open Agent Ops. Discord reconnect noise**. It used to join **Open Agent Ops** with an em dash and **Discord reconnect noise**. The reconnecting collapsed glance aria already says the live glance line, then **Click to expand and preview gateway**. The offline collapsed glance hover already says **Open Agent Ops. Discord is offline**.
-- **v0.1.3502**: Agent Ops filter-row glance hover now says **Fail filter active. Click to show All** (same pattern for the other filter labels). It used to join **filter active** with an em dash and **click to show All**. The collapsed Discord glance hover, when Discord is reconnecting, already says **Open Agent Ops. Discord reconnect noise**. Filter-row glance aria still joins the filter label with an em dash.
+- **v0.1.3502**: Agent Ops filter-row glance hover now says **Fail filter active. Click to show All** (same pattern for the other filter labels). It used to join **filter active** with an em dash and **click to show All**. The collapsed Discord glance hover, when Discord is reconnecting, already says **Open Agent Ops. Discord reconnect noise**.
+- **v0.1.3503**: Agent Ops filter-row glance aria now says **Runs Fail filter. Click to clear** (same pattern for the other scopes and labels). It used to join the filter label with an em dash and **click to clear**. The filter-row glance hover already says **Fail filter active. Click to show All**. Runs attention glance aria still joins the glance line with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~20:27 for feature-agent-ops (98d). Mac 192.168.2.20 unreachable, so no window-only recapture. Polish grace marked after the hover copy fix. At ~20:55, ~21:15, ~21:38, ~22:02, ~22:25, ~22:48, ~23:13, ~23:35, ~00:02, ~01:05, ~01:29, ~01:52, ~02:13 and ~02:38 design review is due again for feature-ai-chat (130d). Night already used the one design-review slot.
+- Design review: due=true at ~20:27 for feature-agent-ops (98d). Mac 192.168.2.20 unreachable, so no window-only recapture. Polish grace marked after the hover copy fix. At ~20:55, ~21:15, ~21:38, ~22:02, ~22:25, ~22:48, ~23:13, ~23:35, ~00:02, ~01:05, ~01:29, ~01:52, ~02:13, ~02:38 and ~03:05 design review is due again for feature-ai-chat (130d). Night already used the one design-review slot.
 - Layout daily: data-poster marked 2026-12-23 after AI Chat + Monitors HTML preview on this Linux rack (Mac unreachable). Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover Agent Ops filter-row glance hover. Hover used to join **filter active** with an em dash.
+- Fuel latest tick: leftover Agent Ops filter-row glance aria. Aria used to join the filter label with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. Notifications skim, no new follower (purpleprompt, kenoqqi, and Alan already logged). Following skim skipped Igor Carron And they fall, Jovan Kis 24 million downloads, AdamSkouad Claude Code 100%, Lex Anthropic interview, SaaStr customer success rant, Avi friend rebuild promo, xQc KSP clip, Benjamin Houy Copycat Cafe. No like. No send.
+- X: loops already live. Notifications skim, no new follower (purpleprompt, kenoqqi, and Alan already logged). Following skim skipped SaaStr customer success rant, Wes Grimes AI speed poll, Theo Claude limits, Kit Langton blood_lang, dax Miami story, Igor Carron skylights, Pelagos Selene, Avi friend rebuild promo, supermemory referral promo. No like. No send.
 
 ## Next
 
 - Layout-daily day quota used on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows. Next design-review night can take AI Chat.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops filter-row glance aria still joins the filter label with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Agent Ops Runs attention glance aria still joins the glance line with an em dash.

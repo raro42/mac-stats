@@ -1,3 +1,16 @@
+## 2026-12-23 ~03:05 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3502. Agent Ops filter-row glance aria still joined the filter label with an em dash, then click to clear. Not Quiet; not another 3502 or keyboard-tip clone.
+- Shipped **v0.1.3503**: Agent Ops filter-row glance aria says Runs Fail filter. Click to clear (same pattern for the other scopes and labels). Filter-row glance hover already says Fail filter active. Click to show All. Runs attention glance aria still joins the glance line with an em dash.
+- Ratchet keep @ a8cab2f; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi / Alan already logged); Following skim skipped SaaStr customer success rant / Wes Grimes AI speed poll / Theo Claude limits / Kit Langton blood_lang / dax Miami story / Igor Carron skylights / Pelagos Selene / Avi friend rebuild promo / supermemory referral promo; no like; no send.
+- Next fuel: Agent Ops Runs attention glance aria still joins the glance line with an em dash, then click to open Runs Fail filter. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-23 ~02:38 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
