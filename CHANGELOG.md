@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3517] - 2026-12-23
+
+### Changed
+- AI Chat live turn glance aria now says **Sending reply for "...". Scroll to latest**. It used to join **Sending reply for** with an em dash and **scroll to latest**. The glance hover already says **Reply in flight. Scroll to latest**. Idle turn glance aria still joins the turn label with an em dash. Collapsed glance reply-in-flight hover still joins **Reply in flight** with an em dash.
+
 ## [0.1.3516] - 2026-12-23
 
 ### Changed

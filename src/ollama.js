@@ -1497,7 +1497,7 @@ function applyChatTurnGlanceState() {
   glance.setAttribute(
     'aria-label',
     chatSendInFlight
-      ? `Sending reply for "${preview}" — scroll to latest`
+      ? `Sending reply for "${preview}". Scroll to latest`
       : `${turnLabel} — last question "${preview}" — scroll to latest`
   );
 }
