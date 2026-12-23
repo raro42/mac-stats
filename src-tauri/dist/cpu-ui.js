@@ -1167,7 +1167,7 @@
     if (!sheet.hasAttribute("tabindex")) sheet.tabIndex = -1;
     if (!sheet.getAttribute("role")) sheet.setAttribute("role", "region");
     if (!sheet.getAttribute("aria-label")) {
-      sheet.setAttribute("aria-label", "Help cheat sheet — Enter / Space or c copies");
+      sheet.setAttribute("aria-label", "Help cheat sheet. Enter / Space or c copies");
     }
   }
 

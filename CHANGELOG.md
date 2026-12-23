@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3509] - 2026-12-23
+
+### Fixed
+- Settings Help cheat sheet aria now says **Help cheat sheet. Enter / Space or c copies**. It used to join **Help cheat sheet** with an em dash and **Enter / Space or c copies**. The open glance hover already says **Cheat sheet is open. Click to copy (Enter / Space or c)**.
+
 ## [0.1.3508] - 2026-12-23
 
 ### Fixed
