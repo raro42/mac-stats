@@ -2810,7 +2810,7 @@ function applyOpsDigestAttentionGlanceState() {
     glance.title = 'Open Runs · preview first open hint';
     glance.setAttribute(
         'aria-label',
-        `Agent Ops has ${countLabel} to look at — click to preview first hint on Runs`
+        `Agent Ops has ${countLabel} to look at. Click to preview first hint on Runs`
     );
 }
 

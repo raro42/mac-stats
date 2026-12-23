@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3505] - 2026-12-23
+
+### Fixed
+- Agent Ops Digest attention glance aria now says **Agent Ops has 1 open to look at. Click to preview first hint on Runs**. It used to join **Agent Ops has 1 open to look at** with an em dash and **click to preview first hint on Runs**. The Runs attention glance aria already says **Agent Ops has 1 failed. Click to open Runs Fail filter**.
+
 ## [0.1.3504] - 2026-12-23
 
 ### Fixed
