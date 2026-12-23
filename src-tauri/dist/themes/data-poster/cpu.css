@@ -1651,12 +1651,14 @@ body {
 }
 
 /* Opaque wash — glass alpha stays in Graphics and Media (#14). */
+/* Resting row was 5% white lift while the popover shell / URL field
+ * already sit on solid CRT #0b0b10. Monitor row must match solid-field (#14 / layout-daily). */
 .monitor-settings-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px;
-  background: color-mix(in srgb, #ffffff 5%, #0b0b10);
+  background: #0b0b10;
   border: 1px solid color-mix(in srgb, #ffffff 14%, #0b0b10);
   border-radius: 8px;
   transition: background 0.15s ease, border-color 0.15s ease;
