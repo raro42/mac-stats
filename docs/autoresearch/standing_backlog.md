@@ -1,3 +1,16 @@
+## 2026-12-23 ~22:49 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3517. AI Chat idle turn glance aria still joined the turn label with an em dash, then last question, then scroll to latest. Not Quiet; not another 3517 or keyboard-tip clone.
+- Shipped **v0.1.3518**: AI Chat idle turn glance aria says 1 turn. Last question "...". Scroll to latest (N turns uses the same period). Live turn glance aria already says Sending reply for "...". Scroll to latest. Collapsed glance reply-in-flight hover still joins Reply in flight with an em dash. Settings Perplexity glance hover still joins Perplexity needs an API key with an em dash.
+- Ratchet keep @ e091930; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-24 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Wes engagement / AI speed rant, Factory Composite acquisition promo, Jacky Chou Bing SEO promo. Maria Palet career note, i2cjak GoPro China moat, Jeffrey Emanuel guitar sim, Igor TCS report, Sam Altman federal AI, and Paul Mit VC euphemisms seen. Like controls not visible. No like. No send.
+- Next fuel: Collapsed glance reply-in-flight hover still joins Reply in flight with an em dash, then click to scroll to latest. Collapsed glance sending aria still joins AI Chat is sending with an em dash. Settings Perplexity glance hover still joins Perplexity needs an API key with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-23 ~22:27 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
