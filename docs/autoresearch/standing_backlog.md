@@ -1,3 +1,16 @@
+## 2026-12-23 ~20:31 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3511. AI Chat filter-miss titles still joined Nothing here yet with an em dash. Not Quiet; not another 3511 or keyboard-tip clone.
+- Shipped **v0.1.3512**: AI Chat filter-miss titles say Nothing here yet. No failed turns (You / Assistant / empty filter use the same period). Filter-miss hover says No failed turns. Click Clear filter for All. Empty titles already say Nothing here yet. Set an Ollama URL. Settings Discord glance aria still joins Discord bot token not set with an em dash. AI Chat Clear filter hover still says Clear filter — show every message.
+- Ratchet keep @ 5417537; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-24 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Ivan day-0 weights / Peasant Smith early access weights / Lundin Claude factory promo / benhylak bot replies / dax HN blood / dax mute bots / Gourav GPT-Ada rank / levelsio test Chromes / tyd3n halo competition / White Circle paid collab / Tom Reilly Opus lock / Sam Vale nature poll. No like. No send.
+- Next fuel: AI Chat Clear filter hover still joins Clear filter with an em dash, then show every message (All). Settings Discord glance aria still joins Discord bot token not set with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-23 ~20:07 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 131d). Night used the design-review slot on AI Chat. Mac 192.168.2.20 still unreachable.
