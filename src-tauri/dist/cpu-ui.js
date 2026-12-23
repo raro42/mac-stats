@@ -1477,7 +1477,7 @@
     glance.setAttribute("role", "button");
     glance.tabIndex = 0;
     if (text) text.textContent = "Discord · Not set · add bot token";
-    glance.title = "Discord needs a bot token — click to paste one";
+    glance.title = "Discord needs a bot token. Click to paste one";
     glance.setAttribute(
       "aria-label",
       "Discord bot token not set — click to focus the token field"
