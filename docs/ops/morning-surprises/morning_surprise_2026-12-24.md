@@ -8,20 +8,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 - **v0.1.3512**: AI Chat filter-miss titles now say **Nothing here yet. No failed turns**. You, Assistant, and empty-filter titles use the same period. They used to join **Nothing here yet** with an em dash. Filter-miss hover now says **No failed turns. Click Clear filter for All** (other filters say **Nothing matches this filter. Click Clear filter for All**).
 - **v0.1.3513**: AI Chat Clear filter hover now says **Clear filter. Show every message (All)**. It used to join **Clear filter** with an em dash and **show every message (All)**. Filter-miss hover already says **No failed turns. Click Clear filter for All**.
 - **v0.1.3514**: Settings Discord glance aria now says **Discord bot token not set. Click to focus the token field**. It used to join **Discord bot token not set** with an em dash and **click to focus the token field**. The glance hover already says **Discord needs a bot token. Click to paste one**.
+- **v0.1.3515**: AI Chat turn glance aria now says **No turns yet. Scroll to latest**. It used to join **No turns yet** with an em dash and **scroll to latest**. The glance hover already says **Scroll to latest message and focus composer**.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~21:17 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
+- Design review: due=true at ~21:40 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
 - Layout daily: due=false on 2026-12-23 after data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after v0.1.3513. Settings Discord glance aria used to join Discord bot token not set with an em dash.
+- Fuel latest tick: leftover after v0.1.3514. AI Chat turn glance aria used to join No turns yet with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped wavefnx AWS memory, Paul Mit x402 poll, Shengkun paid agent report, Prince Canuma holidays, Nativ captions promo, Tom Reilly algo rant, BOYA founder promo, Marc Lou workout, James Claude limits. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Vlady Docker poll, Nik connect bait, jasonlk quote-to-cash promo, Prince OpenBMB, Marc Lou follower money, nabendu connect spam. RShmider installer baseline and Boni software-age seen. Like controls not visible. No like. No send.
 
 ## Next
 
 - Layout-daily day quota used on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. AI Chat turn glance aria still joins No turns yet with an em dash, then scroll to latest. Settings Perplexity glance hover still joins Perplexity needs an API key with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. AI Chat live turn glance title still joins Reply in flight with an em dash, then scroll to latest. Settings Perplexity glance hover still joins Perplexity needs an API key with an em dash.
