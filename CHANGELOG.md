@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3519] - 2026-12-23
+
+### Changed
+- AI Chat sending glance hover now says **Reply in flight. Click to scroll to latest**. It used to join **Reply in flight** with an em dash and **click to scroll to latest**. The live turn glance hover already says **Reply in flight. Scroll to latest**. The sending glance aria still joins **AI Chat is sending** with an em dash. Settings Perplexity glance hover still joins **Perplexity needs an API key** with an em dash.
+
 ## [0.1.3518] - 2026-12-23
 
 ### Changed

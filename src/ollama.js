@@ -2171,7 +2171,7 @@ function applyChatOfflineAttentionGlanceState() {
     clearModeClasses();
     glance.classList.add('is-sending');
     if (text) text.textContent = 'Chat · Sending · wait';
-    glance.title = 'Reply in flight — click to scroll to latest';
+    glance.title = 'Reply in flight. Click to scroll to latest';
     glance.setAttribute(
       'aria-label',
       'AI Chat is sending — click to watch the reply'
