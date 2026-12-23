@@ -1,3 +1,16 @@
+## 2026-12-23 ~02:13 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3500. Agent Ops collapsed Discord glance hover, when Discord is reconnecting, still joined Open Agent Ops with an em dash, then Discord reconnect noise. Not Quiet; not another 3500 or keyboard-tip clone.
+- Shipped **v0.1.3501**: Agent Ops collapsed Discord glance hover, when Discord is reconnecting, says Open Agent Ops. Discord reconnect noise. Reconnecting collapsed glance aria already says the live glance line, then Click to expand and preview gateway. Offline collapsed glance hover already says Open Agent Ops. Discord is offline. Filter-row glance hover still joins filter active with an em dash.
+- Ratchet keep @ 86539eb; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi / Alan already logged); Following skim skipped Vlady monolith essay / kache neon model note / Niqu payout poll / Darius unfinished-projects poll / SaaStr Salesforce stats / Hugging Face leaderboard / Igor Carron And they fall / MITNC license thread / xQc Opus clip / supermemory referral promo; no like; no send.
+- Next fuel: Agent Ops filter-row glance hover still joins filter active with an em dash, then click to show All. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-23 ~01:52 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
