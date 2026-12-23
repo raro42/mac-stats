@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3507] - 2026-12-23
+
+### Fixed
+- Settings Help cheat sheet open glance aria now says **Help cheat sheet open. Click to copy to clipboard**. It used to join **Help cheat sheet open** with an em dash and **click to copy to clipboard**. The glance aria when the sheet is closed already says **Help cheat sheet. Click to open**. The open glance hover still says **Cheat sheet is open** with an em dash, then **click to copy**.
+
 ## [0.1.3506] - 2026-12-23
 
 ### Fixed

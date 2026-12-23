@@ -1387,7 +1387,7 @@
       glance.title = "Cheat sheet is open — click to copy (Enter / Space or c)";
       glance.setAttribute(
         "aria-label",
-        "Help cheat sheet open — click to copy to clipboard"
+        "Help cheat sheet open. Click to copy to clipboard"
       );
       return;
     }
