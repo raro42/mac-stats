@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3498] - 2026-12-23
+
+### Fixed
+- Agent Ops collapsed Discord glance aria, when Discord is offline, now says the live glance line, then **Click to expand and preview gateway**. It used to join **Discord offline** with an em dash and **click to expand Agent Ops and preview gateway**. The Ready collapsed glance aria already says the live glance line, then **Click to expand and preview**. Collapsed Discord glance aria when Discord is empty still joins **Discord · None yet** with an em dash.
+
 ## [0.1.3497] - 2026-12-23
 
 ### Fixed

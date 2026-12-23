@@ -5257,7 +5257,7 @@ function syncOpsCollapsedGlance() {
         glance.title = `Open Agent Ops — Discord is offline${chainHint}`;
         glance.setAttribute(
             'aria-label',
-            `Discord offline — click to expand Agent Ops and preview gateway${chainAria}`
+            `${parsed.glanceLine}. Click to expand and preview gateway${chainAria}`
         );
     } else if (parsed.wash === 'warn') {
         glance.title = `Open Agent Ops — Discord reconnect noise${chainHint}`;
