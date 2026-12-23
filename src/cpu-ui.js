@@ -1384,7 +1384,7 @@
     glance.tabIndex = 0;
     if (sheetOpen) {
       if (text) text.textContent = "Help · open · Enter / Space / c copies";
-      glance.title = "Cheat sheet is open — click to copy (Enter / Space or c)";
+      glance.title = "Cheat sheet is open. Click to copy (Enter / Space or c)";
       glance.setAttribute(
         "aria-label",
         "Help cheat sheet open. Click to copy to clipboard"
