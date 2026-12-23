@@ -14,20 +14,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 - **v0.1.3518**: AI Chat idle turn glance aria now says **1 turn. Last question "...". Scroll to latest** (or **N turns**). It used to join the turn label with an em dash, then **last question**, then **scroll to latest**. The live glance aria already says **Sending reply for "...". Scroll to latest**.
 - **v0.1.3519**: AI Chat sending glance hover now says **Reply in flight. Click to scroll to latest**. It used to join **Reply in flight** with an em dash and **click to scroll to latest**. The live turn glance hover already says **Reply in flight. Scroll to latest**.
 - **v0.1.3520**: AI Chat sending glance aria now says **AI Chat is sending. Click to watch the reply**. It used to join **AI Chat is sending** with an em dash and **click to watch the reply**. The sending glance hover already says **Reply in flight. Click to scroll to latest**.
+- **v0.1.3521**: Settings Perplexity glance hover now says **Perplexity needs an API key. Click to paste one**. It used to join **Perplexity needs an API key** with an em dash and **click to paste one**. The Discord glance hover already says **Discord needs a bot token. Click to paste one**.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~22:27 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
+- Design review: due=true at ~23:58 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
 - Layout daily: due=false on 2026-12-23 after data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after v0.1.3519. AI Chat sending glance aria used to join AI Chat is sending with an em dash.
+- Fuel latest tick: leftover after v0.1.3520. Settings Perplexity glance hover used to join Perplexity needs an API key with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped KP Opus 5.6 demos promo, paszed Discord promo, BOYA coding bait. Naval AI death of IP, Goodfire QK attention neurons, Nathan CAD verifier, and Anicet boat.dev seen. Like controls not visible. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Ben AI-video venture promo. JJ/Naval IP, Wes/Sam Altman federal AI, Igor/Serena agent builder, Volodarsky FDE roles, staysaasy founder notebooks, and Nathan CAD follow seen. Like controls not visible. No like. No send.
 
 ## Next
 
 - Layout-daily day quota used on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Settings Perplexity glance hover still joins Perplexity needs an API key with an em dash, then click to paste one. Perplexity glance aria still joins Perplexity API key not set with an em dash. AI Chat filter-row glance hover still joins filter active with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Settings Perplexity glance aria still joins Perplexity API key not set with an em dash, then click to focus the key field. CPU window Perplexity glance hover still joins Perplexity needs an API key with an em dash. AI Chat filter-row glance hover still joins filter active with an em dash.
