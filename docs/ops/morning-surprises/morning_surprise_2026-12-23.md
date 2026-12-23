@@ -23,21 +23,22 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-22 20:00 to 2026-12
 - **v0.1.3502**: Agent Ops filter-row glance hover now says **Fail filter active. Click to show All** (same pattern for the other filter labels). It used to join **filter active** with an em dash and **click to show All**. The collapsed Discord glance hover, when Discord is reconnecting, already says **Open Agent Ops. Discord reconnect noise**.
 - **v0.1.3503**: Agent Ops filter-row glance aria now says **Runs Fail filter. Click to clear** (same pattern for the other scopes and labels). It used to join the filter label with an em dash and **click to clear**. The filter-row glance hover already says **Fail filter active. Click to show All**. Runs attention glance aria still joins the glance line with an em dash.
 - **v0.1.3504**: Agent Ops Runs attention glance aria now says **Agent Ops has 1 failed. Click to open Runs Fail filter** (Slow uses the Slow filter). It used to join **Agent Ops has 1 failed** with an em dash and **click to open Runs Fail filter**. The filter-row glance aria already says **Runs Fail filter. Click to clear**. Digest attention glance aria still joins the glance line with an em dash.
-- **v0.1.3505**: Agent Ops Digest attention glance aria now says **Agent Ops has 1 open to look at. Click to preview first hint on Runs**. It used to join **Agent Ops has 1 open to look at** with an em dash and **click to preview first hint on Runs**. The Runs attention glance aria already says **Agent Ops has 1 failed. Click to open Runs Fail filter**. Settings Help cheat sheet glance aria still joins the glance line with an em dash.
+- **v0.1.3505**: Agent Ops Digest attention glance aria now says **Agent Ops has 1 open to look at. Click to preview first hint on Runs**. It used to join **Agent Ops has 1 open to look at** with an em dash and **click to preview first hint on Runs**. The Runs attention glance aria already says **Agent Ops has 1 failed. Click to open Runs Fail filter**.
+- **v0.1.3506**: Settings Help cheat sheet glance aria now says **Help cheat sheet. Click to open**. It used to join **Help cheat sheet** with an em dash and **click to open**. The glance hover already says **Open the Help cheat sheet**. The Agent Ops Digest attention glance aria already says **Agent Ops has 1 open to look at. Click to preview first hint on Runs**. Help cheat sheet open glance aria still joins the glance line with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~20:27 for feature-agent-ops (98d). Mac 192.168.2.20 unreachable, so no window-only recapture. Polish grace marked after the hover copy fix. At ~20:55, ~21:15, ~21:38, ~22:02, ~22:25, ~22:48, ~23:13, ~23:35, ~00:02, ~01:05, ~01:29, ~01:52, ~02:13, ~02:38, ~03:05, ~03:23 and ~03:47 design review is due again for feature-ai-chat (130d). Night already used the one design-review slot.
+- Design review: due=true at ~20:27 for feature-agent-ops (98d). Mac 192.168.2.20 unreachable, so no window-only recapture. Polish grace marked after the hover copy fix. At ~20:55, ~21:15, ~21:38, ~22:02, ~22:25, ~22:48, ~23:13, ~23:35, ~00:02, ~01:05, ~01:29, ~01:52, ~02:13, ~02:38, ~03:05, ~03:23, ~03:47 and ~04:10 design review is due again for feature-ai-chat (130d). Night already used the one design-review slot.
 - Layout daily: data-poster marked 2026-12-23 after AI Chat + Monitors HTML preview on this Linux rack (Mac unreachable). Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover Agent Ops Digest attention glance aria. Aria used to join the glance line with an em dash.
+- Fuel latest tick: leftover Settings Help cheat sheet glance aria. Aria used to join Help cheat sheet with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. Notifications skim, no new follower (purpleprompt, kenoqqi, and Alan already logged). Following skim skipped Gumbii Qwen speed promo, Teneo Beacon promo, MasterX teneo infra promo, Gergely Anthropic rant, BasedTorba Anthropic rant. No like. No send.
+- X: loops already live. Notifications skim, no new follower (purpleprompt, kenoqqi, and Alan already logged). Following skim skipped SaaStr agents blog promo, Lundin weft.sh Claude routines promo, Niqu Claude inbox tasks, i2cjak Power Profiler stack, Anuj product teaching poll, xqc Opus clip, astrology marketplace, Igor Carron moon skylights. No like. No send.
 
 ## Next
 
 - Layout-daily day quota used on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows. Next design-review night can take AI Chat.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Settings Help cheat sheet glance aria still joins the glance line with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Settings Help cheat sheet open glance aria still joins Help cheat sheet open with an em dash.
