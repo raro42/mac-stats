@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3513] - 2026-12-23
+
+### Changed
+- AI Chat Clear filter hover now says **Clear filter. Show every message (All)**. It used to join **Clear filter** with an em dash and **show every message (All)**. Filter-miss hover already says **No failed turns. Click Clear filter for All**. Settings Discord glance aria still joins **Discord bot token not set** with an em dash.
+
 ## [0.1.3512] - 2026-12-23
 
 ### Changed
