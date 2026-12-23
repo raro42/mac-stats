@@ -5254,7 +5254,7 @@ function syncOpsCollapsedGlance() {
     const chainHint = ' · ↑ → Agent Ops icon · ↓ → footer';
     const chainAria = ' · ↑ Agent Ops icon · ↓ footer';
     if (parsed.wash === 'offline') {
-        glance.title = `Open Agent Ops — Discord is offline${chainHint}`;
+        glance.title = `Open Agent Ops. Discord is offline${chainHint}`;
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine}. Click to expand and preview gateway${chainAria}`
