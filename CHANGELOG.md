@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3512] - 2026-12-23
+
+### Changed
+- AI Chat filter-miss titles now say **Nothing here yet. No failed turns** (same period pattern for You, Assistant, and empty filter). They used to join **Nothing here yet** with an em dash. Filter-miss hover now says **No failed turns. Click Clear filter for All** (and **Nothing matches this filter. Click Clear filter for All** on the other filters). Empty titles already say **Nothing here yet. Set an Ollama URL**. Settings Discord glance aria still joins **Discord bot token not set** with an em dash.
+
 ## [0.1.3511] - 2026-12-23
 
 ### Changed

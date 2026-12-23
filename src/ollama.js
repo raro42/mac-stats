@@ -734,15 +734,15 @@ function chatFilterMissHint() {
 
 function chatFilterMissTitle() {
   if (chatFilterMode === 'errors') {
-    return 'Nothing here yet — no failed turns';
+    return 'Nothing here yet. No failed turns';
   }
   if (chatFilterMode === 'you') {
-    return 'Nothing here yet — no notes from you';
+    return 'Nothing here yet. No notes from you';
   }
   if (chatFilterMode === 'assistant') {
-    return 'Nothing here yet — no replies in this view';
+    return 'Nothing here yet. No replies in this view';
   }
-  return 'Nothing here yet — this filter is empty';
+  return 'Nothing here yet. This filter is empty';
 }
 
 function syncChatFilterMissCalmState(wrap) {
@@ -755,8 +755,8 @@ function syncChatFilterMissCalmState(wrap) {
   if (title) title.textContent = chatFilterMissTitle();
   wrap.title =
     chatFilterMode === 'errors'
-      ? 'No failed turns — click Clear filter for All'
-      : 'Nothing matches this filter — click Clear filter for All';
+      ? 'No failed turns. Click Clear filter for All'
+      : 'Nothing matches this filter. Click Clear filter for All';
 }
 
 function ensureChatFilterMissState(container, show) {
