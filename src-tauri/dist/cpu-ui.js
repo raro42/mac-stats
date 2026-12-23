@@ -1395,7 +1395,7 @@
     glance.title = "Open the Help cheat sheet";
     glance.setAttribute(
       "aria-label",
-      "Help cheat sheet — click to open"
+      "Help cheat sheet. Click to open"
     );
   }
 

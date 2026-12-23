@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3506] - 2026-12-23
+
+### Fixed
+- Settings Help cheat sheet glance aria now says **Help cheat sheet. Click to open**. It used to join **Help cheat sheet** with an em dash and **click to open**. The glance hover already says **Open the Help cheat sheet**. The Agent Ops Digest attention glance aria already says **Agent Ops has 1 open to look at. Click to preview first hint on Runs**.
+
 ## [0.1.3505] - 2026-12-23
 
 ### Fixed
