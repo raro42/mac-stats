@@ -1,3 +1,16 @@
+## 2026-12-23 ~21:17 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3513. Settings Discord glance aria still joined Discord bot token not set with an em dash, then click to focus the token field. Not Quiet; not another 3513 or keyboard-tip clone.
+- Shipped **v0.1.3514**: Settings Discord glance aria says Discord bot token not set. Click to focus the token field. Glance hover already says Discord needs a bot token. Click to paste one. AI Chat turn glance aria still says No turns yet with an em dash, then scroll to latest.
+- Ratchet keep @ 5d8d014; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-24 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped wavefnx AWS memory / Paul Mit x402 poll / Shengkun paid agent report / Prince Canuma holidays / Nativ captions promo / Tom Reilly algo rant / BOYA founder promo / Marc Lou workout / James Claude limits. No like. No send.
+- Next fuel: AI Chat turn glance aria still joins No turns yet with an em dash, then scroll to latest. Settings Perplexity glance hover still joins Perplexity needs an API key with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-23 ~20:52 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
