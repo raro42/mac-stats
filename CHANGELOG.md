@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3502] - 2026-12-23
+
+### Fixed
+- Agent Ops filter-row glance hover now says **Fail filter active. Click to show All** (same pattern for the other filter labels). It used to join **filter active** with an em dash and **click to show All**. The collapsed Discord glance hover, when Discord is reconnecting, already says **Open Agent Ops. Discord reconnect noise**.
+
 ## [0.1.3501] - 2026-12-23
 
 ### Fixed
