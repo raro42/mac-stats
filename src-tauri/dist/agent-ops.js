@@ -5275,7 +5275,7 @@ function syncOpsCollapsedGlance() {
         glance.title = `Show Agent Ops${chainHint}`;
         glance.setAttribute(
             'aria-label',
-            `Discord · None yet — click to expand Agent Ops${chainAria}`
+            `${parsed.glanceLine}. Click to expand Agent Ops${chainAria}`
         );
     }
 }
