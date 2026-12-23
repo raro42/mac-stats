@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3515] - 2026-12-23
+
+### Changed
+- AI Chat turn glance aria now says **No turns yet. Scroll to latest**. It used to join **No turns yet** with an em dash and **scroll to latest**. The glance hover already says **Scroll to latest message and focus composer**. Settings Perplexity glance hover still joins **Perplexity needs an API key** with an em dash.
+
 ## [0.1.3514] - 2026-12-23
 
 ### Changed

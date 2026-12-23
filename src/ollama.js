@@ -1443,7 +1443,7 @@ function ensureChatTurnGlance() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     glance.title = 'Scroll to latest message and focus composer';
-    glance.setAttribute('aria-label', 'No turns yet — scroll to latest');
+    glance.setAttribute('aria-label', 'No turns yet. Scroll to latest');
     glance.innerHTML = '<span id="chat-turn-glance-text">None yet</span>';
     const model = ensureChatModelGlance();
     const anchor = model || header;
