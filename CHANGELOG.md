@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3514] - 2026-12-23
+
+### Changed
+- Settings Discord glance aria now says **Discord bot token not set. Click to focus the token field**. It used to join **Discord bot token not set** with an em dash and **click to focus the token field**. The glance hover already says **Discord needs a bot token. Click to paste one**.
+
 ## [0.1.3513] - 2026-12-23
 
 ### Changed

@@ -1480,7 +1480,7 @@
     glance.title = "Discord needs a bot token. Click to paste one";
     glance.setAttribute(
       "aria-label",
-      "Discord bot token not set — click to focus the token field"
+      "Discord bot token not set. Click to focus the token field"
     );
   }
 
