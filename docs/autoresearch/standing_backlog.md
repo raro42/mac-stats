@@ -1,3 +1,16 @@
+## 2026-12-23 ~04:38 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3506. Settings Help cheat sheet open glance aria still joined Help cheat sheet open with an em dash, then click to copy to clipboard. Not Quiet; not another 3506 or keyboard-tip clone.
+- Shipped **v0.1.3507**: Settings Help cheat sheet open glance aria says Help cheat sheet open. Click to copy to clipboard. Closed glance aria already says Help cheat sheet. Click to open. Open glance hover still joins Cheat sheet is open with an em dash.
+- Ratchet keep @ 402f16a; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; notifications skim, no new follower (purpleprompt / kenoqqi / Alan already logged); Following skim skipped i2cjak BLE mic / Avi friend rebuild promo / Figure The Loop promo / Polymarket AI refuse poll / Niqu Claude inbox tasks / Claude 3D Builds promo / Monid travel booking promo; no like; no send.
+- Next fuel: Settings Help cheat sheet open glance hover still joins Cheat sheet is open with an em dash, then click to copy (Enter / Space or c). Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-23 ~04:10 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
