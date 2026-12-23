@@ -2703,7 +2703,7 @@ function applyOpsRunsAttentionGlanceState() {
     glance.title = `Open Runs · ${filterHint} filter`;
     glance.setAttribute(
         'aria-label',
-        `Agent Ops has ${label} — click to open Runs ${filterHint} filter`
+        `Agent Ops has ${label}. Click to open Runs ${filterHint} filter`
     );
 }
 
