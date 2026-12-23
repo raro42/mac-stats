@@ -1,3 +1,16 @@
+## 2026-12-23 ~05:54 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-23; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3509. Settings Discord glance hover still joined Discord needs a bot token with an em dash, then click to paste one. Not Quiet; not another 3509 or keyboard-tip clone.
+- Shipped **v0.1.3510**: Settings Discord glance hover says Discord needs a bot token. Click to paste one. Help cheat sheet aria already says Help cheat sheet. Enter / Space or c copies. Discord glance aria still joins Discord bot token not set with an em dash.
+- Ratchet keep @ 7424e92; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-23 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. python3 has no websocket-client/websockets, so no Chromium skim this tick. No like. No send.
+- Next fuel: Settings Discord glance aria still joins Discord bot token not set with an em dash, then click to focus the token field. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only.
+
 ## 2026-12-23 ~05:33 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 130d). Night already used the design-review slot at ~20:27 on Agent Ops. Mac 192.168.2.20 still unreachable.
