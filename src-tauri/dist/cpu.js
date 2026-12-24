@@ -19324,7 +19324,7 @@ function applyPerplexityKeyAttentionGlanceState() {
   glance.title = 'Perplexity needs an API key. Click to paste one';
   glance.setAttribute(
     'aria-label',
-    'Perplexity API key not set — click to focus the key field'
+    'Perplexity API key not set. Click to focus the key field'
   );
 }
 
