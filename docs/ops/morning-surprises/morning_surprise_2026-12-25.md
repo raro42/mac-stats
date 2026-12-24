@@ -12,21 +12,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 - **v0.1.3542**: Disk Cleanup filter glance hover now says **Reclaim filter active. Click to show All** (Big / Clean use the same period). It used to join **filter active** with an em dash and **click to show All**. The Monitors filter glance hover already says **Up filter active. Click to show All**. The Disk Cleanup filter glance aria still joins **filter** with an em dash.
 - **v0.1.3543**: Disk Cleanup filter glance aria now says **Disk Cleanup Reclaim filter. Click to clear** (Big / Clean use the same period). It used to join **filter** with an em dash and **click to clear**. The glance hover already says **Reclaim filter active. Click to show All**. The Monitors filter glance aria already says **Monitors Up filter. Click to clear**. The Disk Cleanup Clear filter hover still joins **Clear filter** with an em dash.
 - **v0.1.3544**: Disk Cleanup Clear filter hover now says **Clear filter. Show every category (All)**. It used to join **Clear filter** with an em dash and **show every category (All)**. The Disk Cleanup filter glance aria already says **Disk Cleanup Reclaim filter. Click to clear**. The Top Processes Clear filter hover already says **Clear filter. Show every process (All)**. The Disk Cleanup filter-miss titles still join **Nothing here yet** with an em dash.
+- **v0.1.3545**: Disk Cleanup filter-miss titles now say **Nothing here yet. Nothing to reclaim** (Big / Clean use the same period). They used to join **Nothing here yet** with an em dash. The Disk Cleanup Clear filter hover already says **Clear filter. Show every category (All)**. The Top Processes filter-miss titles already say **Nothing here yet. Nothing hot**. The Disk Cleanup filter-miss hover still joins **Nothing to reclaim** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-processes (133d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3537 the recommended stale surface is feature-cpu-metrics.
 - Layout daily: due=false on 2026-12-24 (data-poster quota already used). Dark / neon / futuristic stay in the rotate after midnight.
-- Fuel latest tick: leftover Disk Cleanup Clear filter hover.
+- Fuel latest tick: leftover Disk Cleanup filter-miss titles.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, new follower **dagasji** (Daniel Gaspar, no send). itsvlady replies already visible, including 4min / 5min, no send. Following skim skipped jasonlk Ask10k promo / ComputeSDK sandbox promo / ShaneMac Picnic promo / ashxhart YouTube plug. itsvlady code review bug, AniC_dev platform pricing, RShmider AI games, JayaGup10 cyber compute, tomreilly quarterly taxes, shakhzod resolutions seen. Like controls not visible. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (dagasji already logged). itsvlady replies 29min / 30min, dagasji reply 36min (Si en Málaga, no send). Following skim skipped ShaneMac Picnic promo / LeadGenMatt Codex plug. palet_maria Christmas AI dinner, aanthonymax npm, shakhzod resolutions, RShmider AI games, aitordri ARTEX, ptremblay Anthropic, mhelcig NemoChonk seen. Like controls not visible. No like. No send.
 
 ## Next
 
-- Disk Cleanup filter-miss titles still join **Nothing here yet** with an em dash.
 - Disk Cleanup filter-miss hover still joins **Nothing to reclaim** with an em dash.
 - Disk Cleanup scope Clear filter hover still joins **Clear filter** with an em dash.
 - Layout-daily day quota used on data-poster for 2026-12-24.
