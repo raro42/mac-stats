@@ -19239,7 +19239,7 @@ function applyPerplexityLastGlanceState() {
     glance.title = 'Show Perplexity Search · ↑ → Perplexity icon · ↓ → footer';
     glance.setAttribute(
       'aria-label',
-      'Perplexity ready — click to expand and search · ↑ Perplexity icon · ↓ footer'
+      'Perplexity ready. Click to expand and search · ↑ Perplexity icon · ↓ footer'
     );
     applyPerplexityAttentionGlanceState();
     return;
