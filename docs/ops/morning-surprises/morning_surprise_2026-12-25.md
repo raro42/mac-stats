@@ -15,23 +15,24 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 - **v0.1.3545**: Disk Cleanup filter-miss titles now say **Nothing here yet. Nothing to reclaim** (Big / Clean use the same period). They used to join **Nothing here yet** with an em dash. The Disk Cleanup Clear filter hover already says **Clear filter. Show every category (All)**. The Top Processes filter-miss titles already say **Nothing here yet. Nothing hot**. The Disk Cleanup filter-miss hover still joins **Nothing to reclaim** with an em dash.
 - **v0.1.3546**: Disk Cleanup filter-miss hover now says **Nothing to reclaim. Click Clear filter for All** (Big uses **Nothing big. Click Clear filter for All**; other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **Nothing to reclaim** with an em dash and **click Clear filter for All**. The Disk Cleanup filter-miss titles already say **Nothing here yet. Nothing to reclaim**. The Top Processes filter-miss hover already says **Nothing hot. Click Clear filter for All**. The Disk Cleanup scope Clear filter hover still joins **Clear filter** with an em dash.
 - **v0.1.3547**: Disk Cleanup scope Clear filter hover now says **Clear filter. Show every scope (All)**. It used to join **Clear filter** with an em dash and **show every scope (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Disk Cleanup category Clear filter hover already says **Clear filter. Show every category (All)**. The Disk Cleanup filter-miss hover already says **Nothing to reclaim. Click Clear filter for All**. The Monitors Clear filter hover still joins **Clear filter** with an em dash.
+- **v0.1.3548**: Data Poster live Monitors rows now rest on solid CRT **#0b0b10**. They used to sit on a 6% white lift next to the solid add URL field and Monitor Settings rows. Hover now uses a soft poster accent wash. Down / Slow / selected rows keep their status washes. Dark / Neon / Futuristic keep their own row washes. Layout-daily `data-poster`. The Monitors Clear filter hover still joins **Clear filter** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-processes (133d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3537 the recommended stale surface is feature-cpu-metrics.
-- Layout daily: due=false on 2026-12-24 (data-poster quota already used). Dark / neon / futuristic stay in the rotate after midnight.
-- Fuel latest tick: leftover Disk Cleanup scope Clear filter hover.
+- Layout daily: due=true after midnight. This tick used the 2026-12-25 quota on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
+- Fuel latest tick: layout-daily data-poster live Monitors rows.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is still v0.1.3528. Cargo.toml 0.1.3547 is 19 patches ahead, so the 20-patch release gate is not met.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 15s / 1min (fix same coder run / Ha can't argue there, no send). Following skim skipped mds FloatPrompt beta / LeadGenMatt Codex plug / jasonlk CRM promo. patio11 Christmas onions, ptremblay Anthropic, ncfrontiersman Christmas Eve flakes, tomreilly agents over Christmas, mgechev heart seen. Liked @patio11 Christmas onions and @i2cjak Knoxville streets. No send.
+- GitHub Latest is still v0.1.3528. Cargo.toml 0.1.3548 is 20 patches ahead, so the 20-patch release gate is met after a clean tree.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 24min / 25min (fix same coder run / Ha can't argue there, no send). Following skim skipped niqudrift hustle / jasonlk CRM promo / nabendu82 connect / ShaneMac Picnic promo. itsvlady MCP daily use, tomreilly Santa route, aitordri ARTEX, ncfrontiersman Christmas Eve builders seen. Like controls not visible. No like. No send.
 
 ## Next
 
 - Monitors Clear filter hover still joins **Clear filter** with an em dash.
 - Theme HTML for earlier Clear filter hovers may still keep the old em dash until JS paints over it.
-- Layout-daily day quota used on data-poster for 2026-12-24.
+- Layout-daily day quota used on data-poster for 2026-12-25. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
 - Mixed-field toolbars stay Enter-only. Insights stay Enter-only.

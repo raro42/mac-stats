@@ -1,3 +1,17 @@
+## 2026-12-25 ~00:20 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=true after midnight (data-poster recommended). Mac still unreachable, so this was polish without a new capture.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout-daily data-poster. Live Monitors rows still sat on a 6% white lift next to the solid add URL and Monitor Settings rows. Not Quiet; not another 3547 or keyboard-tip clone.
+- Shipped **v0.1.3548**: Data Poster live Monitors rows rest on solid CRT #0b0b10. They used to sit on a 6% white lift. Hover now uses a soft poster accent wash. Down / Slow / selected keep their status washes. Dark / Neon / Futuristic keep their own row washes. Monitors Clear filter hover still joins Clear filter with an em dash.
+- Ratchet keep @ 7a7cc58; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-25 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged); itsvlady replies 24min / 25min (fix same coder run / Ha can't argue there, no send). Following skim skipped niqudrift hustle / jasonlk CRM promo / nabendu82 connect / ShaneMac Picnic promo. itsvlady MCP daily use, tomreilly Santa route, aitordri ARTEX, ncfrontiersman Christmas Eve builders seen. Like controls not visible. No like. No send.
+- Next fuel: Monitors Clear filter hover still joins Clear filter with an em dash. Theme HTML for earlier Clear filter hovers may still keep the old em dash until JS paints over it. Layout-daily day quota used on data-poster; dark/neon/futuristic wait next layout day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-24 ~23:59 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
