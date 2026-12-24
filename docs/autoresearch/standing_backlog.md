@@ -1,3 +1,16 @@
+## 2026-12-24 ~02:21 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-24; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3526. CPU window collapsed Perplexity ready glance aria still joined Perplexity ready with an em dash, then click to expand and search. Not Quiet; not another 3526 or keyboard-tip clone.
+- Shipped **v0.1.3527**: CPU window collapsed Perplexity ready glance aria says Perplexity ready. Click to expand and search. CPU window collapsed Perplexity glance aria already says Perplexity needs an API key. Click to set up. AI Chat filter-row glance hover still joins filter active with an em dash. Perplexity filter-row glance hover still joins filter active with an em dash.
+- Ratchet keep @ 2b5b690; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-24 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Matthew Berman follow promo / Ben Opus 5.6 promo / apek fal live promo. M700 control-logic note, Paul Mit LinkedIn joke, Wes AI psychosis, wavefnx grok-bot spam, Naval AI is the death of IP seen. Like controls not visible. No like. No send.
+- Next fuel: AI Chat filter-row glance hover still joins filter active with an em dash, then click to show All. Perplexity filter-row glance hover still joins filter active with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-24 ~01:58 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.

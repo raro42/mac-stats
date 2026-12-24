@@ -20,20 +20,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 - **v0.1.3524**: CPU window Perplexity glance hover now says **Perplexity needs an API key. Click to paste one**. It used to join **Perplexity needs an API key** with an em dash and **click to paste one**. Settings Perplexity glance hover already says **Perplexity needs an API key. Click to paste one**.
 - **v0.1.3525**: CPU window Perplexity glance aria now says **Perplexity API key not set. Click to focus the key field**. It used to join **Perplexity API key not set** with an em dash and **click to focus the key field**. The glance hover already says **Perplexity needs an API key. Click to paste one**. Settings Perplexity glance aria already says **Perplexity API key not set. Click to focus the key field**.
 - **v0.1.3526**: CPU window collapsed Perplexity glance aria now says **Perplexity needs an API key. Click to set up**. It used to join **Perplexity needs an API key** with an em dash and **click to set up**. The CPU window Perplexity glance aria already says **Perplexity API key not set. Click to focus the key field**. Settings Perplexity glance aria already says **Perplexity API key not set. Click to focus the key field**.
+- **v0.1.3527**: CPU window collapsed Perplexity ready glance aria now says **Perplexity ready. Click to expand and search**. It used to join **Perplexity ready** with an em dash and **click to expand and search**. The CPU window collapsed Perplexity glance aria already says **Perplexity needs an API key. Click to set up**.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~00:23 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
 - Layout daily: due=true after midnight on 2026-12-24. Shipped data-poster Monitor Settings row fill. Marked data-poster 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover glance copy. CPU window collapsed Perplexity glance aria used to join **Perplexity needs an API key** with an em dash.
+- Fuel latest tick: leftover glance copy. CPU window collapsed Perplexity ready glance aria used to join **Perplexity ready** with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Like controls not visible. No like. No send.
 
 ## Next
 
 - Layout-daily day quota used on data-poster for 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Perplexity ready glance aria still joins Perplexity ready with an em dash, then click to expand and search. AI Chat filter-row glance hover still joins filter active with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. AI Chat filter-row glance hover still joins filter active with an em dash. Perplexity filter-row glance hover still joins filter active with an em dash.
