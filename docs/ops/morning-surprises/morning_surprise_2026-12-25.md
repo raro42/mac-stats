@@ -26,7 +26,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is still v0.1.3528. Cargo.toml 0.1.3548 is 20 patches ahead, so the 20-patch release gate is met after a clean tree.
+- GitHub Latest is now v0.1.3548 (cut from v0.1.3528 at delta=20). DMG assets were still empty right after the cut. Homebrew cask waits for that asset.
 - X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 24min / 25min (fix same coder run / Ha can't argue there, no send). Following skim skipped niqudrift hustle / jasonlk CRM promo / nabendu82 connect / ShaneMac Picnic promo. itsvlady MCP daily use, tomreilly Santa route, aitordri ARTEX, ncfrontiersman Christmas Eve builders seen. Like controls not visible. No like. No send.
 
 ## Next
