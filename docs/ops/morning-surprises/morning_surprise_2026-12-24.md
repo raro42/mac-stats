@@ -39,7 +39,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Like controls not visible. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Gourav GPT-Ada promo. Like controls not visible. No like. No send.
 
 ## Next
 

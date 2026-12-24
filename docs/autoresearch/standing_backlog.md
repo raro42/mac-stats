@@ -8,7 +8,7 @@
 - Shipped **v0.1.3535**: Top Processes filter glance aria says Pinned filter. Click to clear (Hot uses the same period). Glance hover already says Pinned filter active. Click to show All. Perplexity filter-row glance aria already says Perplexity Top filter. Click to clear. Monitors filter glance hover still joins filter active with an em dash. Monitors filter glance aria still joins filter with an em dash.
 - Ratchet keep @ 19aa32c; push (UI; Linux rack no /Applications install/kickstart).
 - Morning surprise: refresh 2026-12-24 + archive.
-- X: loops already live; one x.com/home page on CDP 9222. Notifications skim pending this tick.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Gourav GPT-Ada AGI promo / tecstoic business poll / Jason Knicks. voooooogel poetry RL, ledwards WoW addon, JuanSanchez WoW AI, boneGPT worker-agent note seen. Like controls not visible. No like. No send.
 - Next fuel: Monitors filter glance hover still joins filter active with an em dash, then click to show All. Monitors filter glance aria still joins filter with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
 
 ## 2026-12-24 ~05:03 overnight tick
