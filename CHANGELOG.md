@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3544] - 2026-12-24
+
+### Changed
+- Disk Cleanup Clear filter hover now says **Clear filter. Show every category (All)**. It used to join **Clear filter** with an em dash and **show every category (All)**. The Disk Cleanup filter glance aria already says **Disk Cleanup Reclaim filter. Click to clear**. The Top Processes Clear filter hover already says **Clear filter. Show every process (All)**. The Disk Cleanup filter-miss titles still join **Nothing here yet** with an em dash.
+
 ## [0.1.3543] - 2026-12-24
 
 ### Changed

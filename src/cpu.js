@@ -23020,7 +23020,7 @@ function ensureDiskCleanupFilterClearBtn(wrap) {
   btn.hidden = true;
   btn.dataset.idleLabel = 'Clear';
   btn.setAttribute('aria-label', 'Clear filter');
-  btn.title = 'Clear filter — show every category (All)';
+  btn.title = 'Clear filter. Show every category (All)';
   btn.textContent = 'Clear';
   wrap.appendChild(btn);
   return btn;
