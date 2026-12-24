@@ -1599,10 +1599,10 @@ function processesFilterMissHint() {
 
 function processesFilterMissTitle() {
   if (processesFilterMode === "hot") {
-    return "Nothing here yet — nothing hot";
+    return "Nothing here yet. Nothing hot";
   }
   if (processesFilterMode === "pinned") {
-    return "Nothing here yet — no pins";
+    return "Nothing here yet. No pins";
   }
   return "Nothing here yet";
 }
