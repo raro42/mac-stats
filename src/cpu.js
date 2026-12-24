@@ -23102,13 +23102,13 @@ function diskCleanupFilterMissHint() {
 
 function diskCleanupFilterMissTitle() {
   if (diskCleanupFilterMode === 'reclaim') {
-    return 'Nothing here yet — nothing to reclaim';
+    return 'Nothing here yet. Nothing to reclaim';
   }
   if (diskCleanupFilterMode === 'big') {
-    return 'Nothing here yet — nothing big';
+    return 'Nothing here yet. Nothing big';
   }
   if (diskCleanupFilterMode === 'clean') {
-    return 'Nothing here yet — nothing clean';
+    return 'Nothing here yet. Nothing clean';
   }
   return 'Nothing here yet';
 }
