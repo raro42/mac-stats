@@ -17,20 +17,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 - **v0.1.3521**: Settings Perplexity glance hover now says **Perplexity needs an API key. Click to paste one**. It used to join **Perplexity needs an API key** with an em dash and **click to paste one**. The Discord glance hover already says **Discord needs a bot token. Click to paste one**.
 - **v0.1.3522**: Data Poster Monitor Settings rows now rest on solid CRT **#0b0b10**. They used to sit on a 5% white lift next to the solid popover shell and URL field. Hover still uses a soft poster accent wash. Layout-daily `data-poster`.
 - **v0.1.3523**: Settings Perplexity glance aria now says **Perplexity API key not set. Click to focus the key field**. It used to join **Perplexity API key not set** with an em dash and **click to focus the key field**. The glance hover already says **Perplexity needs an API key. Click to paste one**.
+- **v0.1.3524**: CPU window Perplexity glance hover now says **Perplexity needs an API key. Click to paste one**. It used to join **Perplexity needs an API key** with an em dash and **click to paste one**. Settings Perplexity glance hover already says **Perplexity needs an API key. Click to paste one**.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~00:23 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
 - Layout daily: due=true after midnight on 2026-12-24. Shipped data-poster Monitor Settings row fill. Marked data-poster 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover glance copy. Settings Perplexity glance aria used to join **Perplexity API key not set** with an em dash.
+- Fuel latest tick: leftover glance copy. CPU window Perplexity glance hover used to join **Perplexity needs an API key** with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/home page on CDP 9222. Review already done this tick. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). No like. No send.
 
 ## Next
 
 - Layout-daily day quota used on data-poster for 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. CPU window Perplexity glance hover still joins Perplexity needs an API key with an em dash, then click to paste one. CPU window Perplexity glance aria still joins Perplexity API key not set with an em dash. AI Chat filter-row glance hover still joins filter active with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. CPU window Perplexity glance aria still joins Perplexity API key not set with an em dash, then click to focus the key field. CPU window collapsed Perplexity glance aria still joins Perplexity needs an API key with an em dash, then click to set up. AI Chat filter-row glance hover still joins filter active with an em dash.
