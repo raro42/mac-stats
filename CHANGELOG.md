@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3547] - 2026-12-24
+
+### Changed
+- Disk Cleanup scope Clear filter hover now says **Clear filter. Show every scope (All)**. It used to join **Clear filter** with an em dash and **show every scope (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. The Disk Cleanup category Clear filter hover already says **Clear filter. Show every category (All)**. The Disk Cleanup filter-miss hover already says **Nothing to reclaim. Click Clear filter for All**. The Monitors Clear filter hover still joins **Clear filter** with an em dash.
+
 ## [0.1.3546] - 2026-12-24
 
 ### Changed

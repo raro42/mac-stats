@@ -22516,17 +22516,18 @@ function syncDiskCleanupScopeFilterClearBtn() {
 function ensureDiskCleanupScopeFilterClearBtn(wrap) {
   if (!wrap) return null;
   let btn = document.getElementById('disk-cleanup-scope-filter-clear');
-  if (btn) return btn;
-  btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'disk-cleanup-scope-filter-clear';
-  btn.className = 'disk-cleanup-scope-filter-clear';
-  btn.hidden = true;
-  btn.dataset.idleLabel = 'Clear';
-  btn.setAttribute('aria-label', 'Clear filter');
-  btn.title = 'Clear filter — show every scope (All)';
-  btn.textContent = 'Clear';
-  wrap.appendChild(btn);
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'disk-cleanup-scope-filter-clear';
+    btn.className = 'disk-cleanup-scope-filter-clear';
+    btn.hidden = true;
+    btn.dataset.idleLabel = 'Clear';
+    btn.setAttribute('aria-label', 'Clear filter');
+    btn.textContent = 'Clear';
+    wrap.appendChild(btn);
+  }
+  btn.title = 'Clear filter. Show every scope (All)';
   return btn;
 }
 
