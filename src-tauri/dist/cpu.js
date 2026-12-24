@@ -1357,7 +1357,7 @@ function applyProcessesFilterAttentionGlanceState(empty) {
   glance.title = `${filterLabel} filter active. Click to show All`;
   glance.setAttribute(
     "aria-label",
-    `Top Processes ${filterLabel} filter — click to clear`
+    `Top Processes ${filterLabel} filter. Click to clear`
   );
   return true;
 }
