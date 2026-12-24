@@ -1354,7 +1354,7 @@ function applyProcessesFilterAttentionGlanceState(empty) {
   if (text) text.textContent = `Filter · ${filterLabel}`;
   glance.setAttribute("role", "button");
   glance.tabIndex = 0;
-  glance.title = `${filterLabel} filter active — click to show All`;
+  glance.title = `${filterLabel} filter active. Click to show All`;
   glance.setAttribute(
     "aria-label",
     `Top Processes ${filterLabel} filter — click to clear`
