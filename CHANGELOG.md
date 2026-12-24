@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3546] - 2026-12-24
+
+### Changed
+- Disk Cleanup filter-miss hover now says **Nothing to reclaim. Click Clear filter for All** (Big uses **Nothing big. Click Clear filter for All**; other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **Nothing to reclaim** with an em dash and **click Clear filter for All**. The Disk Cleanup filter-miss titles already say **Nothing here yet. Nothing to reclaim**. The Top Processes filter-miss hover already says **Nothing hot. Click Clear filter for All**. The Disk Cleanup scope Clear filter hover still joins **Clear filter** with an em dash.
+
 ## [0.1.3545] - 2026-12-24
 
 ### Changed

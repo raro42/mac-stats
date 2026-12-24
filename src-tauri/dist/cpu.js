@@ -23123,10 +23123,10 @@ function syncDiskCleanupFilterMissCalmState(wrap) {
   if (title) title.textContent = diskCleanupFilterMissTitle();
   wrap.title =
     diskCleanupFilterMode === 'reclaim'
-      ? 'Nothing to reclaim — click Clear filter for All'
+      ? 'Nothing to reclaim. Click Clear filter for All'
       : diskCleanupFilterMode === 'big'
-        ? 'Nothing big — click Clear filter for All'
-        : 'Nothing matches this filter — click Clear filter for All';
+        ? 'Nothing big. Click Clear filter for All'
+        : 'Nothing matches this filter. Click Clear filter for All';
 }
 
 function ensureDiskCleanupFilterMissState(listEl, show) {
