@@ -19372,7 +19372,7 @@ function applyPerplexityAttentionGlanceState() {
     glance.title = `${filterLabel} filter active. Click to show All`;
     glance.setAttribute(
       'aria-label',
-      `Perplexity ${filterLabel} filter — click to clear`
+      `Perplexity ${filterLabel} filter. Click to clear`
     );
     return;
   }
