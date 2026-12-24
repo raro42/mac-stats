@@ -1801,9 +1801,10 @@ body {
 }
 
 /* Opaque wash — glass alpha stays in Graphics and Media (#14). */
+/* Resting row was 6% white lift while Monitor Settings rows / add URL
+ * already sit on solid CRT #0b0b10. Live Monitors rows must match (#14 / layout-daily). */
 .monitor-item {
-  /* Was --panel / white glass 0.3 + var(--hairline) over the poster field. */
-  background: color-mix(in srgb, #ffffff 6%, #0b0b10);
+  background: #0b0b10;
   border: 1px solid color-mix(in srgb, #ffffff 14%, #0b0b10);
   border-radius: 8px;
   padding: 10px 12px;
@@ -1812,8 +1813,8 @@ body {
 }
 
 .monitor-item:hover {
-  background: color-mix(in srgb, #ffffff 9%, #0b0b10);
-  border-color: color-mix(in srgb, #ffffff 20%, #0b0b10);
+  background: color-mix(in srgb, #55c7ff 8%, #0b0b10);
+  border-color: color-mix(in srgb, #55c7ff 28%, #0b0b10);
 }
 
 .monitor-item-header {

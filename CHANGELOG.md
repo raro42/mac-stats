@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3548] - 2026-12-25
+
+### Fixed
+- Data Poster live Monitors rows now rest on solid CRT **#0b0b10**. They used to sit on a 6% white lift next to the solid add URL field and Monitor Settings rows. Hover now uses a soft poster accent wash. Down / Slow / selected rows keep their status washes. Dark / Neon / Futuristic keep their own row washes. The Monitors Clear filter hover still joins **Clear filter** with an em dash.
+
 ## [0.1.3547] - 2026-12-24
 
 ### Changed
