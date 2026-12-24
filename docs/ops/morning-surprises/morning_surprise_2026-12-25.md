@@ -6,21 +6,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 
 - **v0.1.3537**: Top Processes first paint now says **Nothing here yet. Loads with this window**. It used to join **Nothing here yet** with an em dash. AI Chat empty titles already say **Nothing here yet. Set an Ollama URL**. Filter-miss titles still join **Nothing here yet** with an em dash. Design-review `feature-processes`.
 - **v0.1.3538**: Top Processes filter-miss titles now say **Nothing here yet. Nothing hot** (Pinned uses **Nothing here yet. No pins**). They used to join **Nothing here yet** with an em dash. First paint already says **Nothing here yet. Loads with this window**. AI Chat filter-miss titles already say **Nothing here yet. No failed turns**. Clear filter hover still joins **Clear filter** with an em dash.
+- **v0.1.3539**: Top Processes Clear filter hover now says **Clear filter. Show every process (All)**. It used to join **Clear filter** with an em dash and **show every process (All)**. Filter-miss titles already say **Nothing here yet. Nothing hot**. AI Chat Clear filter hover already says **Clear filter. Show every message (All)**. Filter-miss hover still joins **Nothing hot** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-processes (133d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3537 the recommended stale surface is feature-cpu-metrics.
 - Layout daily: due=false on 2026-12-24 (data-poster quota already used). Dark / neon / futuristic stay in the rotate after midnight.
-- Fuel latest tick: leftover filter-miss titles on Top Processes.
+- Fuel latest tick: leftover Clear filter hover on Top Processes.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped lotar crypto support. thdxr AI safety specifics, IgorCarron proof line cuts, Sami Christmas Eve, lukas blood_lang test runner, Santosh Christmas seen. Like controls not visible. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (itsvlady replies already visible, no send). Following skim skipped PaoAI87 Agensh dump / Adam_Skouad MentionCatch promo. ksarme Olivetti Programma 101, Sami Christmas Eve, Maziyar Skydive EHR, Santosh Christmas, IgorCarron And they fall seen. Like controls not visible. No like. No send.
 
 ## Next
 
-- Top Processes Clear filter hover still joins **Clear filter** with an em dash.
 - Top Processes filter-miss hover still joins **Nothing hot** with an em dash.
 - Monitors filter glance aria still joins filter with an em dash.
 - Disk Cleanup filter glance hover still joins filter active with an em dash.
