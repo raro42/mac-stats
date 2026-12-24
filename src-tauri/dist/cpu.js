@@ -19221,7 +19221,7 @@ function applyPerplexityLastGlanceState() {
     glance.title = `Add a Perplexity API key${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `Perplexity needs an API key — click to set up${
+      `Perplexity needs an API key. Click to set up${
         perplexityCollapsed ? ' · ↑ Perplexity icon · ↓ footer' : ''
       }`
     );

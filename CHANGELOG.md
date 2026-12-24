@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3526] - 2026-12-24
+
+### Changed
+- CPU window collapsed Perplexity glance aria now says **Perplexity needs an API key. Click to set up**. It used to join **Perplexity needs an API key** with an em dash and **click to set up**. The CPU window Perplexity glance aria already says **Perplexity API key not set. Click to focus the key field**. Settings Perplexity glance aria already says **Perplexity API key not set. Click to focus the key field**. The AI Chat filter-row glance hover still joins **filter active** with an em dash.
+
 ## [0.1.3525] - 2026-12-24
 
 ### Changed
