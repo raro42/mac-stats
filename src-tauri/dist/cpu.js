@@ -22812,7 +22812,7 @@ function applyDiskCleanupFilterAttentionGlanceState(empty) {
   glance.title = `${filterLabel} filter active. Click to show All`;
   glance.setAttribute(
     'aria-label',
-    `Disk Cleanup ${filterLabel} filter — click to clear`
+    `Disk Cleanup ${filterLabel} filter. Click to clear`
   );
   return true;
 }
