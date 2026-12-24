@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3540] - 2026-12-24
+
+### Changed
+- Top Processes filter-miss hover now says **Nothing hot. Click Clear filter for All** (other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **Nothing hot** with an em dash and **click Clear filter for All**. Filter-miss titles already say **Nothing here yet. Nothing hot**. Clear filter hover already says **Clear filter. Show every process (All)**. AI Chat filter-miss hover already says **No failed turns. Click Clear filter for All**. Monitors filter glance aria still joins **filter** with an em dash.
+
 ## [0.1.3539] - 2026-12-24
 
 ### Changed

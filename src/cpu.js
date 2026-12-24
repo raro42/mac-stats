@@ -1616,8 +1616,8 @@ function syncProcessesFilterMissCalmState(wrap) {
   if (title) title.textContent = processesFilterMissTitle();
   wrap.title =
     processesFilterMode === "hot"
-      ? "Nothing hot — click Clear filter for All"
-      : "Nothing matches this filter — click Clear filter for All";
+      ? "Nothing hot. Click Clear filter for All"
+      : "Nothing matches this filter. Click Clear filter for All";
 }
 
 function ensureProcessesFilterMissState(processList, show) {
