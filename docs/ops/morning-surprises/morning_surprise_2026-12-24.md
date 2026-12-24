@@ -28,13 +28,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 - **v0.1.3532**: Collapsed Perplexity filter glance hover now says **Top filter active. Click to expand and show All** (Snippet uses the same period). It used to join **filter active** with an em dash and **click to expand and show All**. The Perplexity filter-row glance hover already says **Top filter active. Click to show All**.
 - **v0.1.3533**: Collapsed Perplexity filter glance aria now says **Perplexity Top filter. Click to expand and clear** (Snippet uses the same period). It used to join **filter** with an em dash and **click to expand and clear**. The glance hover already says **Top filter active. Click to expand and show All**. The Perplexity filter-row glance aria already says **Perplexity Top filter. Click to clear**.
 - **v0.1.3534**: Top Processes filter glance hover now says **Pinned filter active. Click to show All** (Hot uses the same period). It used to join **filter active** with an em dash and **click to show All**. The Perplexity filter-row glance hover already says **Top filter active. Click to show All**.
+- **v0.1.3535**: Top Processes filter glance aria now says **Top Processes Pinned filter. Click to clear** (Hot uses the same period). It used to join **filter** with an em dash and **click to clear**. The glance hover already says **Pinned filter active. Click to show All**. The Perplexity filter-row glance aria already says **Perplexity Top filter. Click to clear**.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~00:23 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
 - Layout daily: due=true after midnight on 2026-12-24. Shipped data-poster Monitor Settings row fill. Marked data-poster 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover glance copy. Top Processes filter glance hover used to join **filter active** with an em dash.
+- Fuel latest tick: leftover glance copy. Top Processes filter glance aria used to join **filter** with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -44,4 +45,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 
 - Layout-daily day quota used on data-poster for 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Top Processes filter glance aria still joins filter with an em dash. Monitors filter glance hover still joins filter active with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Monitors filter glance hover still joins filter active with an em dash. Monitors filter glance aria still joins filter with an em dash.

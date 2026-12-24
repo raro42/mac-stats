@@ -1,3 +1,16 @@
+## 2026-12-24 ~05:26 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-24; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3534. Top Processes filter glance aria still joined filter with an em dash, then click to clear. Not Quiet; not another 3534 or keyboard-tip clone.
+- Shipped **v0.1.3535**: Top Processes filter glance aria says Pinned filter. Click to clear (Hot uses the same period). Glance hover already says Pinned filter active. Click to show All. Perplexity filter-row glance aria already says Perplexity Top filter. Click to clear. Monitors filter glance hover still joins filter active with an em dash. Monitors filter glance aria still joins filter with an em dash.
+- Ratchet keep @ 19aa32c; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-24 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim pending this tick.
+- Next fuel: Monitors filter glance hover still joins filter active with an em dash, then click to show All. Monitors filter glance aria still joins filter with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-24 ~05:03 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
