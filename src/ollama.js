@@ -2185,7 +2185,7 @@ function applyChatOfflineAttentionGlanceState() {
     clearModeClasses();
     glance.classList.add('is-filter');
     if (text) text.textContent = `Chat · Filter · ${filterLabel}`;
-    glance.title = `${filterLabel} filter active — click to show All`;
+    glance.title = `${filterLabel} filter active. Click to show All`;
     glance.setAttribute(
       'aria-label',
       `AI Chat ${filterLabel} filter — click to clear`
