@@ -19154,7 +19154,7 @@ function applyPerplexityLastGlanceState() {
     glance.title = `${filterLabel} filter active. Click to expand and show All · ↑ → Perplexity icon · ↓ → footer`;
     glance.setAttribute(
       'aria-label',
-      `Perplexity ${filterLabel} filter — click to expand and clear · ↑ Perplexity icon · ↓ footer`
+      `Perplexity ${filterLabel} filter. Click to expand and clear · ↑ Perplexity icon · ↓ footer`
     );
     applyPerplexityAttentionGlanceState();
     return;
