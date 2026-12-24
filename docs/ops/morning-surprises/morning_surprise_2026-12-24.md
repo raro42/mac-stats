@@ -23,13 +23,14 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 - **v0.1.3527**: CPU window collapsed Perplexity ready glance aria now says **Perplexity ready. Click to expand and search**. It used to join **Perplexity ready** with an em dash and **click to expand and search**. The CPU window collapsed Perplexity glance aria already says **Perplexity needs an API key. Click to set up**.
 - **v0.1.3528**: AI Chat filter-row glance hover now says **Errors filter active. Click to show All** (You / Assistant use the same period). It used to join **filter active** with an em dash and **click to show All**. The Agent Ops filter-row glance hover already says **Fail filter active. Click to show All**.
 - **v0.1.3529**: AI Chat filter-row glance aria now says **AI Chat Errors filter. Click to clear** (You / Assistant use the same period). It used to join **filter** with an em dash and **click to clear**. The glance hover already says **Errors filter active. Click to show All**. The Agent Ops filter-row glance aria already says **Runs Fail filter. Click to clear**.
+- **v0.1.3530**: Perplexity filter-row glance hover now says **Top filter active. Click to show All** (Snippet uses the same period). It used to join **filter active** with an em dash and **click to show All**. The AI Chat filter-row glance hover already says **Errors filter active. Click to show All**.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~00:23 for feature-processes (132d). Night already used the one design-review slot on AI Chat at ~20:07. Later ticks this night should not take another design-review surface.
 - Layout daily: due=true after midnight on 2026-12-24. Shipped data-poster Monitor Settings row fill. Marked data-poster 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover glance copy. AI Chat filter-row glance aria used to join **filter** with an em dash.
+- Fuel latest tick: leftover glance copy. Perplexity filter-row glance hover used to join **filter active** with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
@@ -39,4 +40,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-23 20:00 to 2026-12
 
 - Layout-daily day quota used on data-poster for 2026-12-24. Dark / neon / futuristic stay in the rotate for the next layout day.
 - Mac feature-* / theme-data-poster window-only recapture when Screen Recording TCC allows.
-- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Perplexity filter-row glance hover still joins filter active with an em dash. Perplexity filter-row glance aria still joins filter with an em dash.
+- Mixed-field toolbars stay Enter-only. Insights stay Enter-only. Perplexity filter-row glance aria still joins filter with an em dash. Collapsed Perplexity filter glance hover still joins filter active with an em dash.
