@@ -9,21 +9,21 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 - **v0.1.3539**: Top Processes Clear filter hover now says **Clear filter. Show every process (All)**. It used to join **Clear filter** with an em dash and **show every process (All)**. Filter-miss titles already say **Nothing here yet. Nothing hot**. AI Chat Clear filter hover already says **Clear filter. Show every message (All)**. Filter-miss hover still joins **Nothing hot** with an em dash.
 - **v0.1.3540**: Top Processes filter-miss hover now says **Nothing hot. Click Clear filter for All** (other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **Nothing hot** with an em dash and **click Clear filter for All**. Filter-miss titles already say **Nothing here yet. Nothing hot**. Clear filter hover already says **Clear filter. Show every process (All)**. AI Chat filter-miss hover already says **No failed turns. Click Clear filter for All**. Monitors filter glance aria still joins **filter** with an em dash.
 - **v0.1.3541**: Monitors filter glance aria now says **Monitors Up filter. Click to clear** (Down / Slow use the same period). It used to join **filter** with an em dash and **click to clear**. The glance hover already says **Up filter active. Click to show All**. The Top Processes filter glance aria already says **Top Processes Pinned filter. Click to clear**. The Disk Cleanup filter glance hover still joins **filter active** with an em dash.
+- **v0.1.3542**: Disk Cleanup filter glance hover now says **Reclaim filter active. Click to show All** (Big / Clean use the same period). It used to join **filter active** with an em dash and **click to show All**. The Monitors filter glance hover already says **Up filter active. Click to show All**. The Disk Cleanup filter glance aria still joins **filter** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-processes (133d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3537 the recommended stale surface is feature-cpu-metrics.
 - Layout daily: due=false on 2026-12-24 (data-poster quota already used). Dark / neon / futuristic stay in the rotate after midnight.
-- Fuel latest tick: leftover Monitors filter glance aria.
+- Fuel latest tick: leftover Disk Cleanup filter glance hover.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (itsvlady replies already visible, no send). Following skim skipped aitordri ARIS promo / jasonlk CRM promo. AndersAbjorn plant data gap, IgorCarron And they fall, albertolco88 Fish Audio IPA, thdxr AI identity, ivanfioravanti open models 2027, ncfrontiersman Christmas Eve builders seen. Like controls not visible. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (itsvlady replies already visible, including 18min Two loops ever grab one issue, no send). Following skim skipped jack_startup grok-bots bait / PaoAI87 Agensh dump / Deliriumm Fiverr promo / shakhzod OpenAI bait / Carl0sFelipe tool promo. nickfthedev macOS traffic lights, ncfrontiersman Christmas Eve builders, tomreilly quarterly taxes seen. Like controls not visible. No like. No send.
 
 ## Next
 
-- Disk Cleanup filter glance hover still joins **filter active** with an em dash.
 - Disk Cleanup filter glance aria still joins **filter** with an em dash.
 - Layout-daily day quota used on data-poster for 2026-12-24.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
