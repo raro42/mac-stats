@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3541] - 2026-12-24
+
+### Changed
+- Monitors filter glance aria now says **Monitors Up filter. Click to clear** (Down / Slow use the same period). It used to join **filter** with an em dash and **click to clear**. The glance hover already says **Up filter active. Click to show All**. The Top Processes filter glance aria already says **Top Processes Pinned filter. Click to clear**. The Disk Cleanup filter glance hover still joins **filter active** with an em dash.
+
 ## [0.1.3540] - 2026-12-24
 
 ### Changed

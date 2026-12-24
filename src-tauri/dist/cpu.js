@@ -9134,7 +9134,7 @@ function applyMonitorsFilterAttentionGlanceState(empty) {
   glance.title = `${filterLabel} filter active. Click to show All`;
   glance.setAttribute(
     'aria-label',
-    `Monitors ${filterLabel} filter — click to clear`
+    `Monitors ${filterLabel} filter. Click to clear`
   );
   return true;
 }
