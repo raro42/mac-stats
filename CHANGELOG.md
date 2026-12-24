@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3532] - 2026-12-24
+
+### Changed
+- Collapsed Perplexity filter glance hover now says **Top filter active. Click to expand and show All** (Snippet uses the same period). It used to join **filter active** with an em dash and **click to expand and show All**. The Perplexity filter-row glance hover already says **Top filter active. Click to show All**. The collapsed Perplexity filter glance aria still joins **filter** with an em dash.
+
 ## [0.1.3531] - 2026-12-24
 
 ### Changed

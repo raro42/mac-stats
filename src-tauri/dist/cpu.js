@@ -19151,7 +19151,7 @@ function applyPerplexityLastGlanceState() {
     if (text) text.textContent = `Filter · ${filterLabel}`;
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
-    glance.title = `${filterLabel} filter active — click to expand and show All · ↑ → Perplexity icon · ↓ → footer`;
+    glance.title = `${filterLabel} filter active. Click to expand and show All · ↑ → Perplexity icon · ↓ → footer`;
     glance.setAttribute(
       'aria-label',
       `Perplexity ${filterLabel} filter — click to expand and clear · ↑ Perplexity icon · ↓ footer`
