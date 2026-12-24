@@ -1,3 +1,16 @@
+## 2026-12-24 ~20:30 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-24; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3537. Top Processes filter-miss titles still joined Nothing here yet with an em dash. Not Quiet; not another 3537 or keyboard-tip clone.
+- Shipped **v0.1.3538**: Top Processes filter-miss titles say Nothing here yet. Nothing hot (Pinned uses Nothing here yet. No pins). First paint already says Nothing here yet. Loads with this window. AI Chat filter-miss titles already say Nothing here yet. No failed turns. Clear filter hover still joins Clear filter with an em dash.
+- Ratchet keep @ ddd015a; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-25 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped lotar crypto support. thdxr AI safety specifics, IgorCarron proof line cuts, Sami Christmas Eve, lukas blood_lang test runner, Santosh Christmas seen. Like controls not visible. No like. No send.
+- Next fuel: Top Processes Clear filter hover still joins Clear filter with an em dash. Top Processes filter-miss hover still joins Nothing hot with an em dash. Monitors filter glance aria still joins filter with an em dash. Disk Cleanup filter glance hover still joins filter active with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-24 ~20:07 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 133d). This tick used the night design-review slot on Top Processes. Mac 192.168.2.20 still unreachable.
