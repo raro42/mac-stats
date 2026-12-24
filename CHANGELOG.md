@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3529] - 2026-12-24
+
+### Changed
+- AI Chat filter-row glance aria now says **AI Chat Errors filter. Click to clear** (You / Assistant use the same period). It used to join **filter** with an em dash and **click to clear**. The glance hover already says **Errors filter active. Click to show All**. The Agent Ops filter-row glance aria already says **Runs Fail filter. Click to clear**. The Perplexity filter-row glance hover still joins **filter active** with an em dash.
+
 ## [0.1.3528] - 2026-12-24
 
 ### Changed

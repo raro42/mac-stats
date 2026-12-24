@@ -2188,7 +2188,7 @@ function applyChatOfflineAttentionGlanceState() {
     glance.title = `${filterLabel} filter active. Click to show All`;
     glance.setAttribute(
       'aria-label',
-      `AI Chat ${filterLabel} filter — click to clear`
+      `AI Chat ${filterLabel} filter. Click to clear`
     );
     return;
   }
