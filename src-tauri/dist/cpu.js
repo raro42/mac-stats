@@ -2744,7 +2744,7 @@ async function refresh() {
         emptyMsg.className = "process-empty";
         emptyMsg.setAttribute("role", "status");
         // Design-review feature-processes: warmer first paint (Debug Log / Monitors parity).
-        emptyMsg.textContent = "Nothing here yet — loads with this window";
+        emptyMsg.textContent = "Nothing here yet. Loads with this window";
         fragment.appendChild(emptyMsg);
       }
       

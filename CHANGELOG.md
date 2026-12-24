@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3537] - 2026-12-24
+
+### Changed
+- Top Processes first paint now says **Nothing here yet. Loads with this window**. It used to join **Nothing here yet** with an em dash. AI Chat empty titles already say **Nothing here yet. Set an Ollama URL**. Filter-miss titles still join **Nothing here yet** with an em dash.
+
 ## [0.1.3536] - 2026-12-24
 
 ### Changed
