@@ -1,3 +1,16 @@
+## 2026-12-24 ~05:49 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-24; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3535. Monitors filter glance hover still joined filter active with an em dash, then click to show All. Not Quiet; not another 3535 or keyboard-tip clone.
+- Shipped **v0.1.3536**: Monitors filter glance hover says Up filter active. Click to show All (Down / Slow use the same period). Glance aria still joins filter with an em dash. Top Processes filter glance hover already says Pinned filter active. Click to show All. Disk Cleanup filter glance hover still joins filter active with an em dash.
+- Ratchet keep @ 0335bc8; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-24 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped Gourav GPT-Ada AGI promo / Aditya connect bait. i2cjak KiCad/Blood note, Joseph Jacks AI safety quote, mov_axbx SR-71 starter cart, apek/gabriel fun games, ledwards WoW addon, JuanSanchez WoW AI seen. Like controls not visible. No like. No send.
+- Next fuel: Monitors filter glance aria still joins filter with an em dash, then click to clear. Disk Cleanup filter glance hover still joins filter active with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-24 ~05:26 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
