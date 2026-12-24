@@ -1,3 +1,17 @@
+## 2026-12-24 ~23:59 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-24; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3546. Disk Cleanup scope Clear filter hover still joined Clear filter with an em dash. Theme CPU HTML kept that hover because JS returned early when the Clear button was already in the page. Not Quiet; not another 3546 or keyboard-tip clone.
+- Shipped **v0.1.3547**: Disk Cleanup scope Clear filter hover says Clear filter. Show every scope (All). JS now paints that title even when the Clear button is already in theme HTML. Disk Cleanup category Clear filter hover already says Clear filter. Show every category (All). Disk Cleanup filter-miss hover already says Nothing to reclaim. Click Clear filter for All. Monitors Clear filter hover still joins Clear filter with an em dash.
+- Ratchet keep @ 3afe9bd; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-25 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged); itsvlady replies 15s / 1min (fix same coder run / Ha can't argue there, no send). Following skim skipped mds FloatPrompt beta / LeadGenMatt Codex plug / jasonlk CRM promo. patio11 Christmas onions, ptremblay Anthropic, ncfrontiersman Christmas Eve flakes, tomreilly agents over Christmas, mgechev heart seen. Liked @patio11 Christmas onions and @i2cjak Knoxville streets. No send.
+- Next fuel: Monitors Clear filter hover still joins Clear filter with an em dash. Theme HTML for earlier Clear filter hovers may still keep the old em dash until JS paints over it. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-24 ~23:34 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.

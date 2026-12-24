@@ -14,22 +14,24 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 - **v0.1.3544**: Disk Cleanup Clear filter hover now says **Clear filter. Show every category (All)**. It used to join **Clear filter** with an em dash and **show every category (All)**. The Disk Cleanup filter glance aria already says **Disk Cleanup Reclaim filter. Click to clear**. The Top Processes Clear filter hover already says **Clear filter. Show every process (All)**. The Disk Cleanup filter-miss titles still join **Nothing here yet** with an em dash.
 - **v0.1.3545**: Disk Cleanup filter-miss titles now say **Nothing here yet. Nothing to reclaim** (Big / Clean use the same period). They used to join **Nothing here yet** with an em dash. The Disk Cleanup Clear filter hover already says **Clear filter. Show every category (All)**. The Top Processes filter-miss titles already say **Nothing here yet. Nothing hot**. The Disk Cleanup filter-miss hover still joins **Nothing to reclaim** with an em dash.
 - **v0.1.3546**: Disk Cleanup filter-miss hover now says **Nothing to reclaim. Click Clear filter for All** (Big uses **Nothing big. Click Clear filter for All**; other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **Nothing to reclaim** with an em dash and **click Clear filter for All**. The Disk Cleanup filter-miss titles already say **Nothing here yet. Nothing to reclaim**. The Top Processes filter-miss hover already says **Nothing hot. Click Clear filter for All**. The Disk Cleanup scope Clear filter hover still joins **Clear filter** with an em dash.
+- **v0.1.3547**: Disk Cleanup scope Clear filter hover now says **Clear filter. Show every scope (All)**. It used to join **Clear filter** with an em dash and **show every scope (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Disk Cleanup category Clear filter hover already says **Clear filter. Show every category (All)**. The Disk Cleanup filter-miss hover already says **Nothing to reclaim. Click Clear filter for All**. The Monitors Clear filter hover still joins **Clear filter** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-processes (133d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3537 the recommended stale surface is feature-cpu-metrics.
 - Layout daily: due=false on 2026-12-24 (data-poster quota already used). Dark / neon / futuristic stay in the rotate after midnight.
-- Fuel latest tick: leftover Disk Cleanup filter-miss hover.
+- Fuel latest tick: leftover Disk Cleanup scope Clear filter hover.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- X: loops already live. One x.com/notifications page on CDP 9222. Notifications skim, no new follower (drMoruX already logged). itsvlady reply 48s (coder crash mid-issue, no send). Following skim skipped jack_startup grok-bots bait / LeadGenMatt Codex plug. _M700_systems jam timeout, ptremblay Anthropic, DawsonBotsford AI build, i2cjak Knoxville streets, samongaro waitlist, tobi/steeve Zig LLVM seen. Like controls not visible. No like. No send.
+- GitHub Latest is still v0.1.3528. Cargo.toml 0.1.3547 is 19 patches ahead, so the 20-patch release gate is not met.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 15s / 1min (fix same coder run / Ha can't argue there, no send). Following skim skipped mds FloatPrompt beta / LeadGenMatt Codex plug / jasonlk CRM promo. patio11 Christmas onions, ptremblay Anthropic, ncfrontiersman Christmas Eve flakes, tomreilly agents over Christmas, mgechev heart seen. Liked @patio11 Christmas onions and @i2cjak Knoxville streets. No send.
 
 ## Next
 
-- Disk Cleanup scope Clear filter hover still joins **Clear filter** with an em dash.
 - Monitors Clear filter hover still joins **Clear filter** with an em dash.
+- Theme HTML for earlier Clear filter hovers may still keep the old em dash until JS paints over it.
 - Layout-daily day quota used on data-poster for 2026-12-24.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
 - Mixed-field toolbars stay Enter-only. Insights stay Enter-only.
