@@ -1,3 +1,16 @@
+## 2026-12-24 ~02:45 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-24; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3527. AI Chat filter-row glance hover still joined filter active with an em dash, then click to show All. Not Quiet; not another 3527 or keyboard-tip clone.
+- Shipped **v0.1.3528**: AI Chat filter-row glance hover says Errors filter active. Click to show All (You / Assistant use the same period). Agent Ops filter-row glance hover already says Fail filter active. Click to show All. AI Chat filter-row glance aria still joins filter with an em dash. Perplexity filter-row glance hover still joins filter active with an em dash.
+- Ratchet keep @ 5fcf9ef; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-24 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (purpleprompt / kenoqqi already logged). Following skim skipped PaulKlay free-AI guide promo / Nabendu Opus whale promo. Vivek agent logs note, Sam Vale job-replace list, Julian solo founders, staysaasy will note, wavefnx local models, Maziyar EHR Skydive seen. Like controls not visible. No like. No send.
+- Next fuel: AI Chat filter-row glance aria still joins filter with an em dash, then click to clear. Perplexity filter-row glance hover still joins filter active with an em dash. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-24 ~02:21 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 132d). Night already used the design-review slot at ~20:07 on AI Chat. Mac 192.168.2.20 still unreachable.
