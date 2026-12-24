@@ -19369,7 +19369,7 @@ function applyPerplexityAttentionGlanceState() {
     glance.setAttribute('role', 'button');
     glance.tabIndex = 0;
     if (text) text.textContent = `Search · Filter · ${filterLabel}`;
-    glance.title = `${filterLabel} filter active — click to show All`;
+    glance.title = `${filterLabel} filter active. Click to show All`;
     glance.setAttribute(
       'aria-label',
       `Perplexity ${filterLabel} filter — click to clear`

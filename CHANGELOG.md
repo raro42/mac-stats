@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3530] - 2026-12-24
+
+### Changed
+- Perplexity filter-row glance hover now says **Top filter active. Click to show All** (Snippet uses the same period). It used to join **filter active** with an em dash and **click to show All**. The AI Chat filter-row glance hover already says **Errors filter active. Click to show All**. The Perplexity filter-row glance aria still joins **filter** with an em dash.
+
 ## [0.1.3529] - 2026-12-24
 
 ### Changed
