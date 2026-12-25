@@ -17702,10 +17702,10 @@ function perplexityFilterMissHint() {
 
 function perplexityFilterMissTitle() {
   if (perplexityFilterMode === 'top') {
-    return 'Nothing here yet — no top hits';
+    return 'Nothing here yet. No top hits';
   }
   if (perplexityFilterMode === 'snippet') {
-    return 'Nothing here yet — no snippets';
+    return 'Nothing here yet. No snippets';
   }
   return 'Nothing here yet';
 }
