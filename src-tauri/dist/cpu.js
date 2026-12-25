@@ -9329,17 +9329,18 @@ function syncMonitorsFilterClearBtn() {
 function ensureMonitorsFilterClearBtn(wrap) {
   if (!wrap) return null;
   let btn = document.getElementById('monitors-filter-clear');
-  if (btn) return btn;
-  btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'monitors-filter-clear';
-  btn.className = 'monitors-filter-clear';
-  btn.hidden = true;
-  btn.dataset.idleLabel = 'Clear';
-  btn.setAttribute('aria-label', 'Clear filter');
-  btn.title = 'Clear filter — show every monitor (All)';
-  btn.textContent = 'Clear';
-  wrap.appendChild(btn);
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'monitors-filter-clear';
+    btn.className = 'monitors-filter-clear';
+    btn.hidden = true;
+    btn.dataset.idleLabel = 'Clear';
+    btn.setAttribute('aria-label', 'Clear filter');
+    btn.textContent = 'Clear';
+    wrap.appendChild(btn);
+  }
+  btn.title = 'Clear filter. Show every monitor (All)';
   return btn;
 }
 
