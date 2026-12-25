@@ -1,3 +1,17 @@
+## 2026-12-25 ~22:30 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 134d). Night already used the design-review slot at ~20:08 on CPU metrics. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-25; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3567. Agent Ops empty-state titles still joined Quiet for now with an em dash. Not Quiet; not another 3567 or keyboard-tip clone.
+- Shipped **v0.1.3568**: Agent Ops empty-state titles say Quiet for now. Turns land here after Discord or chat. Live uses Quiet for now. Live chats land here while agents run. Knowledge uses Quiet for now. Soul and memory land here when agents write them. Recent uses Quiet for now. Session memory lands here after Discord chats. Schedules uses Quiet for now. Cron and at-jobs land here when you add them. Deliveries uses Quiet for now. Delivery results land here after a schedule runs. Agent Ops Clear filter hover already says Clear filter. Show live sessions and saved files (All). Agent Ops Live empty still joins Gateway still waking with an em dash.
+- Ratchet keep @ b131a16; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-26 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (MarkusDerFreie / shenpengwdh already logged; Spanish "te siguieron"); MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo; skipped Chenfacai0 Telegram dump / jasonlk Ask10k promo / tyd3n_ Christmas discount. itsvlady Python bug, niqudrift small creators, thisiskp_ Christmas 3D card, ncfrontiersman Tibo, tobi lutke seen. Like controls not visible. No like. No send.
+- Next fuel: Agent Ops Live empty still joins Gateway still waking with an em dash. Layout-daily day quota used on data-poster; dark/neon/futuristic wait next layout day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-25 ~22:06 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 134d). Night already used the design-review slot at ~20:08 on CPU metrics. Mac 192.168.2.20 still unreachable.
