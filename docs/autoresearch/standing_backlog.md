@@ -1,3 +1,17 @@
+## 2026-12-25 ~05:42 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-25; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3560. Disk Cleanup scope filter-miss titles still joined Nothing here yet with an em dash. Not Quiet; not another 3560 or keyboard-tip clone.
+- Shipped **v0.1.3561**: Disk Cleanup scope filter-miss titles say Nothing here yet. Nothing on (Off uses Nothing here yet. Nothing off). JS already paints that title when the empty state is already in the page. Perplexity filter-miss hover already says No top hits. Click Clear filter for All. Perplexity filter-miss titles already say Nothing here yet. No top hits. Disk Cleanup scope filter-miss hover still joins Nothing off with an em dash.
+- Ratchet keep @ ff03768; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-25 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (shenpengwdh / drMoruX / dagasji already logged; Spanish "te siguió"); itsvlady replies 5h-7h and dagasji reply already visible, no send. Following skim selected Siguiendo; skipped acquiredotcom listing promo / nabendu82 connect spam / jack_startup TikTok promo. ptremblay Cursor sidebar, samongaro waitlist not validation, nickfthedev reauth, ivanfioravanti Anthropic won't win, AniC_dev santa ryzen seen. Like controls not visible. No like. No send.
+- Next fuel: Disk Cleanup scope filter-miss hover still joins Nothing off with an em dash. Layout-daily day quota used on data-poster; dark/neon/futuristic wait next layout day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-25 ~05:16 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
