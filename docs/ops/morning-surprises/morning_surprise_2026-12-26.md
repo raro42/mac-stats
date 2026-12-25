@@ -13,23 +13,24 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-25 20:00 to 2026-12
 - **v0.1.3568**: Agent Ops empty-state titles now say **Quiet for now. Turns land here after Discord or chat** on Runs. Live says **Quiet for now. Live chats land here while agents run**. Knowledge says **Quiet for now. Soul and memory land here when agents write them**. Recent says **Quiet for now. Session memory lands here after Discord chats**. Schedules says **Quiet for now. Cron and at-jobs land here when you add them**. Deliveries says **Quiet for now. Delivery results land here after a schedule runs**. They used to join **Quiet for now** with an em dash. The Agent Ops Clear filter hover already says **Clear filter. Show live sessions and saved files (All)**. Agent Ops Live empty still joins **Gateway still waking** with an em dash.
 - **v0.1.3569**: Agent Ops Live empty now says **Gateway still waking. Check Discord Ready, then peek back** when Discord is not Ready. It used to join **Gateway still waking** with an em dash and **check Discord Ready**. The Agent Ops empty-state titles already say **Quiet for now. Live chats land here while agents run**. The Live overview card hover still joins **Quiet desk** with an em dash.
 - **v0.1.3570**: Agent Ops Live overview card hover now says **Quiet desk. Gateway still waking** when Discord is not Ready. Disconnected says **Quiet desk. Discord disconnected**. Reconnect noise says **Quiet desk. Gateway reconnect noise**. Ready idle says **Quiet desk. Gateway ready. Live chats land while agents run**. They used to join **Quiet desk** with an em dash. The Agent Ops Live empty already says **Gateway still waking. Check Discord Ready, then peek back**. Theme HTML Sessions empty first paint still joins **Quiet for now** with an em dash.
+- **v0.1.3571**: Theme HTML Sessions empty first paint now says **Quiet for now. Live chats land here while agents run**. It used to join **Quiet for now** with an em dash. JS already paints that period copy after load. The Agent Ops Live overview card hover already says **Quiet desk. Gateway still waking** when Discord is not Ready. Other Agent Ops tab empties in theme HTML still join **Quiet for now** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-cpu-metrics (109d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3562 the recommended stale surface is feature-disk-cleanup.
 - Layout daily: due=false on 2026-12-25. This calendar day used the quota on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after 3569. Agent Ops Live overview card hover still joined Quiet desk with an em dash.
+- Fuel latest tick: leftover after 3570. Theme HTML Sessions empty first paint still joined Quiet for now with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is still v0.1.3548. Cargo.toml is 0.1.3570 (delta 22, meets the 20-patch hard gate). CI and the GitHub Release were already stamped today (v0.1.3548), so the ~23:00 flush skips both until tomorrow. Flush stamp is already 2026-12-25.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, new follower ericalcantud. MarkusDerFreie / shenpengwdh already logged; Spanish "comenzaron a seguirte". ericalcantud / MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo. Skipped Chenfacai0 radio dump / 0xDeliriumm GPT cinematic bait / feyelo loan story / its_xlab Violet Phone promo. Like controls not visible. No like. No send.
+- GitHub Latest is still v0.1.3548. Cargo.toml is 0.1.3571 (delta 23, meets the 20-patch hard gate). CI and the GitHub Release were already stamped today (v0.1.3548), so the ~23:00 flush skips both until tomorrow. Flush stamp is already 2026-12-25.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (ericalcantud / MarkusDerFreie / shenpengwdh / XxDemosthenesxX / MrJavierNunez / cabrens147 / drMoruX already logged; Spanish "comenzaron a seguirte"). ericalcantud / MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo. Skipped Chenfacai0 Antigravity promo / jasonlk Ask10k promo / shakhzod1001 ranking / 0xDeliriumm GPT cinematic bait / Adam_Skouad SaaS routine. Like controls not visible. No like. No send.
 
 ## Next
 
-- Theme HTML Sessions empty first paint still joins **Quiet for now** with an em dash.
-- Other Agent Ops tab empties in theme HTML still join **Quiet for now** with an em dash.
+- Theme HTML Schedules empty first paint still joins **Quiet for now** with an em dash.
+- Deliveries / Knowledge / Insights / Runs theme HTML empties still join **Quiet for now** with an em dash.
 - Layout-daily day quota used on data-poster for 2026-12-25. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
 - Mixed-field toolbars stay Enter-only. Insights stay Enter-only.
