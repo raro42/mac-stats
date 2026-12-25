@@ -7129,7 +7129,7 @@ function renderOverviewLive(rows, insights, pressure) {
         body.innerHTML = opsOverviewEmptyHtml(
           ready
             ? 'Quiet for now. Live chats land here while agents run'
-            : 'Gateway still waking — check Discord Ready, then peek back',
+            : 'Gateway still waking. Check Discord Ready, then peek back',
           'sessions',
           'Open Sessions',
           'Quiet desk'

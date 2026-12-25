@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3569] - 2026-12-25
+
+### Changed
+- Agent Ops Live empty now says **Gateway still waking. Check Discord Ready, then peek back** when Discord is not Ready. It used to join **Gateway still waking** with an em dash. The Agent Ops empty-state titles already say **Quiet for now. Live chats land here while agents run**. The Live overview card hover still joins **Quiet desk** with an em dash.
+
 ## [0.1.3568] - 2026-12-25
 
 ### Changed
