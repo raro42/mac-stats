@@ -1,3 +1,17 @@
+## 2026-12-25 ~03:46 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-25; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3555. Debug Log filter-miss hover still joined No ERROR lines with an em dash. Not Quiet; not another 3555 or keyboard-tip clone.
+- Shipped **v0.1.3556**: Debug Log filter-miss hover says No ERROR lines. Click Clear filter for All (WARN uses No WARN lines. Click Clear filter for All; other filters use Nothing matches this filter. Click Clear filter for All). JS now paints that hover even when the empty state is already in the page. Debug Log filter-miss titles already say Nothing here yet. No ERROR lines in this tail. Disk Cleanup filter-miss hover already says Nothing to reclaim. Click Clear filter for All. Monitors filter-miss titles still join Nothing here yet with an em dash. Monitors filter-miss hover still joins Nothing down with an em dash.
+- Ratchet keep @ f07edec; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-25 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged; Spanish "te siguió"); itsvlady replies 3h-6h and dagasji reply already visible, no send. Following skim selected Siguiendo; skipped Al_Grigor consulting promo / josephayinde_ AI memory promo / MohakBajaj5 jot promo / MasterX093 quantum fee promo / huihui uncensored GGUF. itsvlady code reviews, its_xlab Debian OS trust, lcamtuf Debian backdoor, i2cjak ham radio, jasonlk Okta, thdxr blood names seen. Like controls not visible. No like. No send.
+- Next fuel: Monitors filter-miss titles still join Nothing here yet with an em dash. Monitors filter-miss hover still joins Nothing down with an em dash. Layout-daily day quota used on data-poster; dark/neon/futuristic wait next layout day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-25 ~03:22 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
