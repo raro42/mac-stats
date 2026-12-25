@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3563] - 2026-12-25
+
+### Changed
+- Heat chip hover now says **Apple thermal pressure. Show temperature ring** when the Mac reports OS thermal state. It used to join **Apple thermal pressure** with an em dash and **show temperature ring**. The Details collapsed glance aria already says **Details. Nothing here yet. Click to expand**. Disk Cleanup scope filter-miss hover still joins **Nothing off** with an em dash.
+
 ## [0.1.3562] - 2026-12-25
 
 ### Changed

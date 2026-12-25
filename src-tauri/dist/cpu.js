@@ -1961,7 +1961,7 @@ async function refresh() {
             data.thermal_state.trim()
           );
         const title = fromOs
-          ? "Apple thermal pressure — show temperature ring"
+          ? "Apple thermal pressure. Show temperature ring"
           : "Show temperature ring";
         thermalStripCell.title = title;
         thermalStripCell.setAttribute(
