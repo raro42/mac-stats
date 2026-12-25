@@ -23015,17 +23015,18 @@ function syncDiskCleanupFilterClearBtn() {
 function ensureDiskCleanupFilterClearBtn(wrap) {
   if (!wrap) return null;
   let btn = document.getElementById('disk-cleanup-filter-clear');
-  if (btn) return btn;
-  btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'disk-cleanup-filter-clear';
-  btn.className = 'disk-cleanup-filter-clear';
-  btn.hidden = true;
-  btn.dataset.idleLabel = 'Clear';
-  btn.setAttribute('aria-label', 'Clear filter');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'disk-cleanup-filter-clear';
+    btn.className = 'disk-cleanup-filter-clear';
+    btn.hidden = true;
+    btn.dataset.idleLabel = 'Clear';
+    btn.setAttribute('aria-label', 'Clear filter');
+    btn.textContent = 'Clear';
+    wrap.appendChild(btn);
+  }
   btn.title = 'Clear filter. Show every category (All)';
-  btn.textContent = 'Clear';
-  wrap.appendChild(btn);
   return btn;
 }
 
