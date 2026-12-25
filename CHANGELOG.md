@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3557] - 2026-12-25
+
+### Changed
+- Monitors filter-miss titles now say **Nothing here yet. Nothing down** (Slow / Up use the same period). They used to join **Nothing here yet** with an em dash. The Monitors Clear filter hover already says **Clear filter. Show every monitor (All)**. The Debug Log filter-miss titles already say **Nothing here yet. No ERROR lines in this tail**. Monitors filter-miss hover still joins **Nothing down** with an em dash.
+
 ## [0.1.3556] - 2026-12-25
 
 ### Changed

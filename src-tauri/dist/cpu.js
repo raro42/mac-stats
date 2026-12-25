@@ -9435,13 +9435,13 @@ function monitorsFilterMissHint() {
 
 function monitorsFilterMissTitle() {
   if (monitorsFilterMode === 'down') {
-    return 'Nothing here yet — nothing down';
+    return 'Nothing here yet. Nothing down';
   }
   if (monitorsFilterMode === 'slow') {
-    return 'Nothing here yet — nothing slow';
+    return 'Nothing here yet. Nothing slow';
   }
   if (monitorsFilterMode === 'up') {
-    return 'Nothing here yet — nothing up';
+    return 'Nothing here yet. Nothing up';
   }
   return 'Nothing here yet';
 }
