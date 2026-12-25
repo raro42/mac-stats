@@ -22,7 +22,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-25 20:00 to 2026-12
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is still v0.1.3548. Cargo.toml is 0.1.3569 (delta 21, meets the 20-patch hard gate). The ~23:00 flush can cut the release.
+- GitHub Latest is still v0.1.3548. Cargo.toml is 0.1.3569 (delta 21, meets the 20-patch hard gate). CI and the GitHub Release were already stamped today (v0.1.3548), so the ~23:00 flush skips both until tomorrow.
 - X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower. MarkusDerFreie / shenpengwdh already logged; Spanish "te siguieron". MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo. Skipped calcom Trustpilot / Chenfacai0 GPT-6 ranking / shakhzod1001 ranking / wavefnx radio / liquidtrading news. Like controls not visible. No like. No send.
 
 ## Next
