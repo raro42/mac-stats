@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3550] - 2026-12-25
+
+### Changed
+- Top Processes Clear filter hover now says **Clear filter. Show every process (All)**. It used to join **Clear filter** with an em dash and **show every process (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Monitors Clear filter hover already says **Clear filter. Show every monitor (All)**. The AI Chat Clear filter hover already says **Clear filter. Show every message (All)**. The Disk Cleanup category Clear filter hover still keeps the old em dash in theme HTML until JS paints over it.
+
 ## [0.1.3549] - 2026-12-25
 
 ### Changed
