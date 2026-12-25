@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3556] - 2026-12-25
+
+### Changed
+- Debug Log filter-miss hover now says **No ERROR lines. Click Clear filter for All** (WARN uses **No WARN lines. Click Clear filter for All**; other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **No ERROR lines** with an em dash and **click Clear filter for All**. The Debug Log filter-miss titles already say **Nothing here yet. No ERROR lines in this tail**. The Disk Cleanup filter-miss hover already says **Nothing to reclaim. Click Clear filter for All**. Monitors filter-miss titles still join **Nothing here yet** with an em dash.
+
 ## [0.1.3555] - 2026-12-25
 
 ### Changed

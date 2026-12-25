@@ -21001,10 +21001,10 @@ function syncLogsFilterMissCalmState(wrap) {
   if (title) title.textContent = logsFilterMissTitle();
   wrap.title =
     logsFilterMode === 'error'
-      ? 'No ERROR lines — click Clear filter for All'
+      ? 'No ERROR lines. Click Clear filter for All'
       : logsFilterMode === 'warn'
-        ? 'No WARN lines — click Clear filter for All'
-        : 'Nothing matches this filter — click Clear filter for All';
+        ? 'No WARN lines. Click Clear filter for All'
+        : 'Nothing matches this filter. Click Clear filter for All';
 }
 
 /** Error/Warn counts: zero stays None yet (Disk Cleanup Reclaim/Big/Clean parity). A positive count replaces that word. */
@@ -21067,6 +21067,8 @@ function applyLogsFilter(scrollToEnd) {
     ) {
       ensureLogsKbHint(viewer, false);
       syncLogsFilterClearBtn();
+      const miss = viewer.querySelector('.logs-viewer-empty.logs-filter-miss');
+      if (miss) syncLogsFilterMissCalmState(miss);
       return;
     }
     logsViewerRenderKey = key;
