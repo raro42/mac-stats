@@ -14047,7 +14047,7 @@ function applyDetailsCollapsedGlanceState({ load1, ramPct, uptime, waiting }) {
       glance.title = "Show Details · ↑ → power strip · ↓ → Top Processes";
       glance.setAttribute(
         "aria-label",
-        "Details — nothing here yet · click to expand · ↑ power strip · ↓ Top Processes"
+        "Details. Nothing here yet. Click to expand. ↑ power strip. ↓ Top Processes"
       );
       return;
     }
@@ -14090,7 +14090,7 @@ function applyDetailsCollapsedGlanceState({ load1, ramPct, uptime, waiting }) {
   glance.title = "Show Details · ↑ → power strip · ↓ → Top Processes";
   glance.setAttribute(
     "aria-label",
-    `Details Load ${loadStr}, RAM ${ramStr}, uptime ${upStr} — click to expand · ↑ power strip · ↓ Top Processes`
+    `Details Load ${loadStr}, RAM ${ramStr}, uptime ${upStr}. Click to expand. ↑ power strip. ↓ Top Processes`
   );
 }
 

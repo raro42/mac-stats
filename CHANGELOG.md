@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3562] - 2026-12-25
+
+### Changed
+- Details collapsed glance aria now says **Details. Nothing here yet. Click to expand** when waiting (live uses **Details Load … Click to expand**). It used to join **Details** with an em dash and **click to expand**. The glance hover already says **Show Details**. Disk Cleanup scope filter-miss titles already say **Nothing here yet. Nothing on**. Heat chip hover still joins **Apple thermal pressure** with an em dash. Design-review `feature-cpu-metrics`.
+
 ## [0.1.3561] - 2026-12-25
 
 ### Changed
