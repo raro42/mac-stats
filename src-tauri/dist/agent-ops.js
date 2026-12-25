@@ -6772,7 +6772,7 @@ function renderOverviewRuns(insights) {
         // Design-review feature-agent-ops: warm Runs empty (Empty roster parity; drop stacked "No runs…").
         paintOpsOverviewHeadCount('ops-overview-runs', 'Ready', { zero: true });
         body.innerHTML = opsOverviewEmptyHtml(
-            'Quiet for now — turns land here after Discord or chat',
+            'Quiet for now. Turns land here after Discord or chat',
             'runs',
             'Open Runs',
             'Empty ledger'
@@ -6984,7 +6984,7 @@ function renderOverviewSchedules(schedules, deliveries) {
         // Design-review feature-agent-ops: warm Schedules empty (Quiet vault parity; drop stacked "No schedules…").
         paintOpsOverviewHeadCount('ops-overview-schedules', 'Quiet', { zero: true });
         body.innerHTML = opsOverviewEmptyHtml(
-          'Quiet for now — cron and at-jobs land here when you add them',
+          'Quiet for now. Cron and at-jobs land here when you add them',
           'schedules',
           'Open Schedules',
           'Quiet board'
@@ -7128,7 +7128,7 @@ function renderOverviewLive(rows, insights, pressure) {
         // Design-review feature-agent-ops: warm Live empty (drop stacked "Nothing…"; Quiet head already signals idle).
         body.innerHTML = opsOverviewEmptyHtml(
           ready
-            ? 'Quiet for now — live chats land here while agents run'
+            ? 'Quiet for now. Live chats land here while agents run'
             : 'Gateway still waking — check Discord Ready, then peek back',
           'sessions',
           'Open Sessions',
@@ -7235,7 +7235,7 @@ function renderOverviewKnowledge(files) {
         // Design-review feature-agent-ops: warm Knowledge empty (Quiet shelf parity; drop stacked "No knowledge…").
         paintOpsOverviewHeadCount('ops-overview-knowledge', 'Quiet', { zero: true });
         body.innerHTML = opsOverviewEmptyHtml(
-          'Quiet for now — soul and memory land here when agents write them',
+          'Quiet for now. Soul and memory land here when agents write them',
           'memory',
           'Open Knowledge',
           'Quiet vault'
@@ -7360,7 +7360,7 @@ function renderOverviewRecent(files) {
         // Design-review feature-agent-ops: warm Recent empty (Quiet desk parity; drop stacked "No recent…").
         paintOpsOverviewHeadCount('ops-overview-recent', 'Quiet', { zero: true });
         body.innerHTML = opsOverviewEmptyHtml(
-          'Quiet for now — session memory lands here after Discord chats',
+          'Quiet for now. Session memory lands here after Discord chats',
           'sessions',
           'Open Sessions',
           'Quiet shelf'
@@ -7698,7 +7698,7 @@ function renderOpsSchedulesTab(schedules, deliveries) {
             // Tab empty title matches Overview Quiet board (v0.1.3140).
             list.innerHTML = opsTabEmptyHtml(
               'Quiet board',
-              'Quiet for now — cron and at-jobs land here when you add them'
+              'Quiet for now. Cron and at-jobs land here when you add them'
             );
         } else if (!schedFiltered.length) {
             list.innerHTML = opsFilterMissHtml(
@@ -7743,7 +7743,7 @@ function renderOpsSchedulesTab(schedules, deliveries) {
             // Empty tray — deliveries empty (Empty ledger / Quiet board parity; drop cold "No deliveries yet").
             delList.innerHTML = opsTabEmptyHtml(
               'Empty tray',
-              'Quiet for now — delivery results land here after a schedule runs'
+              'Quiet for now. Delivery results land here after a schedule runs'
             );
         } else if (!delFiltered.length) {
             delList.innerHTML = opsFilterMissHtml(
@@ -9687,7 +9687,7 @@ function renderOpsLive(rows) {
         // Tab empty title matches Overview Quiet desk (v0.1.3130).
         el.innerHTML = opsTabEmptyHtml(
           'Quiet desk',
-          'Quiet for now — live chats land here while agents run',
+          'Quiet for now. Live chats land here while agents run',
           { action: 'ai-chat', label: 'Open AI Chat' }
         );
         paintOpsSessionFilterFromCaches();
@@ -9861,7 +9861,7 @@ function renderOpsMemory(files) {
         // Tab empty title matches Overview Quiet vault (v0.1.3139).
         el.innerHTML = opsTabEmptyHtml(
           'Quiet vault',
-          'Quiet for now — soul and memory land here when agents write them'
+          'Quiet for now. Soul and memory land here when agents write them'
         );
         paintOpsFilterMatch('ops-memory-filter', 0, 0, opsMemoryFilterQ);
         return;
@@ -10598,16 +10598,16 @@ function renderOpsRuns(insights) {
             empty.className =
               'ops-empty ops-empty-compact ops-empty-tab ops-empty-filter-miss is-calm';
             empty.setAttribute('role', 'status');
-            empty.title = 'Quiet for now — turns land here after Discord or chat';
+            empty.title = 'Quiet for now. Turns land here after Discord or chat';
             empty.innerHTML =
                 `<div class="ops-empty-filter-title">Empty ledger</div>` +
-                `<div class="ops-empty-tab-hint">Quiet for now — turns land here after Discord or chat</div>` +
+                `<div class="ops-empty-tab-hint">Quiet for now. Turns land here after Discord or chat</div>` +
                 `<button type="button" class="ops-clear-filter" data-ops-open-ai-chat="1">Open AI Chat</button>`;
             card.appendChild(empty);
         } else {
             el.innerHTML = opsTabEmptyHtml(
               'Empty ledger',
-              'Quiet for now — turns land here after Discord or chat',
+              'Quiet for now. Turns land here after Discord or chat',
               { action: 'ai-chat', label: 'Open AI Chat' }
             );
         }

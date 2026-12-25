@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3568] - 2026-12-25
+
+### Changed
+- Agent Ops empty-state titles now say **Quiet for now. Turns land here after Discord or chat** on Runs. Live says **Quiet for now. Live chats land here while agents run**. Knowledge says **Quiet for now. Soul and memory land here when agents write them**. Recent says **Quiet for now. Session memory lands here after Discord chats**. Schedules says **Quiet for now. Cron and at-jobs land here when you add them**. Deliveries says **Quiet for now. Delivery results land here after a schedule runs**. They used to join **Quiet for now** with an em dash. The Agent Ops Clear filter hover already says **Clear filter. Show live sessions and saved files (All)**. Agent Ops Live empty still joins **Gateway still waking** with an em dash.
+
 ## [0.1.3567] - 2026-12-25
 
 ### Changed
