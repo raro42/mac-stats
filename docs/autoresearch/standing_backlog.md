@@ -1,3 +1,7 @@
+## 2026-12-26 ~00:10 overnight wrap
+- GitHub Latest is v0.1.3572. CI dispatched. Release cut from v0.1.3548 at delta 24. DMG still building. Homebrew waits for the asset.
+- Next fuel stays Theme HTML Schedules empty first paint. Layout-daily day quota used on data-poster.
+
 ## 2026-12-26 ~00:06 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 134d). Night already used the design-review slot at ~20:08 on CPU metrics. Mac 192.168.2.20 still unreachable.

@@ -25,8 +25,8 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-25 20:00 to 2026-12
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is still v0.1.3548. Cargo.toml is 0.1.3572 (delta 24, meets the 20-patch hard gate). CI stamp, release stamp, and flush stamp are still 2026-12-25, so today's ~23:00 flush can run CI and a release.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (ericalcantud / MarkusDerFreie / shenpengwdh / XxDemosthenesxX / MrJavierNunez / cabrens147 / drMoruX already logged; Spanish "comenzaron a seguirte"). ericalcantud / MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo. Skipped LeadGenMatt AI employee promo / shakhzod1001 jobs ranking. Like controls not visible. No like. No send.
+- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is still 2026-12-25. Release workflow is building the DMG. Homebrew cask waits for that asset.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (ericalcantud / MarkusDerFreie / shenpengwdh / XxDemosthenesxX / MrJavierNunez / cabrens147 / drMoruX already logged; Spanish "comenzaron a seguirte"). ericalcantud / MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo. Skipped ericalcantud connect promo / shakhzod1001 CEO ranking / 0xDeliriumm GPT cinematic bait / tyd3n_ indie discount. Like controls not visible. No like. No send.
 
 ## Next
 
