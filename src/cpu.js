@@ -9456,10 +9456,10 @@ function syncMonitorsFilterMissCalmState(wrap) {
   if (title) title.textContent = monitorsFilterMissTitle();
   wrap.title =
     monitorsFilterMode === 'down'
-      ? 'Nothing down — click Clear filter for All'
+      ? 'Nothing down. Click Clear filter for All'
       : monitorsFilterMode === 'slow'
-        ? 'Nothing slow — click Clear filter for All'
-        : 'Nothing matches this filter — click Clear filter for All';
+        ? 'Nothing slow. Click Clear filter for All'
+        : 'Nothing matches this filter. Click Clear filter for All';
 }
 
 function ensureMonitorsFilterMissState(monitorsList, show) {
