@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3554] - 2026-12-25
+
+### Changed
+- Debug Log Clear filter hover now says **Clear filter. Show the full log tail (All)**. It used to join **Clear filter** with an em dash and **show the full log tail (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Perplexity Clear filter hover already says **Clear filter. Show every result (All)**. The AI Chat Clear filter hover already says **Clear filter. Show every message (All)**. Debug Log filter-miss titles still join **Nothing here yet** with an em dash.
+
 ## [0.1.3553] - 2026-12-25
 
 ### Changed

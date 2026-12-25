@@ -20594,17 +20594,18 @@ function syncLogsFilterClearBtn() {
 function ensureLogsFilterClearBtn(wrap) {
   if (!wrap) return null;
   let btn = document.getElementById('logs-filter-clear');
-  if (btn) return btn;
-  btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'logs-filter-clear';
-  btn.className = 'logs-filter-clear';
-  btn.hidden = true;
-  btn.dataset.idleLabel = 'Clear';
-  btn.setAttribute('aria-label', 'Clear filter');
-  btn.title = 'Clear filter — show the full log tail (All)';
-  btn.textContent = 'Clear';
-  wrap.appendChild(btn);
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'logs-filter-clear';
+    btn.className = 'logs-filter-clear';
+    btn.hidden = true;
+    btn.dataset.idleLabel = 'Clear';
+    btn.setAttribute('aria-label', 'Clear filter');
+    btn.textContent = 'Clear';
+    wrap.appendChild(btn);
+  }
+  btn.title = 'Clear filter. Show the full log tail (All)';
   return btn;
 }
 
