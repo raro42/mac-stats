@@ -11,22 +11,24 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-25 20:00 to 2026-12
 - **v0.1.3566**: Agent Ops filter-miss body copy now says **Nothing matches this filter. Click Clear filter for All**. Fail-empty body says **No failed turns. Click Clear filter for All**. They used to join those lines with an em dash and **Clear filter for All**. The Agent Ops filter-miss hover already says **Nothing matches this filter. Click Clear filter for All**. Agent Ops Clear filter hover still joins **Clear filter** with an em dash.
 - **v0.1.3567**: Agent Ops Clear filter hover now says **Clear filter. Show live sessions and saved files (All)** on Sessions. Knowledge says **Clear filter. Show every knowledge file (All)**. Runs says **Clear filter. Show every run lane (All)**. Agents says **Clear filter. Show every agent (All)**. Schedules says **Clear filter. Show jobs and deliveries (All)**. They used to join **Clear filter** with an em dash. JS paints that hover even when the Clear button is already in the page. The Agent Ops filter-miss body copy already says **Nothing matches this filter. Click Clear filter for All**. Agent Ops empty-state titles still join **Quiet for now** with an em dash.
 - **v0.1.3568**: Agent Ops empty-state titles now say **Quiet for now. Turns land here after Discord or chat** on Runs. Live says **Quiet for now. Live chats land here while agents run**. Knowledge says **Quiet for now. Soul and memory land here when agents write them**. Recent says **Quiet for now. Session memory lands here after Discord chats**. Schedules says **Quiet for now. Cron and at-jobs land here when you add them**. Deliveries says **Quiet for now. Delivery results land here after a schedule runs**. They used to join **Quiet for now** with an em dash. The Agent Ops Clear filter hover already says **Clear filter. Show live sessions and saved files (All)**. Agent Ops Live empty still joins **Gateway still waking** with an em dash.
+- **v0.1.3569**: Agent Ops Live empty now says **Gateway still waking. Check Discord Ready, then peek back** when Discord is not Ready. It used to join **Gateway still waking** with an em dash and **check Discord Ready**. The Agent Ops empty-state titles already say **Quiet for now. Live chats land here while agents run**. The Live overview card hover still joins **Quiet desk** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-cpu-metrics (109d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3562 the recommended stale surface is feature-disk-cleanup.
 - Layout daily: due=false on 2026-12-25. This calendar day used the quota on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after 3567. Agent Ops empty-state titles still joined Quiet for now with an em dash.
+- Fuel latest tick: leftover after 3568. Agent Ops Live empty still joined Gateway still waking with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is still v0.1.3548. Cargo.toml is 0.1.3568 (delta 20, meets the 20-patch hard gate). The ~23:00 flush can cut the release.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower. MarkusDerFreie / shenpengwdh already logged; Spanish "te siguieron". MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo. Skipped Chenfacai0 Telegram dump / jasonlk Ask10k promo / tyd3n_ Christmas discount. No like. No send.
+- GitHub Latest is still v0.1.3548. Cargo.toml is 0.1.3569 (delta 21, meets the 20-patch hard gate). The ~23:00 flush can cut the release.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower. MarkusDerFreie / shenpengwdh already logged; Spanish "te siguieron". MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo. Skipped calcom Trustpilot / Chenfacai0 GPT-6 ranking / shakhzod1001 ranking / wavefnx radio / liquidtrading news. Like controls not visible. No like. No send.
 
 ## Next
 
-- Agent Ops Live empty still joins **Gateway still waking** with an em dash.
+- Live overview card hover still joins **Quiet desk** with an em dash.
+- Theme HTML Sessions empty first paint still joins **Quiet for now** with an em dash.
 - Layout-daily day quota used on data-poster for 2026-12-25. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
 - Mixed-field toolbars stay Enter-only. Insights stay Enter-only.
