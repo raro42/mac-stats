@@ -1,3 +1,17 @@
+## 2026-12-25 ~21:18 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 134d). Night already used the design-review slot at ~20:08 on CPU metrics. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-25; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3564. Agent Ops filter-miss hover still joined Nothing matches this filter with an em dash. Fail-empty still joined No failed turns with an em dash. Not Quiet; not another 3564 or keyboard-tip clone.
+- Shipped **v0.1.3565**: Agent Ops filter-miss hover says Nothing matches this filter. Click Clear filter for All. Fail-empty hover says No failed turns. Click Clear filter for All. Disk Cleanup scope filter-miss hover already says Nothing off. Click Clear filter for All. Agent Ops filter-miss body copy still joins Nothing matches this filter with an em dash.
+- Ratchet keep @ 3a4f676; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-26 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (XxDemosthenesxX / MrJavierNunez already logged; Spanish "te siguió"); Marlin_Moves / hadoukentino / thomas_rehmer replies already visible, no send. Following skim selected Siguiendo; skipped fouadelbouiadii connect spam / nickfthedev product launch / shakhzod1001 ranking / TarunShipIt MCP explainer. ashxhart Mac Studio, ddalcu Christmas MLX, i2cjak Sam Altman, JosephJacks Penrose seen. Like controls not visible. No like. No send.
+- Next fuel: Agent Ops filter-miss body copy still joins Nothing matches this filter with an em dash. Fail-empty body still joins No failed turns with an em dash. Layout-daily day quota used on data-poster; dark/neon/futuristic wait next layout day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-25 ~20:55 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 134d). Night already used the design-review slot at ~20:08 on CPU metrics. Mac 192.168.2.20 still unreachable.
