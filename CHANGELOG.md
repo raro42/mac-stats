@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3567] - 2026-12-25
+
+### Changed
+- Agent Ops Clear filter hover now says **Clear filter. Show live sessions and saved files (All)** on Sessions. Knowledge, Runs, Agents, and Schedules use the same period. They used to join **Clear filter** with an em dash. JS paints that hover even when the Clear button is already in the page. The Agent Ops filter-miss body copy already says **Nothing matches this filter. Click Clear filter for All**. Agent Ops empty-state titles still join **Quiet for now** with an em dash.
+
 ## [0.1.3566] - 2026-12-25
 
 ### Changed

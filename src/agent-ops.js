@@ -1769,21 +1769,22 @@ function syncOpsSessionKindFilterClearBtn() {
 function ensureOpsSessionKindFilterClearBtn(wrap) {
     if (!wrap) return null;
     let btn = document.getElementById('ops-session-kind-filter-clear');
-    if (btn) return btn;
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'ops-session-kind-filter-clear';
-    btn.className = 'ops-session-kind-filter-clear';
-    btn.hidden = true;
-    btn.dataset.idleLabel = 'Clear';
-    btn.setAttribute('aria-label', 'Clear filter');
-    btn.title = 'Clear filter — show live sessions and saved files (All)';
-    btn.textContent = 'Clear';
-    const hint = wrap.querySelector(
-        ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
-    );
-    if (hint) wrap.insertBefore(btn, hint);
-    else wrap.appendChild(btn);
+    if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'ops-session-kind-filter-clear';
+        btn.className = 'ops-session-kind-filter-clear';
+        btn.hidden = true;
+        btn.dataset.idleLabel = 'Clear';
+        btn.setAttribute('aria-label', 'Clear filter');
+        btn.textContent = 'Clear';
+        const hint = wrap.querySelector(
+            ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
+        );
+        if (hint) wrap.insertBefore(btn, hint);
+        else wrap.appendChild(btn);
+    }
+    btn.title = 'Clear filter. Show live sessions and saved files (All)';
     return btn;
 }
 
@@ -1982,21 +1983,22 @@ function syncOpsMemoryKindFilterClearBtn() {
 function ensureOpsMemoryKindFilterClearBtn(wrap) {
     if (!wrap) return null;
     let btn = document.getElementById('ops-memory-kind-filter-clear');
-    if (btn) return btn;
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'ops-memory-kind-filter-clear';
-    btn.className = 'ops-memory-kind-filter-clear';
-    btn.hidden = true;
-    btn.dataset.idleLabel = 'Clear';
-    btn.setAttribute('aria-label', 'Clear filter');
-    btn.title = 'Clear filter — show every knowledge file (All)';
-    btn.textContent = 'Clear';
-    const hint = wrap.querySelector(
-        ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
-    );
-    if (hint) wrap.insertBefore(btn, hint);
-    else wrap.appendChild(btn);
+    if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'ops-memory-kind-filter-clear';
+        btn.className = 'ops-memory-kind-filter-clear';
+        btn.hidden = true;
+        btn.dataset.idleLabel = 'Clear';
+        btn.setAttribute('aria-label', 'Clear filter');
+        btn.textContent = 'Clear';
+        const hint = wrap.querySelector(
+            ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
+        );
+        if (hint) wrap.insertBefore(btn, hint);
+        else wrap.appendChild(btn);
+    }
+    btn.title = 'Clear filter. Show every knowledge file (All)';
     return btn;
 }
 
@@ -2184,21 +2186,22 @@ function syncOpsRunsLaneFilterClearBtn() {
 function ensureOpsRunsLaneFilterClearBtn(wrap) {
     if (!wrap) return null;
     let btn = document.getElementById('ops-runs-lane-filter-clear');
-    if (btn) return btn;
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'ops-runs-lane-filter-clear';
-    btn.className = 'ops-runs-lane-filter-clear';
-    btn.hidden = true;
-    btn.dataset.idleLabel = 'Clear';
-    btn.setAttribute('aria-label', 'Clear filter');
-    btn.title = 'Clear filter — show every run lane (All)';
-    btn.textContent = 'Clear';
-    const hint = wrap.querySelector(
-        ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
-    );
-    if (hint) wrap.insertBefore(btn, hint);
-    else wrap.appendChild(btn);
+    if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'ops-runs-lane-filter-clear';
+        btn.className = 'ops-runs-lane-filter-clear';
+        btn.hidden = true;
+        btn.dataset.idleLabel = 'Clear';
+        btn.setAttribute('aria-label', 'Clear filter');
+        btn.textContent = 'Clear';
+        const hint = wrap.querySelector(
+            ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
+        );
+        if (hint) wrap.insertBefore(btn, hint);
+        else wrap.appendChild(btn);
+    }
+    btn.title = 'Clear filter. Show every run lane (All)';
     return btn;
 }
 
@@ -4701,21 +4704,22 @@ function syncOpsAgentsEnabledFilterClearBtn() {
 function ensureOpsAgentsEnabledFilterClearBtn(wrap) {
     if (!wrap) return null;
     let btn = document.getElementById('ops-agents-enabled-filter-clear');
-    if (btn) return btn;
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'ops-agents-enabled-filter-clear';
-    btn.className = 'ops-agents-enabled-filter-clear';
-    btn.hidden = true;
-    btn.dataset.idleLabel = 'Clear';
-    btn.setAttribute('aria-label', 'Clear filter');
-    btn.title = 'Clear filter — show every agent (All)';
-    btn.textContent = 'Clear';
-    const hint = wrap.querySelector(
-        ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
-    );
-    if (hint) wrap.insertBefore(btn, hint);
-    else wrap.appendChild(btn);
+    if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'ops-agents-enabled-filter-clear';
+        btn.className = 'ops-agents-enabled-filter-clear';
+        btn.hidden = true;
+        btn.dataset.idleLabel = 'Clear';
+        btn.setAttribute('aria-label', 'Clear filter');
+        btn.textContent = 'Clear';
+        const hint = wrap.querySelector(
+            ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
+        );
+        if (hint) wrap.insertBefore(btn, hint);
+        else wrap.appendChild(btn);
+    }
+    btn.title = 'Clear filter. Show every agent (All)';
     return btn;
 }
 
@@ -4897,21 +4901,22 @@ function syncOpsSchedulesKindFilterClearBtn() {
 function ensureOpsSchedulesKindFilterClearBtn(wrap) {
     if (!wrap) return null;
     let btn = document.getElementById('ops-schedules-kind-filter-clear');
-    if (btn) return btn;
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'ops-schedules-kind-filter-clear';
-    btn.className = 'ops-schedules-kind-filter-clear';
-    btn.hidden = true;
-    btn.dataset.idleLabel = 'Clear';
-    btn.setAttribute('aria-label', 'Clear filter');
-    btn.title = 'Clear filter — show jobs and deliveries (All)';
-    btn.textContent = 'Clear';
-    const hint = wrap.querySelector(
-        ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
-    );
-    if (hint) wrap.insertBefore(btn, hint);
-    else wrap.appendChild(btn);
+    if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'ops-schedules-kind-filter-clear';
+        btn.className = 'ops-schedules-kind-filter-clear';
+        btn.hidden = true;
+        btn.dataset.idleLabel = 'Clear';
+        btn.setAttribute('aria-label', 'Clear filter');
+        btn.textContent = 'Clear';
+        const hint = wrap.querySelector(
+            ':scope > .toolbar-kb-hint, :scope > .filter-chip-kb-hint'
+        );
+        if (hint) wrap.insertBefore(btn, hint);
+        else wrap.appendChild(btn);
+    }
+    btn.title = 'Clear filter. Show jobs and deliveries (All)';
     return btn;
 }
 
