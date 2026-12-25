@@ -1,3 +1,17 @@
+## 2026-12-25 ~05:16 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-25; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3559. Perplexity filter-miss hover still joined No top hits with an em dash. Not Quiet; not another 3559 or keyboard-tip clone.
+- Shipped **v0.1.3560**: Perplexity filter-miss hover says No top hits. Click Clear filter for All (Snippet uses No snippets. Click Clear filter for All; other filters use Nothing matches this filter. Click Clear filter for All). JS already paints that hover when the empty state is already in the page. Perplexity filter-miss titles already say Nothing here yet. No top hits. Monitors filter-miss hover already says Nothing down. Click Clear filter for All. Disk Cleanup scope filter-miss titles still join Nothing here yet with an em dash. Disk Cleanup scope filter-miss hover still joins Nothing off with an em dash.
+- Ratchet keep @ 269a705; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-25 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (shenpengwdh / drMoruX / dagasji already logged; Spanish "te siguió"); itsvlady replies 5h-7h and dagasji reply already visible, no send. Following skim selected Siguiendo; skipped acquiredotcom listing promo / MasterX093 caregiver note / MohakBajaj5 credential reply. yacineMTB robot rebuild, IgorCarron And they fall, ptremblay Cursor sidebar, tecstoic side projects, martin_casado autocomplete, wavefnx gigamegafactory, IdontCareglgn Cursor Projects seen. Like controls not visible. No like. No send.
+- Next fuel: Disk Cleanup scope filter-miss titles still join Nothing here yet with an em dash. Disk Cleanup scope filter-miss hover still joins Nothing off with an em dash. Layout-daily day quota used on data-poster; dark/neon/futuristic wait next layout day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-25 ~04:55 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.

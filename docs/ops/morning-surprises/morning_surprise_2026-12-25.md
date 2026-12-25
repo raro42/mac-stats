@@ -27,22 +27,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 - **v0.1.3557**: Monitors filter-miss titles now say **Nothing here yet. Nothing down** (Slow / Up use the same period). They used to join **Nothing here yet** with an em dash. The Monitors Clear filter hover already says **Clear filter. Show every monitor (All)**. The Debug Log filter-miss titles already say **Nothing here yet. No ERROR lines in this tail**. Monitors filter-miss hover still joins **Nothing down** with an em dash.
 - **v0.1.3558**: Monitors filter-miss hover now says **Nothing down. Click Clear filter for All** (Slow uses **Nothing slow. Click Clear filter for All**; other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **Nothing down** with an em dash and **click Clear filter for All**. The Monitors filter-miss titles already say **Nothing here yet. Nothing down**. The Debug Log filter-miss hover already says **No ERROR lines. Click Clear filter for All**. Perplexity filter-miss titles still join **Nothing here yet** with an em dash.
 - **v0.1.3559**: Perplexity filter-miss titles now say **Nothing here yet. No top hits** (Snippet uses **Nothing here yet. No snippets**). They used to join **Nothing here yet** with an em dash. The Perplexity Clear filter hover already says **Clear filter. Show every result (All)**. The Monitors filter-miss hover already says **Nothing down. Click Clear filter for All**. Perplexity filter-miss hover still joins **No top hits** with an em dash.
+- **v0.1.3560**: Perplexity filter-miss hover now says **No top hits. Click Clear filter for All** (Snippet uses **No snippets. Click Clear filter for All**; other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **No top hits** with an em dash and **click Clear filter for All**. The Perplexity filter-miss titles already say **Nothing here yet. No top hits**. The Monitors filter-miss hover already says **Nothing down. Click Clear filter for All**. Disk Cleanup scope filter-miss titles still join **Nothing here yet** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-processes (133d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3537 the recommended stale surface is feature-cpu-metrics.
 - Layout daily: due=true after midnight. This night used the 2026-12-25 quota on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after v0.1.3558, Perplexity filter-miss titles still joined Nothing here yet with an em dash.
+- Fuel latest tick: leftover after v0.1.3559, Perplexity filter-miss hover still joined No top hits with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
 - GitHub Latest is now v0.1.3548 (cut from v0.1.3528 at delta=20). The release now has `mac-stats_0.1.3548_aarch64.dmg`. Homebrew cask in this checkout still says 0.1.716.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, new follower @shenpengwdh (沈鹏) logged. drMoruX / Anass Carreau / dagasji already logged; Spanish "te siguió". itsvlady replies 4h-6h, no send. Following skim selected Siguiendo. Skipped MohakBajaj5 jot promo / thisiskp FUN BUILD promo. voooooogel Hyperpdf, deanwball title-page AI, IdontCareglgn Cursor Projects, ptremblay Cursor sidebar, samongaro waitlist not validation, nickfthedev reauth, ivanfioravanti Anthropic won't win seen. Like controls not visible. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower. shenpengwdh / drMoruX / dagasji already logged; Spanish "te siguió". itsvlady replies 5h-7h, no send. Following skim selected Siguiendo. Skipped acquiredotcom listing promo / MasterX093 caregiver note / MohakBajaj5 credential reply. yacineMTB robot rebuild, IgorCarron And they fall, ptremblay Cursor sidebar, tecstoic side projects, martin_casado autocomplete, wavefnx gigamegafactory, IdontCareglgn Cursor Projects seen. Like controls not visible. No like. No send.
 
 ## Next
 
-- Perplexity filter-miss hover still joins **No top hits** with an em dash. Disk Cleanup scope filter-miss titles still join **Nothing here yet** with an em dash.
+- Disk Cleanup scope filter-miss titles still join **Nothing here yet** with an em dash. Disk Cleanup scope filter-miss hover still joins **Nothing off** with an em dash.
 - Layout-daily day quota used on data-poster for 2026-12-25. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
 - Mixed-field toolbars stay Enter-only. Insights stay Enter-only.
