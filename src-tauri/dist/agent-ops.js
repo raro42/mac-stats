@@ -7697,7 +7697,7 @@ function renderOpsSchedulesTab(schedules, deliveries) {
             );
         } else if (!schedFiltered.length) {
             list.innerHTML = opsFilterMissHtml(
-              'Nothing matches this filter — Clear filter for All',
+              'Nothing matches this filter. Click Clear filter for All',
               'schedules'
             );
         } else {
@@ -7742,7 +7742,7 @@ function renderOpsSchedulesTab(schedules, deliveries) {
             );
         } else if (!delFiltered.length) {
             delList.innerHTML = opsFilterMissHtml(
-              'Nothing matches this filter — Clear filter for All',
+              'Nothing matches this filter. Click Clear filter for All',
               'schedules'
             );
         } else {
@@ -8207,7 +8207,7 @@ function renderOpsAgents(agents) {
     }
     if (!filtered.length) {
         list.innerHTML = opsFilterMissHtml(
-          'Nothing matches this filter — Clear filter for All',
+          'Nothing matches this filter. Click Clear filter for All',
           'agents'
         );
         paintOpsFilterMatch('ops-agents-filter', kindPool.length, 0, opsAgentsFilterQ);
@@ -9690,7 +9690,7 @@ function renderOpsLive(rows) {
     }
     if (!filtered.length) {
         el.innerHTML = opsFilterMissHtml(
-          'Nothing matches this filter — Clear filter for All',
+          'Nothing matches this filter. Click Clear filter for All',
           'sessions'
         );
         paintOpsSessionFilterFromCaches();
@@ -9778,7 +9778,7 @@ function renderOpsSessionFiles(files) {
     }
     if (!filtered.length) {
         el.innerHTML = opsFilterMissHtml(
-          'Nothing matches this filter — Clear filter for All',
+          'Nothing matches this filter. Click Clear filter for All',
           'sessions'
         );
         paintOpsSessionFilterFromCaches();
@@ -9863,7 +9863,7 @@ function renderOpsMemory(files) {
     }
     if (!filtered.length) {
         el.innerHTML = opsFilterMissHtml(
-          'Nothing matches this filter — Clear filter for All',
+          'Nothing matches this filter. Click Clear filter for All',
           'memory'
         );
         paintOpsFilterMatch('ops-memory-filter', kindPool.length, 0, opsMemoryFilterQ);
@@ -9929,7 +9929,7 @@ function renderOpsMemory(files) {
     paintOpsFilterMatch('ops-memory-filter', kindPool.length, filtered.length, opsMemoryFilterQ);
     if ((opsMemoryFilterQ || opsMemoryKindFilter !== 'all') && !el.querySelector('.ops-row')) {
         el.innerHTML = opsFilterMissHtml(
-          'Nothing matches this filter — Clear filter for All',
+          'Nothing matches this filter. Click Clear filter for All',
           'memory'
         );
     }
@@ -11482,8 +11482,8 @@ function renderOpsRuns(insights) {
         const failEmpty = opsRunsLaneFilter === 'fail' && !opsRunsFilterQ;
         el.innerHTML = opsFilterMissHtml(
           failEmpty
-            ? 'No failed turns — Clear filter for All'
-            : 'Nothing matches this filter — Clear filter for All',
+            ? 'No failed turns. Click Clear filter for All'
+            : 'Nothing matches this filter. Click Clear filter for All',
           'runs',
           {
             title: 'Nothing here yet',
