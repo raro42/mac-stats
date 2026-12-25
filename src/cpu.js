@@ -20974,10 +20974,10 @@ function renderLogsViewerLines(viewer, prefix, text, preferScrollEnd) {
 
 function logsFilterMissTitle() {
   if (logsFilterMode === 'error') {
-    return 'Nothing here yet — no ERROR lines in this tail';
+    return 'Nothing here yet. No ERROR lines in this tail';
   }
   if (logsFilterMode === 'warn') {
-    return 'Nothing here yet — no WARN lines in this tail';
+    return 'Nothing here yet. No WARN lines in this tail';
   }
   return 'Nothing here yet';
 }
