@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3564] - 2026-12-25
+
+### Changed
+- Disk Cleanup scope filter-miss hover now says **Nothing off. Click Clear filter for All** (other scope filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **Nothing off** with an em dash and **click Clear filter for All**. The Disk Cleanup scope filter-miss titles already say **Nothing here yet. Nothing on**. The Heat chip hover already says **Apple thermal pressure. Show temperature ring**. Agent Ops filter-miss hover still joins **Nothing matches this filter** with an em dash.
+
 ## [0.1.3563] - 2026-12-25
 
 ### Changed

@@ -22633,8 +22633,8 @@ function syncDiskCleanupScopeFilterMissCalmState(wrap) {
   if (title) title.textContent = diskCleanupScopeFilterMissTitle();
   wrap.title =
     diskCleanupScopeFilterMode === 'off'
-      ? 'Nothing off — click Clear filter for All'
-      : 'Nothing matches this filter — click Clear filter for All';
+      ? 'Nothing off. Click Clear filter for All'
+      : 'Nothing matches this filter. Click Clear filter for All';
 }
 
 function ensureDiskCleanupScopeFilterMissState(scopesEl, show) {
