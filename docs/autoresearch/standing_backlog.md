@@ -1,3 +1,17 @@
+## 2026-12-25 ~20:08 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 109d). Night used the design-review slot on CPU metrics. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-25; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: design review on CPU metrics. Details collapsed glance aria still joined Details with an em dash. Not Quiet; not another 3561 or keyboard-tip clone.
+- Shipped **v0.1.3562**: Details collapsed glance aria says Details. Nothing here yet. Click to expand (live uses Details Load …. Click to expand). Glance hover already says Show Details. Disk Cleanup scope filter-miss titles already say Nothing here yet. Nothing on. Heat chip hover still joins Apple thermal pressure with an em dash. Disk Cleanup scope filter-miss hover still joins Nothing off with an em dash.
+- Ratchet keep @ 4bdb6fb; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-26 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (XxDemosthenesxX / MrJavierNunez / cabrens147 already logged; Spanish "te siguió"); Marlin_Moves / thomas_rehmer / MrJavierNunez / HeinrichNeb / itsvlady replies already visible, no send. Following skim selected Siguiendo; skipped MohakBajaj5 vector-db promo / ShaneMac Picnic MCP promo / Chenfacai0 GPT clip / TakoTreba coffee-shop AI. IgorCarron regulatory capture, nb4ld Minitel, housecor Murph, YevMur Amazon Instinct, thdxr AI safety vibe seen. Like controls not visible. Hour like cap 5. No like. No send.
+- Next fuel: Heat chip hover still joins Apple thermal pressure with an em dash. Disk Cleanup scope filter-miss hover still joins Nothing off with an em dash. Layout-daily day quota used on data-poster; dark/neon/futuristic wait next layout day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-25 ~05:42 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
