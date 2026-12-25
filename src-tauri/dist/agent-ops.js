@@ -7073,14 +7073,14 @@ function setOverviewLiveStatus(rows, insights, pressure) {
         card.classList.add('ops-health-bad');
         card.title = live.length
             ? `Discord disconnected · ${liveLabel} still listed${queueSuffix}`
-            : `Quiet desk — Discord disconnected${queueSuffix}`;
+            : `Quiet desk. Discord disconnected${queueSuffix}`;
         return;
     }
     if (discN > 0 || resumeN > 0 || stage === 'resuming') {
         card.classList.add('ops-health-warn');
         card.title = live.length
             ? `Gateway reconnect noise · ${liveLabel}${queueSuffix}`
-            : `Quiet desk — gateway reconnect noise${queueSuffix}`;
+            : `Quiet desk. Gateway reconnect noise${queueSuffix}`;
         return;
     }
     if (!live.length) {
@@ -7094,11 +7094,11 @@ function setOverviewLiveStatus(rows, insights, pressure) {
         }
         if (ready) {
             card.classList.add('ops-health-ok');
-            card.title = `Quiet desk — gateway ready · live chats land while agents run${queueSuffix}`;
+            card.title = `Quiet desk. Gateway ready. Live chats land while agents run${queueSuffix}`;
         } else {
             card.classList.add('ops-health-warn');
             // Quiet desk parity (body empty title) — drop cold "No live sessions".
-            card.title = `Quiet desk — gateway still waking${queueSuffix}`;
+            card.title = `Quiet desk. Gateway still waking${queueSuffix}`;
         }
         return;
     }
