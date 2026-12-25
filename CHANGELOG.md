@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3571] - 2026-12-25
+
+### Changed
+- Theme HTML Sessions empty first paint now says **Quiet for now. Live chats land here while agents run**. It used to join **Quiet for now** with an em dash. JS already paints that period copy after load. The Agent Ops Live overview card hover already says **Quiet desk. Gateway still waking** when Discord is not Ready. Other Agent Ops tab empties in theme HTML still join **Quiet for now** with an em dash.
+
 ## [0.1.3570] - 2026-12-25
 
 ### Changed
