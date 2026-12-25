@@ -1,3 +1,17 @@
+## 2026-12-25 ~01:25 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-25; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3549. Top Processes Clear filter hover still joined Clear filter with an em dash. Theme CPU HTML kept that hover because JS returned early when the Clear button was already in the page. Not Quiet; not another 3549 or keyboard-tip clone.
+- Shipped **v0.1.3550**: Top Processes Clear filter hover says Clear filter. Show every process (All). JS now paints that title even when the Clear button is already in theme HTML. Monitors Clear filter hover already says Clear filter. Show every monitor (All). AI Chat Clear filter hover already says Clear filter. Show every message (All). Disk Cleanup category Clear filter hover still keeps the old em dash in theme HTML until JS paints over it.
+- Ratchet keep @ 29dd070; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-25 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged); itsvlady replies 1h-4h, no send. Following skim selected Siguiendo; skipped jasonlk SaaStr promo / s_chiriac sale promo / Chenfacai0 root exploit share. samongaro leftover work, thdxr license joke, boneGPT christmas, ShaneMac agent draft seen. Like controls not visible. No like. No send.
+- Next fuel: Theme HTML for earlier Clear filter hovers still keeps the old em dash on AI Chat / Disk Cleanup category / Perplexity, and JS returns early when the button is already in the page. Monitors filter-miss titles still join Nothing here yet with an em dash. Layout-daily day quota used on data-poster; dark/neon/futuristic wait next layout day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-25 ~01:01 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
