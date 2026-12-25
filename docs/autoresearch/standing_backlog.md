@@ -1,3 +1,17 @@
+## 2026-12-25 ~04:55 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-25; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3558. Perplexity filter-miss titles still joined Nothing here yet with an em dash. Not Quiet; not another 3558 or keyboard-tip clone.
+- Shipped **v0.1.3559**: Perplexity filter-miss titles say Nothing here yet. No top hits (Snippet uses Nothing here yet. No snippets). JS already paints that title when the empty state is already in the page. Perplexity Clear filter hover already says Clear filter. Show every result (All). Monitors filter-miss hover already says Nothing down. Click Clear filter for All. Perplexity filter-miss hover still joins No top hits with an em dash. Disk Cleanup scope filter-miss titles still join Nothing here yet with an em dash.
+- Ratchet keep @ 5a78841; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-25 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, new follower @shenpengwdh (沈鹏) logged; drMoruX / Anass Carreau / dagasji already logged; Spanish "te siguió"; itsvlady replies 4h-6h and dagasji reply already visible, no send. Following skim selected Siguiendo; skipped MohakBajaj5 jot promo / thisiskp FUN BUILD promo. voooooogel Hyperpdf, deanwball title-page AI, IdontCareglgn Cursor Projects, ptremblay Cursor sidebar, samongaro waitlist not validation, nickfthedev reauth, ivanfioravanti Anthropic won't win seen. Like controls not visible. No like. No send.
+- Next fuel: Perplexity filter-miss hover still joins No top hits with an em dash. Disk Cleanup scope filter-miss titles still join Nothing here yet with an em dash. Layout-daily day quota used on data-poster; dark/neon/futuristic wait next layout day. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-25 ~04:30 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 109d). Night already used the design-review slot at ~20:07 on Top Processes. Mac 192.168.2.20 still unreachable.
