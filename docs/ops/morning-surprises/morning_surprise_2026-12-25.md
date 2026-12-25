@@ -18,22 +18,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 - **v0.1.3548**: Data Poster live Monitors rows now rest on solid CRT **#0b0b10**. They used to sit on a 6% white lift next to the solid add URL field and Monitor Settings rows. Hover now uses a soft poster accent wash. Down / Slow / selected rows keep their status washes. Dark / Neon / Futuristic keep their own row washes. Layout-daily `data-poster`. The Monitors Clear filter hover still joins **Clear filter** with an em dash.
 - **v0.1.3549**: Monitors Clear filter hover now says **Clear filter. Show every monitor (All)**. It used to join **Clear filter** with an em dash and **show every monitor (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Disk Cleanup scope Clear filter hover already says **Clear filter. Show every scope (All)**. The Monitors filter glance aria already says **Monitors Up filter. Click to clear**. The Monitors filter-miss titles still join **Nothing here yet** with an em dash.
 - **v0.1.3550**: Top Processes Clear filter hover now says **Clear filter. Show every process (All)**. It used to join **Clear filter** with an em dash and **show every process (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Monitors Clear filter hover already says **Clear filter. Show every monitor (All)**. The AI Chat Clear filter hover already says **Clear filter. Show every message (All)**. The Disk Cleanup category Clear filter hover still keeps the old em dash in theme HTML until JS paints over it.
+- **v0.1.3551**: Disk Cleanup category Clear filter hover now says **Clear filter. Show every category (All)**. It used to join **Clear filter** with an em dash and **show every category (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Top Processes Clear filter hover already says **Clear filter. Show every process (All)**. The Disk Cleanup scope Clear filter hover already says **Clear filter. Show every scope (All)**. The AI Chat Clear filter hover still keeps the old em dash in theme HTML until JS paints over it.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-processes (133d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3537 the recommended stale surface is feature-cpu-metrics.
 - Layout daily: due=true after midnight. This night used the 2026-12-25 quota on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after v0.1.3549, Top Processes Clear filter hover still kept the old em dash in theme HTML because JS returned early.
+- Fuel latest tick: leftover after v0.1.3550, Disk Cleanup category Clear filter hover still kept the old em dash in theme HTML because JS returned early.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is now v0.1.3548 (cut from v0.1.3528 at delta=20). DMG assets were still empty right after the cut. Homebrew cask waits for that asset.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 1h-4h, no send. Following skim selected Siguiendo. Skipped jasonlk SaaStr promo / s_chiriac sale promo / Chenfacai0 root exploit share. samongaro leftover work, thdxr license joke, boneGPT christmas, ShaneMac agent draft seen. Like controls not visible. No like. No send.
+- GitHub Latest is now v0.1.3548 (cut from v0.1.3528 at delta=20). The release now has `mac-stats_0.1.3548_aarch64.dmg`. Homebrew cask in this checkout still says 0.1.716.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 1h-3h, no send. Following skim selected Siguiendo. Skipped Kamil_Sierocki poll / tomreilly YT factory promo. treetown xQc clip, IgorCarron And they fall, TheXSami win, ncfrontiersman Christmas Eve builders, _lyraaaa_ midi policy, yacineMTB reading seen. Like cap 5/hour already used. No like. No send.
 
 ## Next
 
-- Theme HTML for earlier Clear filter hovers still keeps the old em dash on AI Chat / Disk Cleanup category / Perplexity, and JS returns early when the button is already in the page.
+- Theme HTML for earlier Clear filter hovers still keeps the old em dash on AI Chat / Perplexity, and JS returns early when the button is already in the page.
 - Monitors filter-miss titles still join **Nothing here yet** with an em dash.
 - Layout-daily day quota used on data-poster for 2026-12-25. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
