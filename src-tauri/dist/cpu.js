@@ -22616,10 +22616,10 @@ function diskCleanupScopeFilterMissHint() {
 
 function diskCleanupScopeFilterMissTitle() {
   if (diskCleanupScopeFilterMode === 'on') {
-    return 'Nothing here yet — nothing on';
+    return 'Nothing here yet. Nothing on';
   }
   if (diskCleanupScopeFilterMode === 'off') {
-    return 'Nothing here yet — nothing off';
+    return 'Nothing here yet. Nothing off';
   }
   return 'Nothing here yet';
 }
