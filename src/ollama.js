@@ -623,17 +623,18 @@ function syncChatFilterClearBtn() {
 function ensureChatFilterClearBtn(wrap) {
   if (!wrap) return null;
   let btn = document.getElementById('chat-filter-clear');
-  if (btn) return btn;
-  btn = document.createElement('button');
-  btn.type = 'button';
-  btn.id = 'chat-filter-clear';
-  btn.className = 'chat-filter-clear';
-  btn.hidden = true;
-  btn.dataset.idleLabel = 'Clear';
-  btn.setAttribute('aria-label', 'Clear filter');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'chat-filter-clear';
+    btn.className = 'chat-filter-clear';
+    btn.hidden = true;
+    btn.dataset.idleLabel = 'Clear';
+    btn.setAttribute('aria-label', 'Clear filter');
+    btn.textContent = 'Clear';
+    wrap.appendChild(btn);
+  }
   btn.title = 'Clear filter. Show every message (All)';
-  btn.textContent = 'Clear';
-  wrap.appendChild(btn);
   return btn;
 }
 
