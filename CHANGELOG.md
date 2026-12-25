@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3560] - 2026-12-25
+
+### Changed
+- Perplexity filter-miss hover now says **No top hits. Click Clear filter for All** (Snippet uses **No snippets. Click Clear filter for All**; other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **No top hits** with an em dash and **click Clear filter for All**. The Perplexity filter-miss titles already say **Nothing here yet. No top hits**. The Monitors filter-miss hover already says **Nothing down. Click Clear filter for All**. Disk Cleanup scope filter-miss titles still join **Nothing here yet** with an em dash.
+
 ## [0.1.3559] - 2026-12-25
 
 ### Changed

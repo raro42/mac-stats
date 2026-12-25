@@ -17719,10 +17719,10 @@ function syncPerplexityFilterMissCalmState(wrap) {
   if (title) title.textContent = perplexityFilterMissTitle();
   wrap.title =
     perplexityFilterMode === 'top'
-      ? 'No top hits — click Clear filter for All'
+      ? 'No top hits. Click Clear filter for All'
       : perplexityFilterMode === 'snippet'
-        ? 'No snippets — click Clear filter for All'
-        : 'Nothing matches this filter — click Clear filter for All';
+        ? 'No snippets. Click Clear filter for All'
+        : 'Nothing matches this filter. Click Clear filter for All';
 }
 
 function ensurePerplexityFilterMissState(resultsEl, show) {
