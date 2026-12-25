@@ -16,23 +16,24 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 - **v0.1.3546**: Disk Cleanup filter-miss hover now says **Nothing to reclaim. Click Clear filter for All** (Big uses **Nothing big. Click Clear filter for All**; other filters use **Nothing matches this filter. Click Clear filter for All**). It used to join **Nothing to reclaim** with an em dash and **click Clear filter for All**. The Disk Cleanup filter-miss titles already say **Nothing here yet. Nothing to reclaim**. The Top Processes filter-miss hover already says **Nothing hot. Click Clear filter for All**. The Disk Cleanup scope Clear filter hover still joins **Clear filter** with an em dash.
 - **v0.1.3547**: Disk Cleanup scope Clear filter hover now says **Clear filter. Show every scope (All)**. It used to join **Clear filter** with an em dash and **show every scope (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Disk Cleanup category Clear filter hover already says **Clear filter. Show every category (All)**. The Disk Cleanup filter-miss hover already says **Nothing to reclaim. Click Clear filter for All**. The Monitors Clear filter hover still joins **Clear filter** with an em dash.
 - **v0.1.3548**: Data Poster live Monitors rows now rest on solid CRT **#0b0b10**. They used to sit on a 6% white lift next to the solid add URL field and Monitor Settings rows. Hover now uses a soft poster accent wash. Down / Slow / selected rows keep their status washes. Dark / Neon / Futuristic keep their own row washes. Layout-daily `data-poster`. The Monitors Clear filter hover still joins **Clear filter** with an em dash.
+- **v0.1.3549**: Monitors Clear filter hover now says **Clear filter. Show every monitor (All)**. It used to join **Clear filter** with an em dash and **show every monitor (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Disk Cleanup scope Clear filter hover already says **Clear filter. Show every scope (All)**. The Monitors filter glance aria already says **Monitors Up filter. Click to clear**. The Monitors filter-miss titles still join **Nothing here yet** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-processes (133d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3537 the recommended stale surface is feature-cpu-metrics.
 - Layout daily: due=true after midnight. This tick used the 2026-12-25 quota on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: layout-daily data-poster live Monitors rows.
+- Fuel latest tick: leftover after v0.1.3548, Monitors Clear filter hover.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
 - GitHub Latest is now v0.1.3548 (cut from v0.1.3528 at delta=20). DMG assets were still empty right after the cut. Homebrew cask waits for that asset.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 24min / 25min (fix same coder run / Ha can't argue there, no send). Following skim skipped niqudrift hustle / jasonlk CRM promo / nabendu82 connect / ShaneMac Picnic promo. itsvlady MCP daily use, tomreilly Santa route, aitordri ARTEX, ncfrontiersman Christmas Eve builders seen. Like controls not visible. No like. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 1h (fix same coder run / Ha can't argue there, no send). Following skim skipped alexcooldev influencer army / MohakBajaj5 jot promo. tobi/steeve Zig LLVM, IgorCarron And they fall, ArtemXTech app usage, LyalinDotCom Neon, adityamitrax opus 5.6 seen. No like. No send.
 
 ## Next
 
-- Monitors Clear filter hover still joins **Clear filter** with an em dash.
-- Theme HTML for earlier Clear filter hovers may still keep the old em dash until JS paints over it.
+- Theme HTML for earlier Clear filter hovers still keeps the old em dash on Top Processes / AI Chat / Disk Cleanup category. JS returns early when the button is already in the page, so those earlier ships may not show on theme windows.
+- Monitors filter-miss titles still join **Nothing here yet** with an em dash.
 - Layout-daily day quota used on data-poster for 2026-12-25. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
 - Mixed-field toolbars stay Enter-only. Insights stay Enter-only.
