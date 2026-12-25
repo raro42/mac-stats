@@ -21,22 +21,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-24 20:00 to 2026-12
 - **v0.1.3551**: Disk Cleanup category Clear filter hover now says **Clear filter. Show every category (All)**. It used to join **Clear filter** with an em dash and **show every category (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Top Processes Clear filter hover already says **Clear filter. Show every process (All)**. The Disk Cleanup scope Clear filter hover already says **Clear filter. Show every scope (All)**. The AI Chat Clear filter hover still keeps the old em dash in theme HTML until JS paints over it.
 - **v0.1.3552**: AI Chat Clear filter hover now says **Clear filter. Show every message (All)**. It used to join **Clear filter** with an em dash and **show every message (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Disk Cleanup category Clear filter hover already says **Clear filter. Show every category (All)**. The Top Processes Clear filter hover already says **Clear filter. Show every process (All)**. The Perplexity Clear filter hover still keeps the old em dash in theme HTML until JS paints over it.
 - **v0.1.3553**: Perplexity Clear filter hover now says **Clear filter. Show every result (All)**. It used to join **Clear filter** with an em dash and **show every result (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The AI Chat Clear filter hover already says **Clear filter. Show every message (All)**. The Disk Cleanup category Clear filter hover already says **Clear filter. Show every category (All)**. The Debug Log Clear filter hover still keeps the old em dash in theme HTML until JS paints over it.
+- **v0.1.3554**: Debug Log Clear filter hover now says **Clear filter. Show the full log tail (All)**. It used to join **Clear filter** with an em dash and **show the full log tail (All)**. Theme CPU HTML kept the old hover because JS returned early when the Clear button was already in the page. JS now paints the new title even then. The Perplexity Clear filter hover already says **Clear filter. Show every result (All)**. The AI Chat Clear filter hover already says **Clear filter. Show every message (All)**. Debug Log filter-miss titles still join **Nothing here yet** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-processes (133d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3537 the recommended stale surface is feature-cpu-metrics.
 - Layout daily: due=true after midnight. This night used the 2026-12-25 quota on data-poster. Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after v0.1.3552, Perplexity Clear filter hover still kept the old em dash in theme HTML because JS returned early.
+- Fuel latest tick: leftover after v0.1.3553, Debug Log Clear filter hover still kept the old em dash in theme HTML because JS returned early.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
 - GitHub Latest is now v0.1.3548 (cut from v0.1.3528 at delta=20). The release now has `mac-stats_0.1.3548_aarch64.dmg`. Homebrew cask in this checkout still says 0.1.716.
-- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 2h-5h, no send. Following skim selected Siguiendo. Skipped Chenfacai0 Mailflare promo / MohakBajaj5 jot trial promo. ptremblay checkpoint, ncfrontiersman Christmas Eve builders, nullbytes00 superwhisper, wavefnx good software after terraslop, i2cjak year thanks, IgorCarron And they fall seen. Liked @i2cjak year thanks. No send.
+- X: loops already live. One x.com/home page on CDP 9222. Notifications skim, no new follower (drMoruX / dagasji already logged). itsvlady replies 2h-6h, no send. Following skim selected Siguiendo. Skipped lottsnomad software barbell promo / Jason cinema clip. naval investor-call joke, rauchg 7x deploys, i2cjak year thanks, mov_axbx Merry Christmas, wavefnx good software after terraslop, thdxr CI windows builds, samongaro waitlist not validation, IgorCarron And they fall seen. Like controls not visible. No like. No send.
 
 ## Next
 
-- Theme HTML for Debug Log Clear filter hover still keeps the old em dash, and JS returns early when the button is already in the page.
+- Debug Log filter-miss titles still join **Nothing here yet** with an em dash.
 - Monitors filter-miss titles still join **Nothing here yet** with an em dash.
 - Layout-daily day quota used on data-poster for 2026-12-25. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
