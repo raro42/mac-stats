@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3565] - 2026-12-25
+
+### Changed
+- Agent Ops filter-miss hover now says **Nothing matches this filter. Click Clear filter for All**. Fail-empty hover says **No failed turns. Click Clear filter for All**. They used to join those lines with an em dash and **click Clear filter for All**. The Disk Cleanup scope filter-miss hover already says **Nothing off. Click Clear filter for All**. Agent Ops filter-miss body copy still joins **Nothing matches this filter** with an em dash.
+
 ## [0.1.3564] - 2026-12-25
 
 ### Changed

@@ -302,8 +302,8 @@
         : 'is-calm');
     const tip =
       calmClass === 'is-fail-empty'
-        ? 'No failed turns — click Clear filter for All'
-        : 'Nothing matches this filter — click Clear filter for All';
+        ? 'No failed turns. Click Clear filter for All'
+        : 'Nothing matches this filter. Click Clear filter for All';
     return (
       `<div class="ops-empty ops-empty-filter-miss ${calmClass}" role="status" title="${escapeHtml(tip)}">` +
       `<div class="ops-empty-filter-title">${escapeHtml(title)}</div>` +
