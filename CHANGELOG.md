@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3572] - 2026-12-26
+
+### Fixed
+- Data Poster Monitors detail shell and response log now rest on solid CRT **#0b0b10**. The detail shell used to sit on an 18% currentColor lift because **--glass-fill** is unset on Data Poster. The log pad used to sit on a 6% white lift. Live Monitors rows already rest on the solid CRT shell. Dark / Neon / Futuristic keep their own detail washes. Theme HTML Schedules empty first paint still joins **Quiet for now** with an em dash.
+
 ## [0.1.3571] - 2026-12-25
 
 ### Changed

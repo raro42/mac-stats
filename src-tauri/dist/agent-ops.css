@@ -26267,8 +26267,10 @@ body.theme-futuristic .perplexity-weather-card {
  * `feature-monitors` adjacent (polish-without-capture grace; Mac capture deferred —
  * Screen Recording TCC / menu-bar only).
  */
+/* Resting log pad was 6% white lift while the live row already sits on solid
+ * CRT #0b0b10. Log must match the detail shell (#14 / layout-daily). */
 body.theme-data-poster .monitor-detail-log {
-  background: color-mix(in srgb, #ffffff 6%, #0b0b10);
+  background: #0b0b10;
 }
 body.theme-dark .monitor-detail-log {
   background: color-mix(in srgb, #ffffff 6%, #0a0a0a);
@@ -30853,9 +30855,12 @@ body.theme-futuristic .logs-viewer:focus-visible {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #3bd6ff) 14%, #0b0b10);
 }
 
+/* Resting detail was 18% currentColor lift (--glass-fill unset on Data Poster)
+ * while live Monitors rows already sit on solid CRT #0b0b10. Detail shell must
+ * match (#14 / layout-daily). */
 body.theme-data-poster .monitor-detail {
   border-color: color-mix(in srgb, var(--hairline, currentColor) 55%, #0b0b10);
-  background: color-mix(in srgb, var(--glass-fill, currentColor) 18%, #0b0b10);
+  background: #0b0b10;
 }
 body.theme-dark .monitor-detail {
   border-color: color-mix(in srgb, var(--hairline, currentColor) 55%, #0a0a0a);
