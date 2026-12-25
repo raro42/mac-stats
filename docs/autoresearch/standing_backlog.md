@@ -1,3 +1,18 @@
+## 2026-12-26 ~00:43 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 134d). Night already used the design-review slot at ~20:08 on CPU metrics. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-26; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3572. Theme HTML Schedules empty first paint still joined Quiet for now with an em dash. Not Quiet; not another 3572 or keyboard-tip clone.
+- Shipped **v0.1.3573**: Theme HTML Schedules empty first paint says Quiet for now. Cron and at-jobs land here when you add them. JS already paints that period copy after load. Theme HTML Sessions empty first paint already says Quiet for now. Live chats land here while agents run. Deliveries / Knowledge / Insights / Runs theme HTML empties still join Quiet for now with an em dash.
+- Ratchet keep @ 621627b; push (UI; Linux rack no /Applications install/kickstart).
+- Homebrew: v0.1.3572 DMG is on the release. Cask in this checkout and tap raro42/homebrew-mac-stats now track SHA b929413070d5c759faaf944cab35f9a1d175d1ad48ead485f4f1a242c665dffe. scripts/sync-homebrew-tap.sh failed on git@github.com publickey; HTTPS clone via gh pushed tap commit 1eb5e8e.
+- Morning surprise: refresh 2026-12-26 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (ericalcantud / MarkusDerFreie / shenpengwdh / XxDemosthenesxX / MrJavierNunez / cabrens147 / drMoruX already logged; Spanish "comenzaron a seguirte" group was ericalcantud + already-logged names). ericalcantud / MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo; skipped Chenfacai0 WatuDisk promo / dewildekevin connect / wavefnx radio / acquiredotcom listing / MohakBajaj5 intro / feyelo loan story. ncfrontiersman Netflix NFL picture, lukas_undefined Pro usage, Tibo holiday reset, niqudrift AI CEO seen. Like controls not visible. No like. No send.
+- Next fuel: Theme HTML Deliveries empty first paint still joins Quiet for now with an em dash. Knowledge / Insights / Runs theme HTML empties still join Quiet for now with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
+
 ## 2026-12-26 ~00:10 overnight wrap
 - GitHub Latest is v0.1.3572. CI dispatched. Release cut from v0.1.3548 at delta 24. DMG still building. Homebrew waits for the asset.
 - Next fuel stays Theme HTML Schedules empty first paint. Layout-daily day quota used on data-poster.
