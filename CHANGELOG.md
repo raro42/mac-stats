@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3585] - 2026-12-26
+
+### Changed
+- Overview Agents hover now says **Empty roster. Add folders under ~/.mac-stats/agents**. It used to join **Empty roster** with an em dash. The Insights Candidates rows already say **wall. reason**. Overview Runs hover still joins **Empty ledger** with an em dash.
+
 ## [0.1.3584] - 2026-12-26
 
 ### Changed

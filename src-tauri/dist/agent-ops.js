@@ -6622,7 +6622,7 @@ function setOverviewAgentsStatus(agents) {
     if (!rows.length) {
         // Idle Agents is calm (Quiet board parity) — empty roster is Ready, not amber warn.
         card.classList.add('ops-health-ok');
-        card.title = 'Empty roster — add folders under ~/.mac-stats/agents';
+        card.title = 'Empty roster. Add folders under ~/.mac-stats/agents';
         return;
     }
     const enabledN = rows.filter((a) => a.enabled).length;
