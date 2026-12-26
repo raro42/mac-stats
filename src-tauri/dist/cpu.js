@@ -21115,6 +21115,8 @@ function applyLogsFilter(scrollToEnd) {
 }
 
 const LOGS_VIEWER_FIRST_PAINT =
+  'Nothing here yet. Loads when you open Debug Log';
+const LOGS_VIEWER_FIRST_PAINT_LEGACY =
   'Nothing here yet — loads when you open Debug Log';
 
 /** Calm copy until the log tail arrives. Theme HTML uses the same line. */
@@ -21125,7 +21127,8 @@ function paintLogsViewerFirstPaint(viewer) {
   const stale =
     raw === '' ||
     raw === 'Expand to load log…' ||
-    raw === LOGS_VIEWER_FIRST_PAINT;
+    raw === LOGS_VIEWER_FIRST_PAINT ||
+    raw === LOGS_VIEWER_FIRST_PAINT_LEGACY;
   if (!stale) return;
   viewer.classList.add('is-empty');
   viewer.textContent = LOGS_VIEWER_FIRST_PAINT;
