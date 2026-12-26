@@ -6742,7 +6742,7 @@ function setOverviewRunsStatus(insights) {
     if (!insights || (!recent.length && !(Number(insights?.turns) > 0))) {
         // Idle Runs is calm (Empty roster parity) — empty ledger is Ready, not amber warn.
         card.classList.add('ops-health-ok');
-        card.title = 'Empty ledger — turns land after Discord or chat';
+        card.title = 'Empty ledger. Turns land after Discord or chat';
         return;
     }
     if (failN > 0) {

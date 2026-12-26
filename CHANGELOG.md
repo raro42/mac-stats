@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3586] - 2026-12-26
+
+### Changed
+- Overview Runs hover now says **Empty ledger. Turns land after Discord or chat**. It used to join **Empty ledger** with an em dash. The Overview Agents hover already says **Empty roster. Add folders under ~/.mac-stats/agents**. Overview Schedules hover still joins **Quiet board** with an em dash.
+
 ## [0.1.3585] - 2026-12-26
 
 ### Changed
