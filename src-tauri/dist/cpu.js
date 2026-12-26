@@ -21691,7 +21691,7 @@ function applyDiskCleanupNextRunCardState(isDue) {
   card.classList.toggle('is-ok', !isDue);
   card.setAttribute('role', 'button');
   if (isDue) {
-    card.title = 'Cleanup is due — click to focus Clean now';
+    card.title = 'Cleanup is due. Click to focus Clean now';
     card.setAttribute(
       'aria-label',
       'Next automatic run due. Click to focus Clean now'

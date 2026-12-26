@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3595] - 2026-12-26
+
+### Changed
+- Disk Cleanup Next automatic run due hover now says **Cleanup is due. Click to focus Clean now**. It used to join **Cleanup is due** with an em dash. The due card aria already says **Next automatic run due. Click to focus Clean now**. Disk Cleanup attention glance aria still joins **Disk Cleanup has** / **Disk Cleanup is due** with an em dash.
+
 ## [0.1.3594] - 2026-12-26
 
 ### Changed
