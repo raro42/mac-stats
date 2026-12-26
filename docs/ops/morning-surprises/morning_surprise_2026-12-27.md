@@ -14,24 +14,25 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12
 - **v0.1.3594**: Disk Cleanup Runs when periodic-off hover now says **Periodic cleanup is off. Click to review scopes that run on launch**. It used to join **Periodic cleanup is off** with an em dash. The periodic-off card aria already says **Runs when periodic off. Click to review launch scopes**.
 - **v0.1.3595**: Disk Cleanup Next automatic run due hover now says **Cleanup is due. Click to focus Clean now**. It used to join **Cleanup is due** with an em dash. The due card aria already says **Next automatic run due. Click to focus Clean now**.
 - **v0.1.3596**: Disk Cleanup attention glance aria now says **Disk Cleanup has 1 big. Click to open Big filter** when reclaimable files are showing (Reclaim uses the same period). When cleanup is due it says **Disk Cleanup is due. Click to open Clean now**. It used to join **Disk Cleanup has** and **Disk Cleanup is due** with an em dash. The collapsed glance due aria already says **Disk Cleanup is due. Click to open Clean now**.
-- **v0.1.3597**: Overview Schedules hover now says **Quiet board. Cron and at-jobs show up when you add them**. It used to join **Quiet board** with an em dash. The Overview Runs hover already says **Empty ledger. Turns land after Discord or chat**. Overview Knowledge hover still joins **Quiet vault** with an em dash.
+- **v0.1.3597**: Overview Schedules hover now says **Quiet board. Cron and at-jobs show up when you add them**. It used to join **Quiet board** with an em dash. The Overview Runs hover already says **Empty ledger. Turns land after Discord or chat**.
 - **v0.1.3598**: Data Poster AI Chat empty shell now rests on solid CRT **#0b0b10**. It used to sit on a 6% currentColor lift inside the messages pane. Ready / offline / not-set keep their status washes. Dark / Neon / Futuristic keep their own empty washes. Layout-daily `data-poster`.
+- **v0.1.3599**: Overview Knowledge hover now says **Quiet vault. Soul and memory show up when agents write them**. It used to join **Quiet vault** with an em dash. The Overview Schedules hover already says **Quiet board. Cron and at-jobs show up when you add them**. Overview Recent hover still joins **Quiet shelf** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (135d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3587 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
-- Layout daily: due=true after midnight on 2026-12-27. This tick used the day quota on data-poster (v0.1.3598). Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: layout daily on Data Poster AI Chat. Empty shell still sat on a 6% currentColor lift.
+- Layout daily: due=true after midnight on 2026-12-27. This night used the day quota on data-poster (v0.1.3598). Dark / neon / futuristic wait for the next layout day.
+- Fuel latest tick: leftover after 3598. Overview Knowledge hover still joined Quiet vault with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597.
+- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3599, two patches ahead of Latest, so the 20-patch gate is not met.
 - X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower. Hour like 1/5. No send.
 
 ## Next
 
-- Overview Knowledge hover still joins Quiet vault with an em dash.
 - Overview Recent hover still joins Quiet shelf with an em dash.
+- Overview Knowledge crowded hover still joins knowledge files with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.

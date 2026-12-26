@@ -1,3 +1,16 @@
+## 2026-12-27 ~00:50 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-27; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3598. Overview Knowledge hover still joined Quiet vault with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3599**: Overview Knowledge hover says Quiet vault. Soul and memory show up when agents write them. Overview Schedules hover already says Quiet board. Cron and at-jobs show up when you add them. Overview Recent hover still joins Quiet shelf with an em dash.
+- Ratchet keep @ 140c3a5; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-27 + archive.
+- X: loops already live; one x.com/P4Estacions page on CDP 9222. Notifications skim, no new follower (jevgenijs / pfernan95dev / mabon_gwyn already logged; grouped follow Jevgenijs Kazanins y 9 mas). Deliriumm post notif not a follow. bastianbuilds liked reply / wow that sounds super cool, César/Jevgenijs liked reply, Pau thanks, Mabon lets connect, no send. Following skim selected Siguiendo. Hawrahanif Simplify job autofill promo skipped. Deliriumm AI movie sale stories skipped as promo. feyelo learn-fast proverb, wavefnx BLDC seen. Like arias visible; no like (feed mostly promo). Hour like 1/5. No send.
+- Next fuel: Overview Recent hover still joins Quiet shelf with an em dash. Overview Knowledge crowded hover still joins knowledge files with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3597. Cargo.toml is v0.1.3599, two patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-27. DMG is on the release. Homebrew cask and tap track v0.1.3597.
+
 ## 2026-12-27 ~00:24 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
