@@ -11410,11 +11410,11 @@ function renderOpsRuns(insights) {
             } else if (staleN > 0) {
                 const line = document.createElement('div');
                 line.className = 'ops-insight-line';
-                line.textContent = `${staleN} stale ignored — already shipped or filtered`;
+                line.textContent = `${staleN} stale ignored. Already shipped or filtered`;
                 wireOpsInsightRunLine(
                   line,
                   formatOpsDigestStaleHintAsSummary(
-                    `${staleN} stale ignored — already shipped or filtered`
+                    `${staleN} stale ignored. Already shipped or filtered`
                   )
                 );
                 card.appendChild(line);

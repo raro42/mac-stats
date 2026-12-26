@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3583] - 2026-12-26
+
+### Changed
+- Insights Stale empty now says **N stale ignored. Already shipped or filtered**. It used to join **stale ignored** with an em dash. The Digest health hover already says **Digest clear. No open candidates**. Insights Candidates rows still join wall time with an em dash.
+
 ## [0.1.3582] - 2026-12-26
 
 ### Changed
