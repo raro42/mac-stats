@@ -1,3 +1,16 @@
+## 2026-12-26 ~05:02 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 134d). Night already used the design-review slot at ~20:08 on CPU metrics. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-26; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3583. Insights Candidates rows still joined wall time with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3584**: Insights Candidates rows say wall. reason. Insights Stale empty already says N stale ignored. Already shipped or filtered. Overview Agents hover still joins Empty roster with an em dash.
+- Ratchet keep @ 6a083e1; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-26 + archive.
+- X: loops already live; one x.com/notifications then home page on CDP 9222. Notifications skim, no new follower (borjanbuilds / _No_Fork / ericalcantud / MarkusDerFreie already logged). Borjan liked 2 posts and replied. _No_Fork liked reply. Tickerade / ericalcantud likes. ericalcantud / MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo; skipped shakhzod1001 ranking / MasterX093 quipnetwork promo / Blackfrost_AI follow-list / Chenfacai0 Skyphone promo / jasonlk SaaStr spend / alexcooldev marketing. i2cjak Finns missile, erikkannike Kh-101, BlakeXu_ PDF skim, borjanbuilds PDF reply seen. Like controls not visible. No like. No send.
+- Next fuel: Overview Agents hover still joins Empty roster with an em dash. Overview Runs hover still joins Empty ledger with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-26 ~04:37 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 134d). Night already used the design-review slot at ~20:08 on CPU metrics. Mac 192.168.2.20 still unreachable.
