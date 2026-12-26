@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3594] - 2026-12-26
+
+### Changed
+- Disk Cleanup Runs when periodic-off hover now says **Periodic cleanup is off. Click to review scopes that run on launch**. It used to join **Periodic cleanup is off** with an em dash. The periodic-off card aria already says **Runs when periodic off. Click to review launch scopes**. Disk Cleanup Next automatic run due hover still joins **Cleanup is due** with an em dash.
+
 ## [0.1.3593] - 2026-12-26
 
 ### Changed

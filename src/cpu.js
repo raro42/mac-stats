@@ -21772,7 +21772,7 @@ function applyDiskCleanupRunsWhenCardState(triggersText) {
   card.classList.toggle('is-ok', !periodicOff);
   if (periodicOff) {
     card.title =
-      'Periodic cleanup is off — click to review scopes that run on launch';
+      'Periodic cleanup is off. Click to review scopes that run on launch';
     card.setAttribute(
       'aria-label',
       'Runs when periodic off. Click to review launch scopes'
