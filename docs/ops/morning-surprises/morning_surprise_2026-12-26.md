@@ -28,22 +28,25 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-25 20:00 to 2026-12
 - **v0.1.3583**: Insights Stale empty now says **N stale ignored. Already shipped or filtered**. It used to join **stale ignored** with an em dash. The Digest health hover already says **Digest clear. No open candidates**. Insights Candidates rows still join wall time with an em dash.
 - **v0.1.3584**: Insights Candidates rows now say **wall. reason**. They used to join wall time with an em dash. The Insights Stale empty already says **N stale ignored. Already shipped or filtered**. Overview Agents hover still joins **Empty roster** with an em dash.
 - **v0.1.3585**: Overview Agents hover now says **Empty roster. Add folders under ~/.mac-stats/agents**. It used to join **Empty roster** with an em dash. The Insights Candidates rows already say **wall. reason**. Overview Runs hover still joins **Empty ledger** with an em dash.
+- **v0.1.3586**: Overview Runs hover now says **Empty ledger. Turns land after Discord or chat**. It used to join **Empty ledger** with an em dash. The Overview Agents hover already says **Empty roster. Add folders under ~/.mac-stats/agents**. Overview Schedules hover still joins **Quiet board** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-cpu-metrics (109d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3562 the recommended stale surface is feature-disk-cleanup.
 - Layout daily: due=false on 2026-12-26 after the data-poster quota (v0.1.3572). Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after 3584. Overview Agents hover still joined Empty roster with an em dash.
+- Fuel latest tick: leftover after 3585. Overview Runs hover still joined Empty ledger with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is still 2026-12-25. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3585, thirteen patches ahead of Latest, so the 20-patch gate is not met.
-- X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower (borjanbuilds / _No_Fork / ericalcantud / MarkusDerFreie already logged). Borjan liked 2 posts and replied. _No_Fork liked reply. Tickerade / ericalcantud likes. Following skim selected Siguiendo. Skipped boneGPT SLOPMAS promo / SamVale29 GDP ranking / beffjezos political / acquiredotcom listing / Chenfacai0 Skyphone promo. Liked borjanbuilds startup is not a $20 Claude sub. Hour like 2/5. No send.
+- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is still 2026-12-25. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3586, fourteen patches ahead of Latest, so the 20-patch gate is not met.
+- X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower (borjanbuilds / _No_Fork / ericalcantud / MarkusDerFreie already logged). Borjan liked 2 posts and replied. _No_Fork liked reply. Tickerade / ericalcantud likes. Following skim selected Siguiendo. Skipped Chenfacai0 WeChat skill promo / acquiredotcom listing / thisiskp_ AI comic promo / shakhzod1001 ranking. Like controls not visible. Hour like 3/5. No send.
 
 ## Next
 
-- Overview Runs hover still joins Empty ledger with an em dash.
+- Overview Schedules hover still joins Quiet board with an em dash.
+- Overview Knowledge hover still joins Quiet vault with an em dash.
+- Overview Recent hover still joins Quiet shelf with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster for 2026-12-26. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
