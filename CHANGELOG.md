@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3575] - 2026-12-26
+
+### Changed
+- Theme HTML Knowledge empty first paint now says **Quiet for now. Soul and memory land here when agents write them**. It used to join **Quiet for now** with an em dash. JS already paints that period copy after load. The Theme HTML Deliveries empty first paint already says **Quiet for now. Delivery results land here after a schedule runs**. Insights / Runs theme HTML empties still join **Quiet for now** with an em dash.
+
 ## [0.1.3574] - 2026-12-26
 
 ### Changed
