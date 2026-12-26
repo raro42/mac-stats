@@ -12,22 +12,24 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12
 - **v0.1.3592**: Disk Cleanup Enabled scopes some-off hover now says **Click to review scopes. Some are off**. It used to join **Click to review scopes** with an em dash. The some-off card aria already says **Enabled scopes N of M. Click to turn more on**.
 - **v0.1.3593**: Disk Cleanup collapsed glance due hover now says **Open Disk Cleanup. Due now**. It used to join **Open Disk Cleanup** with an em dash. The due glance aria already says **Disk Cleanup is due. Click to open Clean now**.
 - **v0.1.3594**: Disk Cleanup Runs when periodic-off hover now says **Periodic cleanup is off. Click to review scopes that run on launch**. It used to join **Periodic cleanup is off** with an em dash. The periodic-off card aria already says **Runs when periodic off. Click to review launch scopes**.
-- **v0.1.3595**: Disk Cleanup Next automatic run due hover now says **Cleanup is due. Click to focus Clean now**. It used to join **Cleanup is due** with an em dash. The due card aria already says **Next automatic run due. Click to focus Clean now**. Disk Cleanup attention glance aria still joins **Disk Cleanup has** / **Disk Cleanup is due** with an em dash.
+- **v0.1.3595**: Disk Cleanup Next automatic run due hover now says **Cleanup is due. Click to focus Clean now**. It used to join **Cleanup is due** with an em dash. The due card aria already says **Next automatic run due. Click to focus Clean now**.
+- **v0.1.3596**: Disk Cleanup attention glance aria now says **Disk Cleanup has 1 big. Click to open Big filter** when reclaimable files are showing (Reclaim uses the same period). When cleanup is due it says **Disk Cleanup is due. Click to open Clean now**. It used to join **Disk Cleanup has** and **Disk Cleanup is due** with an em dash. The collapsed glance due aria already says **Disk Cleanup is due. Click to open Clean now**. Overview Schedules hover still joins **Quiet board** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (135d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3587 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=false on 2026-12-26 after the data-poster quota (v0.1.3572). Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after 3594. Next automatic run due hover still joined Cleanup is due with an em dash.
+- Fuel latest tick: leftover after 3595. Disk Cleanup attention glance aria still joined Disk Cleanup has / Disk Cleanup is due with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is 2026-12-26. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3595, twenty-three patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so the ~23:00 flush cannot cut another until the next local day.
-- X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower. Hour like 1/5. No send.
+- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is 2026-12-26. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3596, twenty-four patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so the ~23:00 flush cannot cut another until the next local day.
+- X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower. Hour like 0/5. No send.
 
 ## Next
 
-- Disk Cleanup attention glance aria still joins Disk Cleanup has / Disk Cleanup is due with an em dash.
 - Overview Schedules hover still joins Quiet board with an em dash.
+- Overview Knowledge hover still joins Quiet vault with an em dash.
+- Overview Recent hover still joins Quiet shelf with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
