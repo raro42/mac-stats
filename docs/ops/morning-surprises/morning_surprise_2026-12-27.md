@@ -5,25 +5,26 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12
 ## Shipped (keep)
 
 - **v0.1.3587**: Disk Cleanup Reclaimable now card aria now says **Reclaimable now. Click to open the first reclaimable category**. Empty says **Nothing reclaimable. Click to review cleanup scopes**. It used to join **Reclaimable now** and **Nothing reclaimable** with an em dash. The card hover already says **Click to open the first reclaimable category** and **Click to review cleanup scopes**. Design-review `feature-disk-cleanup`.
-- **v0.1.3588**: Disk Cleanup Next automatic run card aria now says **Next automatic run. Click to scroll to last run summary**. When cleanup is due it says **Next automatic run due. Click to focus Clean now**. It used to join **Next automatic run** and **Next automatic run due** with an em dash. The idle card hover already says **Click to scroll to last run summary**. Disk Cleanup Runs when card aria still joins **Runs when** with an em dash.
+- **v0.1.3588**: Disk Cleanup Next automatic run card aria now says **Next automatic run. Click to scroll to last run summary**. When cleanup is due it says **Next automatic run due. Click to focus Clean now**. It used to join **Next automatic run** and **Next automatic run due** with an em dash. The idle card hover already says **Click to scroll to last run summary**.
+- **v0.1.3589**: Disk Cleanup Runs when card aria now says **Runs when. Click to review launch and scheduled scopes**. When periodic cleanup is off it says **Runs when periodic off. Click to review launch scopes**. It used to join **Runs when** with an em dash. The idle card hover already says **Click to review scopes that run on launch and on schedule**. Disk Cleanup Enabled scopes card aria still joins **Enabled scopes** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (135d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3587 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=false on 2026-12-26 after the data-poster quota (v0.1.3572). Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after 3587. Next automatic run card aria still joined Next automatic run with an em dash.
+- Fuel latest tick: leftover after 3588. Runs when card aria still joined Runs when with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is still 2026-12-25. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3588, sixteen patches ahead of Latest, so the 20-patch gate is not met.
+- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is still 2026-12-25. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3589, seventeen patches ahead of Latest, so the 20-patch gate is not met.
 - X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower (zynkism already logged). Hour like 0/5. No send.
 
 ## Next
 
-- Disk Cleanup Runs when card aria still joins Runs when with an em dash.
 - Disk Cleanup Enabled scopes card aria still joins Enabled scopes with an em dash.
 - Disk Cleanup collapsed glance aria still joins Disk Cleanup with an em dash.
+- Disk Cleanup Runs when periodic-off hover still joins Periodic cleanup is off with an em dash.
 - Disk Cleanup Next automatic run due hover still joins Cleanup is due with an em dash.
 - Overview Schedules hover still joins Quiet board with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
