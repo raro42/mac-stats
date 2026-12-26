@@ -1,3 +1,16 @@
+## 2026-12-27 ~00:02 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=true after midnight (today=2026-12-27; recommended data-poster). This tick finished the leftover hover from ~23:59. Next tick can take the layout-daily slot.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3596. Overview Schedules hover still joined Quiet board with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3597**: Overview Schedules hover says Quiet board. Cron and at-jobs show up when you add them. Overview Runs hover already says Empty ledger. Turns land after Discord or chat. Overview Knowledge hover still joins Quiet vault with an em dash.
+- Ratchet keep @ 9861e77; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-27 + archive.
+- X: loops already live; one x.com/P4Estacions page on CDP 9222. Notifications skim, no new follower (jevgenijs / pfernan95dev / mabon_gwyn already logged; grouped follow Jevgenijs Kazanins y 9 mas). bastianbuilds liked reply / wow that sounds super cool, César/Jevgenijs liked reply, Pau thanks, Mabon lets connect, no send. Following skim selected Siguiendo. itsvlady never give AI database access, Hawrahanif resume rewrite, mossos, jevgenijs, paubru seen. Skipped Adam_Skouad MentionCatch promo / wavefnx slop awards / nabendu82 Claude Duet promo. Like arias visible; no like (article text skim thin). Hour like 1/5. No send.
+- Next fuel: Layout daily due=true on 2026-12-27 (data-poster AI Chat + Monitors). Overview Knowledge hover still joins Quiet vault with an em dash. Overview Recent hover still joins Quiet shelf with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. Cargo.toml is v0.1.3597, twenty-five patches ahead of v0.1.3572, so the 20-patch gate is met. CI stamp and release stamp are still 2026-12-26, so after this ship a new local day can dispatch CI and cut a release.
+
 ## 2026-12-26 ~23:40 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
