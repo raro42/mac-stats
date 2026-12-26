@@ -18,22 +18,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-25 20:00 to 2026-12
 - **v0.1.3573**: Theme HTML Schedules empty first paint now says **Quiet for now. Cron and at-jobs land here when you add them**. It used to join **Quiet for now** with an em dash. JS already paints that period copy after load. The Theme HTML Sessions empty first paint already says **Quiet for now. Live chats land here while agents run**. Deliveries / Knowledge / Insights / Runs theme HTML empties still join **Quiet for now** with an em dash.
 - **v0.1.3574**: Theme HTML Deliveries empty first paint now says **Quiet for now. Delivery results land here after a schedule runs**. It used to join **Quiet for now** with an em dash. JS already paints that period copy after load. The Theme HTML Schedules empty first paint already says **Quiet for now. Cron and at-jobs land here when you add them**. Knowledge / Insights / Runs theme HTML empties still join **Quiet for now** with an em dash.
 - **v0.1.3575**: Theme HTML Knowledge empty first paint now says **Quiet for now. Soul and memory land here when agents write them**. It used to join **Quiet for now** with an em dash. JS already paints that period copy after load. The Theme HTML Deliveries empty first paint already says **Quiet for now. Delivery results land here after a schedule runs**. Insights / Runs theme HTML empties still join **Quiet for now** with an em dash.
+- **v0.1.3576**: Theme HTML Insights empty first paint now says **Quiet for now. Turns land here after Discord or chat**. It used to join **Quiet for now** with an em dash. JS already paints that period copy after load. The Theme HTML Knowledge empty first paint already says **Quiet for now. Soul and memory land here when agents write them**. Runs theme HTML empty still joins **Quiet for now** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-cpu-metrics (109d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3562 the recommended stale surface is feature-disk-cleanup.
 - Layout daily: due=false on 2026-12-26 after the data-poster quota (v0.1.3572). Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after 3574. Theme HTML Knowledge empty first paint still joined Quiet for now with an em dash.
+- Fuel latest tick: leftover after 3575. Theme HTML Insights empty first paint still joined Quiet for now with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is still 2026-12-25. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3575, three patches ahead of Latest, so the 20-patch gate is not met.
-- X: loops already live. One x.com page on CDP 9222. Notifications skim, new follower _No_Fork (莫分叉; ericalcantud / MarkusDerFreie / shenpengwdh / XxDemosthenesxX / MrJavierNunez / cabrens147 / drMoruX already logged; Tickerade like only). _No_Fork / ericalcantud / MarkusDerFreie replies already visible, no send. Following skim selected Siguiendo. Skipped Blackfrost_AI free model promo / shakhzod1001 ranking / ShaneMac Picnic promo. Like controls not visible. No like. No send.
+- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is still 2026-12-25. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3576, four patches ahead of Latest, so the 20-patch gate is not met.
+- X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower (_No_Fork / ericalcantud / MarkusDerFreie already logged; Spanish grouped follow). _No_Fork liked reply. Tickerade / ericalcantud likes. Following skim selected Siguiendo. Skipped Chenfacai0 Motion Primitives promo / Leooweb3 giveaway / nickfthedev getwimi promo. Like controls not visible. No like. No send.
 
 ## Next
 
-- Insights / Runs theme HTML empties still join **Quiet for now** with an em dash.
+- Runs theme HTML empty still joins **Quiet for now** with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster for 2026-12-26. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
