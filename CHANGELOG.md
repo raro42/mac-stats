@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3581] - 2026-12-26
+
+### Changed
+- Overview digest empty now says **N open in digest. Open Runs Insights for the list**. It used to join **open in digest** with an em dash. The Agent Ops empty-state tip already says **Nothing here yet. Open the linked tab**. Digest health hover still joins **Digest clear** with an em dash.
+
 ## [0.1.3580] - 2026-12-26
 
 ### Changed

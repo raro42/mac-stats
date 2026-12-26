@@ -6905,7 +6905,7 @@ function renderOverviewDigest(insights) {
             staleN > 0 ? `${openLabel} open · ${staleN} stale` : `${openLabel} open`
         );
         body.innerHTML = opsOverviewEmptyHtml(
-            `${openLabel} open in digest — open Runs Insights for the list`,
+            `${openLabel} open in digest. Open Runs Insights for the list`,
             'runs',
             'Open Runs'
         );
