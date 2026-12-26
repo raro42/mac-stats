@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3591] - 2026-12-26
+
+### Changed
+- Disk Cleanup collapsed glance aria now says **Disk Cleanup: …. Click to expand**. When reclaimable space is showing it says **Disk Cleanup: …. Click to open reclaimable**. When cleanup is due it says **Disk Cleanup is due. Click to open Clean now**. When some scopes are off it says **Some scopes are off. Click to review**. It used to join **Disk Cleanup**, **Disk Cleanup is due**, and **Some scopes are off** with an em dash. The idle glance hover already says **Show Disk Cleanup**. Disk Cleanup Enabled scopes some-off hover still joins **Click to review scopes** with an em dash.
+
 ## [0.1.3590] - 2026-12-26
 
 ### Changed

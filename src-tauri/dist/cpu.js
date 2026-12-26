@@ -21318,25 +21318,25 @@ function syncDiskCleanupCollapsedGlance() {
     glance.title = `Show reclaimable categories${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `Disk Cleanup: ${line} — click to open reclaimable${chainAria}`
+      `Disk Cleanup: ${line}. Click to open reclaimable${chainAria}`
     );
   } else if (due) {
     glance.title = `Open Disk Cleanup — due now${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `Disk Cleanup is due — click to open Clean now${chainAria}`
+      `Disk Cleanup is due. Click to open Clean now${chainAria}`
     );
   } else if (scopesOff) {
     glance.title = `Review Disk Cleanup scopes${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `Some scopes are off — click to review${chainAria}`
+      `Some scopes are off. Click to review${chainAria}`
     );
   } else {
     glance.title = `Show Disk Cleanup${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `Disk Cleanup: ${line} — click to expand${chainAria}`
+      `Disk Cleanup: ${line}. Click to expand${chainAria}`
     );
   }
 }
