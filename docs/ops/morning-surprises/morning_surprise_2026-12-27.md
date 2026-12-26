@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-27
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12-27 06:00) is still running. Digester was empty. Design review came due on Disk Cleanup. This night used the one design-review slot on Disk Cleanup. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture.
+Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12-27 06:00) is still running. Digester was empty. Design review came due on Disk Cleanup. This night used the one design-review slot on Disk Cleanup. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due on Data Poster.
 
 ## Shipped (keep)
 
@@ -15,22 +15,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12
 - **v0.1.3595**: Disk Cleanup Next automatic run due hover now says **Cleanup is due. Click to focus Clean now**. It used to join **Cleanup is due** with an em dash. The due card aria already says **Next automatic run due. Click to focus Clean now**.
 - **v0.1.3596**: Disk Cleanup attention glance aria now says **Disk Cleanup has 1 big. Click to open Big filter** when reclaimable files are showing (Reclaim uses the same period). When cleanup is due it says **Disk Cleanup is due. Click to open Clean now**. It used to join **Disk Cleanup has** and **Disk Cleanup is due** with an em dash. The collapsed glance due aria already says **Disk Cleanup is due. Click to open Clean now**.
 - **v0.1.3597**: Overview Schedules hover now says **Quiet board. Cron and at-jobs show up when you add them**. It used to join **Quiet board** with an em dash. The Overview Runs hover already says **Empty ledger. Turns land after Discord or chat**. Overview Knowledge hover still joins **Quiet vault** with an em dash.
+- **v0.1.3598**: Data Poster AI Chat empty shell now rests on solid CRT **#0b0b10**. It used to sit on a 6% currentColor lift inside the messages pane. Ready / offline / not-set keep their status washes. Dark / Neon / Futuristic keep their own empty washes. Layout-daily `data-poster`.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (135d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3587 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
-- Layout daily: due=false on 2026-12-26 after the data-poster quota (v0.1.3572). After midnight 2026-12-27 the helper says due=true (recommended data-poster). Next tick can take that slot.
-- Fuel latest tick: leftover after 3596. Overview Schedules hover still joined Quiet board with an em dash.
+- Layout daily: due=true after midnight on 2026-12-27. This tick used the day quota on data-poster (v0.1.3598). Dark / neon / futuristic wait for the next layout day.
+- Fuel latest tick: layout daily on Data Poster AI Chat. Empty shell still sat on a 6% currentColor lift.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is now v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 is in progress. Release runs 52022116372 and 52022115011 are queued. The DMG is not on the release yet. Homebrew waits for that asset.
+- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597.
 - X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower. Hour like 1/5. No send.
 
 ## Next
 
-- Layout daily due=true on 2026-12-27 (data-poster AI Chat + Monitors).
 - Overview Knowledge hover still joins Quiet vault with an em dash.
 - Overview Recent hover still joins Quiet shelf with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
+- Layout-daily day quota used on data-poster. Dark waits for the next layout day.
