@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3574] - 2026-12-26
+
+### Changed
+- Theme HTML Deliveries empty first paint now says **Quiet for now. Delivery results land here after a schedule runs**. It used to join **Quiet for now** with an em dash. JS already paints that period copy after load. The Theme HTML Schedules empty first paint already says **Quiet for now. Cron and at-jobs land here when you add them**. Knowledge / Insights / Runs theme HTML empties still join **Quiet for now** with an em dash.
+
 ## [0.1.3573] - 2026-12-26
 
 ### Changed
