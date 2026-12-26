@@ -1,3 +1,16 @@
+## 2026-12-26 ~21:42 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-26; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3590. Disk Cleanup collapsed glance aria still joined Disk Cleanup with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3591**: Disk Cleanup collapsed glance aria says Disk Cleanup: …. Click to expand. Reclaimable says Disk Cleanup: …. Click to open reclaimable. Due says Disk Cleanup is due. Click to open Clean now. Scopes off says Some scopes are off. Click to review. Idle glance hover already says Show Disk Cleanup. Due hover still joins Open Disk Cleanup with an em dash. Enabled scopes some-off hover still joins Click to review scopes with an em dash.
+- Ratchet keep @ f2f5a37; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-27 + archive.
+- X: loops already live; one x.com/P4Estacions page on CDP 9222. Notifications skim, no new follower (zynkism / LabsAppsIA / Another__Ahmed / Hawrahanif / omarzanji already logged; grouped follow Laboratorio Apps IA y 6 mas). Hawrahanif python grid bug, no send. Following skim selected Siguiendo; skipped Adam_Skouad MentionCatch promo / aitordri LLM eval platform promo. Hawrahanif python list, Dawson chrome fans, albertolco88 Deepgram, P4Estacions thermal drop, ShaneMac Picnic house rules seen. Like controls not visible. No like. Hour like 1/5. No send.
+- Next fuel: Disk Cleanup Enabled scopes some-off hover still joins Click to review scopes with an em dash. Disk Cleanup collapsed glance due hover still joins Open Disk Cleanup with an em dash. Disk Cleanup Runs when periodic-off hover still joins Periodic cleanup is off with an em dash. Disk Cleanup Next automatic run due hover still joins Cleanup is due with an em dash. Overview Schedules hover still joins Quiet board with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot.
+
 ## 2026-12-26 ~21:18 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
