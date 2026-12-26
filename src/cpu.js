@@ -21694,13 +21694,13 @@ function applyDiskCleanupNextRunCardState(isDue) {
     card.title = 'Cleanup is due — click to focus Clean now';
     card.setAttribute(
       'aria-label',
-      'Next automatic run due — click to focus Clean now'
+      'Next automatic run due. Click to focus Clean now'
     );
   } else {
     card.title = 'Click to scroll to last run summary';
     card.setAttribute(
       'aria-label',
-      'Next automatic run — click to scroll to last run summary'
+      'Next automatic run. Click to scroll to last run summary'
     );
   }
   refreshDiskCleanupMetaRovingTabindex();

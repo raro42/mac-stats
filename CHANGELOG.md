@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3588] - 2026-12-26
+
+### Changed
+- Disk Cleanup Next automatic run card aria now says **Next automatic run. Click to scroll to last run summary**. When cleanup is due it says **Next automatic run due. Click to focus Clean now**. It used to join **Next automatic run** and **Next automatic run due** with an em dash. The idle card hover already says **Click to scroll to last run summary**. Disk Cleanup Runs when card aria still joins **Runs when** with an em dash.
+
 ## [0.1.3587] - 2026-12-26
 
 ### Changed
