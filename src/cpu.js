@@ -21607,7 +21607,7 @@ function applyDiskCleanupEnabledScopesCardState(enabledCount, totalCount) {
   card.classList.toggle('is-all-on', allOn);
   card.setAttribute('role', 'button');
   if (off > 0) {
-    card.title = 'Click to review scopes — some are off';
+    card.title = 'Click to review scopes. Some are off';
     card.setAttribute(
       'aria-label',
       `Enabled scopes ${en} of ${tot}. Click to turn more on`
