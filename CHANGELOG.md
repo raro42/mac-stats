@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3598] - 2026-12-27
+
+### Fixed
+- Data Poster AI Chat empty shell now rests on solid CRT **#0b0b10**. It used to sit on a 6% currentColor lift inside the messages pane. Ready / offline / not-set keep their status washes. Dark / Neon / Futuristic keep their own empty washes. Overview Knowledge hover still joins **Quiet vault** with an em dash.
+
 ## [0.1.3597] - 2026-12-27
 
 ### Changed
