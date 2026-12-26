@@ -318,7 +318,7 @@
     const safeTab = String(tab || '').replace(/[^a-z]/gi, '');
     const label = ctaLabel || (safeTab ? `Open ${safeTab}` : 'Open tab');
     const heading = String(title || '').trim() || 'Nothing here yet';
-    const tip = String(message || '').trim() || 'Nothing here yet — open the linked tab';
+    const tip = String(message || '').trim() || 'Nothing here yet. Open the linked tab';
     return (
       `<div class="ops-empty ops-empty-filter-miss ops-empty-overview-cta is-calm" role="status" title="${escapeHtml(tip)}">` +
       `<div class="ops-empty-filter-title">${escapeHtml(heading)}</div>` +

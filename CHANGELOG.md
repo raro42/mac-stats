@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3580] - 2026-12-26
+
+### Changed
+- Agent Ops empty-state tip now says **Nothing here yet. Open the linked tab**. It used to join **Nothing here yet** with an em dash. The Perplexity first paint already says **Nothing here yet. Search the web**. Overview digest empty still joins **open in digest** with an em dash.
+
 ## [0.1.3579] - 2026-12-26
 
 ### Changed
