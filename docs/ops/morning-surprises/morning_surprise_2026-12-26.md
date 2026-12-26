@@ -22,22 +22,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-25 20:00 to 2026-12
 - **v0.1.3577**: Theme HTML Runs empty first paint now says **Quiet for now. Turns land here after Discord or chat**. It used to join **Quiet for now** with an em dash. JS already paints that period copy after load. The Theme HTML Insights empty first paint already says **Quiet for now. Turns land here after Discord or chat**. Debug Log first paint still joins **Nothing here yet** with an em dash.
 - **v0.1.3578**: Debug Log first paint now says **Nothing here yet. Loads when you open Debug Log**. It used to join **Nothing here yet** with an em dash. JS paints that period copy even when leftover theme HTML still has the old em dash. The Theme HTML Runs empty first paint already says **Quiet for now. Turns land here after Discord or chat**. Perplexity first paint still joins **Nothing here yet** with an em dash.
 - **v0.1.3579**: Perplexity first paint now says **Nothing here yet. Search the web**. It used to join **Nothing here yet** with an em dash. JS paints that period copy even when leftover theme HTML still has the old em dash. The Debug Log first paint already says **Nothing here yet. Loads when you open Debug Log**. Agent Ops empty-state tip still joins **Nothing here yet** with an em dash.
+- **v0.1.3580**: Agent Ops empty-state tip now says **Nothing here yet. Open the linked tab**. It used to join **Nothing here yet** with an em dash. The Perplexity first paint already says **Nothing here yet. Search the web**. Overview digest empty still joins **open in digest** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-cpu-metrics (109d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3562 the recommended stale surface is feature-disk-cleanup.
 - Layout daily: due=false on 2026-12-26 after the data-poster quota (v0.1.3572). Dark / neon / futuristic stay in the rotate for the next layout day.
-- Fuel latest tick: leftover after 3578. Perplexity first paint still joined Nothing here yet with an em dash.
+- Fuel latest tick: leftover after 3579. Agent Ops empty-state tip still joined Nothing here yet with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is still 2026-12-25. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3579, seven patches ahead of Latest, so the 20-patch gate is not met.
-- X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower (_No_Fork / ericalcantud / MarkusDerFreie already logged; Spanish grouped follow). _No_Fork liked reply. Tickerade / ericalcantud likes. Following skim selected Siguiendo. Skipped TarunShipIt voice agent promo / tomidelu_ Devin free credits / Cognition Devin promo / acquiredotcom listing. Like controls not visible. No like. No send.
+- GitHub Latest is v0.1.3572. Cut from v0.1.3548 at delta 24. CI stamp and release stamp are 2026-12-26. Flush stamp is still 2026-12-25. The DMG `mac-stats_0.1.3572_aarch64.dmg` is on the release. Homebrew cask in this checkout and the tap now track that DMG SHA. Cargo.toml is v0.1.3580, eight patches ahead of Latest, so the 20-patch gate is not met.
+- X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower (_No_Fork / ericalcantud / MarkusDerFreie already logged; Spanish grouped follow). _No_Fork liked reply. Tickerade / ericalcantud likes. Following skim selected Siguiendo. Skipped jasonlk SaaStr spend promo / Blackfrost_AI follow-list / Goura_vk connect. Like controls not visible. No like. No send.
 
 ## Next
 
-- Agent Ops empty-state tip still joins **Nothing here yet** with an em dash.
+- Overview digest empty still joins **open in digest** with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster for 2026-12-26. Dark / neon / futuristic wait for the next layout day.
 - Mac feature-* window-only recapture when Screen Recording TCC allows.
