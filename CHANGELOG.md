@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3597] - 2026-12-27
+
+### Changed
+- Overview Schedules hover now says **Quiet board. Cron and at-jobs show up when you add them**. It used to join **Quiet board** with an em dash. The Overview Runs hover already says **Empty ledger. Turns land after Discord or chat**. Overview Knowledge hover still joins **Quiet vault** with an em dash.
+
 ## [0.1.3596] - 2026-12-26
 
 ### Changed

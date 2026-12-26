@@ -6943,7 +6943,7 @@ function setOverviewSchedulesStatus(schedules, deliveries) {
     if (!schedules || !schedules.length) {
         // Idle Schedules is calm (Quiet vault parity) — empty board is Ready, not amber warn.
         card.classList.add('ops-health-ok');
-        card.title = 'Quiet board — cron and at-jobs show up when you add them';
+        card.title = 'Quiet board. Cron and at-jobs show up when you add them';
         return;
     }
     let deliveryAgeMs = NaN;
