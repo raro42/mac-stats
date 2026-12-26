@@ -11371,7 +11371,7 @@ function renderOpsRuns(insights) {
                     const q = String(c.question_preview || '').trim() || 'None yet';
                     const wall =
                         typeof c.wall_ms === 'number' ? `${c.wall_ms} ms` : 'None yet';
-                    line.innerHTML = `<span class="ops-badge">${escapeHtml(kind)}</span> ${escapeHtml(wall)} — ${escapeHtml(reason)} · <em>${escapeHtml(q)}</em>`;
+                    line.innerHTML = `<span class="ops-badge">${escapeHtml(kind)}</span> ${escapeHtml(wall)}. ${escapeHtml(reason)} · <em>${escapeHtml(q)}</em>`;
                     wireOpsInsightRunLine(line, formatOpsCandidateAsSummary(c));
                     card.appendChild(line);
                 });

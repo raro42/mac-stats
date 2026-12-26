@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3584] - 2026-12-26
+
+### Changed
+- Insights Candidates rows now say **wall. reason**. They used to join wall time with an em dash. The Insights Stale empty already says **N stale ignored. Already shipped or filtered**. Overview Agents hover still joins **Empty roster** with an em dash.
+
 ## [0.1.3583] - 2026-12-26
 
 ### Changed
