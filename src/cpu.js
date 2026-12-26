@@ -21775,13 +21775,13 @@ function applyDiskCleanupRunsWhenCardState(triggersText) {
       'Periodic cleanup is off — click to review scopes that run on launch';
     card.setAttribute(
       'aria-label',
-      'Runs when — periodic off; click to review launch scopes'
+      'Runs when periodic off. Click to review launch scopes'
     );
   } else {
     card.title = 'Click to review scopes that run on launch and on schedule';
     card.setAttribute(
       'aria-label',
-      'Runs when — click to review launch and scheduled scopes'
+      'Runs when. Click to review launch and scheduled scopes'
     );
   }
   refreshDiskCleanupMetaRovingTabindex();

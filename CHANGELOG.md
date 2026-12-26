@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3589] - 2026-12-26
+
+### Changed
+- Disk Cleanup Runs when card aria now says **Runs when. Click to review launch and scheduled scopes**. When periodic cleanup is off it says **Runs when periodic off. Click to review launch scopes**. It used to join **Runs when** with an em dash. The idle card hover already says **Click to review scopes that run on launch and on schedule**. Disk Cleanup Enabled scopes card aria still joins **Enabled scopes** with an em dash.
+
 ## [0.1.3588] - 2026-12-26
 
 ### Changed
