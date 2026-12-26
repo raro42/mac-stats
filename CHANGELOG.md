@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3579] - 2026-12-26
+
+### Changed
+- Perplexity first paint now says **Nothing here yet. Search the web**. It used to join **Nothing here yet** with an em dash. JS paints that period copy even when leftover theme HTML still has the old em dash. The Debug Log first paint already says **Nothing here yet. Loads when you open Debug Log**. Agent Ops empty-state tip still joins **Nothing here yet** with an em dash.
+
 ## [0.1.3578] - 2026-12-26
 
 ### Changed

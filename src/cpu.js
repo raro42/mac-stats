@@ -19561,7 +19561,10 @@ function wirePerplexityLastGlanceClick(glance) {
   });
 }
 
-const PERPLEXITY_RESULTS_FIRST_PAINT = 'Nothing here yet — search the web';
+const PERPLEXITY_RESULTS_FIRST_PAINT =
+  'Nothing here yet. Search the web';
+const PERPLEXITY_RESULTS_FIRST_PAINT_LEGACY =
+  'Nothing here yet — search the web';
 
 /** Calm copy until a search fills the results region. Theme HTML uses the same line. */
 function paintPerplexityResultsFirstPaint(resultsEl) {
@@ -19581,7 +19584,8 @@ function paintPerplexityResultsFirstPaint(resultsEl) {
     raw === '' ||
     raw === '—' ||
     raw === '-' ||
-    raw === PERPLEXITY_RESULTS_FIRST_PAINT;
+    raw === PERPLEXITY_RESULTS_FIRST_PAINT ||
+    raw === PERPLEXITY_RESULTS_FIRST_PAINT_LEGACY;
   if (!stale) return;
   if (existing && raw === PERPLEXITY_RESULTS_FIRST_PAINT) {
     existing.classList.add('perplexity-results-first-paint');
