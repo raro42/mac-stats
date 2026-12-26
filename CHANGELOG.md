@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3587] - 2026-12-26
+
+### Changed
+- Disk Cleanup Reclaimable now card aria now says **Reclaimable now. Click to open the first reclaimable category**. Empty says **Nothing reclaimable. Click to review cleanup scopes**. It used to join **Reclaimable now** and **Nothing reclaimable** with an em dash. The card hover already says **Click to open the first reclaimable category** and **Click to review cleanup scopes**. Disk Cleanup Next automatic run card aria still joins **Next automatic run** with an em dash.
+
 ## [0.1.3586] - 2026-12-26
 
 ### Changed

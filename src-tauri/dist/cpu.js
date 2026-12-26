@@ -21558,13 +21558,13 @@ function applyDiskCleanupReclaimCardState(hasReclaim) {
     card.title = 'Click to open the first reclaimable category';
     card.setAttribute(
       'aria-label',
-      'Reclaimable now — click to open the first reclaimable category'
+      'Reclaimable now. Click to open the first reclaimable category'
     );
   } else {
     card.title = 'Click to review cleanup scopes';
     card.setAttribute(
       'aria-label',
-      'Nothing reclaimable — click to review cleanup scopes'
+      'Nothing reclaimable. Click to review cleanup scopes'
     );
   }
   refreshDiskCleanupMetaRovingTabindex();
