@@ -21610,19 +21610,19 @@ function applyDiskCleanupEnabledScopesCardState(enabledCount, totalCount) {
     card.title = 'Click to review scopes — some are off';
     card.setAttribute(
       'aria-label',
-      `Enabled scopes ${en} of ${tot} — click to turn more on`
+      `Enabled scopes ${en} of ${tot}. Click to turn more on`
     );
   } else if (tot > 0) {
     card.title = 'Click to review cleanup scopes';
     card.setAttribute(
       'aria-label',
-      `Enabled scopes ${en} of ${tot} — click to review`
+      `Enabled scopes ${en} of ${tot}. Click to review`
     );
   } else {
     card.title = 'Click to add a cleanup scope';
     card.setAttribute(
       'aria-label',
-      'Nothing to tidy yet — click to add a cleanup path'
+      'Nothing to tidy yet. Click to add a cleanup path'
     );
   }
   refreshDiskCleanupMetaRovingTabindex();

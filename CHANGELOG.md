@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3590] - 2026-12-26
+
+### Changed
+- Disk Cleanup Enabled scopes card aria now says **Enabled scopes N of M. Click to turn more on** when some scopes are off. When every scope is on it says **Enabled scopes N of M. Click to review**. Empty says **Nothing to tidy yet. Click to add a cleanup path**. It used to join **Enabled scopes** and **Nothing to tidy yet** with an em dash. The idle card hover already says **Click to review cleanup scopes**. Disk Cleanup collapsed glance aria still joins **Disk Cleanup** with an em dash.
+
 ## [0.1.3589] - 2026-12-26
 
 ### Changed
