@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3593] - 2026-12-26
+
+### Changed
+- Disk Cleanup collapsed glance due hover now says **Open Disk Cleanup. Due now**. It used to join **Open Disk Cleanup** with an em dash. The due glance aria already says **Disk Cleanup is due. Click to open Clean now**. Disk Cleanup Runs when periodic-off hover still joins **Periodic cleanup is off** with an em dash.
+
 ## [0.1.3592] - 2026-12-26
 
 ### Changed

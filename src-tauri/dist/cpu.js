@@ -21321,7 +21321,7 @@ function syncDiskCleanupCollapsedGlance() {
       `Disk Cleanup: ${line}. Click to open reclaimable${chainAria}`
     );
   } else if (due) {
-    glance.title = `Open Disk Cleanup — due now${chainHint}`;
+    glance.title = `Open Disk Cleanup. Due now${chainHint}`;
     glance.setAttribute(
       'aria-label',
       `Disk Cleanup is due. Click to open Clean now${chainAria}`
