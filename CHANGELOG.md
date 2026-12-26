@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3596] - 2026-12-26
+
+### Changed
+- Disk Cleanup attention glance aria now says **Disk Cleanup has 1 big. Click to open Big filter** when reclaimable files are showing (Reclaim uses the same period). When cleanup is due it says **Disk Cleanup is due. Click to open Clean now**. It used to join **Disk Cleanup has** and **Disk Cleanup is due** with an em dash. The collapsed glance due aria already says **Disk Cleanup is due. Click to open Clean now**. Overview Schedules hover still joins **Quiet board** with an em dash.
+
 ## [0.1.3595] - 2026-12-26
 
 ### Changed

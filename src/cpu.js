@@ -22952,8 +22952,8 @@ function applyDiskCleanupAttentionGlanceState(reclaimCount, bigCount, due, empty
   glance.setAttribute(
     'aria-label',
     reclaimCount > 0
-      ? `Disk Cleanup has ${label} — click to open ${filterHint} filter`
-      : `Disk Cleanup is due — click to open Clean now`
+      ? `Disk Cleanup has ${label}. Click to open ${filterHint} filter`
+      : `Disk Cleanup is due. Click to open Clean now`
   );
 }
 
