@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3599] - 2026-12-27
+
+### Changed
+- Overview Knowledge hover now says **Quiet vault. Soul and memory show up when agents write them**. It used to join **Quiet vault** with an em dash. The Overview Schedules hover already says **Quiet board. Cron and at-jobs show up when you add them**. Overview Recent hover still joins **Quiet shelf** with an em dash.
+
 ## [0.1.3598] - 2026-12-27
 
 ### Fixed

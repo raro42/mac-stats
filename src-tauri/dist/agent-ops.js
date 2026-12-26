@@ -7212,7 +7212,7 @@ function setOverviewKnowledgeStatus(files) {
     if (!rows.length) {
         // Idle Knowledge is calm (Quiet shelf parity) — empty vault is Ready, not amber warn.
         card.classList.add('ops-health-ok');
-        card.title = 'Quiet vault — soul and memory show up when agents write them';
+        card.title = 'Quiet vault. Soul and memory show up when agents write them';
         return;
     }
     const n = rows.length;
