@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3582] - 2026-12-26
+
+### Changed
+- Digest health hover now says **Digest clear. No open candidates**. It used to join **Digest clear** with an em dash. The Overview digest empty already says **N open in digest. Open Runs Insights for the list**. Insights Stale empty still joins **stale ignored** with an em dash.
+
 ## [0.1.3581] - 2026-12-26
 
 ### Changed

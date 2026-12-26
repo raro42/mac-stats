@@ -6873,7 +6873,7 @@ function setOverviewDigestStatus(insights) {
     card.title =
         staleN > 0
             ? `Digest clear · ${staleN} stale ignored`
-            : 'Digest clear — no open candidates';
+            : 'Digest clear. No open candidates';
 }
 
 /** Overview Digest card: digester open hints; click → Runs + Load into AI Chat. */
