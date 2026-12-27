@@ -1660,7 +1660,7 @@
     glance.title = "Brave Search needs an API key. Click to paste one";
     glance.setAttribute(
       "aria-label",
-      "Brave Search API key not set — click to focus the key field"
+      "Brave Search API key not set. Click to focus the key field"
     );
   }
 
