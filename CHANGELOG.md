@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3622] - 2026-12-27
+
+### Changed
+- Settings Ori glance aria now says **Ori Mnemos lifecycle is off. Click to focus the enable toggle**. It used to join **Ori Mnemos lifecycle off** with an em dash. The Ori glance hover already says **Ori Mnemos lifecycle is off. Click to focus the enable toggle**. Settings Downloads glance hover still joins **Downloads organizer is off** with an em dash.
+
 ## [0.1.3621] - 2026-12-27
 
 ### Changed

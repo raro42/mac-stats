@@ -2654,7 +2654,7 @@
     glance.title = "Ori Mnemos lifecycle is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
-      "Ori Mnemos lifecycle off — click to focus Enable Ori Mnemos lifecycle"
+      "Ori Mnemos lifecycle is off. Click to focus the enable toggle"
     );
   }
 
