@@ -29,22 +29,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12
 - **v0.1.3609**: Settings Browser glance hover now says **Browser needs a Chromium executable. Click to set path or CDP port**. It used to join **Browser needs a Chromium executable** with an em dash. The Settings MCP glance aria already says **MCP not set. Click to focus the server URL field**. Settings Browser glance aria still joins **Browser not set** with an em dash.
 - **v0.1.3610**: Settings Browser glance aria now says **Browser not set. Click to focus the Chromium path field**. It used to join **Browser not set** with an em dash. The Settings Browser glance hover already says **Browser needs a Chromium executable. Click to set path or CDP port**. Settings Cursor agent glance hover still joins **Cursor agent needs cursor-agent** with an em dash.
 - **v0.1.3611**: Settings Cursor agent glance hover now says **Cursor agent needs cursor-agent on PATH or a binary path. Click to set**. It used to join **Cursor agent needs cursor-agent on PATH or a binary path** with an em dash. The Settings Browser glance aria already says **Browser not set. Click to focus the Chromium path field**. Settings Cursor agent glance aria still joins **Cursor agent not set** with an em dash.
+- **v0.1.3612**: Settings Cursor agent glance aria now says **Cursor agent not set. Click to focus the binary path field**. It used to join **Cursor agent not set** with an em dash. The Settings Cursor agent glance hover already says **Cursor agent needs cursor-agent on PATH or a binary path. Click to set**. Settings Signal glance hover still joins **Signal alerts are not set up yet** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (135d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3587 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=true after midnight on 2026-12-27. This night used the day quota on data-poster (v0.1.3598). Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after 3610. Settings Cursor agent glance hover still joined Cursor agent needs cursor-agent with an em dash.
+- Fuel latest tick: leftover after 3611. Settings Cursor agent glance aria still joined Cursor agent not set with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3611, fourteen patches ahead of Latest, so the 20-patch gate is not met.
-- X: loops already live. 05:25 boot review already skimmed Notifications and Following. No new follower. Liked @daniel_nguyenx indie software 2027. Hour like 2/5. No send.
+- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3612, fifteen patches ahead of Latest, so the 20-patch gate is not met.
+- X: loops already live. 05:55 tick skimmed Notifications and Following. New followers @HeinrichNeb @HeyJonLange logged. Like controls not visible. Hour like 2/5. No send.
 
 ## Next
 
-- Settings Cursor agent glance aria still joins Cursor agent not set with an em dash.
 - Settings Signal glance hover still joins Signal alerts are not set up yet with an em dash.
+- Settings Signal glance aria still joins Signal not set yet with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.
