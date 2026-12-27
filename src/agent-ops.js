@@ -7320,7 +7320,7 @@ function setOverviewRecentStatus(files) {
     if (!rows.length) {
         // Idle Recent is calm (Quiet desk parity) — empty shelf is Ready, not amber warn.
         card.classList.add('ops-health-ok');
-        card.title = 'Quiet shelf — session memory shows up after chats land';
+        card.title = 'Quiet shelf. Session memory shows up after chats land';
         return;
     }
     const newestMs = rows.reduce((max, f) => {
