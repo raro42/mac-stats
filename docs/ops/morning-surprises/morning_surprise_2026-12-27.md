@@ -23,22 +23,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12
 - **v0.1.3603**: Overview Recent stale hover now says **N recent chats. Newest is … (stale)**. It used to join **recent chats** with an em dash. The Overview Recent age-unknown hover already says **N recent chats. Age unknown**.
 - **v0.1.3604**: Agent Ops Redmine icon title now says **Agent Ops. Redmine not configured**. Unavailable and degraded use the same period. It used to join **Agent Ops** with an em dash. The Overview Recent stale hover already says **N recent chats. Newest is … (stale)**. Settings Brave Search glance hover still joins **Brave Search needs an API key** with an em dash.
 - **v0.1.3605**: Settings Brave Search glance hover now says **Brave Search needs an API key. Click to paste one**. It used to join **Brave Search needs an API key** with an em dash. The Agent Ops Redmine icon title already says **Agent Ops. Redmine not configured**. Settings Brave Search glance aria still joins **Brave Search API key not set** with an em dash.
+- **v0.1.3606**: Settings Brave Search glance aria now says **Brave Search API key not set. Click to focus the key field**. It used to join **Brave Search API key not set** with an em dash. The Settings Brave Search glance hover already says **Brave Search needs an API key. Click to paste one**. Settings MCP glance hover still joins **MCP needs an HTTP/SSE URL** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (135d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3587 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=true after midnight on 2026-12-27. This night used the day quota on data-poster (v0.1.3598). Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after 3604. Settings Brave Search glance hover still joined Brave Search needs an API key with an em dash.
+- Fuel latest tick: leftover after 3605. Settings Brave Search glance aria still joined Brave Search API key not set with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3605, eight patches ahead of Latest, so the 20-patch gate is not met.
-- X: loops already live. One x.com page on CDP 9222. Notifications skim, new followers @jamesatseraphim @mesMntainG2 @shaunnn. Hour like 0/5. No send.
+- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3606, nine patches ahead of Latest, so the 20-patch gate is not met.
+- X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower (jamesatseraphim / mesMntainG2 / shaunnn already logged). Hour like 0/5. No send.
 
 ## Next
 
-- Settings Brave Search glance aria still joins Brave Search API key not set with an em dash.
 - Settings MCP glance hover still joins MCP needs an HTTP/SSE URL with an em dash.
+- Settings MCP glance aria still joins MCP not set with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.
