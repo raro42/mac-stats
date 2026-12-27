@@ -20,21 +20,22 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12
 - **v0.1.3600**: Overview Recent hover now says **Quiet shelf. Session memory shows up after chats land**. It used to join **Quiet shelf** with an em dash. The Overview Knowledge hover already says **Quiet vault. Soul and memory show up when agents write them**. Overview Knowledge crowded hover still joins **knowledge files** with an em dash.
 - **v0.1.3601**: Overview Knowledge crowded hover now says **N knowledge files. Vault is getting crowded**. It used to join **knowledge files** with an em dash. The Overview Recent hover already says **Quiet shelf. Session memory shows up after chats land**. Overview Recent age-unknown hover still joins **recent chats** with an em dash.
 - **v0.1.3602**: Overview Recent age-unknown hover now says **N recent chats. Age unknown**. It used to join **recent chats** with an em dash. The Overview Knowledge crowded hover already says **N knowledge files. Vault is getting crowded**. Overview Recent stale hover still joins **recent chats** with an em dash.
+- **v0.1.3603**: Overview Recent stale hover now says **N recent chats. Newest is … (stale)**. It used to join **recent chats** with an em dash. The Overview Recent age-unknown hover already says **N recent chats. Age unknown**. Agent Ops Redmine icon title still joins **Agent Ops** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (135d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3587 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=true after midnight on 2026-12-27. This night used the day quota on data-poster (v0.1.3598). Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after 3601. Overview Recent age-unknown hover still joined recent chats with an em dash.
+- Fuel latest tick: leftover after 3602. Overview Recent stale hover still joined recent chats with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3602, five patches ahead of Latest, so the 20-patch gate is not met.
+- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3603, six patches ahead of Latest, so the 20-patch gate is not met.
 - X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower. Hour like 0/5. No send.
 
 ## Next
 
-- Overview Recent stale hover still joins recent chats with an em dash.
+- Agent Ops Redmine icon title still joins Agent Ops with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.
