@@ -1,3 +1,16 @@
+## 2026-12-27 ~03:54 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-27; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3606. Settings MCP glance hover still joined MCP needs an HTTP/SSE URL with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3607**: Settings MCP glance hover says MCP needs an HTTP/SSE URL or stdio cmd|args. Click to add them. Settings Brave Search glance aria already says Brave Search API key not set. Click to focus the key field. Settings MCP glance aria still joins MCP not set with an em dash.
+- Ratchet keep @ 036e1b6; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-27 + archive.
+- X: loops already live; one x.com/P4Estacions page on CDP 9222. Notifications skim, new follower @gareddy21 logged. Abhishek liked connect reply skipped, no send. James / James Zhang connect replies skipped, no send. Following skim selected Siguiendo. Chenfacai0 iphone-control promo skipped. jasonlk Ask10k promo skipped. ashxhart HorizonKV promo skipped. itsvlady agent helper check, ShaneMac crypto cashout, mossos Ciutat Vella, IgorCarron Metformin, paulg crow glasses seen. Like controls not visible. No like. Hour like 1/5. No send.
+- Next fuel: Settings MCP glance aria still joins MCP not set with an em dash. Settings Browser glance hover still joins Browser needs a Chromium executable with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3597. Cargo.toml is v0.1.3607, ten patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. DMG is on the release. Homebrew cask and tap track v0.1.3597.
+
 ## 2026-12-27 ~03:31 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
