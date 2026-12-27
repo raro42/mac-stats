@@ -23511,7 +23511,7 @@ async function refreshDiskCleanupPanel(opts) {
       if (!last) {
         // First-paint HTML already includes this empty state. Keep the same copy.
         lastEl.innerHTML =
-          '<strong>Last run</strong><br>Not yet this install — will run on launch.';
+          '<strong>Last run</strong><br>Not yet this install. Will run on launch.';
       } else {
         // Empty trigger / category label: None yet (Live source parity; bare Unknown reads cold).
         const triggerLabel =

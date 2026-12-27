@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3613] - 2026-12-27
+
+### Changed
+- Disk Cleanup Last run first paint now says **Not yet this install. Will run on launch**. It used to join **Not yet this install** with an em dash. All themes. Disk Cleanup Last run empty aria still joins **Last run** with an em dash.
+
 ## [0.1.3612] - 2026-12-27
 
 ### Changed
