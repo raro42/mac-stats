@@ -7344,7 +7344,7 @@ function setOverviewRecentStatus(files) {
     }
     if (ageMs >= 7 * dayMs) {
         card.classList.add('ops-health-bad');
-        card.title = `${chatLabel} — newest is ${ageLabel} (stale)`;
+        card.title = `${chatLabel}. Newest is ${ageLabel} (stale)`;
         return;
     }
     card.classList.add('ops-health-warn');

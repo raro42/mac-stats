@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3603] - 2026-12-27
+
+### Changed
+- Overview Recent stale hover now says **N recent chats. Newest is … (stale)**. It used to join **recent chats** with an em dash. The Overview Recent age-unknown hover already says **N recent chats. Age unknown**. Agent Ops Redmine icon title still joins **Agent Ops** with an em dash.
+
 ## [0.1.3602] - 2026-12-27
 
 ### Changed
