@@ -22318,7 +22318,7 @@ function applyDiskCleanupLastRunState(last) {
     lastEl.title = 'Click to review categories — some files were skipped last run';
     lastEl.setAttribute(
       'aria-label',
-      'Last run had skipped files — click to review categories'
+      'Last run had skipped files. Click to review categories'
     );
   } else {
     lastEl.title = 'Click to review cleanup categories';
