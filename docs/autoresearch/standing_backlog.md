@@ -1,3 +1,16 @@
+## 2026-12-27 ~03:10 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-27; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3604. Settings Brave Search glance hover still joined Brave Search needs an API key with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3605**: Settings Brave Search glance hover says Brave Search needs an API key. Click to paste one. Agent Ops Redmine icon title already says Agent Ops. Redmine not configured. Settings Brave Search glance aria still joins Brave Search API key not set with an em dash.
+- Ratchet keep @ 1cedf94; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-27 + archive.
+- X: loops already live; one x.com/P4Estacions page on CDP 9222. Notifications skim, new followers @jamesatseraphim @mesMntainG2 @shaunnn logged. James / James Zhang connect replies skipped, no send. Following skim selected Siguiendo. LeadGenMatt AI UGC promo skipped. TheXSami OpenAI Christmas, TarunShipIt t3os, ncfrontiersman GIF, wavefnx BLDC, urbit, jdegoes own the stack, inversorfreak cocido seen. Like controls not visible. No like. Hour like 0/5. No send.
+- Next fuel: Settings Brave Search glance aria still joins Brave Search API key not set with an em dash. Settings MCP glance hover still joins MCP needs an HTTP/SSE URL with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3597. Cargo.toml is v0.1.3605, eight patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. DMG is on the release. Homebrew cask and tap track v0.1.3597.
+
 ## 2026-12-27 ~02:44 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
