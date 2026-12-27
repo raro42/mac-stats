@@ -10,22 +10,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-27 20:00 to 2026-12
 - **v0.1.3616**: Disk Cleanup Last run had-skip aria now says **Last run had skipped files. Click to review categories**. It used to join **Last run had skipped files** with an em dash. The Last run had-removal aria already says **Last run. Click to open categories cleaned in the last run**. Last run idle aria still joins **Last run** with an em dash. Last run had-skip hover still joins **Click to review categories** with an em dash.
 - **v0.1.3617**: Disk Cleanup Last run idle aria now says **Last run. Click to review cleanup categories**. It used to join **Last run** with an em dash. The Last run had-skip aria already says **Last run had skipped files. Click to review categories**. Last run had-skip hover still joins **Click to review categories** with an em dash.
 - **v0.1.3618**: Disk Cleanup Last run had-skip hover now says **Click to review categories. Some files were skipped last run**. It used to join **Click to review categories** with an em dash. The Last run had-skip aria already says **Last run had skipped files. Click to review categories**. Settings Signal glance hover still joins **Signal alerts are not set up yet** with an em dash.
+- **v0.1.3619**: Settings Signal glance hover now says **Signal alerts are not set up yet. Click to read the Settings note**. It used to join **Signal alerts are not set up yet** with an em dash. The Disk Cleanup Last run had-skip hover already says **Click to review categories. Some files were skipped last run**. Settings Signal glance aria still joins **Signal not set yet** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (136d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3613 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=false on 2026-12-27. The day quota was used on data-poster. Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after 3617. Last run had-skip hover still joined Click to review categories with an em dash.
+- Fuel latest tick: leftover after 3618. Settings Signal glance hover still joined Signal alerts are not set up yet with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. Cargo.toml is v0.1.3618, twenty-one patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so another cut waits until the next local day.
-- X: loops already live. 22:05 tick skimmed Notifications and Following. No new follower. Replies skipped, no send. Like controls not visible. Hour like 2/5. No send.
+- GitHub Latest is v0.1.3597. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. Cargo.toml is v0.1.3619, twenty-two patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so another cut waits until the next local day.
+- X: loops already live. 22:27 tick skimmed Notifications and Following. No new follower. Replies skipped, no send. Like controls not visible. Hour like 0/5. No send.
 
 ## Next
 
-- Settings Signal glance hover still joins Signal alerts are not set up yet with an em dash.
 - Settings Signal glance aria still joins Signal not set yet with an em dash.
+- Settings Ori glance hover still joins Ori Mnemos lifecycle is off with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.
