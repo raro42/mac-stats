@@ -22324,7 +22324,7 @@ function applyDiskCleanupLastRunState(last) {
     lastEl.title = 'Click to review cleanup categories';
     lastEl.setAttribute(
       'aria-label',
-      'Last run — click to review cleanup categories'
+      'Last run. Click to review cleanup categories'
     );
   }
 }
