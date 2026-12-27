@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3618] - 2026-12-27
+
+### Changed
+- Disk Cleanup Last run had-skip hover now says **Click to review categories. Some files were skipped last run**. It used to join **Click to review categories** with an em dash. The Last run had-skip aria already says **Last run had skipped files. Click to review categories**. Settings Signal glance hover still joins **Signal alerts are not set up yet** with an em dash.
+
 ## [0.1.3617] - 2026-12-27
 
 ### Changed
