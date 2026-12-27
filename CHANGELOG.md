@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3609] - 2026-12-27
+
+### Changed
+- Settings Browser glance hover now says **Browser needs a Chromium executable. Click to set path or CDP port**. It used to join **Browser needs a Chromium executable** with an em dash. The Settings MCP glance aria already says **MCP not set. Click to focus the server URL field**. Settings Browser glance aria still joins **Browser not set** with an em dash.
+
 ## [0.1.3608] - 2026-12-27
 
 ### Changed

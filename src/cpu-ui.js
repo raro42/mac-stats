@@ -2066,7 +2066,7 @@
     const label = "Browser · Not set · add Chromium path";
     if (text) text.textContent = label;
     glance.title =
-      "Browser needs a Chromium executable — click to set path or CDP port";
+      "Browser needs a Chromium executable. Click to set path or CDP port";
     glance.setAttribute(
       "aria-label",
       "Browser not set — click to focus the Chromium path field"
