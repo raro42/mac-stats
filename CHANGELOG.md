@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3619] - 2026-12-27
+
+### Changed
+- Settings Signal glance hover now says **Signal alerts are not set up yet. Click to read the Settings note**. It used to join **Signal alerts are not set up yet** with an em dash. The Disk Cleanup Last run had-skip hover already says **Click to review categories. Some files were skipped last run**. Settings Signal glance aria still joins **Signal not set yet** with an em dash.
+
 ## [0.1.3618] - 2026-12-27
 
 ### Changed

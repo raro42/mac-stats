@@ -2442,7 +2442,7 @@
     const label = "Signal · Not set yet · coming soon";
     if (text) text.textContent = label;
     glance.title =
-      "Signal alerts are not set up yet — click to read the Settings note";
+      "Signal alerts are not set up yet. Click to read the Settings note";
     glance.setAttribute(
       "aria-label",
       "Signal not set yet — click to scroll to the Settings note"
