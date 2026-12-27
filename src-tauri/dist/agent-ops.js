@@ -7219,7 +7219,7 @@ function setOverviewKnowledgeStatus(files) {
     const fileLabel = n === 1 ? '1 knowledge file' : `${n} knowledge files`;
     if (n >= 40) {
         card.classList.add('ops-health-warn');
-        card.title = `${fileLabel} — vault is getting crowded`;
+        card.title = `${fileLabel}. Vault is getting crowded`;
         return;
     }
     card.classList.add('ops-health-ok');
