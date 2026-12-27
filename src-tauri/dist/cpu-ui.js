@@ -2158,7 +2158,7 @@
     const label = "Cursor · Not set · add binary path";
     if (text) text.textContent = label;
     glance.title =
-      "Cursor agent needs cursor-agent on PATH or a binary path — click to set";
+      "Cursor agent needs cursor-agent on PATH or a binary path. Click to set";
     glance.setAttribute(
       "aria-label",
       "Cursor agent not set — click to focus the binary path field"

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3611] - 2026-12-27
+
+### Changed
+- Settings Cursor agent glance hover now says **Cursor agent needs cursor-agent on PATH or a binary path. Click to set**. It used to join **Cursor agent needs cursor-agent on PATH or a binary path** with an em dash. The Settings Browser glance aria already says **Browser not set. Click to focus the Chromium path field**. Settings Cursor agent glance aria still joins **Cursor agent not set** with an em dash.
+
 ## [0.1.3610] - 2026-12-27
 
 ### Changed
