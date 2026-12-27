@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3610] - 2026-12-27
+
+### Changed
+- Settings Browser glance aria now says **Browser not set. Click to focus the Chromium path field**. It used to join **Browser not set** with an em dash. The Settings Browser glance hover already says **Browser needs a Chromium executable. Click to set path or CDP port**. Settings Cursor agent glance hover still joins **Cursor agent needs cursor-agent** with an em dash.
+
 ## [0.1.3609] - 2026-12-27
 
 ### Changed

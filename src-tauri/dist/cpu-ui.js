@@ -2069,7 +2069,7 @@
       "Browser needs a Chromium executable. Click to set path or CDP port";
     glance.setAttribute(
       "aria-label",
-      "Browser not set — click to focus the Chromium path field"
+      "Browser not set. Click to focus the Chromium path field"
     );
   }
 
