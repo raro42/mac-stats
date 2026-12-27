@@ -16,22 +16,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-27 20:00 to 2026-12
 - **v0.1.3622**: Settings Ori glance aria now says **Ori Mnemos lifecycle is off. Click to focus the enable toggle**. It used to join **Ori Mnemos lifecycle off** with an em dash. The Ori glance hover already says **Ori Mnemos lifecycle is off. Click to focus the enable toggle**. Settings Downloads glance hover still joins **Downloads organizer is off** with an em dash.
 - **v0.1.3623**: Settings Downloads glance hover now says **Downloads organizer is off. Click to focus the enable toggle**. It used to join **Downloads organizer is off** with an em dash. The Ori glance aria already says **Ori Mnemos lifecycle is off. Click to focus the enable toggle**. Settings Downloads glance aria still joins **Downloads organizer off** with an em dash.
 - **v0.1.3624**: Data Poster AI Chat model / turn / answer / errors glances, collapsed glances, and the offline attention glance now rest on solid CRT **#0b0b10**. They used to sit on a 3.5% currentColor lift (early remap 8%) while the messages pane and empty shell already sat on the solid CRT shell. Hover still uses a soft currentColor lift. Ready / offline / not-set / sending / errors keep their status washes. Dark / Neon / Futuristic keep their own glance washes. Layout-daily `data-poster`. Settings Downloads glance aria still joins **Downloads organizer off** with an em dash.
+- **v0.1.3625**: Settings Downloads glance aria now says **Downloads organizer is off. Click to focus the enable toggle**. It used to join **Downloads organizer off** with an em dash. The Downloads glance hover already says **Downloads organizer is off. Click to focus the enable toggle**. Settings Having fun glance hover still joins **Having fun / idle thoughts is off** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (136d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3613 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=true after midnight on 2026-12-28. This night used the day quota on data-poster (v0.1.3624). Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: layout daily on Data Poster AI Chat glances. They still sat on a 3.5% currentColor lift while the messages pane and empty shell already sat on solid CRT.
+- Fuel latest tick: leftover after v0.1.3624. Settings Downloads glance aria still joined Downloads organizer off with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3624. Cut from v0.1.3597 at delta 27. CI stamp and release stamp are 2026-12-28. CI run 52187745525 is in progress. Release run 52187757120 is in progress. Docs-push Release run 52187756160 is in progress. The v0.1.3624 release has no DMG assets yet. Homebrew cask and tap still track v0.1.3597 until the DMG SHA lands. Cargo.toml is v0.1.3624.
-- X: loops already live. 00:23 tick skimmed Notifications and Following. No new follower. Replies skipped, no send. Like controls not visible. Hour like 4/5. No send.
+- GitHub Latest is v0.1.3624. Cut from v0.1.3597 at delta 27. CI stamp and release stamp are 2026-12-28. CI run 52187745525 succeeded. Release run 52187757120 succeeded. Docs-push Release run 52187756160 succeeded. The v0.1.3624 release has `mac-stats_0.1.3624_aarch64.dmg`. SHA256 is `96cc4621461f27bd3ff8e254c35fd1367437d327fbdf70639cad390c381263a7`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3624 and that SHA. Cargo.toml is v0.1.3625, one patch ahead of Latest.
+- X: loops already live. 00:58 tick skimmed Notifications and Following. No new follower. Replies skipped, no send. Liked sysxplore Claude Desktop Umber Finch module. Hour like 2/5. No send.
 
 ## Next
 
-- Settings Downloads glance aria still joins Downloads organizer off with an em dash.
 - Settings Having fun glance hover still joins Having fun / idle thoughts is off with an em dash.
+- Settings Having fun glance aria still joins Having fun off with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.
