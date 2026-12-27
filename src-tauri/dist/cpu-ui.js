@@ -2551,7 +2551,7 @@
     glance.classList.add("is-off");
     if (text) text.textContent = "Downloads · Off · enable organizer";
     glance.title =
-      "Downloads organizer is off — click to focus the enable toggle";
+      "Downloads organizer is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
       "Downloads organizer off — click to focus Enable Downloads organizer"
