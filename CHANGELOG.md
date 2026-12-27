@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3615] - 2026-12-27
+
+### Changed
+- Disk Cleanup Last run had-removal aria now says **Last run. Click to open categories cleaned in the last run**. It used to join **Last run** with an em dash. The Last run empty aria already says **Last run. Not yet this install. Click to review cleanup scopes**. Last run had-skip / idle aria still join **Last run** with an em dash.
+
 ## [0.1.3614] - 2026-12-27
 
 ### Changed

@@ -22312,7 +22312,7 @@ function applyDiskCleanupLastRunState(last) {
     lastEl.title = 'Click to open categories cleaned in the last run';
     lastEl.setAttribute(
       'aria-label',
-      'Last run — click to open categories cleaned in the last run'
+      'Last run. Click to open categories cleaned in the last run'
     );
   } else if (hadSkip) {
     lastEl.title = 'Click to review categories — some files were skipped last run';
