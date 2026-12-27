@@ -810,8 +810,15 @@ body.theme-dark .monitors-filter-attention-glance.is-slow-filter {
   background: color-mix(in srgb, #ff9f0a 12%, #0b0b10);
   color: color-mix(in srgb, #ff9f0a 55%, var(--text, currentColor));
 }
+/* Resting collapsed glances were 8% currentColor lift while AI Chat empty
+ * already sits on solid CRT #0b0b10 (#14 / layout-daily). */
 body.theme-data-poster .ollama-collapsed-glance,
-body.theme-data-poster .chat-collapsed-glance,
+body.theme-data-poster .chat-collapsed-glance {
+  border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
+  background: #0b0b10;
+  /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-dark .ollama-collapsed-glance,
 body.theme-dark .chat-collapsed-glance {
   border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
@@ -844,11 +851,19 @@ body.theme-dark .ollama-collapsed-glance.has-errors {
  * Data Poster / Dark: AI Chat + Monitors chrome still used Apple #ffffff washes
  * (model/turn glances, empty state, filter chips) → white slabs + unread text.
  */
+/* Resting glances were 8% currentColor lift while .chat-messages / empty
+ * already sit on solid CRT #0b0b10. Glance bars must match the pane
+ * (#14 / layout-daily). Status washes stay on their state rules. */
 body.theme-data-poster .chat-model-glance,
 body.theme-data-poster .chat-turn-glance,
 body.theme-data-poster .chat-answer-glance,
 body.theme-data-poster .chat-errors-glance,
-body.theme-data-poster .chat-offline-attention-glance,
+body.theme-data-poster .chat-offline-attention-glance {
+  border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
+  background: #0b0b10;
+  /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-dark .chat-model-glance,
 body.theme-dark .chat-turn-glance,
 body.theme-dark .chat-answer-glance,
@@ -16933,9 +16948,11 @@ body.theme-data-poster .chat-message.assistant.is-error {
   border-color: color-mix(in srgb, #ff3b30 30%, #0b0b10);
   background: color-mix(in srgb, #ff3b30 7%, #0b0b10);
 }
+/* Resting offline glance was 3.5% currentColor lift while .chat-messages /
+ * empty already sit on solid CRT #0b0b10 (#14 / layout-daily). */
 body.theme-data-poster .chat-offline-attention-glance {
   border-color: color-mix(in srgb, currentColor 10%, #0b0b10);
-  background: color-mix(in srgb, currentColor 3.5%, #0b0b10);
+  background: #0b0b10;
 }
 body.theme-data-poster .chat-offline-attention-glance:hover {
   background: color-mix(in srgb, currentColor 6%, #0b0b10);
@@ -16983,6 +17000,9 @@ body.theme-data-poster .chat-offline-attention-glance.is-just-copied {
  * slab on the opaque shell `#0b0b10`. Design-review fuel (feature-ai-chat) +
  * standing P2 #14. Offline glance opaque in v0.1.2208.
  */
+/* Resting model / turn / answer / errors / collapsed glances were 3.5%
+ * currentColor lift while .chat-messages / empty already sit on solid CRT
+ * #0b0b10. Glance bars must match the pane (#14 / layout-daily). */
 body.theme-data-poster .chat-model-glance,
 body.theme-data-poster .chat-turn-glance,
 body.theme-data-poster .chat-answer-glance,
@@ -16990,7 +17010,7 @@ body.theme-data-poster .chat-errors-glance,
 body.theme-data-poster .ollama-collapsed-glance,
 body.theme-data-poster .chat-collapsed-glance {
   border-color: color-mix(in srgb, currentColor 10%, #0b0b10);
-  background: color-mix(in srgb, currentColor 3.5%, #0b0b10);
+  background: #0b0b10;
   /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
   color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
 }

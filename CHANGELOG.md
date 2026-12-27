@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3624] - 2026-12-28
+
+### Fixed
+- Data Poster AI Chat model / turn / answer / errors glances, collapsed glances, and the offline attention glance now rest on solid CRT **#0b0b10**. They used to sit on a 3.5% currentColor lift (early remap 8%) while the messages pane and empty shell already sat on the solid CRT shell. Hover still uses a soft currentColor lift. Ready / offline / not-set / sending / errors keep their status washes. Dark / Neon / Futuristic keep their own glance washes. Settings Downloads glance aria still joins **Downloads organizer off** with an em dash.
+
 ## [0.1.3623] - 2026-12-27
 
 ### Changed
