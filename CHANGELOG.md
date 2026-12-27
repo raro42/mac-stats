@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3605] - 2026-12-27
+
+### Changed
+- Settings Brave Search glance hover now says **Brave Search needs an API key. Click to paste one**. It used to join **Brave Search needs an API key** with an em dash. The Agent Ops Redmine icon title already says **Agent Ops. Redmine not configured**. Settings Brave Search glance aria still joins **Brave Search API key not set** with an em dash.
+
 ## [0.1.3604] - 2026-12-27
 
 ### Changed

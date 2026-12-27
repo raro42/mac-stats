@@ -1657,7 +1657,7 @@
     glance.setAttribute("role", "button");
     glance.tabIndex = 0;
     if (text) text.textContent = "Brave · Not set · add API key";
-    glance.title = "Brave Search needs an API key — click to paste one";
+    glance.title = "Brave Search needs an API key. Click to paste one";
     glance.setAttribute(
       "aria-label",
       "Brave Search API key not set — click to focus the key field"
