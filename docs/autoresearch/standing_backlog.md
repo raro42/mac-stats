@@ -1,3 +1,16 @@
+## 2026-12-27 ~01:37 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-27; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3600. Overview Knowledge crowded hover still joined knowledge files with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3601**: Overview Knowledge crowded hover says N knowledge files. Vault is getting crowded. Overview Recent hover already says Quiet shelf. Session memory shows up after chats land. Overview Recent age-unknown hover still joins recent chats with an em dash.
+- Ratchet keep @ cbfb943; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-27 + archive.
+- X: loops already live; one x.com/P4Estacions page on CDP 9222. Notifications skim, no new follower (jevgenijs y 9 mas already logged; kache y 3 mas post notif not a follow). bastianbuilds liked reply / wow that sounds super cool, César/Jevgenijs liked reply, Pau thanks, Mabon lets connect, no send. Following skim selected Siguiendo. Chenfacai0 Decepticon promo skipped. acquiredotcom startup listing skipped. nabendu82 Claude Duet promo skipped. ptremblay slow day, jasonlk autonomous agents, mossos Ciutat Vella, dramaricic AI money, borjanbuilds holiday limits, ShaneMac crypto seen. Like controls not visible. No like. Hour like 0/5. No send.
+- Next fuel: Overview Recent age-unknown hover still joins recent chats with an em dash. Overview Recent stale hover still joins recent chats with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3597. Cargo.toml is v0.1.3601, four patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-27. DMG is on the release. Homebrew cask and tap track v0.1.3597.
+
 ## 2026-12-27 ~01:15 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.

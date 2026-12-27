@@ -18,22 +18,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12
 - **v0.1.3598**: Data Poster AI Chat empty shell now rests on solid CRT **#0b0b10**. It used to sit on a 6% currentColor lift inside the messages pane. Ready / offline / not-set keep their status washes. Dark / Neon / Futuristic keep their own empty washes. Layout-daily `data-poster`.
 - **v0.1.3599**: Overview Knowledge hover now says **Quiet vault. Soul and memory show up when agents write them**. It used to join **Quiet vault** with an em dash. The Overview Schedules hover already says **Quiet board. Cron and at-jobs show up when you add them**. Overview Recent hover still joins **Quiet shelf** with an em dash.
 - **v0.1.3600**: Overview Recent hover now says **Quiet shelf. Session memory shows up after chats land**. It used to join **Quiet shelf** with an em dash. The Overview Knowledge hover already says **Quiet vault. Soul and memory show up when agents write them**. Overview Knowledge crowded hover still joins **knowledge files** with an em dash.
+- **v0.1.3601**: Overview Knowledge crowded hover now says **N knowledge files. Vault is getting crowded**. It used to join **knowledge files** with an em dash. The Overview Recent hover already says **Quiet shelf. Session memory shows up after chats land**. Overview Recent age-unknown hover still joins **recent chats** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (135d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3587 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=true after midnight on 2026-12-27. This night used the day quota on data-poster (v0.1.3598). Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after 3599. Overview Recent hover still joined Quiet shelf with an em dash.
+- Fuel latest tick: leftover after 3600. Overview Knowledge crowded hover still joined knowledge files with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3600, three patches ahead of Latest, so the 20-patch gate is not met.
+- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3601, four patches ahead of Latest, so the 20-patch gate is not met.
 - X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower. Hour like 0/5. No send.
 
 ## Next
 
-- Overview Knowledge crowded hover still joins knowledge files with an em dash.
 - Overview Recent age-unknown hover still joins recent chats with an em dash.
+- Overview Recent stale hover still joins recent chats with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.
