@@ -2161,7 +2161,7 @@
       "Cursor agent needs cursor-agent on PATH or a binary path. Click to set";
     glance.setAttribute(
       "aria-label",
-      "Cursor agent not set — click to focus the binary path field"
+      "Cursor agent not set. Click to focus the binary path field"
     );
   }
 
