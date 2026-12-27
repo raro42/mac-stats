@@ -8,22 +8,22 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-27 20:00 to 2026-12
 - **v0.1.3614**: Disk Cleanup Last run empty aria now says **Last run. Not yet this install. Click to review cleanup scopes**. It used to join **Last run** with an em dash. The Last run first paint already says **Not yet this install. Will run on launch**. Last run had-removal aria still joins **Last run** with an em dash.
 - **v0.1.3615**: Disk Cleanup Last run had-removal aria now says **Last run. Click to open categories cleaned in the last run**. It used to join **Last run** with an em dash. The Last run empty aria already says **Last run. Not yet this install. Click to review cleanup scopes**. Last run had-skip / idle aria still join **Last run** with an em dash.
 - **v0.1.3616**: Disk Cleanup Last run had-skip aria now says **Last run had skipped files. Click to review categories**. It used to join **Last run had skipped files** with an em dash. The Last run had-removal aria already says **Last run. Click to open categories cleaned in the last run**. Last run idle aria still joins **Last run** with an em dash. Last run had-skip hover still joins **Click to review categories** with an em dash.
+- **v0.1.3617**: Disk Cleanup Last run idle aria now says **Last run. Click to review cleanup categories**. It used to join **Last run** with an em dash. The Last run had-skip aria already says **Last run had skipped files. Click to review categories**. Last run had-skip hover still joins **Click to review categories** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (136d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3613 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=false on 2026-12-27. The day quota was used on data-poster. Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after 3615. Last run had-skip aria still joined Last run had skipped files with an em dash.
+- Fuel latest tick: leftover after 3616. Last run idle aria still joined Last run with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. Cargo.toml is v0.1.3616, nineteen patches ahead of Latest, so the 20-patch gate is not met.
-- X: loops already live. 21:17 tick skimmed Notifications and Following. No new follower. New reply from @pabsalme skipped, no send. Like controls not visible. Hour like 4/5. No send.
+- GitHub Latest is v0.1.3597. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. Cargo.toml is v0.1.3617, twenty patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so another cut waits until the next local day.
+- X: loops already live. 21:40 tick skimmed Notifications and Following. New follower @CrececonJP logged. Soy JP reply skipped, no send. Like controls not visible. Hour like 4/5. No send.
 
 ## Next
 
-- Disk Cleanup Last run idle aria still joins Last run with an em dash.
 - Last run had-skip hover still joins Click to review categories with an em dash.
 - Settings Signal glance hover still joins Signal alerts are not set up yet with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
