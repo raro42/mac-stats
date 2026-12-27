@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3602] - 2026-12-27
+
+### Changed
+- Overview Recent age-unknown hover now says **N recent chats. Age unknown**. It used to join **recent chats** with an em dash. The Overview Knowledge crowded hover already says **N knowledge files. Vault is getting crowded**. Overview Recent stale hover still joins **recent chats** with an em dash.
+
 ## [0.1.3601] - 2026-12-27
 
 ### Changed

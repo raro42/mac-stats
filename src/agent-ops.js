@@ -7331,7 +7331,7 @@ function setOverviewRecentStatus(files) {
     const chatLabel = n === 1 ? '1 recent chat' : `${n} recent chats`;
     if (!newestMs) {
         card.classList.add('ops-health-warn');
-        card.title = `${chatLabel} — age unknown`;
+        card.title = `${chatLabel}. Age unknown`;
         return;
     }
     const ageMs = Date.now() - newestMs;
