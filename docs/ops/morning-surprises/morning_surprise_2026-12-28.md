@@ -26,7 +26,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-27 20:00 to 2026-12
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. CI stamp and release stamp are still 2026-12-27. Cargo.toml is v0.1.3624, twenty-seven patches ahead of Latest, so the 20-patch gate is met. A new local day can dispatch CI and cut a release.
+- GitHub Latest is v0.1.3624. Cut from v0.1.3597 at delta 27. CI stamp and release stamp are 2026-12-28. CI run 52187745525 is in progress. Release run 52187757120 is in progress. Docs-push Release run 52187756160 is in progress. The v0.1.3624 release has no DMG assets yet. Homebrew cask and tap still track v0.1.3597 until the DMG SHA lands. Cargo.toml is v0.1.3624.
 - X: loops already live. 00:23 tick skimmed Notifications and Following. No new follower. Replies skipped, no send. Like controls not visible. Hour like 4/5. No send.
 
 ## Next
