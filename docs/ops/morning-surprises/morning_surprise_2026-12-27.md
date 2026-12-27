@@ -27,22 +27,23 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-26 20:00 to 2026-12
 - **v0.1.3607**: Settings MCP glance hover now says **MCP needs an HTTP/SSE URL or stdio cmd|args. Click to add them**. It used to join **MCP needs an HTTP/SSE URL or stdio cmd|args** with an em dash. The Settings Brave Search glance aria already says **Brave Search API key not set. Click to focus the key field**. Settings MCP glance aria still joins **MCP not set** with an em dash.
 - **v0.1.3608**: Settings MCP glance aria now says **MCP not set. Click to focus the server URL field**. It used to join **MCP not set** with an em dash. The Settings MCP glance hover already says **MCP needs an HTTP/SSE URL or stdio cmd|args. Click to add them**. Settings Browser glance hover still joins **Browser needs a Chromium executable** with an em dash.
 - **v0.1.3609**: Settings Browser glance hover now says **Browser needs a Chromium executable. Click to set path or CDP port**. It used to join **Browser needs a Chromium executable** with an em dash. The Settings MCP glance aria already says **MCP not set. Click to focus the server URL field**. Settings Browser glance aria still joins **Browser not set** with an em dash.
+- **v0.1.3610**: Settings Browser glance aria now says **Browser not set. Click to focus the Chromium path field**. It used to join **Browser not set** with an em dash. The Settings Browser glance hover already says **Browser needs a Chromium executable. Click to set path or CDP port**. Settings Cursor agent glance hover still joins **Cursor agent needs cursor-agent** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (135d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3587 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=true after midnight on 2026-12-27. This night used the day quota on data-poster (v0.1.3598). Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after 3608. Settings Browser glance hover still joined Browser needs a Chromium executable with an em dash.
+- Fuel latest tick: leftover after 3609. Settings Browser glance aria still joined Browser not set with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3609, twelve patches ahead of Latest, so the 20-patch gate is not met.
-- X: loops already live. One x.com page on CDP 9222. Notifications skim, no new follower. Hour like 0/5. No send.
+- GitHub Latest is v0.1.3597. Cut from v0.1.3572 at delta 25. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. CI run 52022106486 succeeded. Release run 52022116372 succeeded. Docs-push Release run 52022115011 failed. The DMG `mac-stats_0.1.3597_aarch64.dmg` is on the release. SHA256 `00300cc1a0182bd87bcf7e361b5dab607153b54201e9c6b6de68f6a48dbc995c`. Homebrew cask and tap now track v0.1.3597. Cargo.toml is v0.1.3610, thirteen patches ahead of Latest, so the 20-patch gate is not met.
+- X: loops already live. 05:07 boot review already skimmed Notifications and Following. No new follower. Liked @zeeg rust compile times. Hour like 1/5. No send.
 
 ## Next
 
-- Settings Browser glance aria still joins Browser not set with an em dash.
 - Settings Cursor agent glance hover still joins Cursor agent needs cursor-agent with an em dash.
+- Settings Cursor agent glance aria still joins Cursor agent not set with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.

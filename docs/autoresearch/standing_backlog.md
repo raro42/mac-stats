@@ -1,3 +1,16 @@
+## 2026-12-27 ~05:09 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-27; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3609. Settings Browser glance aria still joined Browser not set with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3610**: Settings Browser glance aria says Browser not set. Click to focus the Chromium path field. Settings Browser glance hover already says Browser needs a Chromium executable. Click to set path or CDP port. Settings Cursor agent glance hover still joins Cursor agent needs cursor-agent with an em dash.
+- Ratchet keep @ cd5fa70; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-27 + archive.
+- X: loops already live; 05:07 boot review already skimmed Notifications and Following. No new follower. Liked @zeeg rust compile times. Hour like 1/5. No send this tick.
+- Next fuel: Settings Cursor agent glance hover still joins Cursor agent needs cursor-agent with an em dash. Settings Cursor agent glance aria still joins Cursor agent not set with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3597. Cargo.toml is v0.1.3610, thirteen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-27. Flush stamp is still 2026-12-26. DMG is on the release. Homebrew cask and tap track v0.1.3597.
+
 ## 2026-12-27 ~04:46 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 135d). Night already used the design-review slot at ~20:00 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
