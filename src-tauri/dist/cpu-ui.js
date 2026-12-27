@@ -1977,7 +1977,7 @@
       "MCP needs an HTTP/SSE URL or stdio cmd|args. Click to add them";
     glance.setAttribute(
       "aria-label",
-      "MCP not set — click to focus the server URL field"
+      "MCP not set. Click to focus the server URL field"
     );
   }
 

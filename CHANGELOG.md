@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3608] - 2026-12-27
+
+### Changed
+- Settings MCP glance aria now says **MCP not set. Click to focus the server URL field**. It used to join **MCP not set** with an em dash. The Settings MCP glance hover already says **MCP needs an HTTP/SSE URL or stdio cmd|args. Click to add them**. Settings Browser glance hover still joins **Browser needs a Chromium executable** with an em dash.
+
 ## [0.1.3607] - 2026-12-27
 
 ### Changed
