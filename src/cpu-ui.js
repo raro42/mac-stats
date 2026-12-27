@@ -2554,7 +2554,7 @@
       "Downloads organizer is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
-      "Downloads organizer off — click to focus Enable Downloads organizer"
+      "Downloads organizer is off. Click to focus the enable toggle"
     );
   }
 
