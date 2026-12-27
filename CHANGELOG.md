@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3604] - 2026-12-27
+
+### Changed
+- Agent Ops Redmine icon title now says **Agent Ops. Redmine not configured** (unavailable and degraded use the same period). It used to join **Agent Ops** with an em dash. The Overview Recent stale hover already says **N recent chats. Newest is … (stale)**. Settings Brave Search glance hover still joins **Brave Search needs an API key** with an em dash.
+
 ## [0.1.3603] - 2026-12-27
 
 ### Changed

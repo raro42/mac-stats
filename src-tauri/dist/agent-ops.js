@@ -11550,7 +11550,7 @@ function escapeHtml(s) {
     const warn = st === 'notconfigured' || st === 'unavailable' || st === 'degraded';
     icon.classList.toggle('status-warning', warn && agentOpsCollapsed);
     if (warn && agentOpsCollapsed) {
-      icon.title = `Agent Ops — Redmine ${st === 'notconfigured' ? 'not configured' : st}`;
+      icon.title = `Agent Ops. Redmine ${st === 'notconfigured' ? 'not configured' : st}`;
     }
   }
 
