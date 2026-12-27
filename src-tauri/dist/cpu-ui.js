@@ -2651,7 +2651,7 @@
     glance.hidden = false;
     glance.classList.add("is-off");
     if (text) text.textContent = "Ori · Off · enable lifecycle";
-    glance.title = "Ori Mnemos lifecycle is off — click to focus the enable toggle";
+    glance.title = "Ori Mnemos lifecycle is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
       "Ori Mnemos lifecycle off — click to focus Enable Ori Mnemos lifecycle"
