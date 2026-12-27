@@ -22306,7 +22306,7 @@ function applyDiskCleanupLastRunState(last) {
     lastEl.title = 'Click to review cleanup scopes';
     lastEl.setAttribute(
       'aria-label',
-      'Last run — not yet this install; click to review cleanup scopes'
+      'Last run. Not yet this install. Click to review cleanup scopes'
     );
   } else if (hadRemoval) {
     lastEl.title = 'Click to open categories cleaned in the last run';
