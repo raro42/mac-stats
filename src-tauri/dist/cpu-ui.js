@@ -1974,7 +1974,7 @@
     const label = "MCP · Not set · add URL or stdio";
     if (text) text.textContent = label;
     glance.title =
-      "MCP needs an HTTP/SSE URL or stdio cmd|args — click to add them";
+      "MCP needs an HTTP/SSE URL or stdio cmd|args. Click to add them";
     glance.setAttribute(
       "aria-label",
       "MCP not set — click to focus the server URL field"

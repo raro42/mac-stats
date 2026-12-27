@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3607] - 2026-12-27
+
+### Changed
+- Settings MCP glance hover now says **MCP needs an HTTP/SSE URL or stdio cmd|args. Click to add them**. It used to join **MCP needs an HTTP/SSE URL or stdio cmd|args** with an em dash. The Settings Brave Search glance aria already says **Brave Search API key not set. Click to focus the key field**. Settings MCP glance aria still joins **MCP not set** with an em dash.
+
 ## [0.1.3606] - 2026-12-27
 
 ### Changed
