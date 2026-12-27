@@ -1,3 +1,16 @@
+## 2026-12-28 ~00:23 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 136d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=true after midnight (today=2026-12-28; recommended data-poster). This tick took the layout-daily slot.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout daily on Data Poster AI Chat + Monitors. Model / turn / answer / errors glances, collapsed glances, and the offline attention glance still sat on a 3.5% currentColor lift while the messages pane and empty shell already sat on solid CRT. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3624**: Data Poster AI Chat model / turn / answer / errors glances, collapsed glances, and the offline attention glance rest on solid CRT #0b0b10. They used to sit on a 3.5% currentColor lift. Hover still uses a soft currentColor lift. Ready / offline / not-set / sending / errors keep their status washes. Dark / Neon / Futuristic keep their own glance washes. Settings Downloads glance aria still joins Downloads organizer off with an em dash.
+- Ratchet keep @ dba93dd; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-28 + archive.
+- X: loops already live; one x.com/P4Estacions page on CDP 9222. Notifications skim, no new follower (Fortress y 14 mas; TheFortressInc already logged). kache y 3 mas post notifs / xKOPFx Hamburg reply / HeyJonLange POS / CrececonJP replies / pabsalme Navidad skipped, no send. Following skim selected Siguiendo. itsvlady HTTP poll / Kamil_Sierocki AGENTS.md poll / ShaneMac Picnic promo / nmcmildotcom Luma OS promo / muriellondon art challenge skipped. its_xlab LumaOS in browser, saamongaro SaaS for developers, jevgenijs top banks, ksarme telemetry print, devonrifkin OOT prerender seen. Like controls not visible. No like. Hour like 4/5. No send this tick.
+- Next fuel: Settings Downloads glance aria still joins Downloads organizer off with an em dash. Settings Having fun glance hover still joins Having fun / idle thoughts is off with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3597. Cargo.toml is v0.1.3624, twenty-seven patches ahead of Latest, so the 20-patch gate is met. CI stamp and release stamp are still 2026-12-27, so a new local day can dispatch CI and cut a release.
+
 ## 2026-12-27 ~23:58 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 136d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.

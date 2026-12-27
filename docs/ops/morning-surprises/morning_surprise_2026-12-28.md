@@ -1,6 +1,6 @@
 # Morning surprise: 2026-12-28
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-27 20:00 to 2026-12-28 06:00) is still running. Digester was empty. Design review came due on Disk Cleanup. This night used the one design-review slot on Disk Cleanup. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today. The day quota was already used on Data Poster.
+Overnight Track B (mac-stats product ratchet, window 2026-12-27 20:00 to 2026-12-28 06:00) is still running. Digester was empty. Design review came due on Disk Cleanup. This night used the one design-review slot on Disk Cleanup. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due on Data Poster.
 
 ## Shipped (keep)
 
@@ -15,18 +15,19 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-27 20:00 to 2026-12
 - **v0.1.3621**: Settings Ori glance hover now says **Ori Mnemos lifecycle is off. Click to focus the enable toggle**. It used to join **Ori Mnemos lifecycle is off** with an em dash. The Signal glance aria already says **Signal alerts are not set up yet. Click to scroll to the Settings note**. Settings Ori glance aria still joins **Ori Mnemos lifecycle off** with an em dash.
 - **v0.1.3622**: Settings Ori glance aria now says **Ori Mnemos lifecycle is off. Click to focus the enable toggle**. It used to join **Ori Mnemos lifecycle off** with an em dash. The Ori glance hover already says **Ori Mnemos lifecycle is off. Click to focus the enable toggle**. Settings Downloads glance hover still joins **Downloads organizer is off** with an em dash.
 - **v0.1.3623**: Settings Downloads glance hover now says **Downloads organizer is off. Click to focus the enable toggle**. It used to join **Downloads organizer is off** with an em dash. The Ori glance aria already says **Ori Mnemos lifecycle is off. Click to focus the enable toggle**. Settings Downloads glance aria still joins **Downloads organizer off** with an em dash.
+- **v0.1.3624**: Data Poster AI Chat model / turn / answer / errors glances, collapsed glances, and the offline attention glance now rest on solid CRT **#0b0b10**. They used to sit on a 3.5% currentColor lift (early remap 8%) while the messages pane and empty shell already sat on the solid CRT shell. Hover still uses a soft currentColor lift. Ready / offline / not-set / sending / errors keep their status washes. Dark / Neon / Futuristic keep their own glance washes. Layout-daily `data-poster`. Settings Downloads glance aria still joins **Downloads organizer off** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (136d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3613 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
-- Layout daily: due=false on 2026-12-27. The day quota was used on data-poster. Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after 3622. Settings Downloads glance hover still joined Downloads organizer is off with an em dash.
+- Layout daily: due=true after midnight on 2026-12-28. This night used the day quota on data-poster (v0.1.3624). Dark / neon / futuristic wait for the next layout day.
+- Fuel latest tick: layout daily on Data Poster AI Chat glances. They still sat on a 3.5% currentColor lift while the messages pane and empty shell already sat on solid CRT.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3597. CI stamp, release stamp, and flush stamp are 2026-12-27. Cargo.toml is v0.1.3623, twenty-six patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so another cut waits until the next local day.
-- X: loops already live. 23:58 tick skimmed Notifications and Following. No new follower. Replies skipped, no send. Like controls not visible. Hour like 4/5. No send.
+- GitHub Latest is v0.1.3597. CI stamp and release stamp are still 2026-12-27. Cargo.toml is v0.1.3624, twenty-seven patches ahead of Latest, so the 20-patch gate is met. A new local day can dispatch CI and cut a release.
+- X: loops already live. 00:23 tick skimmed Notifications and Following. No new follower. Replies skipped, no send. Like controls not visible. Hour like 4/5. No send.
 
 ## Next
 
