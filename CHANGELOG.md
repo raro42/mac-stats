@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3620] - 2026-12-27
+
+### Changed
+- Settings Signal glance aria now says **Signal alerts are not set up yet. Click to scroll to the Settings note**. It used to join **Signal not set yet** with an em dash. The Signal glance hover already says **Signal alerts are not set up yet. Click to read the Settings note**. Settings Ori glance hover still joins **Ori Mnemos lifecycle is off** with an em dash.
+
 ## [0.1.3619] - 2026-12-27
 
 ### Changed

@@ -2445,7 +2445,7 @@
       "Signal alerts are not set up yet. Click to read the Settings note";
     glance.setAttribute(
       "aria-label",
-      "Signal not set yet — click to scroll to the Settings note"
+      "Signal alerts are not set up yet. Click to scroll to the Settings note"
     );
   }
 
