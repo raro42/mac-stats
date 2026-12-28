@@ -4467,7 +4467,7 @@
         }
         el.title = enabled
           ? base
-          : base + " (AI off — click to enable if Ollama is running)";
+          : base + " (AI off. Click to enable if Ollama is running)";
       } else {
         el.style.display = enabled ? "" : "none";
       }

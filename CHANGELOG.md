@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3637] - 2026-12-28
+
+### Changed
+- Icon titles when AI is off now say **AI off. Click to enable if Ollama is running**. They used to join **AI off** with an em dash. The Settings Help cheat sheet Judge line already says **Judge: optional post-run check. Settings Product or /judge**. Discord icon titles still join **connected** with an em dash.
+
 ## [0.1.3636] - 2026-12-28
 
 ### Changed
