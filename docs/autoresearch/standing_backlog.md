@@ -1,3 +1,16 @@
+## 2026-12-29 ~00:01 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 137d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=true after midnight (data-poster recommended; day quota unused on 2026-12-29).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3648. Monitors summary arias still joined click to add / click to open first DOWN site with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3649**: Monitors summary arias say Nothing watching yet. Click to add, Monitors summary. Click to open first DOWN site, Monitors summary. Click to open slowest site, and Monitors summary. Click to open first site. All themes. Last Perplexity search glance arias already say Last Perplexity search failed: weather. Click to focus query. Collapsed Monitors glance fallback still joins Monitors summary with an em dash and click to expand.
+- Ratchet keep @ f8eaaf3; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-29 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (Tom Baker y 11 mas already logged). edward_terhov reply / Sentients like / rogarmu8 fork reply / Alexander BBQ + Barcelona replies skipped, no send. Following skim selected Siguiendo. laanga_xyz follower count / Kamil_Sierocki poll / nickfthedev wimi promo skipped. Tmeister github billing, sklyarov vibe-code worth, nicbstme AGI nihilism, itsvlady never rebuild from scratch, TomBaker_AI Nemochonk, timgenieur Munich unicorns seen. Hour like 2/5. Like controls not visible, no new like. No send this tick.
+- Next fuel: Layout daily due on data-poster after midnight. Collapsed Monitors glance fallback still joins Monitors summary with an em dash and click to expand. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3624. Cargo.toml is v0.1.3649, twenty-five patches ahead of Latest, so the 20-patch gate is met. CI stamp and release stamp are still 2026-12-28, so this new local day can dispatch CI and cut a release.
+
 ## 2026-12-28 ~23:37 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 137d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
