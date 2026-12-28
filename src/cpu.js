@@ -1417,7 +1417,7 @@ function applyProcessesHotAttentionGlanceState(hotCount, empty) {
   glance.title = "Show hot processes only (Hot filter)";
   glance.setAttribute(
     "aria-label",
-    `Top Processes has ${label} — click to open Hot filter`
+    `Top Processes has ${label}. Click to open Hot filter`
   );
 }
 
