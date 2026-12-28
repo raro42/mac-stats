@@ -3062,7 +3062,7 @@
     }
     if (text) text.textContent = label;
     glance.title =
-      "Compact mode is on — click to focus the compact toggle (turn off for full UI)";
+      "Compact mode is on. Click to focus the compact toggle (turn off for full UI)";
     glance.setAttribute(
       "aria-label",
       "Compact on — click to focus compact Menu bar or CPU window toggle"
