@@ -2954,7 +2954,7 @@
     glance.classList.add("is-off");
     if (text) text.textContent = "AI · Off · enable local AI";
     glance.title =
-      "Local AI agent is off (monitor-only) — click to focus the enable toggle";
+      "Local AI agent is off (monitor-only). Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
       "AI off — click to focus Enable local AI agent"
