@@ -670,7 +670,13 @@ body.theme-futuristic .icon-line-item.is-ai-off:not(.status-good):not(.status-wa
  * Data Poster / dark shells: shared opaque washes mix against #ffffff for Apple.
  * Remap the always-visible monitors summary (and kin) onto opaque shell #0b0b10 (#14; was early #0e0e14).
  */
-body.theme-data-poster .monitors-summary,
+/* Resting Data Poster summary was 8% currentColor lift while live Monitors
+ * rows and the detail shell already sit on solid CRT #0b0b10. Summary must
+ * match the pane (#14 / layout-daily). Dark keeps its own 8% summary wash. */
+body.theme-data-poster .monitors-summary {
+  border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
+  background: #0b0b10;
+}
 body.theme-dark .monitors-summary {
   border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
   background: color-mix(in srgb, currentColor 8%, #0b0b10);
@@ -703,7 +709,15 @@ body.theme-dark .monitors-summary.has-slowest-hint {
  * Data Poster / Dark: Monitors collapsed glance still mixed Apple #ffffff
  * washes → white slab under the header when Monitors is collapsed.
  */
-body.theme-data-poster .monitors-collapsed-glance,
+/* Resting Data Poster collapsed glance was 8% currentColor lift while AI Chat
+ * collapsed glances already sit on solid CRT #0b0b10. Glance must match
+ * (#14 / layout-daily). Dark keeps its own 8% collapsed wash. */
+body.theme-data-poster .monitors-collapsed-glance {
+  border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
+  background: #0b0b10;
+  /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-dark .monitors-collapsed-glance {
   border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
   background: color-mix(in srgb, currentColor 8%, #0b0b10);
@@ -738,7 +752,15 @@ body.theme-dark .monitors-collapsed-glance.has-slowest-hint {
  * Data Poster / Dark: Monitors Down/Slow attention glance still mixed Apple
  * #ffffff washes → white slab when a host is Down or Slow.
  */
-body.theme-data-poster .monitors-attention-glance,
+/* Resting Data Poster attention glance was 8% currentColor lift while live
+ * rows already sit on solid CRT #0b0b10. Down / Slow keep their status washes.
+ * Dark keeps its own 8% attention wash. */
+body.theme-data-poster .monitors-attention-glance {
+  border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
+  background: #0b0b10;
+  /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-dark .monitors-attention-glance {
   border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
   background: color-mix(in srgb, currentColor 8%, #0b0b10);
@@ -770,7 +792,15 @@ body.theme-dark .monitors-attention-glance.has-slow {
  * Data Poster / Dark: Monitors filter attention glance still mixed Apple
  * #ffffff washes → white slab when Up / Down / Slow filter attention shows.
  */
-body.theme-data-poster .monitors-filter-attention-glance,
+/* Resting Data Poster filter-attention glance was 8% currentColor lift while
+ * live rows already sit on solid CRT #0b0b10. Filter status washes stay.
+ * Dark keeps its own 8% filter-attention wash. */
+body.theme-data-poster .monitors-filter-attention-glance {
+  border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
+  background: #0b0b10;
+  /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-dark .monitors-filter-attention-glance {
   border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
   background: color-mix(in srgb, currentColor 8%, #0b0b10);
@@ -18559,9 +18589,12 @@ body.theme-data-poster .monitors-collapsed-glance.is-empty {
  * Monitors header when collapsed. Catch up to ollama/chat collapsed-glance
  * opaque remaps. Design-review fuel (feature-monitors) + standing P2 #14.
  */
+/* Resting collapsed glance was 8% currentColor lift while live Monitors rows
+ * and AI Chat collapsed glances already sit on solid CRT #0b0b10. Glance must
+ * match the pane (#14 / layout-daily). Status washes stay on their state rules. */
 body.theme-data-poster .monitors-collapsed-glance {
   border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
-  background: color-mix(in srgb, currentColor 8%, #0b0b10);
+  background: #0b0b10;
   /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
   color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
 }
@@ -18593,9 +18626,12 @@ body.theme-data-poster .monitors-collapsed-glance.has-slowest-hint {
  * Catch up to collapsed-glance opaque remaps. Design-review fuel
  * (feature-monitors) + standing P2 #14.
  */
+/* Resting summary was 8% currentColor lift while live Monitors rows and the
+ * detail shell already sit on solid CRT #0b0b10. Summary must match the pane
+ * (#14 / layout-daily). Status washes stay on their state rules. */
 body.theme-data-poster .monitors-summary {
   border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
-  background: color-mix(in srgb, currentColor 8%, #0b0b10);
+  background: #0b0b10;
 }
 body.theme-data-poster .monitors-summary:hover {
   background: color-mix(in srgb, currentColor 12%, #0b0b10);
@@ -18621,9 +18657,11 @@ body.theme-data-poster .monitors-summary.is-empty {
   opacity: 1;
 }
 
+/* Resting attention glance was 8% currentColor lift while live Monitors rows
+ * already sit on solid CRT #0b0b10. Down / Slow keep their status washes. */
 body.theme-data-poster .monitors-attention-glance {
   border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
-  background: color-mix(in srgb, currentColor 8%, #0b0b10);
+  background: #0b0b10;
   /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
   color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
 }
@@ -18645,9 +18683,11 @@ body.theme-data-poster .monitors-attention-glance.has-slow {
   color: color-mix(in srgb, #ff9f0a 55%, var(--text, currentColor));
 }
 
+/* Resting filter-attention glance was 8% currentColor lift while live Monitors
+ * rows already sit on solid CRT #0b0b10. Filter status washes stay. */
 body.theme-data-poster .monitors-filter-attention-glance {
   border-color: color-mix(in srgb, currentColor 16%, #0b0b10);
-  background: color-mix(in srgb, currentColor 8%, #0b0b10);
+  background: #0b0b10;
   /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
   color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
 }
