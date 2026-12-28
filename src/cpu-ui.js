@@ -2756,7 +2756,7 @@
       "Having fun / idle thoughts is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
-      "Having fun off — click to focus Enable Having fun / idle thoughts"
+      "Having fun / idle thoughts is off. Click to focus the enable toggle"
     );
   }
 

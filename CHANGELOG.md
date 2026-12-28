@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3627] - 2026-12-28
+
+### Changed
+- Settings Having fun glance aria now says **Having fun / idle thoughts is off. Click to focus the enable toggle**. It used to join **Having fun off** with an em dash. The Having fun glance hover already says **Having fun / idle thoughts is off. Click to focus the enable toggle**. Settings Voice STT glance hover still joins **Discord voice STT is off** with an em dash.
+
 ## [0.1.3626] - 2026-12-28
 
 ### Changed
