@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3640] - 2026-12-28
+
+### Changed
+- Disk Cleanup icon title now says **Disk cleanup. 12 MB reclaimable** (size follows the live reclaimable total). It used to join **Disk cleanup** with an em dash. All themes. Disk Cleanup scopes empty hint already says **Add a path below. Built-ins show after a refresh**. Top CPU process titles still join **click to open details** with an em dash.
+
 ## [0.1.3639] - 2026-12-28
 
 ### Changed

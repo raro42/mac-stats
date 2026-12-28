@@ -23383,7 +23383,7 @@ async function refreshDiskCleanupPanel(opts) {
       const base = icon.getAttribute('data-title-base') || 'Disk cleanup';
       icon.title =
         reclaimBytes > 0
-          ? `${base} — ${formatDiskBytes(reclaimBytes)} reclaimable`
+          ? `${base}. ${formatDiskBytes(reclaimBytes)} reclaimable`
           : base;
     }
 
