@@ -24,21 +24,22 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-27 20:00 to 2026-12
 - **v0.1.3630**: Settings AI glance hover now says **Local AI agent is off (monitor-only). Click to focus the enable toggle**. It used to join **Local AI agent is off** with an em dash. The Voice STT glance aria already says **Discord voice STT is off. Click to focus the enable toggle**. Settings AI glance aria still joins **AI off** with an em dash.
 - **v0.1.3631**: Settings AI glance aria now says **Local AI agent is off (monitor-only). Click to focus the enable toggle**. It used to join **AI off** with an em dash. The AI glance hover already says **Local AI agent is off (monitor-only). Click to focus the enable toggle**. Settings Compact glance hover still joins **Compact mode is on** with an em dash.
 - **v0.1.3632**: Settings Compact glance hover now says **Compact mode is on. Click to focus the compact toggle (turn off for full UI)**. It used to join **Compact mode is on** with an em dash. The AI glance aria already says **Local AI agent is off (monitor-only). Click to focus the enable toggle**. Settings Compact glance aria still joins **Compact on** with an em dash.
+- **v0.1.3633**: Settings Compact glance aria now says **Compact mode is on. Click to focus compact Menu bar or CPU window toggle**. It used to join **Compact on** with an em dash. The Compact glance hover already says **Compact mode is on. Click to focus the compact toggle (turn off for full UI)**. Settings Judge glance hover still joins **Agent judge is off** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (136d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3613 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=true after midnight on 2026-12-28. This night used the day quota on data-poster (v0.1.3624). Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after v0.1.3631. Settings Compact glance hover still joined Compact mode is on with an em dash.
+- Fuel latest tick: leftover after v0.1.3632. Settings Compact glance aria still joined Compact on with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3624. Cut from v0.1.3597 at delta 27. CI stamp and release stamp are 2026-12-28. CI run 52187745525 succeeded. Release run 52187757120 succeeded. Docs-push Release run 52187756160 succeeded. The v0.1.3624 release has `mac-stats_0.1.3624_aarch64.dmg`. SHA256 is `96cc4621461f27bd3ff8e254c35fd1367437d327fbdf70639cad390c381263a7`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3624 and that SHA. Cargo.toml is v0.1.3632, eight patches ahead of Latest.
-- X: loops already live. 03:40 tick skimmed Notifications and Following. No new follower. Replies skipped, no send. Hour like 0/5, like controls not visible, no like. No send.
+- GitHub Latest is v0.1.3624. Cut from v0.1.3597 at delta 27. CI stamp and release stamp are 2026-12-28. CI run 52187745525 succeeded. Release run 52187757120 succeeded. Docs-push Release run 52187756160 succeeded. The v0.1.3624 release has `mac-stats_0.1.3624_aarch64.dmg`. SHA256 is `96cc4621461f27bd3ff8e254c35fd1367437d327fbdf70639cad390c381263a7`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3624 and that SHA. Cargo.toml is v0.1.3633, nine patches ahead of Latest.
+- X: loops already live. 04:03 tick skimmed Notifications and Following. No new follower. Replies skipped, no send. Hour like 0/5, like controls not visible, no like. No send.
 
 ## Next
 
-- Settings Compact glance aria still joins Compact on with an em dash.
+- Settings Judge glance hover still joins Agent judge is off with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.
