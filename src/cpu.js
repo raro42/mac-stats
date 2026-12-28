@@ -8853,16 +8853,16 @@ function applyMonitorsSummaryState({ anyDown, allUp, empty, slowestId }) {
   summary.setAttribute('tabindex', '0');
   if (empty) {
     summary.title = 'Click to add a monitor';
-    summary.setAttribute('aria-label', 'Nothing watching yet — click to add');
+    summary.setAttribute('aria-label', 'Nothing watching yet. Click to add');
   } else if (anyDown) {
     summary.title = 'Click to open the first DOWN monitor';
-    summary.setAttribute('aria-label', 'Monitors summary — click to open first DOWN site');
+    summary.setAttribute('aria-label', 'Monitors summary. Click to open first DOWN site');
   } else if (slowestId) {
     summary.title = 'Click to open the slowest monitor';
-    summary.setAttribute('aria-label', 'Monitors summary — click to open slowest site');
+    summary.setAttribute('aria-label', 'Monitors summary. Click to open slowest site');
   } else {
     summary.title = 'Click to open the first monitor';
-    summary.setAttribute('aria-label', 'Monitors summary — click to open first site');
+    summary.setAttribute('aria-label', 'Monitors summary. Click to open first site');
   }
   syncMonitorsCollapsedGlance();
 }

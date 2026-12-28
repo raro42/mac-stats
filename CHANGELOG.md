@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3649] - 2026-12-28
+
+### Changed
+- Monitors summary arias now say **Nothing watching yet. Click to add**, **Monitors summary. Click to open first DOWN site**, **Monitors summary. Click to open slowest site**, and **Monitors summary. Click to open first site**. They used to join **click to add** / **click to open first DOWN site** with an em dash. All themes. Last Perplexity search glance arias already say **Last Perplexity search failed: weather. Click to focus query**. The collapsed Monitors glance fallback still joins **Monitors summary** with an em dash and **click to expand**.
+
 ## [0.1.3648] - 2026-12-28
 
 ### Changed
