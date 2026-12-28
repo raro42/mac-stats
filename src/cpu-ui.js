@@ -2862,7 +2862,7 @@
       "Discord voice STT is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
-      "Voice STT off — click to focus Enable Discord voice STT"
+      "Discord voice STT is off. Click to focus the enable toggle"
     );
   }
 

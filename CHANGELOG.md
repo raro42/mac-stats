@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3629] - 2026-12-28
+
+### Changed
+- Settings Voice STT glance aria now says **Discord voice STT is off. Click to focus the enable toggle**. It used to join **Voice STT off** with an em dash. The Voice STT glance hover already says **Discord voice STT is off. Click to focus the enable toggle**. Settings AI glance hover still joins **Local AI agent is off** with an em dash.
+
 ## [0.1.3628] - 2026-12-28
 
 ### Changed
