@@ -3173,7 +3173,7 @@
     glance.title = "Agent judge is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
-      "Judge off — click to focus Enable agent judge"
+      "Agent judge is off. Click to focus the enable toggle"
     );
   }
 
