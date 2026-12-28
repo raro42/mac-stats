@@ -2957,7 +2957,7 @@
       "Local AI agent is off (monitor-only). Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
-      "AI off — click to focus Enable local AI agent"
+      "Local AI agent is off (monitor-only). Click to focus the enable toggle"
     );
   }
 
