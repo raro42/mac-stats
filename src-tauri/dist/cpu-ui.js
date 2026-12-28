@@ -3170,7 +3170,7 @@
     glance.hidden = false;
     glance.classList.add("is-off");
     if (text) text.textContent = "Judge · Off · enable agent judge";
-    glance.title = "Agent judge is off — click to focus the enable toggle";
+    glance.title = "Agent judge is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
       "Judge off — click to focus Enable agent judge"
