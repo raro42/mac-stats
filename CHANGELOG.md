@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3648] - 2026-12-28
+
+### Changed
+- Last Perplexity search glance arias now say **Last Perplexity search failed: weather. Click to focus query** and **Last Perplexity search has 12 results. Click to open Top filter**. They used to join **click to focus query** / **click to open Top filter** with an em dash. All themes. Collapsed Debug Log glance aria that reports errors already says **Debug Log tail has 1 error. Click to filter**. Monitors summary arias still join **click to add** / **click to open first DOWN site** with an em dash.
+
 ## [0.1.3647] - 2026-12-28
 
 ### Changed

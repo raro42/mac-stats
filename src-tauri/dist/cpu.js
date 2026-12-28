@@ -19409,7 +19409,7 @@ function applyPerplexityAttentionGlanceState() {
     glance.title = 'Show last search error (focus query)';
     glance.setAttribute(
       'aria-label',
-      `Last Perplexity search failed${preview ? `: ${preview}` : ''} — click to focus query`
+      `Last Perplexity search failed${preview ? `: ${preview}` : ''}. Click to focus query`
     );
     return;
   }
@@ -19419,7 +19419,7 @@ function applyPerplexityAttentionGlanceState() {
   glance.title = `Show top ${PERPLEXITY_TOP_N} results only (Top filter)`;
   glance.setAttribute(
     'aria-label',
-    `Last Perplexity search has ${n} results — click to open Top filter`
+    `Last Perplexity search has ${n} results. Click to open Top filter`
   );
 }
 
