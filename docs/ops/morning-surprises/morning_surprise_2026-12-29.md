@@ -25,7 +25,7 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-28 20:00 to 2026-12
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3624. Cargo.toml is v0.1.3649, twenty-five patches ahead of Latest, so the 20-patch gate is met. CI stamp and release stamp are still 2026-12-28, so this new local day can dispatch CI and cut a release. The v0.1.3624 release has the DMG. Homebrew cask and tap track v0.1.3624. The ~23:00 flush already stamped 2026-12-28.
+- GitHub Latest is v0.1.3649, cut from v0.1.3624 at delta 25. CI stamp and release stamp are 2026-12-29. CI run 52404515704 and Release run 52404537064 were in progress. Docs-push Release run 52404533334 was queued. DMG assets were still empty right after the cut. Homebrew cask and tap still track v0.1.3624 until the DMG SHA lands. The ~23:00 flush already stamped 2026-12-28.
 - X: loops already live. 20:07, 20:30, 20:53, 21:17, 21:41, 22:04, 22:27, 22:50, 23:14, 23:37, and 00:01 ticks skimmed Notifications and Following. No new follower this tick (Tom Baker group already logged). Replies skipped, no send. Hour like 2/5. Like controls not visible, no new like. No send.
 
 ## Next
@@ -33,4 +33,4 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-28 20:00 to 2026-12
 - Layout daily due on data-poster after midnight.
 - Collapsed Monitors glance fallback still joins Monitors summary with an em dash and click to expand.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
-- After this ship's CI/release helpers, GitHub Latest may move if the new local day cut lands.
+- Homebrew cask waits for the v0.1.3649 DMG SHA.
