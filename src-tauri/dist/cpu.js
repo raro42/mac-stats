@@ -20037,7 +20037,7 @@ function applyLogsGlanceState({ error, warn }) {
   glance.title = `Click to show ${filterHint} in Debug Log${chainHint}`;
   glance.setAttribute(
     'aria-label',
-    `Debug Log tail has ${parts.join(' and ')} — click to filter${chainAria}`
+    `Debug Log tail has ${parts.join(' and ')}. Click to filter${chainAria}`
   );
 }
 
