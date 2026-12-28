@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3646] - 2026-12-28
+
+### Changed
+- Collapsed Debug Log glance aria now says **Debug Log quiet. Click to expand**. It used to join **click to expand** with an em dash. All themes. Debug Log attention aria already says **Debug Log has 1 error. Click to open Error filter**. The collapsed Debug Log glance aria that reports errors still joins **click to filter** with an em dash.
+
 ## [0.1.3645] - 2026-12-28
 
 ### Changed

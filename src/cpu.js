@@ -20020,7 +20020,7 @@ function applyLogsGlanceState({ error, warn }) {
     glance.title = `Show Debug Log${chainHint}`;
     glance.setAttribute(
       'aria-label',
-      `Debug Log quiet — click to expand${chainAria}`
+      `Debug Log quiet. Click to expand${chainAria}`
     );
     return;
   }
