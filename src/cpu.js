@@ -12118,10 +12118,10 @@ function updateDiscordIconStatus(connected) {
   if (!discordIcon) return;
   if (connected) {
     discordIcon.classList.add('status-good');
-    discordIcon.title = 'Discord connected — click to disconnect';
+    discordIcon.title = 'Discord connected. Click to disconnect';
   } else {
     discordIcon.classList.remove('status-good');
-    discordIcon.title = 'Discord disconnected — click to connect';
+    discordIcon.title = 'Discord disconnected. Click to connect';
   }
 }
 
@@ -12133,10 +12133,10 @@ function paintDiscordIconFromLocal() {
   if (!discordIcon) return;
   if (cached) {
     discordIcon.classList.add('status-good');
-    discordIcon.title = 'Discord connected — click to disconnect';
+    discordIcon.title = 'Discord connected. Click to disconnect';
   } else {
     discordIcon.classList.remove('status-good');
-    discordIcon.title = 'Discord disconnected — click to connect';
+    discordIcon.title = 'Discord disconnected. Click to connect';
   }
 }
 
