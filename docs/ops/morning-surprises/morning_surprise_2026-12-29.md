@@ -11,21 +11,22 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-28 20:00 to 2026-12
 - **v0.1.3643**: Top Processes Hot attention aria now says **Top Processes has 1 hot. Click to open Hot filter** (N hot uses the same period). It used to join **click to open Hot filter** with an em dash. All themes. Collapsed Top Processes empty aria already says **Top Processes. Nothing here yet. Click to expand**. The Monitors attention aria still joins **click to open Down filter** with an em dash.
 - **v0.1.3644**: Monitors attention aria now says **Monitors has 1 down. Click to open Down filter** (slow uses the same period). It used to join **click to open Down filter** with an em dash. All themes. Top Processes Hot attention aria already says **Top Processes has 1 hot. Click to open Hot filter**. The Debug Log attention aria still joins **click to open Error filter** with an em dash.
 - **v0.1.3645**: Debug Log attention aria now says **Debug Log has 1 error. Click to open Error filter** (warn uses the same period). It used to join **click to open Error filter** with an em dash. All themes. Monitors attention aria already says **Monitors has 1 down. Click to open Down filter**. The collapsed Debug Log glance aria still joins **click to expand** with an em dash.
+- **v0.1.3646**: Collapsed Debug Log glance aria now says **Debug Log quiet. Click to expand**. It used to join **click to expand** with an em dash. All themes. Debug Log attention aria already says **Debug Log has 1 error. Click to open Error filter**. The collapsed Debug Log glance aria that reports errors still joins **click to filter** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~20:00 for feature-disk-cleanup (137d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3645 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
+- Design review: due=true at ~20:00 for feature-disk-cleanup (137d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3646 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=false on 2026-12-28 (data-poster already marked). Dark / neon / futuristic wait for the next layout day.
-- Fuel latest tick: leftover after v0.1.3644. Debug Log attention aria still joined click to open Error filter with an em dash.
+- Fuel latest tick: leftover after v0.1.3645. Collapsed Debug Log glance aria still joined click to expand with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3624. Cargo.toml is v0.1.3645, twenty-one patches ahead of Latest, so the 20-patch gate is met. CI stamp and release stamp are 2026-12-28. A release was already cut today, so another cut waits until the next local day. CI run 52187745525, Release run 52187757120, and docs-push Release run 52187756160 succeeded. The v0.1.3624 release has the DMG. Homebrew cask and tap track v0.1.3624.
-- X: loops already live. 20:07, 20:30, 20:53, 21:17, 21:41, 22:04, and 22:27 ticks skimmed Notifications and Following. No new follower this tick (GlobalMarket30 already logged). Replies skipped, no send. Hour like 1/5. No new like. No send.
+- GitHub Latest is v0.1.3624. Cargo.toml is v0.1.3646, twenty-two patches ahead of Latest, so the 20-patch gate is met. CI stamp and release stamp are 2026-12-28. A release was already cut today, so another cut waits until the next local day. CI run 52187745525, Release run 52187757120, and docs-push Release run 52187756160 succeeded. The v0.1.3624 release has the DMG. Homebrew cask and tap track v0.1.3624.
+- X: loops already live. 20:07, 20:30, 20:53, 21:17, 21:41, 22:04, 22:27, and 22:50 ticks skimmed Notifications and Following. No new follower this tick (Tom Baker group already logged). Replies skipped, no send. Hour like 2/5. No new like. No send.
 
 ## Next
 
-- Collapsed Debug Log glance aria still joins click to expand with an em dash.
+- Collapsed Debug Log glance aria that reports errors still joins click to filter with an em dash.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
 - Layout-daily day quota used on data-poster. Dark waits for the next layout day.
