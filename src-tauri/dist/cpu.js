@@ -20097,7 +20097,7 @@ function applyLogsAttentionGlanceState({ error, warn }) {
   glance.title = `Show ${filterHint} lines only (${filterHint} filter)`;
   glance.setAttribute(
     'aria-label',
-    `Debug Log has ${label} — click to open ${filterHint} filter`
+    `Debug Log has ${label}. Click to open ${filterHint} filter`
   );
 }
 
