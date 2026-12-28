@@ -1033,7 +1033,7 @@ function applyProcessesTopGlanceState({ topPid, topName, topCpu, waiting }) {
   glance.title = `Click to open ${topName} details`;
   glance.setAttribute(
     "aria-label",
-    `Top CPU process ${topName} at ${cpuStr} — click to open details`
+    `Top CPU process ${topName} at ${cpuStr}. Click to open details`
   );
 }
 
@@ -1145,7 +1145,7 @@ function applyProcessesTopGpuGlanceState({ topPid, topName, topGpu, waiting }) {
   glance.title = `Click to open ${topName} details`;
   glance.setAttribute(
     "aria-label",
-    `Top GPU process ${topName} at ${gpuStr} — click to open details`
+    `Top GPU process ${topName} at ${gpuStr}. Click to open details`
   );
 }
 
@@ -1228,7 +1228,7 @@ function applyProcessesTopRamGlanceState({ topPid, topName, topMem, waiting }) {
   glance.title = `Click to open ${topName} details`;
   glance.setAttribute(
     "aria-label",
-    `Top RAM process ${topName} at ${memStr} — click to open details`
+    `Top RAM process ${topName} at ${memStr}. Click to open details`
   );
 }
 

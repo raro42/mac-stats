@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3641] - 2026-12-28
+
+### Changed
+- Top CPU / GPU / RAM process glance arias now say **Top CPU process Safari at 12.3%. Click to open details** (GPU and RAM use the same period). They used to join **click to open details** with an em dash. All themes. Disk Cleanup icon title already says **Disk cleanup. 12 MB reclaimable**. Collapsed Top Processes empty aria still joins **nothing here yet** with an em dash.
+
 ## [0.1.3640] - 2026-12-28
 
 ### Changed
