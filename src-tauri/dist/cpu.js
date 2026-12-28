@@ -22359,7 +22359,7 @@ function renderDiskCleanupScopesEmpty(scopesEl) {
     scopesEl.innerHTML =
       `<div class="disk-cleanup-empty disk-cleanup-scopes-empty" role="status">` +
       `<div class="disk-cleanup-empty-msg">Nothing to tidy yet</div>` +
-      `<div class="disk-cleanup-empty-hint">Add a path below — built-ins show after a refresh.</div>` +
+      `<div class="disk-cleanup-empty-hint">Add a path below. Built-ins show after a refresh.</div>` +
       `<button type="button" class="disk-cleanup-empty-cta">Add a scope</button>` +
       `</div>`;
     wrap = scopesEl.querySelector('.disk-cleanup-scopes-empty');

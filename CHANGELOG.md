@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3639] - 2026-12-28
+
+### Changed
+- Disk Cleanup scopes empty hint now says **Add a path below. Built-ins show after a refresh**. It used to join **Add a path below** with an em dash. All themes. Disk Cleanup Last run first paint already says **Not yet this install. Will run on launch**. The Disk Cleanup icon title still joins **reclaimable** with an em dash.
+
 ## [0.1.3638] - 2026-12-28
 
 ### Changed
