@@ -2859,7 +2859,7 @@
     glance.classList.add("is-off");
     if (text) text.textContent = "Voice · Off · enable voice STT";
     glance.title =
-      "Discord voice STT is off — click to focus the enable toggle";
+      "Discord voice STT is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
       "Voice STT off — click to focus Enable Discord voice STT"

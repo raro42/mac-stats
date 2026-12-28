@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3628] - 2026-12-28
+
+### Changed
+- Settings Voice STT glance hover now says **Discord voice STT is off. Click to focus the enable toggle**. It used to join **Discord voice STT is off** with an em dash. The Having fun glance aria already says **Having fun / idle thoughts is off. Click to focus the enable toggle**. Settings Voice STT glance aria still joins **Voice STT off** with an em dash.
+
 ## [0.1.3627] - 2026-12-28
 
 ### Changed
