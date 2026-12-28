@@ -2753,7 +2753,7 @@
     glance.classList.add("is-off");
     if (text) text.textContent = "Having fun · Off · enable idle thoughts";
     glance.title =
-      "Having fun / idle thoughts is off — click to focus the enable toggle";
+      "Having fun / idle thoughts is off. Click to focus the enable toggle";
     glance.setAttribute(
       "aria-label",
       "Having fun off — click to focus Enable Having fun / idle thoughts"
