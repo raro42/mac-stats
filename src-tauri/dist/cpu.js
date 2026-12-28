@@ -9244,7 +9244,7 @@ function applyMonitorsAttentionGlanceState(downCount, slowCount, empty) {
   glance.title = `Show ${filterHint} sites only (${filterHint} filter)`;
   glance.setAttribute(
     'aria-label',
-    `Monitors has ${label} — click to open ${filterHint} filter`
+    `Monitors has ${label}. Click to open ${filterHint} filter`
   );
 }
 

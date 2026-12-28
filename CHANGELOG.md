@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3644] - 2026-12-28
+
+### Changed
+- Monitors attention aria now says **Monitors has 1 down. Click to open Down filter** (slow uses the same period). It used to join **click to open Down filter** with an em dash. All themes. Top Processes Hot attention aria already says **Top Processes has 1 hot. Click to open Hot filter**. The Debug Log attention aria still joins **click to open Error filter** with an em dash.
+
 ## [0.1.3643] - 2026-12-28
 
 ### Changed
