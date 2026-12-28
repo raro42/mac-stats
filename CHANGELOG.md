@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3633] - 2026-12-28
+
+### Changed
+- Settings Compact glance aria now says **Compact mode is on. Click to focus compact Menu bar or CPU window toggle**. It used to join **Compact on** with an em dash. The Compact glance hover already says **Compact mode is on. Click to focus the compact toggle (turn off for full UI)**. Settings Judge glance hover still joins **Agent judge is off** with an em dash.
+
 ## [0.1.3632] - 2026-12-28
 
 ### Changed
