@@ -1,3 +1,17 @@
+## 2026-12-29 ~00:36 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 137d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=true after midnight (data-poster recommended; day quota unused on 2026-12-29).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout daily on data-poster after midnight. Monitors summary / collapsed glance / Down-Slow attention glance / filter-attention glance still sat on an 8% currentColor lift while live Monitors rows, the detail shell, and AI Chat glances already sat on solid CRT #0b0b10. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3650**: Data Poster Monitors summary, collapsed glance, Down/Slow attention glance, and filter-attention glance rest on solid CRT #0b0b10. Hover still uses a soft currentColor lift. Down / all-up / slowest / filter status washes stay. Dark / Neon / Futuristic keep their own glance washes. Data Poster Monitors filter chips still sit on a 4% currentColor lift. Collapsed Monitors glance fallback still joins Monitors summary with an em dash and click to expand.
+- Ratchet keep @ da1e078; push (UI; Linux rack no /Applications install/kickstart). Layout-daily marked data-poster 2026-12-29.
+- Morning surprise: refresh 2026-12-29 + archive.
+- Homebrew: v0.1.3649 DMG SHA 569af908d7474c0ab7525431cd840ec0c8c5da45b076780806358a0307932c62. Cask in checkout and tap raro42/homebrew-mac-stats now track v0.1.3649. sync-homebrew-tap.sh still fails SSH publickey; tap updated over HTTPS.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (Tom Baker y 11 mas already logged). edward_terhov reply / Sentients like / rogarmu8 fork reply / Alexander BBQ + Barcelona replies skipped, no send. Following skim selected Siguiendo. Adam_Skouad product launch skipped. TomBaker_AI Anthropic, Killa_RunaX Claude Desktop binary, sklyarov singularity, staskulesh /loop QoL, staysaasy stochastic parrot, cremieux AI parrots, timgenieur Munich unicorns, FounderEric Toronto accelerators, steffdoesthings grandparents seen. Hour like 2/5. No new like. No send this tick.
+- Next fuel: Collapsed Monitors glance fallback still joins Monitors summary with an em dash and click to expand. Data Poster Monitors filter chips still sit on a 4% currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3649. Cargo.toml is v0.1.3650, one patch ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-29. CI run 52404515704 and Release run 52404537064 succeeded. Docs-push Release run 52404533334 failed. DMG is on the release. Homebrew cask and tap track v0.1.3649.
+
 ## 2026-12-29 ~00:01 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 137d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
