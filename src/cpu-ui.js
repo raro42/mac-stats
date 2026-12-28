@@ -4319,7 +4319,7 @@
             "CLI: mac_stats | mac_stats --cpu | mac_stats -vv  (logs: ~/.mac-stats/debug.log)",
             "Config: ~/.mac-stats/config.json  (aiAgentEnabled, agentJudgeEnabled, agentJudgeOnFailureOnly, downloadsOrganizerEnabled, oriLifecycleEnabled, havingFunEnabled, discordVoiceSttEnabled, menuBarCompact, cpuWindowCompact)",
             "Monitor-only: leave AI off. AI path: enable toggle + ollama pull llama3.2",
-            "Judge: optional post-run check — Settings Product or /judge",
+            "Judge: optional post-run check. Settings Product or /judge",
             "Downloads organizer: Settings Product or /downloads (dry-run default)",
             "Ori Mnemos lifecycle: Settings Product or /ori (needs ORI_VAULT)",
             "Having fun / idle thoughts: Settings Product or /having_fun (discord_channels.json)",

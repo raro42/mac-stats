@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3636] - 2026-12-28
+
+### Changed
+- Settings Help cheat sheet Judge line now says **Judge: optional post-run check. Settings Product or /judge**. It used to join **optional post-run check** with an em dash. The Judge glance aria already says **Agent judge is off. Click to focus the enable toggle**. Icon titles still join **AI off** with an em dash.
+
 ## [0.1.3635] - 2026-12-28
 
 ### Changed
