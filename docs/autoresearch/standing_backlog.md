@@ -1,3 +1,16 @@
+## 2026-12-28 ~04:49 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 136d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-28; dark/neon/futuristic wait next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3634. Settings Judge glance aria still joined Judge off with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3635**: Settings Judge glance aria says Agent judge is off. Click to focus the enable toggle. Judge glance hover already says Agent judge is off. Click to focus the enable toggle. Settings Help cheat sheet Judge line still joins optional post-run check with an em dash.
+- Ratchet keep @ 648ca6a; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-28 + archive.
+- X: loops already live; one x.com/P4Estacions page on CDP 9222. Notifications skim, no new follower (Aitor Roca / Fortress y 14 mas already logged). AitorRoca robot proto reply / Sami y 3 mas post notifs / MaNNi KoPF like / xKOPFx Hamburg reply / HeyJonLange POS / CrececonJP replies / pabsalme Navidad / steffdoesthings commute skipped, no send. Following skim selected Siguiendo. Hawrahanif Grok Bot followers / saamongaro SaaS copy poll / steffdoesthings underwear poll / ShaneMac Picnic promo / Chenfacai0 Magnitude promo skipped. feyelo school subscription, AndersAbjorn PDF orders, julianweisser country albums seen. Like controls not visible. No like. Hour like 1/5. No send this tick.
+- Next fuel: Settings Help cheat sheet Judge line still joins optional post-run check with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3624. Cargo.toml is v0.1.3635, eleven patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-28. CI run 52187745525, Release run 52187757120, and docs-push Release run 52187756160 succeeded. DMG is on the release. Homebrew cask and tap track v0.1.3624.
+
 ## 2026-12-28 ~04:26 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 136d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
