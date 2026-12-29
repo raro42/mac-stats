@@ -19563,8 +19563,19 @@ function wirePerplexityLastGlanceClick(glance) {
 
 const PERPLEXITY_RESULTS_FIRST_PAINT =
   'Nothing here yet. Search the web';
-const PERPLEXITY_RESULTS_FIRST_PAINT_LEGACY =
-  'Nothing here yet — search the web';
+
+/** Old first paint used an em dash. Fold it so stale HTML still rewrites. */
+function firstPaintCopyIsCurrentOrLegacy(raw, current) {
+  if (raw === current) return true;
+  const fold = (s) =>
+    String(s || '')
+      .replace(/[\u2013\u2014]/g, '.')
+      .replace(/\s*\.\s*/g, '. ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  return fold(raw) === fold(current);
+}
 
 /** Calm copy until a search fills the results region. Theme HTML uses the same line. */
 function paintPerplexityResultsFirstPaint(resultsEl) {
@@ -19584,8 +19595,7 @@ function paintPerplexityResultsFirstPaint(resultsEl) {
     raw === '' ||
     raw === '—' ||
     raw === '-' ||
-    raw === PERPLEXITY_RESULTS_FIRST_PAINT ||
-    raw === PERPLEXITY_RESULTS_FIRST_PAINT_LEGACY;
+    firstPaintCopyIsCurrentOrLegacy(raw, PERPLEXITY_RESULTS_FIRST_PAINT);
   if (!stale) return;
   if (existing && raw === PERPLEXITY_RESULTS_FIRST_PAINT) {
     existing.classList.add('perplexity-results-first-paint');
@@ -21120,8 +21130,6 @@ function applyLogsFilter(scrollToEnd) {
 
 const LOGS_VIEWER_FIRST_PAINT =
   'Nothing here yet. Loads when you open Debug Log';
-const LOGS_VIEWER_FIRST_PAINT_LEGACY =
-  'Nothing here yet — loads when you open Debug Log';
 
 /** Calm copy until the log tail arrives. Theme HTML uses the same line. */
 function paintLogsViewerFirstPaint(viewer) {
@@ -21131,8 +21139,7 @@ function paintLogsViewerFirstPaint(viewer) {
   const stale =
     raw === '' ||
     raw === 'Expand to load log…' ||
-    raw === LOGS_VIEWER_FIRST_PAINT ||
-    raw === LOGS_VIEWER_FIRST_PAINT_LEGACY;
+    firstPaintCopyIsCurrentOrLegacy(raw, LOGS_VIEWER_FIRST_PAINT);
   if (!stale) return;
   viewer.classList.add('is-empty');
   viewer.textContent = LOGS_VIEWER_FIRST_PAINT;
