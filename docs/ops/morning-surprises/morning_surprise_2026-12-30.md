@@ -5,12 +5,13 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-29 20:00 to 2026-12
 ## Shipped (keep)
 
 - **v0.1.3664**: Disk Cleanup scope and category path hover now says **~/Library/Caches/foo. Click to copy** (the live path, then the period). After a copy flash, restore uses the same title. It used to say **Click to copy path**. All themes. Debug Log path hint title already says **path. Click to copy**. Design-review `feature-disk-cleanup`. Perplexity / Debug Log empty-state fallbacks still join **Nothing here yet** with an em dash.
+- **v0.1.3665**: Perplexity empty-state fallback now says **Nothing here yet. Search the web**. Debug Log empty-state fallback now says **Nothing here yet. Loads when you open Debug Log**. They used to keep an em dash copy so old first paint could rewrite. All themes. Disk Cleanup scope and category path hover already says **~/Library/Caches/foo. Click to copy**. The Monitors detail note still joins **Nothing checked yet** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~20:08 for feature-disk-cleanup (138d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3664 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
+- Design review: due=true at ~20:08 for feature-disk-cleanup (138d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3664 the recommended stale surface is feature-agent-ops (Disk Cleanup in polish grace). Feature-disk-cleanup stays stale until a window-only shot lands.
 - Layout daily: due=false on 2026-12-29 (data-poster already marked). After midnight 2026-12-30 layout daily comes due again. Recommended theme is dark.
-- Fuel latest tick: design review on Disk Cleanup. Scope and category path hover still said Click to copy path.
+- Fuel latest tick: leftover after v0.1.3664. Perplexity / Debug Log empty-state fallbacks still joined Nothing here yet with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
