@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3653] - 2026-12-29
+
+### Changed
+- Errors / Continue AI Chat glance titles now say **1 failed turn. Click to show failed turns** and **1 turn. Click to focus the composer**. Arias say **AI Chat has 1 failed turn. Click to show failed turns** and **AI Chat has 1 turn. Click to ask another**. They used to join those lines with an em dash. All themes. AI Chat ready glance title already says **Ready. Click to focus a starter prompt**. Last error glance aria still joins **click to show Errors** with an em dash.
+
 ## [0.1.3652] - 2026-12-29
 
 ### Changed

@@ -2078,7 +2078,7 @@ function applyChatErrorsGlanceState() {
   glance.title = 'Show failed turns only';
   glance.setAttribute(
     'aria-label',
-    `AI Chat has ${label} — click to show failed turns`
+    `AI Chat has ${label}. Click to show failed turns`
   );
   applyChatOfflineAttentionGlanceState();
 }
@@ -2201,10 +2201,10 @@ function applyChatOfflineAttentionGlanceState() {
     clearModeClasses();
     glance.classList.add('is-errors');
     if (text) text.textContent = `Chat · Errors · ${errLabel}`;
-    glance.title = `${errLabel} turn${errCount === 1 ? '' : 's'} — click to show failed turns`;
+    glance.title = `${errLabel} turn${errCount === 1 ? '' : 's'}. Click to show failed turns`;
     glance.setAttribute(
       'aria-label',
-      `AI Chat has ${errLabel} — click to show failed turns`
+      `AI Chat has ${errLabel}. Click to show failed turns`
     );
     return;
   }
@@ -2243,10 +2243,10 @@ function applyChatOfflineAttentionGlanceState() {
       clearModeClasses();
       glance.classList.add('is-continue');
       if (text) text.textContent = 'Chat · Continue · ask another';
-      glance.title = `${turnLabel} — click to focus the composer`;
+      glance.title = `${turnLabel}. Click to focus the composer`;
       glance.setAttribute(
         'aria-label',
-        `AI Chat has ${turnLabel} — click to ask another`
+        `AI Chat has ${turnLabel}. Click to ask another`
       );
       return;
     }
