@@ -26,22 +26,22 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-28 20:00 to 2026-12
 - **v0.1.3658**: Perplexity search result aria now says **Search result. Enter / Space opens · c copies URL**. It used to join **Search result** with an em dash. All themes. AI Chat message arias already say **your message. Copy with Enter / Space or c**. Theme HTML first paint still joins **Open AI Chat** / **Not set** / **No turns yet** with an em dash.
 - **v0.1.3659**: Theme HTML first paint for the collapsed AI Chat glance now says **Open AI Chat. Configure Ollama.** The aria says **Ollama is not configured. Click to set the URL**. The turn glance aria says **No turns yet. Scroll to latest**. They used to join **Open AI Chat** / **Not set · configure URL** / **No turns yet** with an em dash. All themes. Perplexity search result aria already says **Search result. Enter / Space opens · c copies URL**. JavaScript already painted those period lines after load. Debug Log line aria still joins **Log line** with an em dash.
 - **v0.1.3660**: Debug Log line aria now says **Log line. Enter / Space or c copies**. It used to join **Log line** with an em dash. All themes. Theme HTML first paint for the collapsed AI Chat glance already says **Open AI Chat. Configure Ollama.** Details value copy aria still joins the label with an em dash.
+- **v0.1.3661**: Details value copy aria now says **Load. Enter / Space or c copies** (other Details labels use the same period). It used to join the label with an em dash. All themes. Debug Log line aria already says **Log line. Enter / Space or c copies**. Footer version aria still joins App version with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (137d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3649 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
 - Layout daily: due=false on 2026-12-28 (data-poster already marked). After midnight 2026-12-29 layout daily came due on Data Poster and this night used the day quota.
-- Fuel latest tick: leftover after v0.1.3659. Debug Log line aria still joined **Log line** with an em dash.
+- Fuel latest tick: leftover after v0.1.3660. Details value copy aria still joined the label with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3649, cut from v0.1.3624 at delta 25. Cargo.toml is v0.1.3660, eleven patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-29. CI run 52404515704 and Release run 52404537064 succeeded. Docs-push Release run 52404533334 failed. The v0.1.3649 DMG is on the release. SHA256 is 569af908d7474c0ab7525431cd840ec0c8c5da45b076780806358a0307932c62. Homebrew cask and tap now track v0.1.3649. The ~23:00 flush already stamped 2026-12-28.
-- X: loops already live. 20:07, 20:30, 20:53, 21:17, 21:41, 22:04, 22:27, 22:50, 23:14, 23:37, 00:01, 00:36, 01:06, 01:29, 01:50, 02:15, 02:38, 03:01, 03:25, 03:48, 04:09, and 04:32 ticks skimmed Notifications and Following. No new follower this tick (Tom Baker group, AprilSmith97e2p, and TON_Vibes already logged). Replies skipped, no send. Hour like 1/5. Like controls not visible. No new like. No send.
+- GitHub Latest is v0.1.3649, cut from v0.1.3624 at delta 25. Cargo.toml is v0.1.3661, twelve patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-29. CI run 52404515704 and Release run 52404537064 succeeded. Docs-push Release run 52404533334 failed. The v0.1.3649 DMG is on the release. SHA256 is 569af908d7474c0ab7525431cd840ec0c8c5da45b076780806358a0307932c62. Homebrew cask and tap now track v0.1.3649. The ~23:00 flush already stamped 2026-12-28.
+- X: loops already live. 20:07, 20:30, 20:53, 21:17, 21:41, 22:04, 22:27, 22:50, 23:14, 23:37, 00:01, 00:36, 01:06, 01:29, 01:50, 02:15, 02:38, 03:01, 03:25, 03:48, 04:09, 04:32, and 04:58 ticks skimmed Notifications and Following. No new follower this tick (AnnoopJoshii, Tom Baker group, AprilSmith97e2p, and TON_Vibes already logged). Replies skipped, no send. Hour like 3/5. Like controls not visible. No new like. No send.
 
 ## Next
 
-- Details value copy aria still joins the label with an em dash.
 - Footer version aria still joins App version with an em dash.
 - Data Poster Monitors filter chips still sit on a 4% currentColor lift.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
