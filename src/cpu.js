@@ -21164,7 +21164,7 @@ async function refreshLogsViewer(scrollToEnd = true) {
       if (!pathHint.classList.contains('is-just-saved')) {
         pathHint.textContent = display;
       }
-      pathHint.title = `${tail.path} — click to copy`;
+      pathHint.title = `${tail.path}. Click to copy`;
     }
     const prefix = tail.truncated
       ? `… truncated (showing last ~${Math.round((tail.content || '').length / 1024)} KiB of ${Math.round((tail.total_bytes || 0) / 1024)} KiB)\n\n`
@@ -24968,7 +24968,7 @@ function initLogsSection() {
       const full =
         pathHint.dataset.fullPath ||
         (pathHint.title && !/click to copy/i.test(pathHint.title)
-          ? pathHint.title.replace(/\s*—\s*click to copy.*/i, '').trim()
+          ? pathHint.title.replace(/\s*[.—]\s*click to copy.*/i, '').trim()
           : '') ||
         (pathHint.textContent || '').trim() ||
         '~/.mac-stats/debug.log';

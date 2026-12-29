@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3663] - 2026-12-29
+
+### Changed
+- Debug Log path hint title now says **path. Click to copy**. It used to join **click to copy** with an em dash. All themes. Footer version aria already says **App version. Open changelog**. Perplexity / Debug Log empty-state fallbacks still join **Nothing here yet** with an em dash.
+
 ## [0.1.3662] - 2026-12-29
 
 ### Changed
