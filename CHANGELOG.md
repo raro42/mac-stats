@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3654] - 2026-12-29
+
+### Changed
+- Last error glance aria now says **Last error: ollama timeout. Click to show Errors**. It used to join **click to show Errors** with an em dash. All themes. Errors / Continue AI Chat glance titles already say **1 failed turn. Click to show failed turns**. Model glance still joins **Connected** with an em dash.
+
 ## [0.1.3653] - 2026-12-29
 
 ### Changed

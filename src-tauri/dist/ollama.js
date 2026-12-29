@@ -1975,7 +1975,7 @@ function applyChatAnswerGlanceState() {
   glance.tabIndex = 0;
   if (isErr) {
     glance.title = 'Show failed turns';
-    glance.setAttribute('aria-label', `Last error: ${preview} — click to show Errors`);
+    glance.setAttribute('aria-label', `Last error: ${preview}. Click to show Errors`);
   } else {
     glance.title = 'Copy last answer';
     glance.setAttribute('aria-label', `Copy last answer: ${preview}`);
