@@ -1,3 +1,16 @@
+## 2026-12-29 ~20:08 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 138d). This night used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-29; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: design review on Disk Cleanup. Scope and category path hover still said Click to copy path. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3664**: Disk Cleanup scope and category path hover says ~/Library/Caches/foo. Click to copy (live path, then the period). After copy flash restore uses the same title. Debug Log path hint title already says path. Click to copy. Perplexity / Debug Log empty-state fallbacks still join Nothing here yet with an em dash.
+- Ratchet keep @ d6fce3b; push (UI; Linux rack no /Applications install/kickstart). Marked feature-disk-cleanup polish grace. Feature stays stale until a window-only shot lands.
+- Morning surprise: start 2026-12-30 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (MenteYCapital / AnnoopJoshii / Tom Baker y 10 mas already logged). Sami y 5 mas post-notif / iamtajuelo_ reply / ManuelZarfl connect / HeinrichNeb reply / edward_terhov reply / Sentients like / rogarmu8 fork reply / Alexander BBQ + Barcelona replies skipped, no send. Following skim selected Siguiendo. Mitul else-block essay, Ilya Melnikov cost question, lundin_matthews weft.sh, steffdoesthings quick question, XecutiveM follower bait, saamongaro support call, ianujvarshney works on my machine, sklyarov Mac Studio, DominikSklyarov Codex testimonials, aitordri DeerFlow seen. Hour like 5/5, no new like. No send this tick.
+- Next fuel: Perplexity / Debug Log empty-state fallbacks still join Nothing here yet with an em dash. Data Poster Monitors filter chips still sit on a 4% currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3649. Cargo.toml is v0.1.3664, fifteen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-29. CI run 52404515704 and Release run 52404537064 succeeded. Docs-push Release run 52404533334 failed. DMG is on the release. Homebrew cask and tap track v0.1.3649.
+
 ## 2026-12-29 ~05:45 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 137d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
