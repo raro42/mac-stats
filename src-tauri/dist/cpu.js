@@ -11870,8 +11870,8 @@ function updateMonitorsIconStatus({ anyDown = false, allUp = false, upCount = 0,
       // At least one monitor is down — red icon (visible even when section closed)
       monitorsIcon.classList.add('status-bad');
       monitorsIcon.title = monitorsCollapsed
-        ? `Monitors: ${upCount}/${totalCount} up — one or more down · ↓ → glance`
-        : `Monitors: ${upCount}/${totalCount} up — one or more down`;
+        ? `Monitors: ${upCount}/${totalCount} up. One or more down. ↓ → glance`
+        : `Monitors: ${upCount}/${totalCount} up. One or more down`;
     } else if (totalCount > 0) {
       monitorsIcon.title = monitorsCollapsed
         ? `Monitors: ${upCount}/${totalCount} up · ↓ → glance`

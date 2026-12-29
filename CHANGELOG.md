@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3668] - 2026-12-29
+
+### Changed
+- Monitors icon title now says **Monitors: 2/3 up. One or more down** (collapsed adds **↓ → glance**). It used to join **one or more down** with an em dash. All themes. Agent Ops Preview ready already says **Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.** Agent Ops Detail ready still joins with an em dash.
+
 ## [0.1.3667] - 2026-12-29
 
 ### Changed
