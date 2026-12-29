@@ -7422,7 +7422,7 @@ function renderOverviewRecent(files) {
                     opsSessionLoadRows = null;
                     if (loadBtn) loadBtn.hidden = true;
                     setOpsSessionCopyChip(copyId);
-                    showOpsSessionStatus('No messages to load — raw file preview only.', false);
+                    showOpsSessionStatus('No messages to load. Raw file preview only.', false);
                 }
             } catch (err) {
                 if (agentOpsWorkPaused()) return;
