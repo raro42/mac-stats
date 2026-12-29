@@ -9819,7 +9819,7 @@ function renderOpsSessionFiles(files) {
                     opsSessionLoadRows = null;
                     if (loadBtn) loadBtn.hidden = true;
                     setOpsSessionCopyChip(copyId);
-                    showOpsSessionStatus('No parseable turns — raw file shown.', false);
+                    showOpsSessionStatus('No parseable turns. Raw file shown.', false);
                 }
             } catch (err) {
                 if (agentOpsWorkPaused()) return;

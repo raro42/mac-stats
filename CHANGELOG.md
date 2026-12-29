@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3673] - 2026-12-29
+
+### Changed
+- Agent Ops session preview status now says **No parseable turns. Raw file shown.** It used to join **No parseable turns** with an em dash. All themes. Agent Ops session preview status already says **No messages to load. Raw file preview only.** Insights Period still joins the start and end dates with an em dash.
+
 ## [0.1.3672] - 2026-12-29
 
 ### Changed
