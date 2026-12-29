@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3669] - 2026-12-29
+
+### Changed
+- Agent Ops Detail ready status now says **Detail ready. Enter / Space or “Load into AI Chat” · double-click a row also loads.** It used to join **Detail ready** with an em dash. All themes. Monitors icon title already says **Monitors: 2/3 up. One or more down**. Agent Ops Preview ready already says **Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.** The **AI Chat input not ready** status still joins with an em dash.
+
 ## [0.1.3668] - 2026-12-29
 
 ### Changed

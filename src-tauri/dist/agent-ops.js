@@ -9175,7 +9175,7 @@ function refreshOpsAgentLoadText(opts) {
         setOpsAgentLoadChatVisible(true);
         if (!quiet) {
             showOpsAgentLoadStatus(
-                'Detail ready — Enter / Space or “Load into AI Chat” · double-click a row also loads.',
+                'Detail ready. Enter / Space or “Load into AI Chat” · double-click a row also loads.',
                 true
             );
         }
