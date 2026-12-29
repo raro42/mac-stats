@@ -1,3 +1,16 @@
+## 2026-12-30 ~00:29 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-agent-ops 105d). Night already used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-30; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3674. Insights Period still joined the start and end dates with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3675**: Agent Ops Insights Period says Jul 20 to Nov 26. Discord `/insights` uses the same period span. They used to join the start and end dates with an em dash. Agent Ops session preview status already says No parseable turns. Raw file shown. Data Poster Perplexity filter chips still sit on a currentColor lift. Discord Empty ledger still joins with an em dash.
+- Ratchet keep @ 6f6e7cf; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-30 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (MenteYCapital / AnnoopJoshii already logged). iamtaju_ reply / ManuelZarfl connect / HeinrichNeb reply / edward_terhov reply / Sentients like / rogarmu8 fork reply / Alexander BBQ + Barcelona replies skipped, no send. Following skim selected Siguiendo. skipped timgenieur connect-spam / shreyas poll / Blackfrost spam / ianujvarshney engagement bait / AniC boat ambassador promo. ashxhart local AI, tomreilly pacing, i2cjak rare earth, EHxuban11 LibreYOLO seen. Hour like 5/5, no new like. No send this tick.
+- Next fuel: Data Poster Perplexity filter chips still sit on a currentColor lift. Discord Empty ledger still joins with an em dash. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3673. Cargo.toml is v0.1.3675, two patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-30. CI run 52632997224 failed because the macOS runner was not acquired (capacity). Release run 52633020745 is still in progress (Build Tauri app). Docs-push Release run 52633018151 failed. DMG assets were still empty. Homebrew cask and tap still track v0.1.3649 until the DMG SHA lands.
+
 ## 2026-12-30 ~00:06 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-agent-ops 105d). Night already used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
