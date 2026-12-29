@@ -2,7 +2,7 @@
 
 Overnight Track B (mac-stats product ratchet, window 2026-12-29 20:00 to 2026-12-30 06:00) is still running. Digester was empty. Design review came due on Disk Cleanup. This night used the one design-review slot on Disk Cleanup. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. This tick used the 2026-12-30 layout-daily slot on Data Poster.
 
-GitHub Latest is now v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997224 failed because the macOS runner was not acquired. Release run 52633020745 is still building the Tauri app. The DMG was not on the release yet. Homebrew cask and tap still track v0.1.3649 until the DMG SHA lands.
+GitHub Latest is v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997224 failed because the macOS runner was not acquired. Release run 52633020745 succeeded and the v0.1.3673 DMG is on the release. SHA256 is 4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9. Docs-push Release run 52633018151 failed. Homebrew cask and tap now track v0.1.3673. Cargo.toml is v0.1.3676, three patches ahead of Latest, so the 20-patch gate is not met.
 
 ## Shipped (keep)
 
@@ -18,13 +18,14 @@ GitHub Latest is now v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997
 - **v0.1.3673**: Agent Ops session preview status now says **No parseable turns. Raw file shown.** It used to join **No parseable turns** with an em dash. All themes. Agent Ops session preview status already says **No messages to load. Raw file preview only.** Insights Period still joins the start and end dates with an em dash.
 - **v0.1.3674**: Data Poster Monitors filter chips (All · Up · Down · Slow) now rest on solid CRT **#0b0b10**. They used to sit on a 4% currentColor lift while the Monitors summary, collapsed glance, and attention glances already sat on the solid CRT shell. Hover still uses a soft currentColor lift. Active / Down / Up / Slow status washes stay. Dark / Neon / Futuristic keep their own chip washes. Layout-daily `data-poster`. Data Poster Perplexity filter chips still sit on a 4% currentColor lift.
 - **v0.1.3675**: Agent Ops Insights Period now says **Jul 20 to Nov 26**. Discord `/insights` uses the same period span. They used to join the start and end dates with an em dash. All themes. Agent Ops session preview status already says **No parseable turns. Raw file shown.** Data Poster Perplexity filter chips still sit on a currentColor lift. Discord Empty ledger still joins with an em dash.
+- **v0.1.3676**: Discord `/insights` empty now says **Empty ledger**. No turns in `~/.mac-stats/runs.jsonl` yet. Turns land after Discord or chat. Windowed empties use **Empty ledger**. No turns in the last **N** days. Discord `/instant` · `/direct` · `/lite` empty bodies say **Empty ledger**. Instant turns land after Discord or chat (Direct and Lite use the same period). They used to join **Empty ledger** with an em dash. All themes. Agent Ops Insights Period already says **Jul 20 to Nov 26**. Data Poster Perplexity filter chips still sit on a currentColor lift. Discord Failed runs empty still joins **No failed turns** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:08 for feature-disk-cleanup (138d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3664 the recommended stale surface is feature-agent-ops (Disk Cleanup in polish grace). Feature-disk-cleanup stays stale until a window-only shot lands.
 - Layout daily: due=false on 2026-12-29 (data-poster already marked). After midnight 2026-12-30 layout daily came due again. This tick used the day slot on data-poster. Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after v0.1.3674. Insights Period still joined the start and end dates with an em dash.
+- Fuel latest tick: leftover after v0.1.3675. Discord Empty ledger still joined with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: v0.1.3673 cut at ~00:03 CET. CI run 52632997224 failed (macOS runner not acquired). Release run 52633020745 is still in progress. Docs-push Release run 52633018151 failed. DMG assets were still empty. Homebrew still tracks v0.1.3649.
+- Release: v0.1.3673 cut at ~00:03 CET. CI run 52632997224 failed (macOS runner not acquired). Release run 52633020745 succeeded. Docs-push Release run 52633018151 failed. The v0.1.3673 DMG is on the release. SHA256 is 4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9. Homebrew cask and tap now track v0.1.3673.

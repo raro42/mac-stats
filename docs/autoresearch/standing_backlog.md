@@ -1,3 +1,17 @@
+## 2026-12-30 ~00:53 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-agent-ops 105d). Night already used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-30; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3675. Discord Empty ledger still joined with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3676**: Discord `/insights` empty says Empty ledger. No turns in ~/.mac-stats/runs.jsonl yet. Turns land after Discord or chat. Windowed empties use Empty ledger. No turns in the last N days. Discord `/instant` `/direct` `/lite` empty bodies say Empty ledger. Instant turns land after Discord or chat. They used to join Empty ledger with an em dash. Agent Ops Insights Period already says Jul 20 to Nov 26. Data Poster Perplexity filter chips still sit on a currentColor lift. Discord Failed runs empty still joins No failed turns with an em dash.
+- Ratchet keep @ 96b661c; push (Rust/Discord copy; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-30 + archive.
+- Homebrew: v0.1.3673 DMG is on the release. SHA256 4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9. Cask in this checkout and tap raro42/homebrew-mac-stats now track v0.1.3673. scripts/sync-homebrew-tap.sh still fails SSH publickey; tap updated over HTTPS.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (MenteYCapital / AnnoopJoshii already logged). iamtaju_ reply / ManuelZarfl connect / HeinrichNeb reply / edward_terhov reply / Sentients like / rogarmu8 fork reply / Alexander BBQ + Barcelona replies skipped, no send. Following skim selected Siguiendo. skipped braunprinz job poll / itsvlady trust poll / yacineMTB rage bait / steffdoesthings hour bait / niqudrift AI jobs poll / i2cjak hire joke. ivanfioravanti Engram compress, bnjmn_marie Qwen4 IQ4, shreyas Skydive, kitlangton it's over seen. Hour like 5/5, no new like. No send this tick.
+- Next fuel: Discord Failed runs empty still joins No failed turns with an em dash. Data Poster Perplexity filter chips still sit on a currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3673. Cargo.toml is v0.1.3676, three patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-30. CI run 52632997224 failed because the macOS runner was not acquired (capacity). Release run 52633020745 succeeded. Docs-push Release run 52633018151 failed. The v0.1.3673 DMG is on the release. Homebrew cask and tap now track v0.1.3673.
+
 ## 2026-12-30 ~00:29 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-agent-ops 105d). Night already used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
