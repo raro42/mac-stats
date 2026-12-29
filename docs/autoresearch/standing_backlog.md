@@ -1,3 +1,16 @@
+## 2026-12-29 ~01:29 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 137d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-29; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3651. AI Chat glance titles still joined with an em dash (AI Chat ready click to try a starter / AI Chat has no model click to pick one). Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3652**: AI Chat ready glance title says Ready. Click to focus a starter prompt. Aria says AI Chat ready. Click to try a starter. No-model glance title says Connected. Click to choose an Ollama model. Aria says AI Chat has no model. Click to pick one. Collapsed Monitors glance fallback aria already says Monitors summary. Click to expand. Errors / Continue AI Chat glance titles still join with an em dash.
+- Ratchet keep @ b8ce140; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-29 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (Tom Baker y 11 mas already logged). edward_terhov reply / Sentients like / rogarmu8 fork reply / Alexander BBQ + Barcelona replies skipped, no send. Following skim selected Siguiendo. ShaneMac Picnic promo / Kamil_Sierocki good night skipped. i2cjak Tibo reset joke, staysaasy toddler tents, tlehman presheaf, wojakcodes invoice generator, fedepardog custom infotainment seen. Hour like 3/5, like controls not visible. No new like. No send this tick.
+- Next fuel: Errors / Continue AI Chat glance titles still join with an em dash (AI Chat has 1 failed click to show failed turns / AI Chat has 1 turn click to ask another). Add Monitor title still joins Add Monitor with an em dash. Data Poster Monitors filter chips still sit on a 4% currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3649. Cargo.toml is v0.1.3652, three patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-29. CI run 52404515704 and Release run 52404537064 succeeded. Docs-push Release run 52404533334 failed. DMG is on the release. Homebrew cask and tap track v0.1.3649.
+
 ## 2026-12-29 ~01:06 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 137d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
