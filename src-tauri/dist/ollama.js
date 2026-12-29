@@ -1334,7 +1334,7 @@ function applyChatModelGlanceState() {
       : 'Choose an Ollama model';
     glance.setAttribute(
       'aria-label',
-      model ? `Connected — model ${model}. Click to change.` : 'Connected — choose a model'
+      model ? `Connected. Model ${model}. Click to change.` : 'Connected. Choose a model'
     );
   } else if (status === 'error') {
     glance.classList.remove('is-no-model');

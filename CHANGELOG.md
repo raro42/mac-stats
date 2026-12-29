@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3655] - 2026-12-29
+
+### Changed
+- Model glance aria now says **Connected. Model llama3. Click to change**. No-model aria says **Connected. Choose a model**. They used to join **Connected** with an em dash. All themes. Last error glance aria already says **Last error: ollama timeout. Click to show Errors**. Add Monitor title still joins **Add Monitor** with an em dash.
+
 ## [0.1.3654] - 2026-12-29
 
 ### Changed
