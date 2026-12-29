@@ -249,13 +249,13 @@ pub(super) fn format_channels_insights_line(insights: &RunsInsights) -> String {
 pub fn format_runs_insights_gateway(insights: &RunsInsights) -> String {
     let mut lines = Vec::new();
     if insights.turns == 0 {
-        // Empty ledger — Agent Ops Runs empty parity (drop cold "No turns in … yet").
+        // Empty ledger. Agent Ops Runs empty parity (drop cold "No turns in … yet").
         let empty_msg = match insights.window_days {
             Some(d) => format!(
-                "**Empty ledger** — no turns in `~/.mac-stats/runs.jsonl` for the last **{d}** days."
+                "**Empty ledger**. No turns in `~/.mac-stats/runs.jsonl` for the last **{d}** days."
             ),
             None => {
-                "**Empty ledger** — no turns in `~/.mac-stats/runs.jsonl` yet — turns land after Discord or chat."
+                "**Empty ledger**. No turns in `~/.mac-stats/runs.jsonl` yet. Turns land after Discord or chat."
                     .into()
             }
         };

@@ -497,8 +497,12 @@ mod tests {
     fn lane_runs_and_insights_empty_ledger_parity() {
         let instant = lane_runs_empty_body("Instant", "recent");
         assert!(
-            instant.contains("Empty ledger"),
-            "empty /instant runs must say Empty ledger: {instant}"
+            instant.contains("Empty ledger. Instant turns land after Discord or chat."),
+            "empty /instant runs must say Empty ledger with a period: {instant}"
+        );
+        assert!(
+            !instant.contains("Empty ledger —"),
+            "empty /instant runs must not join Empty ledger with an em dash: {instant}"
         );
         assert!(
             !instant.contains("No instant-lane turns yet"),
@@ -506,8 +510,12 @@ mod tests {
         );
         let direct = lane_runs_empty_body("Direct", "last **7** days");
         assert!(
-            direct.contains("Empty ledger"),
-            "empty /direct runs must say Empty ledger: {direct}"
+            direct.contains("Empty ledger. Direct turns land after Discord or chat."),
+            "empty /direct runs must say Empty ledger with a period: {direct}"
+        );
+        assert!(
+            !direct.contains("Empty ledger —"),
+            "empty /direct runs must not join Empty ledger with an em dash: {direct}"
         );
         assert!(
             !direct.contains("No direct-lane turns yet"),
@@ -518,12 +526,26 @@ mod tests {
         insights_empty.window_days = None;
         let text = format_runs_insights_gateway(&insights_empty);
         assert!(
-            text.contains("Empty ledger"),
-            "empty /insights must say Empty ledger: {text}"
+            text.contains("**Empty ledger**. No turns in `~/.mac-stats/runs.jsonl` yet. Turns land after Discord or chat."),
+            "empty /insights must say Empty ledger with a period: {text}"
+        );
+        assert!(
+            !text.contains("Empty ledger** —"),
+            "empty /insights must not join Empty ledger with an em dash: {text}"
         );
         assert!(
             !text.starts_with("No turns in"),
             "empty /insights must not lead with cold No turns in: {text}"
+        );
+        insights_empty.window_days = Some(7);
+        let windowed = format_runs_insights_gateway(&insights_empty);
+        assert!(
+            windowed.contains("**Empty ledger**. No turns in `~/.mac-stats/runs.jsonl` for the last **7** days."),
+            "windowed empty /insights must say Empty ledger with a period: {windowed}"
+        );
+        assert!(
+            !windowed.contains("Empty ledger** —"),
+            "windowed empty /insights must not join Empty ledger with an em dash: {windowed}"
         );
     }
 

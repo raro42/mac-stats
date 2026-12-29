@@ -38587,7 +38587,7 @@ pub(super) fn collect_lane_runs(lane_want: &str, limit: usize, days: Option<u32>
 pub(crate) fn lane_runs_empty_body(lane_label: &str, window: &str) -> String {
     // Drop cold "No {lane}-lane turns yet".
     format!(
-        "**{lane_label} runs** ({window} · runs.jsonl)\n_Empty ledger — {lane_label} turns land after Discord or chat._"
+        "**{lane_label} runs** ({window} · runs.jsonl)\n_Empty ledger. {lane_label} turns land after Discord or chat._"
     )
 }
 
