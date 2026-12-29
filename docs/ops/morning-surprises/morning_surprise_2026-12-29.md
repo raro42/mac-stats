@@ -18,22 +18,24 @@ Overnight Track B (mac-stats product ratchet, window 2026-12-28 20:00 to 2026-12
 - **v0.1.3650**: Data Poster Monitors summary, collapsed glance, Down/Slow attention glance, and filter-attention glance now rest on solid CRT **#0b0b10**. They used to sit on an 8% currentColor lift while live Monitors rows, the detail shell, and AI Chat glances already sat on the solid CRT shell. Hover still uses a soft currentColor lift. Down / all-up / slowest / filter status washes stay. Dark / Neon / Futuristic keep their own glance washes. Data Poster Monitors filter chips still sit on a 4% currentColor lift. Layout-daily `data-poster`. The collapsed Monitors glance fallback still joins **Monitors summary** with an em dash and **click to expand**.
 - **v0.1.3651**: Collapsed Monitors glance fallback aria now says **Monitors summary. Click to expand**. It used to join **Monitors summary** with an em dash and **click to expand**. All themes. Monitors summary arias already say **Nothing watching yet. Click to add**. Data Poster Monitors filter chips still sit on a 4% currentColor lift.
 - **v0.1.3652**: AI Chat ready glance title now says **Ready. Click to focus a starter prompt**, and the aria says **AI Chat ready. Click to try a starter**. No-model glance title says **Connected. Click to choose an Ollama model**, and the aria says **AI Chat has no model. Click to pick one**. They used to join those lines with an em dash. All themes. Collapsed Monitors glance fallback aria already says **Monitors summary. Click to expand**. Errors / Continue AI Chat glance titles still join with an em dash.
+- **v0.1.3653**: Errors / Continue AI Chat glance titles now say **1 failed turn. Click to show failed turns** and **1 turn. Click to focus the composer**. Arias say **AI Chat has 1 failed turn. Click to show failed turns** and **AI Chat has 1 turn. Click to ask another**. They used to join those lines with an em dash. All themes. AI Chat ready glance title already says **Ready. Click to focus a starter prompt**. Last error glance aria still joins **click to show Errors** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-disk-cleanup (137d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3649 the recommended stale surface is still feature-disk-cleanup until a capture lands, then feature-monitors.
-- Layout daily: due=false on 2026-12-28 (data-poster already marked). After midnight 2026-12-29 layout daily came due on Data Poster and this tick used the day quota.
-- Fuel latest tick: leftover after v0.1.3651. AI Chat glance titles still joined with an em dash (AI Chat ready click to try a starter / AI Chat has no model click to pick one).
+- Layout daily: due=false on 2026-12-28 (data-poster already marked). After midnight 2026-12-29 layout daily came due on Data Poster and this night used the day quota.
+- Fuel latest tick: leftover after v0.1.3652. Errors / Continue AI Chat glance titles still joined with an em dash (AI Chat has 1 failed click to show failed turns / AI Chat has 1 turn click to ask another).
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Linux rack: no /Applications install/kickstart.
-- GitHub Latest is v0.1.3649, cut from v0.1.3624 at delta 25. Cargo.toml is v0.1.3652, three patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-29. CI run 52404515704 and Release run 52404537064 succeeded. Docs-push Release run 52404533334 failed. The v0.1.3649 DMG is on the release. SHA256 is 569af908d7474c0ab7525431cd840ec0c8c5da45b076780806358a0307932c62. Homebrew cask and tap now track v0.1.3649. The ~23:00 flush already stamped 2026-12-28.
-- X: loops already live. 20:07, 20:30, 20:53, 21:17, 21:41, 22:04, 22:27, 22:50, 23:14, 23:37, 00:01, 00:36, 01:06, and 01:29 ticks skimmed Notifications and Following. No new follower this tick (Tom Baker group already logged). Replies skipped, no send. Hour like 3/5. Like controls not visible. No new like. No send.
+- GitHub Latest is v0.1.3649, cut from v0.1.3624 at delta 25. Cargo.toml is v0.1.3653, four patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-29. CI run 52404515704 and Release run 52404537064 succeeded. Docs-push Release run 52404533334 failed. The v0.1.3649 DMG is on the release. SHA256 is 569af908d7474c0ab7525431cd840ec0c8c5da45b076780806358a0307932c62. Homebrew cask and tap now track v0.1.3649. The ~23:00 flush already stamped 2026-12-28.
+- X: loops already live. 20:07, 20:30, 20:53, 21:17, 21:41, 22:04, 22:27, 22:50, 23:14, 23:37, 00:01, 00:36, 01:06, 01:29, and 01:50 ticks skimmed Notifications and Following. No new follower this tick (Tom Baker group already logged). Replies skipped, no send. Hour like 2/5. Like controls not visible. No new like. No send.
 
 ## Next
 
-- Errors / Continue AI Chat glance titles still join with an em dash (AI Chat has 1 failed click to show failed turns / AI Chat has 1 turn click to ask another).
+- Last error glance aria still joins click to show Errors with an em dash.
+- Model glance still joins Connected with an em dash.
 - Add Monitor title still joins Add Monitor with an em dash.
 - Data Poster Monitors filter chips still sit on a 4% currentColor lift.
 - Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift.
