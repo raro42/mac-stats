@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3657] - 2026-12-29
+
+### Changed
+- AI Chat message arias now say **your message. Copy with Enter / Space or c** (assistant uses the same period). They used to join **copy with Enter** with an em dash. All themes. Add Monitor title already says **Add Monitor. ↓ settings list · ↑ close**. Perplexity search result aria still joins **Search result** with an em dash.
+
 ## [0.1.3656] - 2026-12-29
 
 ### Changed

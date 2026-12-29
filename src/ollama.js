@@ -1648,7 +1648,7 @@ function flashChatMessageCopied(el) {
     el._msgCopiedTimer = null;
     el.title = prevTitle || 'Click to copy · ↑↓ / j k to move · Esc clears';
     const role = el.classList.contains('user') ? 'your' : 'assistant';
-    el.setAttribute('aria-label', `${role} message — copy with Enter / Space or c`);
+    el.setAttribute('aria-label', `${role} message. Copy with Enter / Space or c`);
   }, 1600);
 }
 
@@ -1912,7 +1912,7 @@ function decorateChatMessageForCopy(messageDiv, role, plainText) {
   messageDiv.title =
     'Click to copy · focus list then ↑↓ / j k / Home / End · Esc clears';
   const who = role === 'user' ? 'your' : 'assistant';
-  messageDiv.setAttribute('aria-label', `${who} message — copy with Enter / Space or c`);
+  messageDiv.setAttribute('aria-label', `${who} message. Copy with Enter / Space or c`);
 }
 
 /** Last-answer glance under AI Chat — click copies reply (Top Processes / Monitors parity). */
