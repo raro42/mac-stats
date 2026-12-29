@@ -20817,7 +20817,7 @@ function flashLogsLineCopied(el) {
     el._logsCopiedTimer = null;
     if (prevTitle) el.title = prevTitle;
     else el.removeAttribute('title');
-    el.setAttribute('aria-label', 'Log line — Enter / Space or c copies');
+    el.setAttribute('aria-label', 'Log line. Enter / Space or c copies');
   }, 1600);
 }
 
@@ -20956,7 +20956,7 @@ function renderLogsViewerLines(viewer, prefix, text, preferScrollEnd) {
     el.dataset.lineText = raw;
     el.textContent = raw || ' ';
     el.title = 'Enter / Space / c copies · ↑↓ / j k to move · Esc clears';
-    el.setAttribute('aria-label', 'Log line — Enter / Space or c copies');
+    el.setAttribute('aria-label', 'Log line. Enter / Space or c copies');
     frag.appendChild(el);
   }
   viewer.appendChild(frag);

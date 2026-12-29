@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3660] - 2026-12-29
+
+### Changed
+- Debug Log line aria now says **Log line. Enter / Space or c copies**. It used to join **Log line** with an em dash. All themes. Theme HTML first paint for the collapsed AI Chat glance already says **Open AI Chat. Configure Ollama.** Details value copy aria still joins the label with an em dash.
+
 ## [0.1.3659] - 2026-12-29
 
 ### Changed
