@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3659] - 2026-12-29
+
+### Changed
+- Theme HTML first paint for the collapsed AI Chat glance now says **Open AI Chat. Configure Ollama.** The aria says **Ollama is not configured. Click to set the URL**. The turn glance aria says **No turns yet. Scroll to latest**. They used to join **Open AI Chat** / **Not set · configure URL** / **No turns yet** with an em dash. All themes. Perplexity search result aria already says **Search result. Enter / Space opens · c copies URL**. JavaScript already painted those period lines after load.
+
 ## [0.1.3658] - 2026-12-29
 
 ### Changed
