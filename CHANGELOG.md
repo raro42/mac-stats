@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3671] - 2026-12-29
+
+### Changed
+- Agent Ops session load status now says **AI Chat module not ready. Open AI Chat once, then retry.** It used to join **AI Chat module not ready** with an em dash. All themes. Agent Ops load-into-chat status already says **AI Chat input not ready. Open AI Chat once, then retry.** The **No messages to load** status still joins with an em dash.
+
 ## [0.1.3670] - 2026-12-29
 
 ### Changed

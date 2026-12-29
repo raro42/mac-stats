@@ -9618,7 +9618,7 @@ function loadOpsSessionIntoChat() {
         return;
     }
     if (!window.Ollama?.replaceHistory) {
-        showOpsSessionStatus('AI Chat module not ready — open AI Chat once, then retry.', false);
+        showOpsSessionStatus('AI Chat module not ready. Open AI Chat once, then retry.', false);
         console.warn('[Agent Ops] Ollama.replaceHistory unavailable');
         return;
     }
