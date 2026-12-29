@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3656] - 2026-12-29
+
+### Changed
+- Add Monitor title now says **Add Monitor. ↓ settings list · ↑ close**. It used to join **Add Monitor** with an em dash. All themes. Model glance aria already says **Connected. Model llama3. Click to change**. AI Chat message arias still join **copy with Enter** with an em dash.
+
 ## [0.1.3655] - 2026-12-29
 
 ### Changed

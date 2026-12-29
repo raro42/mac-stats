@@ -10301,7 +10301,7 @@ function ensureMonitorAddBtnKeyboard() {
   addBtn.dataset.addBtnKbWired = '1';
   if (!addBtn.hasAttribute('tabindex')) addBtn.tabIndex = 0;
   if (!addBtn.title) {
-    addBtn.title = 'Add Monitor — ↓ settings list · ↑ close';
+    addBtn.title = 'Add Monitor. ↓ settings list · ↑ close';
   }
   addBtn.addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
