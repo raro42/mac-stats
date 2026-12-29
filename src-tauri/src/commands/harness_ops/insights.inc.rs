@@ -217,7 +217,7 @@ pub(super) fn format_period_insights_line(insights: &RunsInsights) -> String {
             format!("Period: **{start}**")
         }
         (Some(start), Some(end)) => {
-            format!("Period: **{start}** — **{end}**")
+            format!("Period: **{start}** to **{end}**")
         }
         _ => "Period: **no dates yet**".into(),
     }

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3675] - 2026-12-30
+
+### Changed
+- Agent Ops Insights Period now says **Jul 20 to Nov 26**. Discord `/insights` uses the same period span. They used to join the start and end dates with an em dash. All themes. Agent Ops session preview status already says **No parseable turns. Raw file shown.** Data Poster Perplexity filter chips still sit on a 4% currentColor lift.
+
 ## [0.1.3674] - 2026-12-30
 
 ### Changed

@@ -5609,7 +5609,7 @@ function formatPeriodInsightsLine(insights) {
     const end = String(insights?.period_end || '').trim();
     if (!start || !end) return 'no dates yet';
     if (start === end) return start;
-    return `${start} — ${end}`;
+    return `${start} to ${end}`;
 }
 
 /** Hermes Platforms leftover — distinct Discord channel_id + busiest share. */

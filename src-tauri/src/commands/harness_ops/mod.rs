@@ -9374,7 +9374,7 @@ mod tests {
         insights.period_start = Some("Jul 20".into());
         insights.period_end = Some("Nov 26".into());
         let line = format_period_insights_line(&insights);
-        assert!(line.contains("Period: **Jul 20** — **Nov 26**"), "got: {line}");
+        assert!(line.contains("Period: **Jul 20** to **Nov 26**"), "got: {line}");
         let text = format_runs_insights_gateway(&insights);
         assert!(text.contains("Period:"), "got: {text}");
         assert!(text.contains("Jul 20"), "got: {text}");
