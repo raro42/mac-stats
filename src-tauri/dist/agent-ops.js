@@ -7189,7 +7189,7 @@ function renderOverviewLive(rows, insights, pressure) {
                 if (matchedRow) markOpsSessionRowSelected(matchedRow);
                 showOpsSessionPreview(msgs, `Live ${source} · ${sessionId}`, r.session_id);
                 showOpsSessionStatus(
-                    'Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.',
+                    'Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.',
                     true
                 );
             } catch (err) {
@@ -7286,7 +7286,7 @@ function renderOverviewKnowledge(files) {
                     opsMemoryLoadText = `Knowledge: ${label}\n\n${loadBody}`;
                     setOpsMemoryLoadChatVisible(true);
                     showOpsMemoryLoadStatus(
-                        'Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.',
+                        'Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.',
                         true
                     );
                 } else {
@@ -7407,7 +7407,7 @@ function renderOverviewRecent(files) {
                     if (matchedRow) markOpsSessionRowSelected(matchedRow);
                     showOpsSessionPreview(msgs, fileTitle === 'None yet' ? '' : f.name, copyId);
                     showOpsSessionStatus(
-                        'Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.',
+                        'Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.',
                         true
                     );
                 } else {
@@ -7459,7 +7459,7 @@ function showOpsSchedulePreview(text, copyValue, loadText) {
     opsScheduleLoadText = q && q !== 'None yet' ? q : null;
     setOpsScheduleLoadChatVisible(!!opsScheduleLoadText);
     if (opsScheduleLoadText) {
-        showOpsScheduleLoadStatus('Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.', true);
+        showOpsScheduleLoadStatus('Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.', true);
     } else {
         showOpsScheduleLoadStatus('', true);
     }
@@ -9733,7 +9733,7 @@ function renderOpsLive(rows) {
                 if (agentOpsWorkPaused()) return;
                 markOpsSessionRowSelected(btn);
                 showOpsSessionPreview(msgs, `Live ${source} · ${sessionId}`, r.session_id);
-                showOpsSessionStatus('Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.', true);
+                showOpsSessionStatus('Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.', true);
             } catch (err) {
                 if (agentOpsWorkPaused()) return;
                 showOpsSessionPreview([], String(err), null);
@@ -9809,7 +9809,7 @@ function renderOpsSessionFiles(files) {
                 if (msgs && msgs.length) {
                     markOpsSessionRowSelected(btn);
                     showOpsSessionPreview(msgs, fileTitle === 'None yet' ? '' : f.name, copyId);
-                    showOpsSessionStatus('Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.', true);
+                    showOpsSessionStatus('Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.', true);
                 } else {
                     markOpsSessionRowSelected(btn);
                     const text = await invoke('read_session_file', { path: f.path });
@@ -9905,7 +9905,7 @@ function renderOpsMemory(files) {
                     opsMemoryLoadText = `Knowledge: ${label}\n\n${loadBody}`;
                     setOpsMemoryLoadChatVisible(true);
                     showOpsMemoryLoadStatus(
-                        'Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.',
+                        'Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.',
                         true
                     );
                 } else {
@@ -10518,7 +10518,7 @@ function showOpsRunPreview(text, requestId, question) {
     opsRunLoadQuestion = q && q !== 'None yet' ? q : null;
     setOpsRunsLoadChatVisible(!!opsRunLoadQuestion);
     if (opsRunLoadQuestion) {
-        showOpsRunLoadStatus('Preview ready — Enter / Space or “Load into AI Chat” · double-click also loads.', true);
+        showOpsRunLoadStatus('Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.', true);
     } else {
         showOpsRunLoadStatus('', true);
     }

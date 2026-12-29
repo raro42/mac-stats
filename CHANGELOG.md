@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3667] - 2026-12-29
+
+### Changed
+- Agent Ops Preview ready status now says **Preview ready. Enter / Space or “Load into AI Chat” · double-click also loads.** It used to join **Preview ready** with an em dash. All themes. Monitors detail note already says **Nothing checked yet. Press Check now. Results stay on this Mac.** The Monitors icon title still joins **one or more down** with an em dash.
+
 ## [0.1.3666] - 2026-12-29
 
 ### Changed
