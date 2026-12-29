@@ -2216,10 +2216,10 @@ function applyChatOfflineAttentionGlanceState() {
         clearModeClasses();
         glance.classList.add('is-ready');
         if (text) text.textContent = 'Chat · Ready · try a starter';
-        glance.title = 'Ready — click to focus a starter prompt';
+        glance.title = 'Ready. Click to focus a starter prompt';
         glance.setAttribute(
           'aria-label',
-          'AI Chat ready — click to try a starter'
+          'AI Chat ready. Click to try a starter'
         );
         return;
       }
@@ -2254,10 +2254,10 @@ function applyChatOfflineAttentionGlanceState() {
     clearModeClasses();
     glance.classList.add('is-no-model');
     if (text) text.textContent = 'Chat · No model · pick one';
-    glance.title = 'Connected — click to choose an Ollama model';
+    glance.title = 'Connected. Click to choose an Ollama model';
     glance.setAttribute(
       'aria-label',
-      'AI Chat has no model — click to pick one'
+      'AI Chat has no model. Click to pick one'
     );
     return;
   }

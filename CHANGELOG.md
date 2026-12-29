@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3652] - 2026-12-29
+
+### Changed
+- AI Chat ready glance title now says **Ready. Click to focus a starter prompt**, and the aria says **AI Chat ready. Click to try a starter**. No-model glance title says **Connected. Click to choose an Ollama model**, and the aria says **AI Chat has no model. Click to pick one**. They used to join those lines with an em dash. All themes. Collapsed Monitors glance fallback aria already says **Monitors summary. Click to expand**. Errors / Continue AI Chat glance titles still join with an em dash.
+
 ## [0.1.3651] - 2026-12-29
 
 ### Changed
