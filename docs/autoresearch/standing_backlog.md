@@ -1,3 +1,16 @@
+## 2026-12-29 ~22:30 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-agent-ops 105d). Night already used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-29; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3669. Agent Ops load-into-chat status still joined AI Chat input not ready with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3670**: Agent Ops load-into-chat status says AI Chat input not ready. Open AI Chat once, then retry. It used to join AI Chat input not ready with an em dash. Agent Ops Detail ready already says Detail ready. Enter / Space or “Load into AI Chat” · double-click a row also loads. The AI Chat module not ready status still joins with an em dash.
+- Ratchet keep @ 18d8d8d; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-30 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (MenteYCapital / AnnoopJoshii already logged). kache y 6 mas post-notif / iamtajuelo_ reply / ManuelZarfl connect / HeinrichNeb reply / edward_terhov reply skipped, no send. Following skim selected Siguiendo. skipped saamongaro signup poll / QadmiriOmar Nemotron break. tomreilly_ai feed take, yacineMTB holiday quiet, ivanfioravanti DeClaude, MarkusDerFreie 2026 work, DhravyaShah NY photo, TomasMann Jensen, jerryjliu openai plan, MDS agent-first seen. Like control not visible. Hour like 2/5, no new like. No send this tick.
+- Next fuel: AI Chat module not ready still joins with an em dash. Data Poster Monitors filter chips still sit on a 4% currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3649. Cargo.toml is v0.1.3670, twenty-one patches ahead of Latest, so the 20-patch gate is met. CI stamp and release stamp are 2026-12-29. A release was already cut today, so the ~23:00 flush cannot cut another until the next local day. CI run 52404515704 and Release run 52404537064 succeeded. Docs-push Release run 52404533334 failed. DMG is on the release. Homebrew cask and tap track v0.1.3649.
+
 ## 2026-12-29 ~22:04 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-agent-ops 105d). Night already used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
