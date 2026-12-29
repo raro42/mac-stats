@@ -13776,7 +13776,7 @@ function flashDetailsValueCopied(el) {
     const title = prevTitle || `Click to copy ${label}`;
     el.title = title;
     el.setAttribute('data-copy-title', title);
-    el.setAttribute('aria-label', `${label} — Enter / Space or c copies`);
+    el.setAttribute('aria-label', `${label}. Enter / Space or c copies`);
   }, 1600);
 }
 
@@ -13850,7 +13850,7 @@ function wireDetailsGridKeyboard(grid) {
     const title = `Click to copy ${label}`;
     el.title = title;
     el.setAttribute('data-copy-title', title);
-    el.setAttribute('aria-label', `${label} — Enter / Space or c copies`);
+    el.setAttribute('aria-label', `${label}. Enter / Space or c copies`);
   });
   syncDetailsValuesTabOrder(grid, null);
 

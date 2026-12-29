@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3661] - 2026-12-29
+
+### Changed
+- Details value copy aria now says **Load. Enter / Space or c copies** (other Details labels use the same period). It used to join the label with an em dash. All themes. Debug Log line aria already says **Log line. Enter / Space or c copies**. Footer version aria still joins App version with an em dash.
+
 ## [0.1.3660] - 2026-12-29
 
 ### Changed
