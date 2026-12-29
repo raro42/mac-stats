@@ -7533,7 +7533,7 @@ function loadOpsScheduleIntoChat() {
     }
     const input = document.getElementById('chat-input');
     if (!input) {
-        showOpsScheduleLoadStatus('AI Chat input not ready — open AI Chat once, then retry.', false);
+        showOpsScheduleLoadStatus('AI Chat input not ready. Open AI Chat once, then retry.', false);
         return;
     }
     input.value = q;
@@ -9267,7 +9267,7 @@ function loadOpsAgentIntoChat() {
     }
     const input = document.getElementById('chat-input');
     if (!input) {
-        showOpsAgentLoadStatus('AI Chat input not ready — open AI Chat once, then retry.', false);
+        showOpsAgentLoadStatus('AI Chat input not ready. Open AI Chat once, then retry.', false);
         return;
     }
     input.value = q;
@@ -9456,7 +9456,7 @@ function loadOpsMemoryIntoChat() {
     }
     const input = document.getElementById('chat-input');
     if (!input) {
-        showOpsMemoryLoadStatus('AI Chat input not ready — open AI Chat once, then retry.', false);
+        showOpsMemoryLoadStatus('AI Chat input not ready. Open AI Chat once, then retry.', false);
         return;
     }
     input.value = q;
@@ -10098,7 +10098,7 @@ function loadOpsRunIntoChat() {
     }
     const input = document.getElementById('chat-input');
     if (!input) {
-        showOpsRunLoadStatus('AI Chat input not ready — open AI Chat once, then retry.', false);
+        showOpsRunLoadStatus('AI Chat input not ready. Open AI Chat once, then retry.', false);
         return;
     }
     input.value = q;
