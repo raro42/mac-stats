@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3651] - 2026-12-29
+
+### Changed
+- Collapsed Monitors glance fallback aria now says **Monitors summary. Click to expand**. It used to join **Monitors summary** with an em dash and **click to expand**. All themes. Monitors summary arias already say **Nothing watching yet. Click to add**. Data Poster Monitors filter chips still sit on a 4% currentColor lift.
+
 ## [0.1.3650] - 2026-12-29
 
 ### Changed

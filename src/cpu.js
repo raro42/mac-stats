@@ -8951,7 +8951,7 @@ function syncMonitorsCollapsedGlance() {
   const aria = summary?.getAttribute('aria-label');
   glance.setAttribute(
     'aria-label',
-    `${aria || 'Monitors summary — click to expand'} · ↑ Monitors icon · ↓ footer`
+    `${aria || 'Monitors summary. Click to expand'} · ↑ Monitors icon · ↓ footer`
   );
 }
 
