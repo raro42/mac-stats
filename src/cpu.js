@@ -23431,7 +23431,7 @@ async function refreshDiskCleanupPanel(opts) {
             ? '↑↓ / j k · PgUp/PgDn select · click path / c copies · Space toggle enable · R toggle recurse · Esc clears'
             : '↑↓ / j k · PgUp/PgDn select · click path / c copies · Space toggle enable · R toggle recurse · Delete removes custom · Esc clears';
           const pathBtn = pathEsc
-            ? `<button type="button" class="disk-cleanup-scope-path" data-copy-path="${pathEsc}" title="Click to copy path">${pathEsc}</button>`
+            ? `<button type="button" class="disk-cleanup-scope-path" data-copy-path="${pathEsc}" title="${pathEsc}. Click to copy">${pathEsc}</button>`
             : '';
           return `<div class="disk-cleanup-scope-row${s.enabled ? '' : ' is-disabled'}" data-scope-idx="${idx}" data-copy-path="${pathEsc}" role="option" title="${rowTitle}">
             <input type="checkbox" data-scope-enabled="${idx}" ${s.enabled ? 'checked' : ''} aria-label="Enable ${escapeDiskHtml(scopeLabel)}" />
@@ -23478,7 +23478,7 @@ async function refreshDiskCleanupPanel(opts) {
             ? '↑↓ / j k · PgUp/PgDn select · click path / c copies · Enter / Space Clean now · Esc clears'
             : '↑↓ / j k · PgUp/PgDn select · click path / c copies · Enter / Space focuses Clean now · Esc clears';
           const pathBtn = pathEsc
-            ? `<button type="button" class="disk-cleanup-item-path" data-copy-path="${pathEsc}" title="Click to copy path">${pathEsc}</button>`
+            ? `<button type="button" class="disk-cleanup-item-path" data-copy-path="${pathEsc}" title="${pathEsc}. Click to copy">${pathEsc}</button>`
             : '';
           const catIdEsc = escapeDiskHtml(String(c.id || ''));
           return `<li class="disk-cleanup-item${has ? ' has-reclaim' : ''}${isBig ? ' is-big' : ''}" role="option" data-item-idx="${idx}" data-cat-id="${catIdEsc}" data-reclaim-bytes="${bytes}" data-copy-path="${pathEsc}" title="${title}">
@@ -23755,7 +23755,7 @@ function requestDiskCleanupPathCopyFlash(path) {
         el.classList.remove('is-just-saved');
         const idle = el.getAttribute('data-copy-path') || '';
         el.textContent = idle;
-        el.title = 'Click to copy path';
+        el.title = idle ? `${idle}. Click to copy` : 'Click to copy';
         el._saveFlashOriginalLabel = null;
       });
   }, 1600);

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3664] - 2026-12-29
+
+### Changed
+- Disk Cleanup scope and category path hover now says **~/Library/Caches/foo. Click to copy** (the live path, then the period). It used to say **Click to copy path**. All themes. Debug Log path hint title already says **path. Click to copy**. Perplexity / Debug Log empty-state fallbacks still join **Nothing here yet** with an em dash.
+
 ## [0.1.3663] - 2026-12-29
 
 ### Changed
