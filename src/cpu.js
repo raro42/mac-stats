@@ -17937,7 +17937,7 @@ function flashPerplexityResultCopied(el) {
     const url = el.dataset.url || '';
     el.setAttribute(
       'aria-label',
-      url ? `Search result — Enter / Space opens · c copies URL` : 'Search result'
+      url ? `Search result. Enter / Space opens · c copies URL` : 'Search result'
     );
   }, 1600);
 }
@@ -18189,7 +18189,7 @@ function decoratePerplexityResultItems(resultsEl) {
     el.title = 'Enter / Space opens · c copies URL · ↑↓ / j k to move · Esc clears';
     const url = el.dataset.url || el.querySelector?.('a')?.href || '';
     if (url && !el.dataset.url) el.dataset.url = url;
-    el.setAttribute('aria-label', 'Search result — Enter / Space opens · c copies URL');
+    el.setAttribute('aria-label', 'Search result. Enter / Space opens · c copies URL');
   });
   syncPerplexityResultsTabOrder(resultsEl);
 }
@@ -19786,7 +19786,7 @@ function initPerplexitySection() {
           const itemClasses = ['perplexity-result-item'];
           if (snippetHtml) itemClasses.push('has-snippet');
           if (i < PERPLEXITY_TOP_N) itemClasses.push('is-top');
-          return '<article class="' + itemClasses.join(' ') + '" role="option" tabindex="-1" aria-selected="false" data-url="' + url + '" title="Enter / Space opens · c copies URL · ↑↓ / j k to move · Esc clears" aria-label="Search result — Enter / Space opens · c copies URL">' +
+          return '<article class="' + itemClasses.join(' ') + '" role="option" tabindex="-1" aria-selected="false" data-url="' + url + '" title="Enter / Space opens · c copies URL · ↑↓ / j k to move · Esc clears" aria-label="Search result. Enter / Space opens · c copies URL">' +
             '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + title + '</a>' +
             (meta ? '<div class="perplexity-result-meta">' + esc(meta) + '</div>' : '') +
             snippetHtml +

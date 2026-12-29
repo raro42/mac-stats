@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3658] - 2026-12-29
+
+### Changed
+- Perplexity search result aria now says **Search result. Enter / Space opens · c copies URL**. It used to join **Search result** with an em dash. All themes. AI Chat message arias already say **your message. Copy with Enter / Space or c**. Theme HTML first paint still joins **Open AI Chat** / **Not set** / **No turns yet** with an em dash.
+
 ## [0.1.3657] - 2026-12-29
 
 ### Changed
