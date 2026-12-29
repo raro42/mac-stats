@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3674] - 2026-12-30
+
+### Changed
+- Data Poster Monitors filter chips (All · Up · Down · Slow) now rest on solid CRT **#0b0b10**. They used to sit on a 4% currentColor lift while the Monitors summary, collapsed glance, and attention glances already sat on the solid CRT shell. Hover still uses a soft currentColor lift. Active / Down / Up / Slow status washes stay. Dark / Neon / Futuristic keep their own chip washes. Data Poster Perplexity filter chips still sit on a 4% currentColor lift.
+
 ## [0.1.3673] - 2026-12-29
 
 ### Changed

@@ -1305,7 +1305,15 @@ body.theme-dark .chat-filter-chip.is-active {
  * #0b0b10. Catch up to chat-filter-chip. Design-review fuel (feature-monitors
  * / feature-ai-chat adjacent) + standing P2 #14.
  */
-body.theme-data-poster .monitors-filter-chip,
+/* Resting Data Poster Monitors chips sit on solid CRT #0b0b10 so they match
+ * the summary / glances. Dark Monitors chips keep the 8% lift. Later Data
+ * Poster chip remaps still win for type / hover / status. */
+body.theme-data-poster .monitors-filter-chip {
+  border-color: color-mix(in srgb, currentColor 18%, #0b0b10);
+  background: #0b0b10;
+  /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-data-poster .perplexity-filter-chip,
 body.theme-dark .monitors-filter-chip,
 body.theme-dark .perplexity-filter-chip,
@@ -18725,10 +18733,13 @@ body.theme-data-poster .monitors-filter-attention-glance.is-slow-filter {
  * slab on the opaque shell `#0b0b10`. Catch up to chat-filter-chip opaque remaps.
  * Design-review fuel (feature-monitors) + standing P2 #14. Summary / attention
  * opaque in v0.1.2262.
+ * Resting chips were a 4% currentColor lift while summary / glances already
+ * sit on solid CRT #0b0b10. Hover still uses a soft currentColor lift.
+ * Active / Down / Up / Slow status washes stay.
  */
 body.theme-data-poster .monitors-filter-chip {
   border-color: color-mix(in srgb, currentColor 14%, #0b0b10);
-  background: color-mix(in srgb, currentColor 4%, #0b0b10);
+  background: #0b0b10;
   color: color-mix(in srgb, #ffffff 77%, #0b0b10);
 }
 body.theme-data-poster .monitors-filter-chip:hover {
