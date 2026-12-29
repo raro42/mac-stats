@@ -5,10 +5,15 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3666] - 2026-12-29
+
+### Changed
+- Monitors detail note now says **Nothing checked yet. Press Check now. Results stay on this Mac.** It used to join **Nothing checked yet** with an em dash. All themes. Perplexity and Debug Log empty-state fallbacks already say **Nothing here yet. Search the web**. The Agent Ops Preview ready status still joins with an em dash.
+
 ## [0.1.3665] - 2026-12-29
 
 ### Changed
-- Perplexity and Debug Log empty-state fallbacks now say **Nothing here yet. Search the web** and **Nothing here yet. Loads when you open Debug Log**. They used to keep an em dash copy so old first paint could rewrite. All themes. Disk Cleanup scope and category path hover already says **~/Library/Caches/foo. Click to copy**. Monitors detail still says **Nothing checked yet. Press Check now** with an em dash in the live note.
+- Perplexity and Debug Log empty-state fallbacks now say **Nothing here yet. Search the web** and **Nothing here yet. Loads when you open Debug Log**. They used to keep an em dash copy so old first paint could rewrite. All themes. Disk Cleanup scope and category path hover already says **~/Library/Caches/foo. Click to copy**. Monitors detail now says **Nothing checked yet. Press Check now. Results stay on this Mac.**
 
 ## [0.1.3664] - 2026-12-29
 

@@ -10757,7 +10757,7 @@ function fillMonitorDetail(detail, monitorId, monitorUrl, status) {
     const note = document.createElement('div');
     note.className = 'monitor-detail-note';
     // Layout-daily leftover after Nothing watching (v0.1.3144) — drop cold "No local check history…".
-    note.textContent = 'Nothing checked yet — press Check now; results stay on this Mac.';
+    note.textContent = 'Nothing checked yet. Press Check now. Results stay on this Mac.';
     detail.appendChild(note);
   }
 
