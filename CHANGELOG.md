@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3662] - 2026-12-29
+
+### Changed
+- Footer version aria now says **App version. Open changelog**. It used to join **App version** with an em dash. All themes. Details value copy aria already says **Load. Enter / Space or c copies**. Data Poster Monitors filter chips still sit on a 4% currentColor lift.
+
 ## [0.1.3661] - 2026-12-29
 
 ### Changed

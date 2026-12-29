@@ -25756,7 +25756,7 @@ function ensureFooterToolbarKeyboard() {
     if (!version.hasAttribute('tabindex')) version.tabIndex = 0;
     if (!version.getAttribute('role')) version.setAttribute('role', 'button');
     if (!version.getAttribute('aria-label')) {
-      version.setAttribute('aria-label', 'App version — open changelog');
+      version.setAttribute('aria-label', 'App version. Open changelog');
     }
     if (version.dataset.footerVersionKbWired !== '1') {
       version.dataset.footerVersionKbWired = '1';
