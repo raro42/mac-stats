@@ -1,3 +1,16 @@
+## 2026-12-29 ~05:45 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-disk-cleanup 137d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-29; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3662. Debug Log path hint title still joined click to copy with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3663**: Debug Log path hint title says path. Click to copy. Footer version aria already says App version. Open changelog. Perplexity / Debug Log empty-state fallbacks still join Nothing here yet with an em dash.
+- Ratchet keep @ aadc216; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-29 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (AnnoopJoshii / Tom Baker y 11 mas / AprilSmith97e2p / TON_Vibes already logged). edward_terhov reply / Sentients like / rogarmu8 fork reply / Alexander BBQ + Barcelona replies skipped, no send. Following skim selected Siguiendo. wavefnx Claude spyware, addyosmani Claude Desktop, dimfeld coding agents, adityamitrax DR climb, tomidelu bait, Hawrahanif coding question seen. Hour like 3/5, like controls not visible. No new like. No send this tick.
+- Next fuel: Perplexity / Debug Log empty-state fallbacks still join Nothing here yet with an em dash. Data Poster Monitors filter chips still sit on a 4% currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3649. Cargo.toml is v0.1.3663, fourteen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-29. CI run 52404515704 and Release run 52404537064 succeeded. Docs-push Release run 52404533334 failed. DMG is on the release. Homebrew cask and tap track v0.1.3649.
+
 ## 2026-12-29 ~05:22 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-disk-cleanup 137d). Night already used the design-review slot at ~20:07 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
