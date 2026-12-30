@@ -962,6 +962,26 @@ mod tests {
             logs_src.contains("**{label}**. _No frequency reading right now. Open the CPU window._"),
             "p-core / e-core idle source must say No frequency reading with a period"
         );
+        let bat_idle = format_strip_chip_gateway(StripChipAsk::Battery);
+        assert!(
+            !bat_idle.contains("no battery reading —")
+                && !bat_idle.contains("**Bat** — _no battery"),
+            "bat idle must not join no battery reading with an em dash: {bat_idle}"
+        );
+        if bat_idle.contains("no battery reading") || bat_idle.contains("No battery reading") {
+            assert!(
+                bat_idle.contains("No battery reading on this Mac right now."),
+                "bat idle must say No battery reading with a period: {bat_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Bat** — _no battery reading"),
+            "bat idle source must not join no battery reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Bat**. _No battery reading on this Mac right now._"),
+            "bat idle source must say No battery reading with a period"
+        );
     }
 
     #[test]

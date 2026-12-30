@@ -4885,7 +4885,7 @@ pub fn format_strip_chip_gateway(ask: StripChipAsk) -> String {
     match ask {
         StripChipAsk::Battery => {
             if !d.has_battery || d.battery_level < 0.0 {
-                return "**Bat** — _no battery reading on this Mac right now._".to_string();
+                return "**Bat**. _No battery reading on this Mac right now._".to_string();
             }
             let bat_hot = d.battery_level <= OPS_STRIP_BAT_LOW_PCT && !d.is_charging;
             let charge = if d.is_charging { " · charging" } else { "" };
