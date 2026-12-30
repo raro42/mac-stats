@@ -892,7 +892,7 @@ pub fn format_schedules_gateway(filter: SchedulesListFilter) -> String {
         SchedulesListFilter::Jobs => {
             if jobs.is_empty() {
                 lines.push(
-                    "_Quiet board — add a job under Agent Ops · Schedules._".to_string(),
+                    "_Quiet board. Add a job under Agent Ops · Schedules._".to_string(),
                 );
             } else {
                 for j in jobs.iter().take(MAX_ROWS) {
