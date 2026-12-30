@@ -1,3 +1,18 @@
+## 2026-12-31 ~00:34 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 138d). Night already used the design-review slot at ~20:08 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-31; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3700. Discord P-core / E-core idle still joined no frequency reading with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3701**: Discord P-core / E-core idle says P-core. No frequency reading right now. Open the CPU window. E-core uses the same period. They used to join no frequency reading with an em dash. Discord Freq idle already says Freq. No frequency reading right now. Open the CPU window. Discord Bat idle still joins no battery reading with an em dash.
+- Ratchet keep @ 5bda564; push (Rust/Discord copy; Linux rack no /Applications install/kickstart).
+- Homebrew: v0.1.3700 DMG is on the release. SHA256 6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985. Cask in this checkout and tap raro42/homebrew-mac-stats now track v0.1.3700 (tap commit d1bf9ae). scripts/sync-homebrew-tap.sh still fails SSH publickey; tap updated over HTTPS.
+- Morning surprise: refresh 2026-12-31 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (kmxillo / IngIndexado / ZaharaRoseee / InfraScaler / imadriienne / Angelanic_ai / JohnTordsen / miquelmunozz / Dataphil3 already logged; grouped Daniel Camacho y 13 más still top). Tord / Rushi / Miquel / Angela / Tidelines replies and likes skipped, no send. Following skim selected Siguiendo. skipped Tillpad agent-workspace promo / jesperda03 profile-view ask / nickfthedev Mac clip. 12lijonathan 200k coding session seen. Hour like 5/5, no new like. No send this tick.
+- Next fuel: Discord Bat idle still joins no battery reading with an em dash. Discord Power idle still joins no power reading with an em dash. Dark / Neon / Futuristic Perplexity filter chips still sit on an 8% currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3700. Cargo.toml is v0.1.3701, one patch ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-31. CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 DMG is on the release. Homebrew cask and tap now track v0.1.3700.
+
+
 ## 2026-12-31 ~00:08 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 138d). Night already used the design-review slot at ~20:08 on Agent Ops. Mac 192.168.2.20 still unreachable.
