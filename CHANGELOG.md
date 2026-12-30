@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3697] - 2026-12-30
+
+### Changed
+- Discord Top GPU idle now says **Top GPU. No process is using the GPU right now.** It used to join **no process is using the GPU** with an em dash. All themes. Discord Top GPU empty already says **Top GPU. Nothing here yet. Open the CPU window so Top Processes can fill in.** Discord Freq idle still joins **no frequency reading** with an em dash.
+
 ## [0.1.3696] - 2026-12-30
 
 ### Changed

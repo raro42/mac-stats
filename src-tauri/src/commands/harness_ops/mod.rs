@@ -864,6 +864,27 @@ mod tests {
             ),
             "top GPU empty source must say Nothing here yet with a period"
         );
+        assert!(
+            !top_gpu.contains("no process is using the GPU —")
+                && !top_gpu.contains("**Top GPU** — _no process"),
+            "top GPU idle must not join no process is using the GPU with an em dash: {top_gpu}"
+        );
+        if top_gpu.contains("no process is using the GPU")
+            || top_gpu.contains("No process is using the GPU")
+        {
+            assert!(
+                top_gpu.contains("No process is using the GPU right now."),
+                "top GPU idle must say No process is using the GPU with a period: {top_gpu}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Top GPU** — _no process is using the GPU"),
+            "top GPU idle source must not join no process is using the GPU with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Top GPU**. _No process is using the GPU right now._"),
+            "top GPU idle source must say No process is using the GPU with a period"
+        );
     }
 
     #[test]
