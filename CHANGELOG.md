@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3681] - 2026-12-30
+
+### Changed
+- Discord `/schedules` All empty now says **Quiet board · Empty tray. Add a job under Agent Ops · Schedules.** It used to join **Empty tray** with an em dash. All themes. Discord `/schedules deliveries` empty already says **Empty tray. Quiet until a schedule runs with a Discord channel ID.** Data Poster Perplexity filter chips still sit on a currentColor lift.
+
 ## [0.1.3680] - 2026-12-30
 
 ### Changed

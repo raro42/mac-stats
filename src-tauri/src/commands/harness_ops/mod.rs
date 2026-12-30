@@ -617,6 +617,19 @@ mod tests {
                 "schedules deliveries empty must say Empty tray with a period: {schedules_deliveries}"
             );
         }
+        let schedules_all = format_schedules_gateway(SchedulesListFilter::All);
+        assert!(
+            !schedules_all.contains("Empty tray —"),
+            "schedules All empty must not join Empty tray with an em dash: {schedules_all}"
+        );
+        if schedules_all.contains("Quiet board · Empty tray") {
+            assert!(
+                schedules_all.contains(
+                    "Quiet board · Empty tray. Add a job under Agent Ops · Schedules."
+                ),
+                "schedules All empty must say Empty tray with a period: {schedules_all}"
+            );
+        }
     }
 
     #[test]

@@ -856,7 +856,7 @@ pub fn format_schedules_gateway(filter: SchedulesListFilter) -> String {
             if jobs_n == 0 && del_n == 0 {
                 // Quiet board + Empty tray — Agent Ops UI empty parity (drop cold "No schedules…").
                 lines.push(
-                    "_Quiet board · Empty tray — add a job under Agent Ops · Schedules._"
+                    "_Quiet board · Empty tray. Add a job under Agent Ops · Schedules._"
                         .to_string(),
                 );
             } else {
