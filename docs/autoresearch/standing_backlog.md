@@ -1,3 +1,16 @@
+## 2026-12-30 ~20:08 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-agent-ops 106d). This night used the design-review slot at ~20:08 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-30; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: design review on Agent Ops. Collapsed glance hover, when Discord is Ready, still said Show Agent Ops Discord gateway. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3690**: Agent Ops collapsed glance hover, when Discord is Ready, says Open Agent Ops. Discord gateway. It used to say Show Agent Ops Discord gateway. Ready collapsed glance aria already says the live glance line, then Click to expand and preview. Offline collapsed glance hover already says Open Agent Ops. Discord is offline. Collapsed glance hover when Discord is empty still says Show Agent Ops.
+- Ratchet keep @ d6a3b9b; push (UI; Linux rack no /Applications install/kickstart). Marked feature-agent-ops polish grace. Feature stays stale until a window-only shot lands.
+- Morning surprise: start 2026-12-31 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, new follower jesperda03 logged (peregarcia_ia / AnilP333 / Tavio_Lawrence / lemonDefi1 / ColleenMBrady already logged). Yashu / Jesper / AnilP / Niko / Pere / Mabon replies and likes skipped, no send. Following skim selected Siguiendo. skipped alxshp pgterm promo / alxshp Postgres 19 recap / embedsys SPI interview. YevMur T3 Code App Store, AnilP333 SPI decoder already liked last tick. Hour like 5/5, no new like. No send this tick.
+- Next fuel: Agent Ops collapsed glance hover when Discord is empty still says Show Agent Ops. Discord `/logs warn` empty still joins Nothing here yet with an em dash. Data Poster Perplexity filter chips still sit on a currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3673. Cargo.toml is v0.1.3690, seventeen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-30. CI run 52632997224 failed because the macOS runner was not acquired (capacity). Release run 52633020745 succeeded. Docs-push Release run 52633018151 failed. The v0.1.3673 DMG is on the release. Homebrew cask and tap now track v0.1.3673.
+
 ## 2026-12-30 ~05:58 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-agent-ops 105d). Night already used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
