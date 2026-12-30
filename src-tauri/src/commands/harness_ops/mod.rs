@@ -734,6 +734,25 @@ mod tests {
             ),
             "logs empty source must say Nothing in the log tail yet with a period"
         );
+        let logs_error = format_debug_log_gateway(DebugLogListFilter::Error);
+        assert!(
+            !logs_error.contains("Nothing here yet —"),
+            "logs error empty must not join Nothing here yet with an em dash: {logs_error}"
+        );
+        if logs_error.contains("Nothing here yet") {
+            assert!(
+                logs_error.contains("Nothing here yet. No ERROR lines in this tail."),
+                "logs error empty must say Nothing here yet with a period: {logs_error}"
+            );
+        }
+        assert!(
+            !logs_src.contains("Nothing here yet — no ERROR lines"),
+            "logs error empty source must not join Nothing here yet with an em dash"
+        );
+        assert!(
+            logs_src.contains("Nothing here yet. No ERROR lines in this tail."),
+            "logs error empty source must say Nothing here yet with a period"
+        );
     }
 
     #[test]
