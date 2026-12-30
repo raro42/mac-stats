@@ -1,3 +1,16 @@
+## 2026-12-30 ~20:32 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 138d). Night already used the design-review slot at ~20:08 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-30; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3690. Agent Ops collapsed glance hover when Discord is empty still said Show Agent Ops. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3691**: Agent Ops collapsed glance hover, when Discord is empty, says Open Agent Ops. It used to say Show Agent Ops. Ready collapsed glance hover already says Open Agent Ops. Discord gateway. Offline collapsed glance hover already says Open Agent Ops. Discord is offline. Empty collapsed glance aria already says the live glance line, then Click to expand Agent Ops.
+- Ratchet keep @ 117ad01; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-31 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (jesperda03 / peregarcia_ia / AnilP333 / Tavio_Lawrence / lemonDefi1 already logged). Yashu / Jesper / AnilP / Niko / Pere / Mabon replies and likes skipped, no send. Following skim selected Siguiendo. skipped jesperda03 follow-count question / TomBaker Anthropic complaint / ThomasODuffy Opus consent / steffdoesthings AI twin poll / YashHustle macOS vs Linux. Igor T 400k LoC game and awesomekling Ladybird Windows already liked last tick. Hour like 5/5, no new like. No send this tick.
+- Next fuel: Discord `/logs warn` empty still joins Nothing here yet with an em dash. Data Poster Perplexity filter chips still sit on a currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3673. Cargo.toml is v0.1.3691, eighteen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-30. CI run 52632997224 failed because the macOS runner was not acquired (capacity). Release run 52633020745 succeeded. Docs-push Release run 52633018151 failed. The v0.1.3673 DMG is on the release. Homebrew cask and tap now track v0.1.3673.
+
 ## 2026-12-30 ~20:08 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-agent-ops 106d). This night used the design-review slot at ~20:08 on Agent Ops. Mac 192.168.2.20 still unreachable.

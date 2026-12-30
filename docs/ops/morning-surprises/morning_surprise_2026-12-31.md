@@ -2,18 +2,19 @@
 
 Overnight Track B (mac-stats product ratchet, window 2026-12-30 20:00 to 2026-12-31 06:00) is still running. Digester was empty. Design review came due on Agent Ops. This night used the one design-review slot on Agent Ops. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily stays used for 2026-12-30 on Data Poster.
 
-GitHub Latest is v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997224 failed because the macOS runner was not acquired. Release run 52633020745 succeeded and the v0.1.3673 DMG is on the release. SHA256 is 4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9. Docs-push Release run 52633018151 failed. Homebrew cask and tap now track v0.1.3673. Cargo.toml is v0.1.3690, seventeen patches ahead of Latest, so the 20-patch gate is not met.
+GitHub Latest is v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997224 failed because the macOS runner was not acquired. Release run 52633020745 succeeded and the v0.1.3673 DMG is on the release. SHA256 is 4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9. Docs-push Release run 52633018151 failed. Homebrew cask and tap now track v0.1.3673. Cargo.toml is v0.1.3691, eighteen patches ahead of Latest, so the 20-patch gate is not met.
 
 ## Shipped (keep)
 
-- **v0.1.3690**: Agent Ops collapsed glance hover, when Discord is Ready, now says **Open Agent Ops. Discord gateway**. It used to say **Show Agent Ops Discord gateway**. The Ready collapsed glance aria already says the live glance line, then **Click to expand and preview**. Offline collapsed glance hover already says **Open Agent Ops. Discord is offline**. All themes. Design-review `feature-agent-ops`. Collapsed glance hover when Discord is empty still says **Show Agent Ops**.
+- **v0.1.3690**: Agent Ops collapsed glance hover, when Discord is Ready, now says **Open Agent Ops. Discord gateway**. It used to say **Show Agent Ops Discord gateway**. The Ready collapsed glance aria already says the live glance line, then **Click to expand and preview**. Offline collapsed glance hover already says **Open Agent Ops. Discord is offline**. All themes. Design-review `feature-agent-ops`.
+- **v0.1.3691**: Agent Ops collapsed glance hover, when Discord is empty, now says **Open Agent Ops.** It used to say **Show Agent Ops**. Ready collapsed glance hover already says **Open Agent Ops. Discord gateway**. Offline collapsed glance hover already says **Open Agent Ops. Discord is offline**. Empty collapsed glance aria already says the live glance line, then **Click to expand Agent Ops**. All themes. Discord `/logs warn` empty still joins **Nothing here yet** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~20:08 for feature-agent-ops (106d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. Feature-agent-ops stays stale until a window-only shot lands.
+- Design review: due=true at ~20:08 for feature-agent-ops (106d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. Feature-agent-ops stays stale until a window-only shot lands. At ~20:32 design review recommended feature-ai-chat (138d).
 - Layout daily: due=false on 2026-12-30 (data-poster already marked). Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: design review on Agent Ops. Collapsed glance hover, when Discord is Ready, still said **Show Agent Ops Discord gateway**.
+- Fuel latest tick: leftover after v0.1.3690. Collapsed glance hover when Discord is empty still said **Show Agent Ops**.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3673. Cargo.toml is v0.1.3690, seventeen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-30.
+- Release: GitHub Latest is v0.1.3673. Cargo.toml is v0.1.3691, eighteen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-30.
