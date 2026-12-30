@@ -885,6 +885,28 @@ mod tests {
             logs_src.contains("**Top GPU**. _No process is using the GPU right now._"),
             "top GPU idle source must say No process is using the GPU with a period"
         );
+        let freq_idle = format_ring_chip_gateway(RingChipAsk::Freq);
+        assert!(
+            !freq_idle.contains("no frequency reading —")
+                && !freq_idle.contains("**Freq** — _no frequency"),
+            "freq idle must not join no frequency reading with an em dash: {freq_idle}"
+        );
+        if freq_idle.contains("no frequency reading")
+            || freq_idle.contains("No frequency reading")
+        {
+            assert!(
+                freq_idle.contains("No frequency reading right now. Open the CPU window."),
+                "freq idle must say No frequency reading with a period: {freq_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Freq** — _no frequency reading"),
+            "freq idle source must not join no frequency reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Freq**. _No frequency reading right now. Open the CPU window._"),
+            "freq idle source must say No frequency reading with a period"
+        );
     }
 
     #[test]

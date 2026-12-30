@@ -3737,7 +3737,7 @@ pub fn format_ring_chip_gateway(ask: RingChipAsk) -> String {
         }
         RingChipAsk::Freq => {
             if d.frequency <= 0.0 {
-                return "**Freq** — _no frequency reading right now (open the CPU window)._"
+                return "**Freq**. _No frequency reading right now. Open the CPU window._"
                     .to_string();
             }
             let hot_mark = if ring_freq_is_hot(d.frequency) {
