@@ -2,7 +2,7 @@
 
 Overnight Track B (mac-stats product ratchet, window 2026-12-29 20:00 to 2026-12-30 06:00) is still running. Digester was empty. Design review came due on Disk Cleanup. This night used the one design-review slot on Disk Cleanup. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. This tick used the 2026-12-30 layout-daily slot on Data Poster.
 
-GitHub Latest is v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997224 failed because the macOS runner was not acquired. Release run 52633020745 succeeded and the v0.1.3673 DMG is on the release. SHA256 is 4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9. Docs-push Release run 52633018151 failed. Homebrew cask and tap now track v0.1.3673. Cargo.toml is v0.1.3679, six patches ahead of Latest, so the 20-patch gate is not met.
+GitHub Latest is v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997224 failed because the macOS runner was not acquired. Release run 52633020745 succeeded and the v0.1.3673 DMG is on the release. SHA256 is 4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9. Docs-push Release run 52633018151 failed. Homebrew cask and tap now track v0.1.3673. Cargo.toml is v0.1.3680, seven patches ahead of Latest, so the 20-patch gate is not met.
 
 ## Shipped (keep)
 
@@ -22,13 +22,14 @@ GitHub Latest is v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997224 
 - **v0.1.3677**: Discord `/failed` empty now says **No failed turns. All clear.** It used to join **No failed turns** with an em dash. All themes. Discord `/insights` empty already says **Empty ledger**. No turns in `~/.mac-stats/runs.jsonl` yet. Turns land after Discord or chat. Data Poster Perplexity filter chips still sit on a currentColor lift. Discord Slow runs empty still joins **No slow turns** with an em dash.
 - **v0.1.3678**: Discord `/slow` empty now says **No slow turns. All under threshold.** It used to join **No slow turns** with an em dash. All themes. Discord `/failed` empty already says **No failed turns. All clear.** Data Poster Perplexity filter chips still sit on a currentColor lift. Discord Deliveries empty still joins **nothing recorded yet** with an em dash.
 - **v0.1.3679**: Discord last-delivery empty now says **nothing recorded yet. Fired jobs that post to Discord show up here.** It used to join **nothing recorded yet** with an em dash. All themes. Discord `/slow` empty already says **No slow turns. All under threshold.** Data Poster Perplexity filter chips still sit on a currentColor lift. Discord `/schedules deliveries` Empty tray still joins with an em dash.
+- **v0.1.3680**: Discord `/schedules deliveries` empty now says **Empty tray. Quiet until a schedule runs with a Discord channel ID.** It used to join **Empty tray** with an em dash. All themes. Discord last-delivery empty already says **nothing recorded yet. Fired jobs that post to Discord show up here.** Data Poster Perplexity filter chips still sit on a currentColor lift. Discord `/schedules` All Empty tray still joins with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:08 for feature-disk-cleanup (138d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. After 3664 the recommended stale surface is feature-agent-ops (Disk Cleanup in polish grace). Feature-disk-cleanup stays stale until a window-only shot lands.
 - Layout daily: due=false on 2026-12-29 (data-poster already marked). After midnight 2026-12-30 layout daily came due again. This tick used the day slot on data-poster. Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after v0.1.3678. Discord last-delivery empty still joined with an em dash.
+- Fuel latest tick: leftover after v0.1.3679. Discord `/schedules deliveries` Empty tray still joined with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
 - Release: v0.1.3673 cut at ~00:03 CET. CI run 52632997224 failed (macOS runner not acquired). Release run 52633020745 succeeded. Docs-push Release run 52633018151 failed. The v0.1.3673 DMG is on the release. SHA256 is 4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9. Homebrew cask and tap now track v0.1.3673.
