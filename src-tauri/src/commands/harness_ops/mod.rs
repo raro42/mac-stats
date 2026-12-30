@@ -795,6 +795,29 @@ mod tests {
             ),
             "processes empty source must say Nothing here yet with a period"
         );
+        let top_cpu = format_top_cpu_process_gateway();
+        assert!(
+            !top_cpu.contains("nothing here yet —"),
+            "top CPU empty must not join nothing here yet with an em dash: {top_cpu}"
+        );
+        if top_cpu.contains("Nothing here yet") || top_cpu.contains("nothing here yet") {
+            assert!(
+                top_cpu.contains(
+                    "Nothing here yet. Open the CPU window so Top Processes can fill in."
+                ),
+                "top CPU empty must say Nothing here yet with a period: {top_cpu}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Top CPU** — _nothing here yet"),
+            "top CPU empty source must not join nothing here yet with an em dash"
+        );
+        assert!(
+            logs_src.contains(
+                "**Top CPU**. _Nothing here yet. Open the CPU window so Top Processes can fill in._"
+            ),
+            "top CPU empty source must say Nothing here yet with a period"
+        );
     }
 
     #[test]

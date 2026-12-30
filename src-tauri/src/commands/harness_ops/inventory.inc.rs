@@ -2788,7 +2788,7 @@ pub fn format_top_cpu_process_gateway() -> String {
                 cpu = p.cpu,
             )
         }
-        _ => "**Top CPU** — _nothing here yet — open the CPU window so Top Processes can fill in._"
+        _ => "**Top CPU**. _Nothing here yet. Open the CPU window so Top Processes can fill in._"
             .to_string(),
     }
 }
