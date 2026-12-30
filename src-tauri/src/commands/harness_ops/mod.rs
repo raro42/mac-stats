@@ -907,6 +907,28 @@ mod tests {
             logs_src.contains("**Freq**. _No frequency reading right now. Open the CPU window._"),
             "freq idle source must say No frequency reading with a period"
         );
+        let temp_idle = format_ring_chip_gateway(RingChipAsk::Temp);
+        assert!(
+            !temp_idle.contains("no temperature reading —")
+                && !temp_idle.contains("**Temp** — _no temperature"),
+            "temp idle must not join no temperature reading with an em dash: {temp_idle}"
+        );
+        if temp_idle.contains("no temperature reading")
+            || temp_idle.contains("No temperature reading")
+        {
+            assert!(
+                temp_idle.contains("No temperature reading right now. Open the CPU window."),
+                "temp idle must say No temperature reading with a period: {temp_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Temp** — _no temperature reading"),
+            "temp idle source must not join no temperature reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Temp**. _No temperature reading right now. Open the CPU window._"),
+            "temp idle source must say No temperature reading with a period"
+        );
     }
 
     #[test]

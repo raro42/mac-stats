@@ -3749,7 +3749,7 @@ pub fn format_ring_chip_gateway(ask: RingChipAsk) -> String {
         }
         RingChipAsk::Temp => {
             if d.temperature <= 0.0 {
-                return "**Temp** — _no temperature reading right now (open the CPU window)._"
+                return "**Temp**. _No temperature reading right now. Open the CPU window._"
                     .to_string();
             }
             let hot_mark = if ring_temp_is_hot(d.temperature) {

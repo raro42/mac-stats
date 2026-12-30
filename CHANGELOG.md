@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3699] - 2026-12-30
+
+### Changed
+- Discord Temp idle now says **Temp. No temperature reading right now. Open the CPU window.** It used to join **no temperature reading** with an em dash. All themes. Discord Freq idle already says **Freq. No frequency reading right now. Open the CPU window.** Discord P-core / E-core idle still join **no frequency reading** with an em dash.
+
 ## [0.1.3698] - 2026-12-30
 
 ### Changed
