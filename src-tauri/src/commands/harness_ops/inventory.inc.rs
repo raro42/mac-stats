@@ -1934,7 +1934,7 @@ pub fn format_debug_log_gateway(filter: DebugLogListFilter) -> String {
     if selected.is_empty() {
         let empty = match filter {
             DebugLogListFilter::All => {
-                "_Nothing in the log tail yet — check back after the app runs a bit._"
+                "_Nothing in the log tail yet. Check back after the app runs a bit._"
             }
             DebugLogListFilter::Error => "_Nothing here yet — no ERROR lines in this tail._",
             DebugLogListFilter::Warn => "_Nothing here yet — no WARN lines in this tail._",

@@ -710,6 +710,30 @@ mod tests {
                 "disk on empty must say No scopes enabled with a period: {disk_on}"
             );
         }
+        let logs_all = format_debug_log_gateway(DebugLogListFilter::All);
+        assert!(
+            !logs_all.contains("Nothing in the log tail yet —"),
+            "logs empty must not join Nothing in the log tail yet with an em dash: {logs_all}"
+        );
+        if logs_all.contains("Nothing in the log tail yet") {
+            assert!(
+                logs_all.contains(
+                    "Nothing in the log tail yet. Check back after the app runs a bit."
+                ),
+                "logs empty must say Nothing in the log tail yet with a period: {logs_all}"
+            );
+        }
+        let logs_src = include_str!("inventory.inc.rs");
+        assert!(
+            !logs_src.contains("Nothing in the log tail yet —"),
+            "logs empty source must not join Nothing in the log tail yet with an em dash"
+        );
+        assert!(
+            logs_src.contains(
+                "Nothing in the log tail yet. Check back after the app runs a bit."
+            ),
+            "logs empty source must say Nothing in the log tail yet with a period"
+        );
     }
 
     #[test]
