@@ -547,6 +547,28 @@ mod tests {
             !windowed.contains("Empty ledger** —"),
             "windowed empty /insights must not join Empty ledger with an em dash: {windowed}"
         );
+        let failed = format_failed_runs_gateway(None);
+        assert!(
+            !failed.contains("No failed turns —"),
+            "failed runs empty must not join No failed turns with an em dash: {failed}"
+        );
+        if failed.contains("No failed turns") {
+            assert!(
+                failed.contains("No failed turns. All clear."),
+                "failed runs empty must say No failed turns with a period: {failed}"
+            );
+        }
+        let failed_windowed = format_failed_runs_gateway(Some(7));
+        assert!(
+            !failed_windowed.contains("No failed turns —"),
+            "windowed failed runs empty must not join No failed turns with an em dash: {failed_windowed}"
+        );
+        if failed_windowed.contains("No failed turns") {
+            assert!(
+                failed_windowed.contains("No failed turns. All clear."),
+                "windowed failed runs empty must say No failed turns with a period: {failed_windowed}"
+            );
+        }
     }
 
     #[test]

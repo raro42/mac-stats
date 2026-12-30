@@ -628,8 +628,9 @@ pub fn format_failed_runs_gateway(days: Option<u32>) -> String {
         None => "recent".into(),
     };
     if failed.is_empty() {
+        // Fail-empty. Agent Ops Runs Fail filter parity (drop em dash join).
         return format!(
-            "**Failed runs** ({window} · runs.jsonl)\nNo failed turns — all clear."
+            "**Failed runs** ({window} · runs.jsonl)\nNo failed turns. All clear."
         );
     }
     let mut lines = vec![format!(

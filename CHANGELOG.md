@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3677] - 2026-12-30
+
+### Changed
+- Discord `/failed` empty now says **No failed turns. All clear.** It used to join **No failed turns** with an em dash. All themes. Discord `/insights` empty already says **Empty ledger**. No turns in `~/.mac-stats/runs.jsonl` yet. Turns land after Discord or chat. Data Poster Perplexity filter chips still sit on a currentColor lift.
+
 ## [0.1.3676] - 2026-12-30
 
 ### Changed
