@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3685] - 2026-12-30
+
+### Changed
+- Discord `/monitors` empty now says **Nothing watching yet. Add one under External / Monitors.** It used to join **Nothing watching yet** with an em dash. All themes. Discord `/schedules` All Empty tray already says **Empty tray. Quiet until a schedule delivers to Discord.** Data Poster Perplexity filter chips still sit on a currentColor lift.
+
 ## [0.1.3684] - 2026-12-30
 
 ### Changed

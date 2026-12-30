@@ -663,6 +663,19 @@ mod tests {
                 "schedules Jobs empty must say Quiet board with a period: {schedules_jobs}"
             );
         }
+        let monitors_all = format_monitors_gateway(MonitorsListFilter::All);
+        assert!(
+            !monitors_all.contains("Nothing watching yet —"),
+            "monitors empty must not join Nothing watching yet with an em dash: {monitors_all}"
+        );
+        if monitors_all.contains("Nothing watching yet") {
+            assert!(
+                monitors_all.contains(
+                    "Nothing watching yet. Add one under External / Monitors."
+                ),
+                "monitors empty must say Nothing watching yet with a period: {monitors_all}"
+            );
+        }
     }
 
     #[test]
