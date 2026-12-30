@@ -2,7 +2,7 @@
 
 Overnight Track B (mac-stats product ratchet, window 2026-12-30 20:00 to 2026-12-31 06:00) is still running. Digester was empty. Design review came due on Agent Ops. This night used the one design-review slot on Agent Ops. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. This tick used the 2026-12-31 layout slot on Data Poster.
 
-GitHub Latest is v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997224 failed because the macOS runner was not acquired. Release run 52633020745 succeeded and the v0.1.3673 DMG is on the release. SHA256 is 4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9. Docs-push Release run 52633018151 failed. Homebrew cask and tap now track v0.1.3673. Cargo.toml is v0.1.3700, twenty-seven patches ahead of Latest, so the 20-patch gate is met. New local day, so CI and a release can run after the tree is clean.
+GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 is in progress at v0.1.3700. Release run 52859420271 is queued. Docs-push Release run 52859417399 is queued. The v0.1.3700 release has no DMG yet. Homebrew cask and tap still track v0.1.3673 until the DMG SHA lands. Cargo.toml is v0.1.3700, matching Latest.
 
 ## Shipped (keep)
 
@@ -26,4 +26,4 @@ GitHub Latest is v0.1.3673 (cut from v0.1.3649 at delta 24). CI run 52632997224 
 - Fuel latest tick: layout daily after midnight. Data Poster Perplexity filter chips still sat on a 4% currentColor lift.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3673. Cargo.toml is v0.1.3700, twenty-seven patches ahead of Latest, so the 20-patch gate is met. New local day, so CI and a release can run after the tree is clean. CI stamp, release stamp, and flush stamp are still 2026-12-30.
+- Release: GitHub Latest is v0.1.3700, cut from v0.1.3673 at delta 27. CI run 52859403233 is in progress. Release run 52859420271 is queued. Docs-push Release run 52859417399 is queued. The v0.1.3700 release still has no DMG. Homebrew cask and tap still track v0.1.3673. CI stamp and release stamp are 2026-12-31.
