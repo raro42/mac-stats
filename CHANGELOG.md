@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3701] - 2026-12-31
+
+### Changed
+- Discord P-core / E-core idle now says **P-core. No frequency reading right now. Open the CPU window.** E-core uses the same period. They used to join **no frequency reading** with an em dash. All themes. Discord Freq idle already says **Freq. No frequency reading right now. Open the CPU window.** Discord Bat idle still joins **no battery reading** with an em dash.
+
 ## [0.1.3700] - 2026-12-31
 
 ### Changed

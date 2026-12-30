@@ -929,6 +929,39 @@ mod tests {
             logs_src.contains("**Temp**. _No temperature reading right now. Open the CPU window._"),
             "temp idle source must say No temperature reading with a period"
         );
+        let p_core_idle = format_core_cluster_freq_gateway(CoreClusterChip::Performance);
+        let e_core_idle = format_core_cluster_freq_gateway(CoreClusterChip::Efficiency);
+        assert!(
+            !p_core_idle.contains("no frequency reading —")
+                && !p_core_idle.contains("**P-core** — _no frequency")
+                && !e_core_idle.contains("no frequency reading —")
+                && !e_core_idle.contains("**E-core** — _no frequency"),
+            "p-core / e-core idle must not join no frequency reading with an em dash: {p_core_idle} / {e_core_idle}"
+        );
+        if p_core_idle.contains("no frequency reading")
+            || p_core_idle.contains("No frequency reading")
+        {
+            assert!(
+                p_core_idle.contains("No frequency reading right now. Open the CPU window."),
+                "p-core idle must say No frequency reading with a period: {p_core_idle}"
+            );
+        }
+        if e_core_idle.contains("no frequency reading")
+            || e_core_idle.contains("No frequency reading")
+        {
+            assert!(
+                e_core_idle.contains("No frequency reading right now. Open the CPU window."),
+                "e-core idle must say No frequency reading with a period: {e_core_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**{label}** — _no frequency reading"),
+            "p-core / e-core idle source must not join no frequency reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**{label}**. _No frequency reading right now. Open the CPU window._"),
+            "p-core / e-core idle source must say No frequency reading with a period"
+        );
     }
 
     #[test]

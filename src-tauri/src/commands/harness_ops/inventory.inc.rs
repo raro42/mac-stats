@@ -3954,7 +3954,7 @@ pub fn format_core_cluster_freq_gateway(cluster: CoreClusterChip) -> String {
     };
     if value <= 0.0 {
         return format!(
-            "**{label}** — _no frequency reading right now (open the CPU window)._"
+            "**{label}**. _No frequency reading right now. Open the CPU window._"
         );
     }
     let hot_mark = if ring_freq_is_hot(value) { " · hot" } else { "" };
