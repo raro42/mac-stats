@@ -818,6 +818,29 @@ mod tests {
             ),
             "top CPU empty source must say Nothing here yet with a period"
         );
+        let top_ram = format_top_ram_process_gateway();
+        assert!(
+            !top_ram.contains("nothing here yet —"),
+            "top RAM empty must not join nothing here yet with an em dash: {top_ram}"
+        );
+        if top_ram.contains("Nothing here yet") || top_ram.contains("nothing here yet") {
+            assert!(
+                top_ram.contains(
+                    "Nothing here yet. Open the CPU window so Top Processes can fill in."
+                ),
+                "top RAM empty must say Nothing here yet with a period: {top_ram}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Top RAM** — _nothing here yet"),
+            "top RAM empty source must not join nothing here yet with an em dash"
+        );
+        assert!(
+            logs_src.contains(
+                "**Top RAM**. _Nothing here yet. Open the CPU window so Top Processes can fill in._"
+            ),
+            "top RAM empty source must say Nothing here yet with a period"
+        );
     }
 
     #[test]
