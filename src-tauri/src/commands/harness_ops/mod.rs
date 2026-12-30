@@ -622,12 +622,24 @@ mod tests {
             !schedules_all.contains("Empty tray —"),
             "schedules All empty must not join Empty tray with an em dash: {schedules_all}"
         );
+        assert!(
+            !schedules_all.contains("Quiet board —"),
+            "schedules All Quiet board must not join no active jobs with an em dash: {schedules_all}"
+        );
         if schedules_all.contains("Quiet board · Empty tray") {
             assert!(
                 schedules_all.contains(
                     "Quiet board · Empty tray. Add a job under Agent Ops · Schedules."
                 ),
                 "schedules All empty must say Empty tray with a period: {schedules_all}"
+            );
+        }
+        if schedules_all.contains("Quiet board. No active jobs") {
+            assert!(
+                schedules_all.contains(
+                    "Quiet board. No active jobs. Add one under Agent Ops · Schedules."
+                ),
+                "schedules All Quiet board must say no active jobs with a period: {schedules_all}"
             );
         }
         let schedules_jobs = format_schedules_gateway(SchedulesListFilter::Jobs);

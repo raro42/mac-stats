@@ -870,7 +870,7 @@ pub fn format_schedules_gateway(filter: SchedulesListFilter) -> String {
                     }
                 } else {
                     lines.push(
-                        "_Quiet board — no active jobs; add one under Agent Ops · Schedules._"
+                        "_Quiet board. No active jobs. Add one under Agent Ops · Schedules._"
                             .to_string(),
                     );
                 }
