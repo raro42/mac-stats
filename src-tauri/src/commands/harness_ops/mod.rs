@@ -772,6 +772,29 @@ mod tests {
             logs_src.contains("Nothing here yet. No WARN lines in this tail."),
             "logs warn empty source must say Nothing here yet with a period"
         );
+        let processes_all = format_processes_gateway(ProcessesListFilter::All);
+        assert!(
+            !processes_all.contains("Nothing here yet —"),
+            "processes empty must not join Nothing here yet with an em dash: {processes_all}"
+        );
+        if processes_all.contains("Nothing here yet") {
+            assert!(
+                processes_all.contains(
+                    "Nothing here yet. Open the CPU window so Top Processes can fill in."
+                ),
+                "processes empty must say Nothing here yet with a period: {processes_all}"
+            );
+        }
+        assert!(
+            !logs_src.contains("Nothing here yet — open the CPU window so Top Processes"),
+            "processes empty source must not join Nothing here yet with an em dash"
+        );
+        assert!(
+            logs_src.contains(
+                "Nothing here yet. Open the CPU window so Top Processes can fill in."
+            ),
+            "processes empty source must say Nothing here yet with a period"
+        );
     }
 
     #[test]

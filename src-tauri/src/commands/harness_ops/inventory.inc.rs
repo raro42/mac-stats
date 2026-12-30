@@ -2655,7 +2655,7 @@ pub fn format_processes_gateway(filter: ProcessesListFilter) -> String {
             if filtered.is_empty() {
                 let empty = match filter {
                     ProcessesListFilter::All => {
-                        "_Nothing here yet — open the CPU window so Top Processes can fill in._"
+                        "_Nothing here yet. Open the CPU window so Top Processes can fill in._"
                     }
                     ProcessesListFilter::Hot => {
                         "_No process is hot right now (CPU ≥15%, GPU ≥15%, or RAM ≥1 GiB)._"

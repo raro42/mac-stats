@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3693] - 2026-12-30
+
+### Changed
+- Discord Top Processes empty now says **Nothing here yet. Open the CPU window so Top Processes can fill in.** It used to join **Nothing here yet** with an em dash. All themes. Discord `/logs warn` empty already says **Nothing here yet. No WARN lines in this tail.** Discord Top CPU empty still joins **nothing here yet** with an em dash.
+
 ## [0.1.3692] - 2026-12-30
 
 ### Changed
