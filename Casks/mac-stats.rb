@@ -1,8 +1,8 @@
 cask "mac-stats" do
   arch arm: "aarch64"
 
-  version "0.1.3673"
-  sha256 arm: "4568fc400594190ed69a624e229d26c2e1dfb9b132e4b5a301b949969e0e7ae9"
+  version "0.1.3700"
+  sha256 arm: "6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985"
 
   url "https://github.com/raro42/mac-stats/releases/download/v#{version}/mac-stats_#{version}_#{arch}.dmg"
   name "mac-stats"
