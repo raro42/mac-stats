@@ -1417,7 +1417,7 @@ pub(crate) fn disk_cleanup_categories_empty_body(filter: DiskCleanupListFilter) 
     match filter {
         DiskCleanupListFilter::All => {
             // Nothing to tidy yet — UI scopes/categories empty parity.
-            "_Nothing to tidy yet — open Disk Cleanup in the CPU window._"
+            "_Nothing to tidy yet. Open Disk Cleanup in the CPU window._"
         }
         DiskCleanupListFilter::Reclaim => {
             // Nothing to reclaim yet — UI list empty parity.

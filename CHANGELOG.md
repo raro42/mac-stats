@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3686] - 2026-12-30
+
+### Changed
+- Discord `/disk` empty now says **Nothing to tidy yet. Open Disk Cleanup in the CPU window.** It used to join **Nothing to tidy yet** with an em dash. All themes. Discord `/monitors` empty already says **Nothing watching yet. Add one under External / Monitors.** Data Poster Perplexity filter chips still sit on a currentColor lift.
+
 ## [0.1.3685] - 2026-12-30
 
 ### Changed

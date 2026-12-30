@@ -451,6 +451,14 @@ mod tests {
             "empty /disk must say Nothing to tidy yet: {all_empty}"
         );
         assert!(
+            !all_empty.contains("Nothing to tidy yet —"),
+            "empty /disk must not join Nothing to tidy yet with an em dash: {all_empty}"
+        );
+        assert!(
+            all_empty.contains("Nothing to tidy yet. Open Disk Cleanup in the CPU window."),
+            "empty /disk must say Nothing to tidy yet with a period: {all_empty}"
+        );
+        assert!(
             !all_empty.contains("No cleanup categories yet"),
             "empty /disk must drop cold No cleanup categories yet: {all_empty}"
         );
@@ -674,6 +682,19 @@ mod tests {
                     "Nothing watching yet. Add one under External / Monitors."
                 ),
                 "monitors empty must say Nothing watching yet with a period: {monitors_all}"
+            );
+        }
+        let disk_all = format_disk_cleanup_gateway(DiskCleanupListFilter::All);
+        assert!(
+            !disk_all.contains("Nothing to tidy yet —"),
+            "disk empty must not join Nothing to tidy yet with an em dash: {disk_all}"
+        );
+        if disk_all.contains("Nothing to tidy yet") {
+            assert!(
+                disk_all.contains(
+                    "Nothing to tidy yet. Open Disk Cleanup in the CPU window."
+                ),
+                "disk empty must say Nothing to tidy yet with a period: {disk_all}"
             );
         }
     }
