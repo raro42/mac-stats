@@ -2972,7 +2972,7 @@ pub fn format_top_gpu_process_gateway() -> String {
             )
         }
         None if details.top_processes.is_empty() => {
-            "**Top GPU** — _nothing here yet — open the CPU window so Top Processes can fill in._"
+            "**Top GPU**. _Nothing here yet. Open the CPU window so Top Processes can fill in._"
                 .to_string()
         }
         None => "**Top GPU** — _no process is using the GPU right now._".to_string(),

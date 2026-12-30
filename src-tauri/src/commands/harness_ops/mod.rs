@@ -841,6 +841,29 @@ mod tests {
             ),
             "top RAM empty source must say Nothing here yet with a period"
         );
+        let top_gpu = format_top_gpu_process_gateway();
+        assert!(
+            !top_gpu.contains("nothing here yet —"),
+            "top GPU empty must not join nothing here yet with an em dash: {top_gpu}"
+        );
+        if top_gpu.contains("Nothing here yet") || top_gpu.contains("nothing here yet") {
+            assert!(
+                top_gpu.contains(
+                    "Nothing here yet. Open the CPU window so Top Processes can fill in."
+                ),
+                "top GPU empty must say Nothing here yet with a period: {top_gpu}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Top GPU** — _nothing here yet"),
+            "top GPU empty source must not join nothing here yet with an em dash"
+        );
+        assert!(
+            logs_src.contains(
+                "**Top GPU**. _Nothing here yet. Open the CPU window so Top Processes can fill in._"
+            ),
+            "top GPU empty source must say Nothing here yet with a period"
+        );
     }
 
     #[test]
