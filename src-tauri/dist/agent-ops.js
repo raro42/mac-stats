@@ -5277,7 +5277,7 @@ function syncOpsCollapsedGlance() {
             `${parsed.glanceLine}. Click to expand and preview${chainAria}`
         );
     } else {
-        glance.title = `Show Agent Ops${chainHint}`;
+        glance.title = `Open Agent Ops.${chainHint}`;
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine}. Click to expand Agent Ops${chainAria}`
