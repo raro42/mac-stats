@@ -906,7 +906,7 @@ pub fn format_schedules_gateway(filter: SchedulesListFilter) -> String {
         SchedulesListFilter::Deliveries => {
             if deliveries.is_empty() {
                 lines.push(
-                    "_Empty tray — quiet until a schedule runs with a Discord channel ID._"
+                    "_Empty tray. Quiet until a schedule runs with a Discord channel ID._"
                         .to_string(),
                 );
             } else {

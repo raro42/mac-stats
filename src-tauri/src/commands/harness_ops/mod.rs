@@ -604,6 +604,19 @@ mod tests {
                 "last delivery empty must say nothing recorded yet with a period: {deliveries}"
             );
         }
+        let schedules_deliveries = format_schedules_gateway(SchedulesListFilter::Deliveries);
+        assert!(
+            !schedules_deliveries.contains("Empty tray —"),
+            "schedules deliveries empty must not join Empty tray with an em dash: {schedules_deliveries}"
+        );
+        if schedules_deliveries.contains("Empty tray") {
+            assert!(
+                schedules_deliveries.contains(
+                    "Empty tray. Quiet until a schedule runs with a Discord channel ID."
+                ),
+                "schedules deliveries empty must say Empty tray with a period: {schedules_deliveries}"
+            );
+        }
     }
 
     #[test]
