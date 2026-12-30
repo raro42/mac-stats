@@ -1,3 +1,16 @@
+## 2026-12-30 ~02:52 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-agent-ops 105d). Night already used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-30; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3680. Discord `/schedules` All Empty tray still joined with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3681**: Discord `/schedules` All empty says Quiet board · Empty tray. Add a job under Agent Ops · Schedules. It used to join Empty tray with an em dash. Discord `/schedules deliveries` empty already says Empty tray. Quiet until a schedule runs with a Discord channel ID. Data Poster Perplexity filter chips still sit on a currentColor lift. Discord `/schedules jobs` Quiet board still joins with an em dash.
+- Ratchet keep @ 7ada11c; push (Rust/Discord copy; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-30 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (MenteYCapital / AnnoopJoshii already logged). HeinrichNeb 47min reply / iamtaju_ reply / ManuelZarfl connect / edward_terhov reply / Sentients like / rogarmu8 fork reply / Alexander deal skipped, no send. Following skim selected Siguiendo. skipped niqudrift algorithm poll / wojakcodes lawsuit thread. liked Xinya16 RL mismatch tutorial and i2cjak Backplane 0.17.5. Hour like 4/5. No send this tick.
+- Next fuel: Discord `/schedules jobs` Quiet board still joins with an em dash. Discord `/schedules` All Quiet board still joins no active jobs with an em dash. Discord `/schedules` All Empty tray still joins quiet until a schedule delivers with an em dash. Data Poster Perplexity filter chips still sit on a currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3673. Cargo.toml is v0.1.3681, eight patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-30. CI run 52632997224 failed because the macOS runner was not acquired (capacity). Release run 52633020745 succeeded. Docs-push Release run 52633018151 failed. The v0.1.3673 DMG is on the release. Homebrew cask and tap now track v0.1.3673.
+
 ## 2026-12-30 ~02:29 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-agent-ops 105d). Night already used the design-review slot at ~20:08 on Disk Cleanup. Mac 192.168.2.20 still unreachable.
