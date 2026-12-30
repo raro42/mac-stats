@@ -642,6 +642,14 @@ mod tests {
                 "schedules All Quiet board must say no active jobs with a period: {schedules_all}"
             );
         }
+        if schedules_all.contains("quiet until a schedule delivers") {
+            assert!(
+                schedules_all.contains(
+                    "Empty tray. Quiet until a schedule delivers to Discord."
+                ),
+                "schedules All Empty tray must say quiet until a schedule delivers with a period: {schedules_all}"
+            );
+        }
         let schedules_jobs = format_schedules_gateway(SchedulesListFilter::Jobs);
         assert!(
             !schedules_jobs.contains("Quiet board —"),

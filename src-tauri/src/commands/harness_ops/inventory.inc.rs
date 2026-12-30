@@ -884,7 +884,7 @@ pub fn format_schedules_gateway(filter: SchedulesListFilter) -> String {
                     }
                 } else {
                     lines.push(
-                        "_Empty tray — quiet until a schedule delivers to Discord._".to_string(),
+                        "_Empty tray. Quiet until a schedule delivers to Discord._".to_string(),
                     );
                 }
             }
