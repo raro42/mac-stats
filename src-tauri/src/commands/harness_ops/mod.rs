@@ -591,6 +591,19 @@ mod tests {
                 "windowed slow runs empty must say No slow turns with a period: {slow_windowed}"
             );
         }
+        let deliveries = format_last_delivery_gateway();
+        assert!(
+            !deliveries.contains("nothing recorded yet —"),
+            "last delivery empty must not join nothing recorded yet with an em dash: {deliveries}"
+        );
+        if deliveries.contains("nothing recorded yet") {
+            assert!(
+                deliveries.contains(
+                    "nothing recorded yet. Fired jobs that post to Discord show up here."
+                ),
+                "last delivery empty must say nothing recorded yet with a period: {deliveries}"
+            );
+        }
     }
 
     #[test]

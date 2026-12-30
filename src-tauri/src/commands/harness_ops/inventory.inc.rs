@@ -638,7 +638,8 @@ pub fn format_schedule_count_gateway(content: &str) -> String {
 pub fn format_last_delivery_gateway() -> String {
     let deliveries = crate::scheduler::list_scheduler_delivery_awareness();
     if deliveries.is_empty() {
-        return "**Deliveries:** nothing recorded yet — fired jobs that post to Discord show up here."
+        // Deliveries-empty. Agent Ops Last delivery card parity (drop em dash join).
+        return "**Deliveries:** nothing recorded yet. Fired jobs that post to Discord show up here."
             .to_string();
     }
     let last = &deliveries[0];
