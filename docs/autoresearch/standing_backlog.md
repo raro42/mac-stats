@@ -1,3 +1,17 @@
+## 2026-12-31 ~00:08 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 138d). Night already used the design-review slot at ~20:08 on Agent Ops. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=true after midnight (today=2026-12-31; recommended data-poster). This tick took the layout-daily slot.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout daily on data-poster after midnight. Data Poster Perplexity filter chips still sat on a 4% currentColor lift. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3700**: Data Poster Perplexity filter chips (All · Top · Snippet) rest on solid CRT #0b0b10. They used to sit on a 4% currentColor lift. Hover still uses a soft currentColor lift. Active / Top / Snippet status washes stay. Data Poster Monitors filter chips already sit on solid CRT. Dark / Neon / Futuristic keep their own chip washes.
+- Ratchet keep @ ab627ce; push (CSS layout; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2026-12-31 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, new follower kmxillo (Daniel Camacho) logged (IngIndexado / ZaharaRoseee / InfraScaler / imadriienne / Angelanic_ai / JohnTordsen / miquelmunozz / Dataphil3 already logged; grouped Daniel Camacho y 13 más). Tord / Rushi / Miquel / Angela / Tidelines replies and likes skipped, no send. Following skim selected Siguiendo. skipped Linus 3D printer joke / nickfthedev Mac window agent / Maziyar MiniCPM-o promo / OpenBMB MiniCPM-o / dmitryrechkin agent-company / pryt33 connect / itsvlady merge-conflict jab / Sami vibe-app slides / rogue MVP teaser. liked 12lijonathan founders skip real users and TheXSami false Saved is worse than a failed save. Hour like 5/5. No send this tick.
+- Next fuel: Discord P-core / E-core idle still join no frequency reading with an em dash. Dark / Neon / Futuristic Perplexity filter chips still sit on an 8% currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3673. Cargo.toml is v0.1.3700, twenty-seven patches ahead of Latest, so the 20-patch gate is met. New local day, so CI and a release can run after the tree is clean. CI stamp, release stamp, and flush stamp are still 2026-12-30.
+
+
 ## 2026-12-30 ~23:44 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 138d). Night already used the design-review slot at ~20:08 on Agent Ops. Mac 192.168.2.20 still unreachable.
