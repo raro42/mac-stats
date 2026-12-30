@@ -1490,7 +1490,7 @@ pub fn format_disk_cleanup_gateway(filter: DiskCleanupListFilter) -> String {
                 .collect();
             if filtered.is_empty() {
                 lines.push(if want_on {
-                    "_No scopes enabled — turn one on under Disk Cleanup._".into()
+                    "_No scopes enabled. Turn one on under Disk Cleanup._".into()
                 } else {
                     "_Every scope is on right now._".into()
                 });

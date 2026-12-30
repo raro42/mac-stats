@@ -697,6 +697,19 @@ mod tests {
                 "disk empty must say Nothing to tidy yet with a period: {disk_all}"
             );
         }
+        let disk_on = format_disk_cleanup_gateway(DiskCleanupListFilter::On);
+        assert!(
+            !disk_on.contains("No scopes enabled —"),
+            "disk on empty must not join No scopes enabled with an em dash: {disk_on}"
+        );
+        if disk_on.contains("No scopes enabled") {
+            assert!(
+                disk_on.contains(
+                    "No scopes enabled. Turn one on under Disk Cleanup."
+                ),
+                "disk on empty must say No scopes enabled with a period: {disk_on}"
+            );
+        }
     }
 
     #[test]
