@@ -1,8 +1,8 @@
 # Morning surprise: 2026-12-31
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-30 20:00 to 2026-12-31 06:00) is still running. Digester was empty. Design review came due on Agent Ops. This night used the one design-review slot on Agent Ops. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2026-12-31 layout slot went to Data Poster. This tick shipped Discord P-core / E-core idle copy.
+Overnight Track B (mac-stats product ratchet, window 2026-12-30 20:00 to 2026-12-31 06:00) is still running. Digester was empty. Design review came due on Agent Ops. This night used the one design-review slot on Agent Ops. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2026-12-31 layout slot went to Data Poster. This tick shipped Discord Bat idle copy.
 
-GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 release has `mac-stats_0.1.3700_aarch64.dmg`. SHA256 is `6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3700. Cargo.toml is v0.1.3701, one patch ahead of Latest.
+GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 release has `mac-stats_0.1.3700_aarch64.dmg`. SHA256 is `6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3700. Cargo.toml is v0.1.3702, two patches ahead of Latest.
 
 ## Shipped (keep)
 
@@ -18,13 +18,14 @@ GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 
 - **v0.1.3699**: Discord Temp idle now says **Temp. No temperature reading right now. Open the CPU window.** It used to join **no temperature reading** with an em dash. All themes. Discord Freq idle already says **Freq. No frequency reading right now. Open the CPU window.** Discord P-core / E-core idle still join **no frequency reading** with an em dash.
 - **v0.1.3700**: Data Poster Perplexity filter chips (All · Top · Snippet) now rest on solid CRT **#0b0b10**. They used to sit on a 4% currentColor lift. Hover still uses a soft currentColor lift. Active / Top / Snippet status washes stay. Data Poster Monitors filter chips already sit on solid CRT. Dark / Neon / Futuristic keep their own chip washes. Layout-daily `data-poster`.
 - **v0.1.3701**: Discord P-core / E-core idle now says **P-core. No frequency reading right now. Open the CPU window.** E-core uses the same period. They used to join **no frequency reading** with an em dash. All themes. Discord Freq idle already says **Freq. No frequency reading right now. Open the CPU window.** Discord Bat idle still joins **no battery reading** with an em dash.
+- **v0.1.3702**: Discord Bat idle now says **Bat. No battery reading on this Mac right now.** It used to join **no battery reading** with an em dash. All themes. Discord P-core / E-core idle already says **P-core. No frequency reading right now. Open the CPU window.** Discord Power idle still joins **no power reading** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~20:08 for feature-agent-ops (106d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. Feature-agent-ops stays stale until a window-only shot lands. At ~00:34 design review recommended feature-ai-chat (138d).
+- Design review: due=true at ~20:08 for feature-agent-ops (106d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. Feature-agent-ops stays stale until a window-only shot lands. At ~00:55 design review recommended feature-ai-chat (138d).
 - Layout daily: due=false on 2026-12-30 (data-poster already marked). After midnight 2026-12-31 layout daily came due again. The day slot went to data-poster. Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after v0.1.3700. Discord P-core / E-core idle still joined no frequency reading with an em dash.
+- Fuel latest tick: leftover after v0.1.3701. Discord Bat idle still joined no battery reading with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3700, cut from v0.1.3673 at delta 27. CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 DMG is on the release. SHA256 is 6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985. Homebrew cask and tap now track v0.1.3700. CI stamp and release stamp are 2026-12-31. Cargo.toml is v0.1.3701, one patch ahead of Latest, so the 20-patch gate is not met.
+- Release: GitHub Latest is v0.1.3700, cut from v0.1.3673 at delta 27. CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 DMG is on the release. SHA256 is 6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985. Homebrew cask and tap now track v0.1.3700. CI stamp and release stamp are 2026-12-31. Cargo.toml is v0.1.3702, two patches ahead of Latest, so the 20-patch gate is not met.
