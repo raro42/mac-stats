@@ -753,6 +753,25 @@ mod tests {
             logs_src.contains("Nothing here yet. No ERROR lines in this tail."),
             "logs error empty source must say Nothing here yet with a period"
         );
+        let logs_warn = format_debug_log_gateway(DebugLogListFilter::Warn);
+        assert!(
+            !logs_warn.contains("Nothing here yet —"),
+            "logs warn empty must not join Nothing here yet with an em dash: {logs_warn}"
+        );
+        if logs_warn.contains("Nothing here yet") {
+            assert!(
+                logs_warn.contains("Nothing here yet. No WARN lines in this tail."),
+                "logs warn empty must say Nothing here yet with a period: {logs_warn}"
+            );
+        }
+        assert!(
+            !logs_src.contains("Nothing here yet — no WARN lines"),
+            "logs warn empty source must not join Nothing here yet with an em dash"
+        );
+        assert!(
+            logs_src.contains("Nothing here yet. No WARN lines in this tail."),
+            "logs warn empty source must say Nothing here yet with a period"
+        );
     }
 
     #[test]

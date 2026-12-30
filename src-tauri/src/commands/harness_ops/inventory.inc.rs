@@ -1937,7 +1937,7 @@ pub fn format_debug_log_gateway(filter: DebugLogListFilter) -> String {
                 "_Nothing in the log tail yet. Check back after the app runs a bit._"
             }
             DebugLogListFilter::Error => "_Nothing here yet. No ERROR lines in this tail._",
-            DebugLogListFilter::Warn => "_Nothing here yet — no WARN lines in this tail._",
+            DebugLogListFilter::Warn => "_Nothing here yet. No WARN lines in this tail._",
         };
         lines.push(empty.to_string());
     } else {
