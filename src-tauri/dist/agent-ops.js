@@ -5271,7 +5271,7 @@ function syncOpsCollapsedGlance() {
             `${parsed.glanceLine}. Click to expand and preview gateway${chainAria}`
         );
     } else if (parsed.wash === 'ready') {
-        glance.title = `Show Agent Ops Discord gateway${chainHint}`;
+        glance.title = `Open Agent Ops. Discord gateway${chainHint}`;
         glance.setAttribute(
             'aria-label',
             `${parsed.glanceLine}. Click to expand and preview${chainAria}`
