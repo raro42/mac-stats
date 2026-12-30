@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3678] - 2026-12-30
+
+### Changed
+- Discord `/slow` empty now says **No slow turns. All under threshold.** It used to join **No slow turns** with an em dash. All themes. Discord `/failed` empty already says **No failed turns. All clear.** Data Poster Perplexity filter chips still sit on a currentColor lift.
+
 ## [0.1.3677] - 2026-12-30
 
 ### Changed

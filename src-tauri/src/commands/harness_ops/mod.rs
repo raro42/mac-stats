@@ -569,6 +569,28 @@ mod tests {
                 "windowed failed runs empty must say No failed turns with a period: {failed_windowed}"
             );
         }
+        let slow = format_slow_runs_gateway(None);
+        assert!(
+            !slow.contains("No slow turns —"),
+            "slow runs empty must not join No slow turns with an em dash: {slow}"
+        );
+        if slow.contains("No slow turns") {
+            assert!(
+                slow.contains("No slow turns. All under threshold."),
+                "slow runs empty must say No slow turns with a period: {slow}"
+            );
+        }
+        let slow_windowed = format_slow_runs_gateway(Some(7));
+        assert!(
+            !slow_windowed.contains("No slow turns —"),
+            "windowed slow runs empty must not join No slow turns with an em dash: {slow_windowed}"
+        );
+        if slow_windowed.contains("No slow turns") {
+            assert!(
+                slow_windowed.contains("No slow turns. All under threshold."),
+                "windowed slow runs empty must say No slow turns with a period: {slow_windowed}"
+            );
+        }
     }
 
     #[test]

@@ -671,8 +671,9 @@ pub fn format_slow_runs_gateway(days: Option<u32>) -> String {
         None => "recent".into(),
     };
     if slow.is_empty() {
+        // Slow-empty. Agent Ops Runs Slow filter parity (drop em dash join).
         return format!(
-            "**Slow runs** ({window} · ≥{} ms · runs.jsonl)\nNo slow turns — all under threshold.",
+            "**Slow runs** ({window} · ≥{} ms · runs.jsonl)\nNo slow turns. All under threshold.",
             OPS_RUNS_SLOW_MS
         );
     }
