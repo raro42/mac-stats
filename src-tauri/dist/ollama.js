@@ -1151,7 +1151,7 @@ function syncOllamaCollapsedGlance() {
       'Ready. Try a starter. Click to expand and try a starter · ↑ AI Chat icon · ↓ footer'
     );
   } else if (line === 'Ready · pick a model') {
-    glance.title = `Show AI Chat · ${chainHint}`;
+    glance.title = `Open AI Chat. Pick a model · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
       'Ready. Pick a model. Click to expand · ↑ AI Chat icon · ↓ footer'
