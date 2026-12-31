@@ -1,8 +1,8 @@
 # Morning surprise: 2027-01-01
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-31 20:00 to 2027-01-01 06:00) is still running. Digester was empty. Design review came due on AI Chat. This night used the one design-review slot on AI Chat. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today (data-poster already marked 2026-12-31). This tick shipped Discord IP idle copy.
+Overnight Track B (mac-stats product ratchet, window 2026-12-31 20:00 to 2027-01-01 06:00) is still running. Digester was empty. Design review came due on AI Chat. This night used the one design-review slot on AI Chat. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today (data-poster already marked 2026-12-31). This tick shipped Discord Gateway idle copy.
 
-GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 release has `mac-stats_0.1.3700_aarch64.dmg`. SHA256 is `6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3700. Cargo.toml is v0.1.3722, twenty-two patches ahead of Latest. A release was already cut today, so another cut waits until the next local day.
+GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 release has `mac-stats_0.1.3700_aarch64.dmg`. SHA256 is `6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3700. Cargo.toml is v0.1.3723, twenty-three patches ahead of Latest. A release was already cut today, so another cut waits until the next local day.
 
 ## Shipped (keep)
 
@@ -13,14 +13,15 @@ GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 
 - **v0.1.3719**: Collapsed AI Chat glance fallback hover now says **Open AI Chat.** It used to say **Show AI Chat**. The collapsed glance aria already says **AI Chat. Click to expand**. Filter collapsed glance hover already says **Open AI Chat. You filter**. All themes.
 - **v0.1.3720**: Discord Cores idle now says **Cores. No core count right now.** It used to join **no core count** with an em dash. All themes. Discord Kernel idle already says **Kernel. No kernel release right now.**
 - **v0.1.3721**: Discord Boot idle now says **Boot. No boot time right now.** It used to join **no boot time** with an em dash. All themes. Discord Cores idle already says **Cores. No core count right now.**
-- **v0.1.3722**: Discord IP idle now says **IP. No local IPv4 right now.** It used to join **no local IPv4** with an em dash. All themes. Discord Boot idle already says **Boot. No boot time right now.** Discord Gateway idle still joins **no default gateway** with an em dash.
+- **v0.1.3722**: Discord IP idle now says **IP. No local IPv4 right now.** It used to join **no local IPv4** with an em dash. All themes. Discord Boot idle already says **Boot. No boot time right now.**
+- **v0.1.3723**: Discord Gateway idle now says **Gateway. No default gateway right now.** It used to join **no default gateway** with an em dash. All themes. Discord IP idle already says **IP. No local IPv4 right now.** Discord DNS idle still joins **no nameservers** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-ai-chat (139d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. Feature-ai-chat stays stale until a window-only shot lands. After the polish grace, design review recommends feature-processes.
 - Layout daily: due=false on 2026-12-31 (data-poster already marked). Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after v0.1.3721. Discord IP idle still joined no local IPv4 with an em dash.
+- Fuel latest tick: leftover after v0.1.3722. Discord Gateway idle still joined no default gateway with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3700. CI stamp and release stamp are 2026-12-31. Cargo.toml is v0.1.3722, twenty-two patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so another cut waits until the next local day.
+- Release: GitHub Latest is v0.1.3700. CI stamp and release stamp are 2026-12-31. Cargo.toml is v0.1.3723, twenty-three patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so another cut waits until the next local day.
