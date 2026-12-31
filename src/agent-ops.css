@@ -1283,7 +1283,15 @@ body.theme-futuristic .chat-empty-chip:hover {
  * (v0.1.2288). Monitors / Perplexity filter chips catch up below.
  * Design-review fuel (feature-ai-chat / feature-monitors) + standing P2 #14.
  */
-body.theme-data-poster .chat-filter-chip,
+/* Resting Data Poster AI Chat chips sit on solid CRT #0b0b10 so they match
+ * Monitors / Perplexity chips. Dark AI Chat chips keep the 8% lift. Later Data
+ * Poster chip remaps still win for type / hover / status. */
+body.theme-data-poster .chat-filter-chip {
+  border-color: color-mix(in srgb, currentColor 18%, #0b0b10);
+  background: #0b0b10;
+  /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-dark .chat-filter-chip {
   border-color: color-mix(in srgb, currentColor 18%, #0b0b10);
   background: color-mix(in srgb, currentColor 8%, #0b0b10);
@@ -16935,9 +16943,13 @@ body.theme-data-poster .chat-filter-clear.is-just-saved {
  * `#ffffff`. Design-review fuel (feature-ai-chat) + standing P2 #14. Filter
  * Clear opaque in v0.1.2206.
  */
+/* Resting Data Poster AI Chat chips sit on solid CRT #0b0b10 so they match
+ * Monitors / Perplexity chips. They used to sit on a 4% currentColor lift.
+ * Hover still uses a soft currentColor lift. Active / You / Assistant / Errors
+ * status washes stay. */
 body.theme-data-poster .chat-filter-chip {
   border-color: color-mix(in srgb, currentColor 14%, #0b0b10);
-  background: color-mix(in srgb, currentColor 4%, #0b0b10);
+  background: #0b0b10;
   color: color-mix(in srgb, #ffffff 77%, #0b0b10);
 }
 body.theme-data-poster .chat-filter-chip:hover {
