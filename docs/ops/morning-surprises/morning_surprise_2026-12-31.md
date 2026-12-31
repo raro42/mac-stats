@@ -1,8 +1,8 @@
 # Morning surprise: 2026-12-31
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-30 20:00 to 2026-12-31 06:00) is still running. Digester was empty. Design review came due on Agent Ops. This night used the one design-review slot on Agent Ops. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2026-12-31 layout slot went to Data Poster. This tick shipped Discord Serial idle copy.
+Overnight Track B (mac-stats product ratchet, window 2026-12-30 20:00 to 2026-12-31 06:00) is still running. Digester was empty. Design review came due on Agent Ops. This night used the one design-review slot on Agent Ops. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2026-12-31 layout slot went to Data Poster. This tick shipped Discord Timezone idle copy.
 
-GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 release has `mac-stats_0.1.3700_aarch64.dmg`. SHA256 is `6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3700. Cargo.toml is v0.1.3710, ten patches ahead of Latest.
+GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 release has `mac-stats_0.1.3700_aarch64.dmg`. SHA256 is `6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3700. Cargo.toml is v0.1.3711, eleven patches ahead of Latest.
 
 ## Shipped (keep)
 
@@ -27,13 +27,14 @@ GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 
 - **v0.1.3708**: Discord Mac idle now says **Mac. No Mac model right now.** It used to join **no Mac model** with an em dash. All themes. Discord Host idle already says **Host. No hostname right now.** Discord User idle still joins **no login name** with an em dash.
 - **v0.1.3709**: Discord User idle now says **User. No login name right now.** It used to join **no login name** with an em dash. All themes. Discord Mac idle already says **Mac. No Mac model right now.** Discord Serial idle still joins **no serial number** with an em dash.
 - **v0.1.3710**: Discord Serial idle now says **Serial. No serial number right now.** It used to join **no serial number** with an em dash. All themes. Discord User idle already says **User. No login name right now.** Discord Timezone idle still joins **no timezone** with an em dash.
+- **v0.1.3711**: Discord Timezone idle now says **Timezone. No timezone right now.** It used to join **no timezone** with an em dash. All themes. Discord Serial idle already says **Serial. No serial number right now.** Discord Arch idle still joins **no architecture** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:08 for feature-agent-ops (106d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. Feature-agent-ops stays stale until a window-only shot lands. At ~00:55 design review recommended feature-ai-chat (138d).
 - Layout daily: due=false on 2026-12-30 (data-poster already marked). After midnight 2026-12-31 layout daily came due again. The day slot went to data-poster. Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after v0.1.3709. Discord Serial idle still joined no serial number with an em dash.
+- Fuel latest tick: leftover after v0.1.3710. Discord Timezone idle still joined no timezone with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3700, cut from v0.1.3673 at delta 27. CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 DMG is on the release. SHA256 is 6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985. Homebrew cask and tap now track v0.1.3700. CI stamp and release stamp are 2026-12-31. Cargo.toml is v0.1.3710, ten patches ahead of Latest, so the 20-patch gate is not met.
+- Release: GitHub Latest is v0.1.3700, cut from v0.1.3673 at delta 27. CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 DMG is on the release. SHA256 is 6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985. Homebrew cask and tap now track v0.1.3700. CI stamp and release stamp are 2026-12-31. Cargo.toml is v0.1.3711, eleven patches ahead of Latest, so the 20-patch gate is not met.
