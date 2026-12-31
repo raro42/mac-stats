@@ -2,7 +2,7 @@
 
 Overnight Track B (mac-stats product ratchet, window 2026-12-31 20:00 to 2027-01-01 06:00) is still running. Digester was empty. Design review came due on AI Chat. This night used the one design-review slot on AI Chat. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2027-01-01 layout slot went to Data Poster. This tick shipped Data Poster AI Chat filter chip contrast.
 
-GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 release has `mac-stats_0.1.3700_aarch64.dmg`. SHA256 is `6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3700. Cargo.toml is v0.1.3725, twenty-five patches ahead of Latest. CI stamp and release stamp are still 2026-12-31, so a new local day can dispatch CI and cut a release.
+GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI run 53053437505 was dispatched. Release runs 53053447902 and 53053446702 were queued. DMG assets were still empty right after the cut. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` still track v0.1.3700 until the v0.1.3725 DMG SHA lands. Cargo.toml is v0.1.3725. CI stamp and release stamp are 2027-01-01.
 
 ## Shipped (keep)
 
@@ -26,4 +26,4 @@ GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 
 - Fuel latest tick: layout daily after midnight. Data Poster AI Chat filter chips still sat on a 4% currentColor lift.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3700. Cargo.toml is v0.1.3725, twenty-five patches ahead of Latest, so the 20-patch gate is met. CI stamp and release stamp are still 2026-12-31, so a new local day can dispatch CI and cut a release.
+- Release: GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI run 53053437505 dispatched. Release runs 53053447902 and 53053446702 queued. DMG still empty right after the cut. Homebrew still tracks v0.1.3700 until the SHA lands. CI stamp and release stamp are 2027-01-01.
