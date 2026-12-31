@@ -1144,6 +1144,26 @@ mod tests {
             logs_src.contains("**Serial**. _No serial number right now._"),
             "serial idle source must say No serial number with a period"
         );
+        let tz_idle = format_timezone_gateway();
+        assert!(
+            !tz_idle.contains("no timezone —")
+                && !tz_idle.contains("**Timezone** — _no timezone"),
+            "timezone idle must not join no timezone with an em dash: {tz_idle}"
+        );
+        if tz_idle.contains("no timezone") || tz_idle.contains("No timezone") {
+            assert!(
+                tz_idle.contains("No timezone right now."),
+                "timezone idle must say No timezone with a period: {tz_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Timezone** — _no timezone"),
+            "timezone idle source must not join no timezone with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Timezone**. _No timezone right now._"),
+            "timezone idle source must say No timezone with a period"
+        );
     }
 
     #[test]

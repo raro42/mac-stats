@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3711] - 2026-12-31
+
+### Changed
+- Discord Timezone idle now says **Timezone. No timezone right now.** It used to join **no timezone** with an em dash. All themes. Discord Serial idle already says **Serial. No serial number right now.** Discord Arch idle still joins **no architecture** with an em dash.
+
 ## [0.1.3710] - 2026-12-31
 
 ### Changed

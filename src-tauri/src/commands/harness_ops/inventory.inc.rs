@@ -6111,7 +6111,7 @@ pub fn format_timezone_gateway() -> String {
     let v = crate::metrics::get_timezone();
     let v = v.trim();
     if v.is_empty() {
-        return "**Timezone** — _no timezone right now._".to_string();
+        return "**Timezone**. _No timezone right now._".to_string();
     }
     format!("**Timezone** · {v}")
 }
