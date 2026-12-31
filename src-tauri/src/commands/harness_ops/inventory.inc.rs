@@ -5838,7 +5838,7 @@ pub fn format_username_gateway() -> String {
     let v = crate::metrics::get_username();
     let v = v.trim();
     if v.is_empty() {
-        return "**User** — _no login name right now._".to_string();
+        return "**User**. _No login name right now._".to_string();
     }
     format!("**User** · `{v}`")
 }

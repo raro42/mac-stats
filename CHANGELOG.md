@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3709] - 2026-12-31
+
+### Changed
+- Discord User idle now says **User. No login name right now.** It used to join **no login name** with an em dash. All themes. Discord Mac idle already says **Mac. No Mac model right now.** Discord Serial idle still joins **no serial number** with an em dash.
+
 ## [0.1.3708] - 2026-12-31
 
 ### Changed

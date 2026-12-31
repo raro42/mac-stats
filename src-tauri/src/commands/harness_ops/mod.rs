@@ -1104,6 +1104,26 @@ mod tests {
             logs_src.contains("**Mac**. _No Mac model right now._"),
             "mac idle source must say No Mac model with a period"
         );
+        let user_idle = format_username_gateway();
+        assert!(
+            !user_idle.contains("no login name —")
+                && !user_idle.contains("**User** — _no login name"),
+            "user idle must not join no login name with an em dash: {user_idle}"
+        );
+        if user_idle.contains("no login name") || user_idle.contains("No login name") {
+            assert!(
+                user_idle.contains("No login name right now."),
+                "user idle must say No login name with a period: {user_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**User** — _no login name"),
+            "user idle source must not join no login name with an em dash"
+        );
+        assert!(
+            logs_src.contains("**User**. _No login name right now._"),
+            "user idle source must say No login name with a period"
+        );
     }
 
     #[test]
