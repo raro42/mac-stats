@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3719] - 2026-12-31
+
+### Changed
+- Collapsed AI Chat glance fallback hover now says **Open AI Chat.** It used to say **Show AI Chat**. The collapsed glance aria already says **AI Chat. Click to expand**. Filter collapsed glance hover already says **Open AI Chat. You filter**. All themes. Discord Cores idle still joins **no core count** with an em dash.
+
 ## [0.1.3718] - 2026-12-31
 
 ### Changed

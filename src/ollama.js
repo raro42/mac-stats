@@ -1171,7 +1171,7 @@ function syncOllamaCollapsedGlance() {
       `${turnLabel}. Click to expand and focus composer · ↑ AI Chat icon · ↓ footer`
     );
   } else {
-    glance.title = `Show AI Chat · ${chainHint}`;
+    glance.title = `Open AI Chat. · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
       'AI Chat. Click to expand · ↑ AI Chat icon · ↓ footer'
