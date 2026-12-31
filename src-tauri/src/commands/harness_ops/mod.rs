@@ -1064,6 +1064,26 @@ mod tests {
             logs_src.contains("**macOS**. _No OS version right now._"),
             "macos idle source must say No OS version with a period"
         );
+        let host_idle = format_hostname_gateway();
+        assert!(
+            !host_idle.contains("no hostname —")
+                && !host_idle.contains("**Host** — _no hostname"),
+            "host idle must not join no hostname with an em dash: {host_idle}"
+        );
+        if host_idle.contains("no hostname") || host_idle.contains("No hostname") {
+            assert!(
+                host_idle.contains("No hostname right now."),
+                "host idle must say No hostname with a period: {host_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Host** — _no hostname"),
+            "host idle source must not join no hostname with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Host**. _No hostname right now._"),
+            "host idle source must say No hostname with a period"
+        );
     }
 
     #[test]

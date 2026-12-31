@@ -5558,7 +5558,7 @@ pub fn format_hostname_gateway() -> String {
     let v = crate::metrics::get_hostname();
     let v = v.trim();
     if v.is_empty() {
-        return "**Host** — _no hostname right now._".to_string();
+        return "**Host**. _No hostname right now._".to_string();
     }
     format!("**Host** · {v}")
 }
