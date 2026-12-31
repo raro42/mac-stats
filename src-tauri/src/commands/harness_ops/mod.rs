@@ -1304,6 +1304,26 @@ mod tests {
             logs_src.contains("**Gateway**. _No default gateway right now._"),
             "gateway idle source must say No default gateway with a period"
         );
+        let dns_idle = format_dns_servers_report();
+        assert!(
+            !dns_idle.contains("no nameservers —")
+                && !dns_idle.contains("**DNS** — _no nameservers"),
+            "DNS idle must not join no nameservers with an em dash: {dns_idle}"
+        );
+        if dns_idle.contains("no nameservers") || dns_idle.contains("No nameservers") {
+            assert!(
+                dns_idle.contains("No nameservers right now."),
+                "DNS idle must say No nameservers with a period: {dns_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**DNS** — _no nameservers"),
+            "DNS idle source must not join no nameservers with an em dash"
+        );
+        assert!(
+            logs_src.contains("**DNS**. _No nameservers right now._"),
+            "DNS idle source must say No nameservers with a period"
+        );
     }
 
     #[test]

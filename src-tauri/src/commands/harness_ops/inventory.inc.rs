@@ -7328,7 +7328,7 @@ pub fn format_dns_servers_report() -> String {
     let v = crate::metrics::get_dns_servers();
     let v = v.trim();
     if v.is_empty() {
-        return "**DNS** — _no nameservers right now._".to_string();
+        return "**DNS**. _No nameservers right now._".to_string();
     }
     format!("**DNS** · `{v}`")
 }
