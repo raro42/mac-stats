@@ -1184,6 +1184,26 @@ mod tests {
             logs_src.contains("**Arch**. _No architecture right now._"),
             "arch idle source must say No architecture with a period"
         );
+        let locale_idle = format_locale_gateway();
+        assert!(
+            !locale_idle.contains("no locale —")
+                && !locale_idle.contains("**Locale** — _no locale"),
+            "locale idle must not join no locale with an em dash: {locale_idle}"
+        );
+        if locale_idle.contains("no locale") || locale_idle.contains("No locale") {
+            assert!(
+                locale_idle.contains("No locale right now."),
+                "locale idle must say No locale with a period: {locale_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Locale** — _no locale"),
+            "locale idle source must not join no locale with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Locale**. _No locale right now._"),
+            "locale idle source must say No locale with a period"
+        );
     }
 
     #[test]

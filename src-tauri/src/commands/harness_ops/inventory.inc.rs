@@ -6368,7 +6368,7 @@ pub fn format_locale_gateway() -> String {
     let v = crate::metrics::get_locale();
     let v = v.trim();
     if v.is_empty() {
-        return "**Locale** — _no locale right now._".to_string();
+        return "**Locale**. _No locale right now._".to_string();
     }
     format!("**Locale** · `{v}`")
 }
