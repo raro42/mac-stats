@@ -1,20 +1,21 @@
 # Morning surprise: 2027-01-01
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-31 20:00 to 2027-01-01 06:00) is still running. Digester was empty. Design review came due on AI Chat. This night used the one design-review slot on AI Chat. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today (data-poster already marked 2026-12-31). This tick shipped collapsed AI Chat glance turns hover copy.
+Overnight Track B (mac-stats product ratchet, window 2026-12-31 20:00 to 2027-01-01 06:00) is still running. Digester was empty. Design review came due on AI Chat. This night used the one design-review slot on AI Chat. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today (data-poster already marked 2026-12-31). This tick shipped collapsed AI Chat glance no-model hover copy.
 
-GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 release has `mac-stats_0.1.3700_aarch64.dmg`. SHA256 is `6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3700. Cargo.toml is v0.1.3716, sixteen patches ahead of Latest.
+GitHub Latest is v0.1.3700 (cut from v0.1.3673 at delta 27). CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 release has `mac-stats_0.1.3700_aarch64.dmg`. SHA256 is `6632d77c5cb8c67f39f18245d474c6d392fcaec4698d7453113ce0293c66e985`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3700. Cargo.toml is v0.1.3717, seventeen patches ahead of Latest.
 
 ## Shipped (keep)
 
 - **v0.1.3715**: Collapsed AI Chat glance hover, when Ready with a model and no turns, now says **Open AI Chat. Focus a starter**. It used to say **Show AI Chat and focus a starter**. The starter collapsed glance aria already says **Ready. Try a starter. Click to expand and try a starter**. Offline collapsed glance hover already says **Open AI Chat. Configure Ollama**. All themes. Design-review `feature-ai-chat`.
-- **v0.1.3716**: Collapsed AI Chat glance hover, when there are turns, now says **Open AI Chat. Focus composer**. It used to say **Show AI Chat and focus composer**. The turns collapsed glance aria already says **1 turn. Click to expand and focus composer** (or **N turns**). Starter collapsed glance hover already says **Open AI Chat. Focus a starter**. All themes. Collapsed glance hover when Ready with no model still says **Show AI Chat**.
+- **v0.1.3716**: Collapsed AI Chat glance hover, when there are turns, now says **Open AI Chat. Focus composer**. It used to say **Show AI Chat and focus composer**. The turns collapsed glance aria already says **1 turn. Click to expand and focus composer** (or **N turns**). Starter collapsed glance hover already says **Open AI Chat. Focus a starter**. All themes.
+- **v0.1.3717**: Collapsed AI Chat glance hover, when Ready with no model, now says **Open AI Chat. Pick a model**. It used to say **Show AI Chat**. The collapsed glance aria already says **Ready. Pick a model. Click to expand**. Turns collapsed glance hover already says **Open AI Chat. Focus composer**. All themes. Filter collapsed glance hover still says **Show AI Chat**.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-ai-chat (139d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. Feature-ai-chat stays stale until a window-only shot lands. After the polish grace, design review recommends feature-processes.
 - Layout daily: due=false on 2026-12-31 (data-poster already marked). Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after v0.1.3715. Collapsed glance hover when there are turns still said Show AI Chat and focus composer.
+- Fuel latest tick: leftover after v0.1.3716. Collapsed glance hover when Ready with no model still said Show AI Chat.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3700. CI stamp and release stamp are 2026-12-31. Cargo.toml is v0.1.3716, sixteen patches ahead of Latest, so the 20-patch gate is not met.
+- Release: GitHub Latest is v0.1.3700. CI stamp and release stamp are 2026-12-31. Cargo.toml is v0.1.3717, seventeen patches ahead of Latest, so the 20-patch gate is not met.
