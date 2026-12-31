@@ -1,3 +1,16 @@
+## 2026-12-31 ~20:00 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-ai-chat 139d). This night used the design-review slot at ~20:00 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-31; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: design review on AI Chat. Collapsed glance starter hover still said Show AI Chat and focus a starter. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3715**: Collapsed AI Chat glance hover, when Ready with a model and no turns, says Open AI Chat. Focus a starter. It used to say Show AI Chat and focus a starter. Starter collapsed glance aria already says Ready. Try a starter. Click to expand and try a starter. Offline collapsed glance hover already says Open AI Chat. Configure Ollama. Collapsed glance hover when there are turns still says Show AI Chat and focus composer.
+- Ratchet keep @ d96d8f5; push (UI; Linux rack no /Applications install/kickstart). Marked feature-ai-chat polish grace. Feature stays stale until a window-only shot lands.
+- Morning surprise: start 2027-01-01 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, new follower mmmike_ logged (grouped Mike DeTrana y 11 más; other grouped handles not on first followers page). Mike Likewise reply, Walid like, kovdeny/nekitech/John/Octavian/Dmitry replies skipped, no send. Following skim selected Siguiendo. skipped so_sthbryan Violet Phone / hanan_beer claude local llm / TarunShipIt NYE / haksdet NYE QA / matt__makes last meal. saw B_serbin Lauren Tan PRs, GertLhmus skills tokens, MohakBajaj5 agent check script yourself, PovilasKorop agent advice dogma, 12lijonathan weekend demo workflows. Hour like 5/5, no new like. No send this tick.
+- Next fuel: Collapsed AI Chat glance hover when there are turns still says Show AI Chat and focus composer. Discord Cores idle still joins no core count with an em dash. Dark / Neon / Futuristic Perplexity filter chips still sit on an 8% currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3700. Cargo.toml is v0.1.3715, fifteen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-31. CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 DMG is on the release. Homebrew cask and tap now track v0.1.3700.
+
 ## 2026-12-31 ~05:43 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-ai-chat 138d). Night already used the design-review slot at ~20:08 on Agent Ops. Mac 192.168.2.20 still unreachable.
