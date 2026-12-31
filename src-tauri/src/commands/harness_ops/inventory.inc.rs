@@ -5953,7 +5953,7 @@ pub fn format_serial_gateway() -> String {
     let v = crate::metrics::get_serial_number();
     let v = v.trim();
     if v.is_empty() {
-        return "**Serial** — _no serial number right now._".to_string();
+        return "**Serial**. _No serial number right now._".to_string();
     }
     format!("**Serial** · `{v}`")
 }

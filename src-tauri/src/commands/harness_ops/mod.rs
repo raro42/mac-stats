@@ -1124,6 +1124,26 @@ mod tests {
             logs_src.contains("**User**. _No login name right now._"),
             "user idle source must say No login name with a period"
         );
+        let serial_idle = format_serial_gateway();
+        assert!(
+            !serial_idle.contains("no serial number —")
+                && !serial_idle.contains("**Serial** — _no serial number"),
+            "serial idle must not join no serial number with an em dash: {serial_idle}"
+        );
+        if serial_idle.contains("no serial number") || serial_idle.contains("No serial number") {
+            assert!(
+                serial_idle.contains("No serial number right now."),
+                "serial idle must say No serial number with a period: {serial_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Serial** — _no serial number"),
+            "serial idle source must not join no serial number with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Serial**. _No serial number right now._"),
+            "serial idle source must say No serial number with a period"
+        );
     }
 
     #[test]
