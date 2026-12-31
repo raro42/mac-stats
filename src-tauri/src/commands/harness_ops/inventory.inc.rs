@@ -6844,7 +6844,7 @@ pub fn format_boot_time_gateway() -> String {
     let v = crate::metrics::get_boot_time();
     let v = v.trim();
     if v.is_empty() {
-        return "**Boot** — _no boot time right now._".to_string();
+        return "**Boot**. _No boot time right now._".to_string();
     }
     format!("**Boot** · `{v}`")
 }

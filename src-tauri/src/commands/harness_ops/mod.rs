@@ -1244,6 +1244,26 @@ mod tests {
             logs_src.contains("**Cores**. _No core count right now._"),
             "cores idle source must say No core count with a period"
         );
+        let boot_idle = format_boot_time_gateway();
+        assert!(
+            !boot_idle.contains("no boot time —")
+                && !boot_idle.contains("**Boot** — _no boot time"),
+            "boot idle must not join no boot time with an em dash: {boot_idle}"
+        );
+        if boot_idle.contains("no boot time") || boot_idle.contains("No boot time") {
+            assert!(
+                boot_idle.contains("No boot time right now."),
+                "boot idle must say No boot time with a period: {boot_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Boot** — _no boot time"),
+            "boot idle source must not join no boot time with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Boot**. _No boot time right now._"),
+            "boot idle source must say No boot time with a period"
+        );
     }
 
     #[test]
