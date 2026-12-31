@@ -1084,6 +1084,26 @@ mod tests {
             logs_src.contains("**Host**. _No hostname right now._"),
             "host idle source must say No hostname with a period"
         );
+        let mac_idle = format_mac_model_gateway();
+        assert!(
+            !mac_idle.contains("no Mac model —")
+                && !mac_idle.contains("**Mac** — _no Mac model"),
+            "mac idle must not join no Mac model with an em dash: {mac_idle}"
+        );
+        if mac_idle.contains("no Mac model") || mac_idle.contains("No Mac model") {
+            assert!(
+                mac_idle.contains("No Mac model right now."),
+                "mac idle must say No Mac model with a period: {mac_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Mac** — _no Mac model"),
+            "mac idle source must not join no Mac model with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Mac**. _No Mac model right now._"),
+            "mac idle source must say No Mac model with a period"
+        );
     }
 
     #[test]

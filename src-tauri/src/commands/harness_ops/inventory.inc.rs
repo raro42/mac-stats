@@ -5703,7 +5703,7 @@ pub fn format_mac_model_gateway() -> String {
     let v = crate::metrics::get_mac_model();
     let v = v.trim();
     if v.is_empty() {
-        return "**Mac** — _no Mac model right now._".to_string();
+        return "**Mac**. _No Mac model right now._".to_string();
     }
     format!("**Mac** · {v}")
 }
