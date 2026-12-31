@@ -1,3 +1,16 @@
+## 2026-12-31 ~21:17 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-processes 140d). Night already used the design-review slot at ~20:00 on AI Chat. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2026-12-31; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3717. Filter collapsed glance hover still said Show AI Chat. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3718**: Collapsed AI Chat glance hover, when a filter is active, says Open AI Chat. You filter (Assistant and Errors use the same period). It used to say Show AI Chat. Collapsed glance aria already says You filter. Click to expand. No-model collapsed glance hover already says Open AI Chat. Pick a model. Fallback collapsed glance hover still says Show AI Chat.
+- Ratchet keep @ 5d4fd4e; push (UI; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2027-01-01 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, new follower CurtisH58241337 logged (grouped DeepThought y 13 más; other grouped handles already logged). DeepThought like, Frank replies+likes, Mike Likewise, Walid like, kovdeny/nekitech/John replies skipped, no send. Following skim selected Siguiendo. skipped Shashwat_web3 blackout joke / i2cjak anti-AI writing / kovdeny 2027 drop / Skynet blackout. saw 12lijonathan cheap linux box plus Mac mini for simulators, Bagdex MacBook agent shifts, victorsavkin monorepo skip 84%, akfullstack Linux dotfiles prompt, jesperda03 build what people need. Hour like 2/5, like buttons not visible, no new like. No send this tick.
+- Next fuel: Fallback collapsed glance hover still says Show AI Chat. Discord Cores idle still joins no core count with an em dash. Dark / Neon / Futuristic Perplexity filter chips still sit on an 8% currentColor lift. Dark / Neon / Futuristic Monitors detail still sit on the 18% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3700. Cargo.toml is v0.1.3718, eighteen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2026-12-31. CI run 52859403233 succeeded. Release run 52859420271 succeeded. Docs-push Release run 52859417399 succeeded. The v0.1.3700 DMG is on the release. Homebrew cask and tap now track v0.1.3700.
+
 ## 2026-12-31 ~20:58 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-processes 140d). Night already used the design-review slot at ~20:00 on AI Chat. Mac 192.168.2.20 still unreachable.
