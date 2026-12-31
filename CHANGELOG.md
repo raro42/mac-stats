@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3718] - 2026-12-31
+
+### Changed
+- Collapsed AI Chat glance hover, when a filter is active, now says **Open AI Chat. You filter** (Assistant and Errors use the same period). It used to say **Show AI Chat**. The collapsed glance aria already says **You filter. Click to expand**. Collapsed glance hover when Ready with no model already says **Open AI Chat. Pick a model**. All themes. Fallback collapsed glance hover still says **Show AI Chat**.
+
 ## [0.1.3717] - 2026-12-31
 
 ### Changed

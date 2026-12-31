@@ -1158,7 +1158,7 @@ function syncOllamaCollapsedGlance() {
     );
   } else if (chatFilterAttentionLabel()) {
     const filterLabel = chatFilterAttentionLabel();
-    glance.title = `Show AI Chat · ${chainHint}`;
+    glance.title = `Open AI Chat. ${filterLabel} filter · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
       `${filterLabel} filter. Click to expand · ↑ AI Chat icon · ↓ footer`
