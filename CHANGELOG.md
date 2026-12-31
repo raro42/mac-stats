@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3714] - 2026-12-31
+
+### Changed
+- Discord Kernel idle now says **Kernel. No kernel release right now.** It used to join **no kernel release** with an em dash. All themes. Discord Locale idle already says **Locale. No locale right now.** Discord Cores idle still joins **no core count** with an em dash.
+
 ## [0.1.3713] - 2026-12-31
 
 ### Changed

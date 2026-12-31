@@ -6496,7 +6496,7 @@ pub fn format_kernel_gateway() -> String {
     let v = crate::metrics::get_kernel_release();
     let v = v.trim();
     if v.is_empty() {
-        return "**Kernel** — _no kernel release right now._".to_string();
+        return "**Kernel**. _No kernel release right now._".to_string();
     }
     format!("**Kernel** · `{v}`")
 }

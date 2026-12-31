@@ -1204,6 +1204,26 @@ mod tests {
             logs_src.contains("**Locale**. _No locale right now._"),
             "locale idle source must say No locale with a period"
         );
+        let kernel_idle = format_kernel_gateway();
+        assert!(
+            !kernel_idle.contains("no kernel release —")
+                && !kernel_idle.contains("**Kernel** — _no kernel"),
+            "kernel idle must not join no kernel release with an em dash: {kernel_idle}"
+        );
+        if kernel_idle.contains("no kernel release") || kernel_idle.contains("No kernel release") {
+            assert!(
+                kernel_idle.contains("No kernel release right now."),
+                "kernel idle must say No kernel release with a period: {kernel_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Kernel** — _no kernel release"),
+            "kernel idle source must not join no kernel release with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Kernel**. _No kernel release right now._"),
+            "kernel idle source must say No kernel release with a period"
+        );
     }
 
     #[test]
