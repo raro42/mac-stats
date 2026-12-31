@@ -1145,7 +1145,7 @@ function syncOllamaCollapsedGlance() {
       `${turnLabel}. Click to expand and focus composer · ↑ AI Chat icon · ↓ footer`
     );
   } else if (modelName && !turns) {
-    glance.title = `Show AI Chat and focus a starter · ${chainHint}`;
+    glance.title = `Open AI Chat. Focus a starter · ${chainHint}`;
     glance.setAttribute(
       'aria-label',
       'Ready. Try a starter. Click to expand and try a starter · ↑ AI Chat icon · ↓ footer'
