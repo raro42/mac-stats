@@ -1164,6 +1164,26 @@ mod tests {
             logs_src.contains("**Timezone**. _No timezone right now._"),
             "timezone idle source must say No timezone with a period"
         );
+        let arch_idle = format_architecture_gateway();
+        assert!(
+            !arch_idle.contains("no architecture —")
+                && !arch_idle.contains("**Arch** — _no architecture"),
+            "arch idle must not join no architecture with an em dash: {arch_idle}"
+        );
+        if arch_idle.contains("no architecture") || arch_idle.contains("No architecture") {
+            assert!(
+                arch_idle.contains("No architecture right now."),
+                "arch idle must say No architecture with a period: {arch_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Arch** — _no architecture"),
+            "arch idle source must not join no architecture with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Arch**. _No architecture right now._"),
+            "arch idle source must say No architecture with a period"
+        );
     }
 
     #[test]

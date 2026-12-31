@@ -6244,7 +6244,7 @@ pub fn format_architecture_gateway() -> String {
     let v = crate::metrics::get_architecture();
     let v = v.trim();
     if v.is_empty() {
-        return "**Arch** — _no architecture right now._".to_string();
+        return "**Arch**. _No architecture right now._".to_string();
     }
     format!("**Arch** · `{v}`")
 }
