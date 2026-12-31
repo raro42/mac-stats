@@ -1002,6 +1002,28 @@ mod tests {
             logs_src.contains("**Power**. _No power reading right now. Open the CPU window._"),
             "power idle source must say No power reading with a period"
         );
+        let ram_size_idle = format_ram_capacity_gateway();
+        assert!(
+            !ram_size_idle.contains("no memory size reading —")
+                && !ram_size_idle.contains("**RAM** — _no memory size"),
+            "ram size idle must not join no memory size reading with an em dash: {ram_size_idle}"
+        );
+        if ram_size_idle.contains("no memory size reading")
+            || ram_size_idle.contains("No memory size reading")
+        {
+            assert!(
+                ram_size_idle.contains("No memory size reading right now."),
+                "ram size idle must say No memory size reading with a period: {ram_size_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**RAM** — _no memory size reading"),
+            "ram size idle source must not join no memory size reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**RAM**. _No memory size reading right now._"),
+            "ram size idle source must say No memory size reading with a period"
+        );
     }
 
     #[test]

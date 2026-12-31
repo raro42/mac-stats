@@ -5086,7 +5086,7 @@ pub fn looks_like_ram_capacity_request(content: &str) -> bool {
 pub fn format_ram_capacity_gateway() -> String {
     let d = crate::metrics::get_cpu_details();
     if d.ram_total_bytes == 0 {
-        return "**RAM** — _no memory size reading right now._".to_string();
+        return "**RAM**. _No memory size reading right now._".to_string();
     }
     let total = crate::commands::disk_cleanup::format_bytes(d.ram_total_bytes);
     let used = crate::commands::disk_cleanup::format_bytes(d.ram_used_bytes);

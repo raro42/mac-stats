@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3704] - 2026-12-31
+
+### Changed
+- Discord RAM size idle now says **RAM. No memory size reading right now.** It used to join **no memory size reading** with an em dash. All themes. Discord Power idle already says **Power. No power reading right now. Open the CPU window.** Discord Chip idle still joins **no chip name** with an em dash.
+
 ## [0.1.3703] - 2026-12-31
 
 ### Changed
