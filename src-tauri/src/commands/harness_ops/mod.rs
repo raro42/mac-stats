@@ -1284,6 +1284,26 @@ mod tests {
             logs_src.contains("**IP**. _No local IPv4 right now._"),
             "IP idle source must say No local IPv4 with a period"
         );
+        let gw_idle = format_default_gateway_report();
+        assert!(
+            !gw_idle.contains("no default gateway —")
+                && !gw_idle.contains("**Gateway** — _no default gateway"),
+            "gateway idle must not join no default gateway with an em dash: {gw_idle}"
+        );
+        if gw_idle.contains("no default gateway") || gw_idle.contains("No default gateway") {
+            assert!(
+                gw_idle.contains("No default gateway right now."),
+                "gateway idle must say No default gateway with a period: {gw_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Gateway** — _no default gateway"),
+            "gateway idle source must not join no default gateway with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Gateway**. _No default gateway right now._"),
+            "gateway idle source must say No default gateway with a period"
+        );
     }
 
     #[test]

@@ -7152,7 +7152,7 @@ pub fn format_default_gateway_report() -> String {
     let v = crate::metrics::get_default_gateway();
     let v = v.trim();
     if v.is_empty() {
-        return "**Gateway** — _no default gateway right now._".to_string();
+        return "**Gateway**. _No default gateway right now._".to_string();
     }
     format!("**Gateway** · `{v}`")
 }
