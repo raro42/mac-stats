@@ -1224,6 +1224,26 @@ mod tests {
             logs_src.contains("**Kernel**. _No kernel release right now._"),
             "kernel idle source must say No kernel release with a period"
         );
+        let cores_idle = format_cpu_cores_gateway();
+        assert!(
+            !cores_idle.contains("no core count —")
+                && !cores_idle.contains("**Cores** — _no core count"),
+            "cores idle must not join no core count with an em dash: {cores_idle}"
+        );
+        if cores_idle.contains("no core count") || cores_idle.contains("No core count") {
+            assert!(
+                cores_idle.contains("No core count right now."),
+                "cores idle must say No core count with a period: {cores_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Cores** — _no core count"),
+            "cores idle source must not join no core count with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Cores**. _No core count right now._"),
+            "cores idle source must say No core count with a period"
+        );
     }
 
     #[test]

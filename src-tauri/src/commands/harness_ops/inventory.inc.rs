@@ -6669,7 +6669,7 @@ pub fn format_cpu_cores_gateway() -> String {
     let v = crate::metrics::get_cpu_cores();
     let v = v.trim();
     if v.is_empty() {
-        return "**Cores** — _no core count right now._".to_string();
+        return "**Cores**. _No core count right now._".to_string();
     }
     format!("**Cores** · {v}")
 }
