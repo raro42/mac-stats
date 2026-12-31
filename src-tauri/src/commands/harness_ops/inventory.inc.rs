@@ -6993,7 +6993,7 @@ pub fn format_local_ip_gateway() -> String {
     let v = crate::metrics::get_local_ipv4();
     let v = v.trim();
     if v.is_empty() {
-        return "**IP** — _no local IPv4 right now._".to_string();
+        return "**IP**. _No local IPv4 right now._".to_string();
     }
     format!("**IP** · `{v}`")
 }

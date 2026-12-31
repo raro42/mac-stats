@@ -1264,6 +1264,26 @@ mod tests {
             logs_src.contains("**Boot**. _No boot time right now._"),
             "boot idle source must say No boot time with a period"
         );
+        let ip_idle = format_local_ip_gateway();
+        assert!(
+            !ip_idle.contains("no local IPv4 —")
+                && !ip_idle.contains("**IP** — _no local IPv4"),
+            "IP idle must not join no local IPv4 with an em dash: {ip_idle}"
+        );
+        if ip_idle.contains("no local IPv4") || ip_idle.contains("No local IPv4") {
+            assert!(
+                ip_idle.contains("No local IPv4 right now."),
+                "IP idle must say No local IPv4 with a period: {ip_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**IP** — _no local IPv4"),
+            "IP idle source must not join no local IPv4 with an em dash"
+        );
+        assert!(
+            logs_src.contains("**IP**. _No local IPv4 right now._"),
+            "IP idle source must say No local IPv4 with a period"
+        );
     }
 
     #[test]
