@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3705] - 2026-12-31
+
+### Changed
+- Discord Chip idle now says **Chip. No chip name right now.** It used to join **no chip name** with an em dash. All themes. Discord RAM size idle already says **RAM. No memory size reading right now.** Discord macOS idle still joins **no OS version** with an em dash.
+
 ## [0.1.3704] - 2026-12-31
 
 ### Changed

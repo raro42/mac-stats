@@ -5237,7 +5237,7 @@ pub fn format_chip_identity_gateway() -> String {
     let d = crate::metrics::get_cpu_details();
     let chip = d.chip_info.trim();
     if chip.is_empty() {
-        return "**Chip** — _no chip name right now._".to_string();
+        return "**Chip**. _No chip name right now._".to_string();
     }
     format!("**Chip** · {chip}")
 }

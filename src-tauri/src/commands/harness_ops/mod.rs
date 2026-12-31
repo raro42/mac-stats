@@ -1024,6 +1024,26 @@ mod tests {
             logs_src.contains("**RAM**. _No memory size reading right now._"),
             "ram size idle source must say No memory size reading with a period"
         );
+        let chip_idle = format_chip_identity_gateway();
+        assert!(
+            !chip_idle.contains("no chip name —")
+                && !chip_idle.contains("**Chip** — _no chip"),
+            "chip idle must not join no chip name with an em dash: {chip_idle}"
+        );
+        if chip_idle.contains("no chip name") || chip_idle.contains("No chip name") {
+            assert!(
+                chip_idle.contains("No chip name right now."),
+                "chip idle must say No chip name with a period: {chip_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Chip** — _no chip name"),
+            "chip idle source must not join no chip name with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Chip**. _No chip name right now._"),
+            "chip idle source must say No chip name with a period"
+        );
     }
 
     #[test]
