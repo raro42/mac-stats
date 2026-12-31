@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3716] - 2026-12-31
+
+### Changed
+- Collapsed AI Chat glance hover, when there are turns, now says **Open AI Chat. Focus composer**. It used to say **Show AI Chat and focus composer**. The turns collapsed glance aria already says **1 turn. Click to expand and focus composer** (or **N turns**). Starter collapsed glance hover already says **Open AI Chat. Focus a starter**. All themes. Collapsed glance hover when Ready with no model still says **Show AI Chat**.
+
 ## [0.1.3715] - 2026-12-31
 
 ### Changed

@@ -1138,7 +1138,7 @@ function syncOllamaCollapsedGlance() {
       'Last answer. Click to expand and copy last answer · ↑ AI Chat icon · ↓ footer'
     );
   } else if (turns && preview) {
-    glance.title = `Show AI Chat and focus composer · ${chainHint}`;
+    glance.title = `Open AI Chat. Focus composer · ${chainHint}`;
     const turnLabel = turns === 1 ? '1 turn' : `${turns} turns`;
     glance.setAttribute(
       'aria-label',
@@ -1164,7 +1164,7 @@ function syncOllamaCollapsedGlance() {
       `${filterLabel} filter. Click to expand · ↑ AI Chat icon · ↓ footer`
     );
   } else if (turns) {
-    glance.title = `Show AI Chat and focus composer · ${chainHint}`;
+    glance.title = `Open AI Chat. Focus composer · ${chainHint}`;
     const turnLabel = turns === 1 ? '1 turn' : `${turns} turns`;
     glance.setAttribute(
       'aria-label',
