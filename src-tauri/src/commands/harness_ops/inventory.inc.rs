@@ -5415,7 +5415,7 @@ pub fn format_macos_version_gateway() -> String {
     let v = crate::metrics::get_macos_version();
     let v = v.trim();
     if v.is_empty() {
-        return "**macOS** — _no OS version right now._".to_string();
+        return "**macOS**. _No OS version right now._".to_string();
     }
     format!("**macOS** · {v}")
 }

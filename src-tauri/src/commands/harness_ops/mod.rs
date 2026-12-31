@@ -1044,6 +1044,26 @@ mod tests {
             logs_src.contains("**Chip**. _No chip name right now._"),
             "chip idle source must say No chip name with a period"
         );
+        let macos_idle = format_macos_version_gateway();
+        assert!(
+            !macos_idle.contains("no OS version —")
+                && !macos_idle.contains("**macOS** — _no OS"),
+            "macos idle must not join no OS version with an em dash: {macos_idle}"
+        );
+        if macos_idle.contains("no OS version") || macos_idle.contains("No OS version") {
+            assert!(
+                macos_idle.contains("No OS version right now."),
+                "macos idle must say No OS version with a period: {macos_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**macOS** — _no OS version"),
+            "macos idle source must not join no OS version with an em dash"
+        );
+        assert!(
+            logs_src.contains("**macOS**. _No OS version right now._"),
+            "macos idle source must say No OS version with a period"
+        );
     }
 
     #[test]
