@@ -7667,7 +7667,7 @@ pub fn format_mac_address_report() -> String {
     let v = crate::metrics::get_primary_mac_address();
     let v = v.trim();
     if v.is_empty() {
-        return "**MAC** — _no ethernet address right now._".to_string();
+        return "**MAC**. _No ethernet address right now._".to_string();
     }
     format!("**MAC** · `{v}`")
 }

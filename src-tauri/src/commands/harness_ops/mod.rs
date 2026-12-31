@@ -1324,6 +1324,26 @@ mod tests {
             logs_src.contains("**DNS**. _No nameservers right now._"),
             "DNS idle source must say No nameservers with a period"
         );
+        let mac_idle = format_mac_address_report();
+        assert!(
+            !mac_idle.contains("no ethernet address —")
+                && !mac_idle.contains("**MAC** — _no ethernet address"),
+            "MAC idle must not join no ethernet address with an em dash: {mac_idle}"
+        );
+        if mac_idle.contains("no ethernet address") || mac_idle.contains("No ethernet address") {
+            assert!(
+                mac_idle.contains("No ethernet address right now."),
+                "MAC idle must say No ethernet address with a period: {mac_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**MAC** — _no ethernet address"),
+            "MAC idle source must not join no ethernet address with an em dash"
+        );
+        assert!(
+            logs_src.contains("**MAC**. _No ethernet address right now._"),
+            "MAC idle source must say No ethernet address with a period"
+        );
     }
 
     #[test]
