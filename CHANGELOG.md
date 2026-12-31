@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3703] - 2026-12-31
+
+### Changed
+- Discord Power idle now says **Power. No power reading right now. Open the CPU window.** It used to join **no power reading** with an em dash. All themes. Discord Bat idle already says **Bat. No battery reading on this Mac right now.** Discord RAM size idle still joins **no memory size reading** with an em dash.
+
 ## [0.1.3702] - 2026-12-31
 
 ### Changed

@@ -982,6 +982,26 @@ mod tests {
             logs_src.contains("**Bat**. _No battery reading on this Mac right now._"),
             "bat idle source must say No battery reading with a period"
         );
+        let power_idle = format_strip_chip_gateway(StripChipAsk::Power);
+        assert!(
+            !power_idle.contains("no power reading —")
+                && !power_idle.contains("**Power** — _no power"),
+            "power idle must not join no power reading with an em dash: {power_idle}"
+        );
+        if power_idle.contains("no power reading") || power_idle.contains("No power reading") {
+            assert!(
+                power_idle.contains("No power reading right now. Open the CPU window."),
+                "power idle must say No power reading with a period: {power_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Power** — _no power reading"),
+            "power idle source must not join no power reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Power**. _No power reading right now. Open the CPU window._"),
+            "power idle source must say No power reading with a period"
+        );
     }
 
     #[test]

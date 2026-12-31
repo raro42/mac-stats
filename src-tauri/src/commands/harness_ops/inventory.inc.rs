@@ -4944,7 +4944,7 @@ pub fn format_strip_chip_gateway(ask: StripChipAsk) -> String {
         StripChipAsk::Power => {
             let total = d.cpu_power + d.gpu_power;
             if total <= 0.0 {
-                return "**Power** — _no power reading right now (open the CPU window)._"
+                return "**Power**. _No power reading right now. Open the CPU window._"
                     .to_string();
             }
             let hot_mark = if total >= OPS_STRIP_POWER_HOT_W {
