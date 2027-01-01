@@ -9303,7 +9303,7 @@ pub fn format_display_resolution_report() -> String {
     let v = crate::metrics::get_display_resolution();
     let v = v.trim();
     if v.is_empty() {
-        return "**Display** — _no display reading on this Mac right now._".to_string();
+        return "**Display**. _No display reading on this Mac right now._".to_string();
     }
     format!("**Display** · `{v}`")
 }

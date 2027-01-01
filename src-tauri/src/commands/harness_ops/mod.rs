@@ -1515,6 +1515,28 @@ mod tests {
             ),
             "Battery time idle source must say No time-to-empty / time-to-full estimate with a period"
         );
+        let display_idle = format_display_resolution_report();
+        assert!(
+            !display_idle.contains("no display reading —")
+                && !display_idle.contains("**Display** — _no display reading"),
+            "Display idle must not join no display reading with an em dash: {display_idle}"
+        );
+        if display_idle.contains("no display reading")
+            || display_idle.contains("No display reading")
+        {
+            assert!(
+                display_idle.contains("No display reading on this Mac right now."),
+                "Display idle must say No display reading with a period: {display_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Display** — _no display reading"),
+            "Display idle source must not join no display reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Display**. _No display reading on this Mac right now._"),
+            "Display idle source must say No display reading with a period"
+        );
     }
 
     #[test]
