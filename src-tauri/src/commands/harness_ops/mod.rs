@@ -1537,6 +1537,26 @@ mod tests {
             logs_src.contains("**Display**. _No display reading on this Mac right now._"),
             "Display idle source must say No display reading with a period"
         );
+        let wifi_idle = format_wifi_ssid_report();
+        assert!(
+            !wifi_idle.contains("no SSID —")
+                && !wifi_idle.contains("**Wi-Fi** — _no SSID"),
+            "Wi-Fi idle must not join no SSID with an em dash: {wifi_idle}"
+        );
+        if wifi_idle.contains("no SSID") || wifi_idle.contains("No SSID") {
+            assert!(
+                wifi_idle.contains("No SSID right now."),
+                "Wi-Fi idle must say No SSID with a period: {wifi_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Wi-Fi** — _no SSID"),
+            "Wi-Fi idle source must not join no SSID with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Wi-Fi**. _No SSID right now._"),
+            "Wi-Fi idle source must say No SSID with a period"
+        );
     }
 
     #[test]

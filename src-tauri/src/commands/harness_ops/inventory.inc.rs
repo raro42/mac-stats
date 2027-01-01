@@ -7499,7 +7499,7 @@ pub fn format_wifi_ssid_report() -> String {
     let v = crate::metrics::get_wifi_ssid();
     let v = v.trim();
     if v.is_empty() {
-        return "**Wi-Fi** — _no SSID right now._".to_string();
+        return "**Wi-Fi**. _No SSID right now._".to_string();
     }
     format!("**Wi-Fi** · `{v}`")
 }
