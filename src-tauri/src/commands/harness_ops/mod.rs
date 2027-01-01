@@ -1404,6 +1404,26 @@ mod tests {
             logs_src.contains("**Iface**. _No default interface right now._"),
             "Iface idle source must say No default interface with a period"
         );
+        let broadcast_idle = format_broadcast_report();
+        assert!(
+            !broadcast_idle.contains("no broadcast address —")
+                && !broadcast_idle.contains("**Broadcast** — _no broadcast address"),
+            "Broadcast idle must not join no broadcast address with an em dash: {broadcast_idle}"
+        );
+        if broadcast_idle.contains("no broadcast address") || broadcast_idle.contains("No broadcast address") {
+            assert!(
+                broadcast_idle.contains("No broadcast address right now."),
+                "Broadcast idle must say No broadcast address with a period: {broadcast_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Broadcast** — _no broadcast address"),
+            "Broadcast idle source must not join no broadcast address with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Broadcast**. _No broadcast address right now._"),
+            "Broadcast idle source must say No broadcast address with a period"
+        );
     }
 
     #[test]

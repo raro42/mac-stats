@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3730] - 2027-01-01
+
+### Changed
+- Discord Broadcast idle now says **Broadcast. No broadcast address right now.** It used to join **no broadcast address** with an em dash. All themes. Discord Iface idle already says **Iface. No default interface right now.** Discord Link idle still joins **no link status** with an em dash.
+
 ## [0.1.3729] - 2027-01-01
 
 ### Changed

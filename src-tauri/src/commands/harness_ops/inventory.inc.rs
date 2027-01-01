@@ -8295,7 +8295,7 @@ pub fn format_broadcast_report() -> String {
     let v = crate::metrics::get_primary_broadcast();
     let v = v.trim();
     if v.is_empty() {
-        return "**Broadcast** — _no broadcast address right now._".to_string();
+        return "**Broadcast**. _No broadcast address right now._".to_string();
     }
     format!("**Broadcast** · `{v}`")
 }
