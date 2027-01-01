@@ -1384,6 +1384,26 @@ mod tests {
             logs_src.contains("**Netmask**. _No subnet mask right now._"),
             "Netmask idle source must say No subnet mask with a period"
         );
+        let iface_idle = format_primary_iface_report();
+        assert!(
+            !iface_idle.contains("no default interface —")
+                && !iface_idle.contains("**Iface** — _no default interface"),
+            "Iface idle must not join no default interface with an em dash: {iface_idle}"
+        );
+        if iface_idle.contains("no default interface") || iface_idle.contains("No default interface") {
+            assert!(
+                iface_idle.contains("No default interface right now."),
+                "Iface idle must say No default interface with a period: {iface_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Iface** — _no default interface"),
+            "Iface idle source must not join no default interface with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Iface**. _No default interface right now._"),
+            "Iface idle source must say No default interface with a period"
+        );
     }
 
     #[test]

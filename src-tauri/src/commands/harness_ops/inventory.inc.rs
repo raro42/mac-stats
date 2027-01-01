@@ -8152,7 +8152,7 @@ pub fn format_primary_iface_report() -> String {
     let v = crate::metrics::get_primary_iface();
     let v = v.trim();
     if v.is_empty() {
-        return "**Iface** — _no default interface right now._".to_string();
+        return "**Iface**. _No default interface right now._".to_string();
     }
     format!("**Iface** · `{v}`")
 }
