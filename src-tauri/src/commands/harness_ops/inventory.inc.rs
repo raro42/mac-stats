@@ -7967,7 +7967,7 @@ pub fn format_netmask_report() -> String {
     let v = crate::metrics::get_primary_netmask();
     let v = v.trim();
     if v.is_empty() {
-        return "**Netmask** — _no subnet mask right now._".to_string();
+        return "**Netmask**. _No subnet mask right now._".to_string();
     }
     format!("**Netmask** · `{v}`")
 }

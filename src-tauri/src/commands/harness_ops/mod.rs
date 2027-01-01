@@ -1364,6 +1364,26 @@ mod tests {
             logs_src.contains("**MTU**. _No interface MTU right now._"),
             "MTU idle source must say No interface MTU with a period"
         );
+        let netmask_idle = format_netmask_report();
+        assert!(
+            !netmask_idle.contains("no subnet mask —")
+                && !netmask_idle.contains("**Netmask** — _no subnet mask"),
+            "Netmask idle must not join no subnet mask with an em dash: {netmask_idle}"
+        );
+        if netmask_idle.contains("no subnet mask") || netmask_idle.contains("No subnet mask") {
+            assert!(
+                netmask_idle.contains("No subnet mask right now."),
+                "Netmask idle must say No subnet mask with a period: {netmask_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Netmask** — _no subnet mask"),
+            "Netmask idle source must not join no subnet mask with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Netmask**. _No subnet mask right now._"),
+            "Netmask idle source must say No subnet mask with a period"
+        );
     }
 
     #[test]
