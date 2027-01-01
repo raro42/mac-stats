@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3737] - 2027-01-01
+
+### Changed
+- Discord GPU idle now says **GPU. No GPU name on this Mac right now.** It used to join **no GPU name** with an em dash. All themes. Discord Wi-Fi idle already says **Wi-Fi. No SSID right now.** Discord VPN idle still joins **no VPN reading** with an em dash.
+
 ## [0.1.3736] - 2027-01-01
 
 ### Changed

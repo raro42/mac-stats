@@ -1557,6 +1557,26 @@ mod tests {
             logs_src.contains("**Wi-Fi**. _No SSID right now._"),
             "Wi-Fi idle source must say No SSID with a period"
         );
+        let gpu_idle = format_gpu_identity_report();
+        assert!(
+            !gpu_idle.contains("no GPU name —")
+                && !gpu_idle.contains("**GPU** — _no GPU name"),
+            "GPU idle must not join no GPU name with an em dash: {gpu_idle}"
+        );
+        if gpu_idle.contains("no GPU name") || gpu_idle.contains("No GPU name") {
+            assert!(
+                gpu_idle.contains("No GPU name on this Mac right now."),
+                "GPU idle must say No GPU name with a period: {gpu_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**GPU** — _no GPU name"),
+            "GPU idle source must not join no GPU name with an em dash"
+        );
+        assert!(
+            logs_src.contains("**GPU**. _No GPU name on this Mac right now._"),
+            "GPU idle source must say No GPU name with a period"
+        );
     }
 
     #[test]

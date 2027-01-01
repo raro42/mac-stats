@@ -9505,7 +9505,7 @@ pub fn format_gpu_identity_report() -> String {
     let v = crate::metrics::get_gpu_identity();
     let v = v.trim();
     if v.is_empty() {
-        return "**GPU** — _no GPU name on this Mac right now._".to_string();
+        return "**GPU**. _No GPU name on this Mac right now._".to_string();
     }
     format!("**GPU** · `{v}`")
 }
