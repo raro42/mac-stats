@@ -10513,7 +10513,7 @@ pub fn format_gatekeeper_report() -> String {
     let v = crate::metrics::get_gatekeeper_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Gatekeeper** — _no Gatekeeper reading on this Mac right now._".to_string();
+        return "**Gatekeeper**. _No Gatekeeper reading on this Mac right now._".to_string();
     }
     format!("**Gatekeeper** · `{v}`")
 }

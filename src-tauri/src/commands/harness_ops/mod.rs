@@ -1681,6 +1681,28 @@ mod tests {
             logs_src.contains("**SIP**. _No System Integrity Protection reading on this Mac right now._"),
             "SIP idle source must say No System Integrity Protection reading with a period"
         );
+        let gatekeeper_idle = format_gatekeeper_report();
+        assert!(
+            !gatekeeper_idle.contains("no Gatekeeper reading —")
+                && !gatekeeper_idle.contains("**Gatekeeper** — _no Gatekeeper reading"),
+            "Gatekeeper idle must not join no Gatekeeper reading with an em dash: {gatekeeper_idle}"
+        );
+        if gatekeeper_idle.contains("no Gatekeeper reading")
+            || gatekeeper_idle.contains("No Gatekeeper reading")
+        {
+            assert!(
+                gatekeeper_idle.contains("No Gatekeeper reading on this Mac right now."),
+                "Gatekeeper idle must say No Gatekeeper reading with a period: {gatekeeper_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Gatekeeper** — _no Gatekeeper reading"),
+            "Gatekeeper idle source must not join no Gatekeeper reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Gatekeeper**. _No Gatekeeper reading on this Mac right now._"),
+            "Gatekeeper idle source must say No Gatekeeper reading with a period"
+        );
     }
 
     #[test]
