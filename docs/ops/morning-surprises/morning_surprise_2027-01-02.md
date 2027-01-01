@@ -1,19 +1,20 @@
 # Morning surprise: 2027-01-02
 
-Overnight Track B (mac-stats product ratchet, window 2027-01-01 20:00 to 2027-01-02 06:00) is still running. Digester was empty. Design review came due on Top Processes. This night used the one design-review slot on Top Processes. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today (2027-01-01 data-poster slot already used). This tick shipped collapsed Top Processes empty glance hover copy.
+Overnight Track B (mac-stats product ratchet, window 2027-01-01 20:00 to 2027-01-02 06:00) is still running. Digester was empty. Design review came due on Top Processes. This night used the one design-review slot on Top Processes. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today (2027-01-01 data-poster slot already used). This tick shipped collapsed Top Processes header aria copy.
 
-GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI stamp and release stamp are 2027-01-01. Cargo.toml is v0.1.3740, fifteen patches ahead of Latest, so the 20-patch gate is not met. A release was already cut today, so another cut waits until the next local day.
+GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI stamp and release stamp are 2027-01-01. Cargo.toml is v0.1.3741, sixteen patches ahead of Latest, so the 20-patch gate is not met. A release was already cut today, so another cut waits until the next local day.
 
 ## Shipped (keep)
 
-- **v0.1.3740**: Collapsed Top Processes empty glance hover now says **Open Top Processes.** It used to say **Show Top Processes**. The collapsed glance aria already says **Top Processes. Nothing here yet. Click to expand**. All themes. Design-review `feature-processes`. The collapsed Top Processes header aria still says **Show Top Processes**.
+- **v0.1.3740**: Collapsed Top Processes empty glance hover now says **Open Top Processes.** It used to say **Show Top Processes**. The collapsed glance aria already says **Top Processes. Nothing here yet. Click to expand**. All themes. Design-review `feature-processes`.
+- **v0.1.3741**: Collapsed Top Processes header aria now says **Open Top Processes**. It used to say **Show Top Processes**. The collapsed empty glance hover already says **Open Top Processes.** The collapsed glance aria already says **Top Processes. Nothing here yet. Click to expand**. All themes. Discord Boot volume idle still joins **no boot volume name** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~20:00 for feature-processes (141d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. Feature-processes stays stale until a window-only shot lands. After the polish grace, design review recommends feature-monitors.
+- Design review: due=true at ~20:28 for feature-cpu-metrics (117d) after the feature-processes polish grace. This night already used the one design-review slot on Top Processes. Later ticks this night should not take another design-review surface. Feature-processes stays stale until a window-only shot lands.
 - Layout daily: due=false (data-poster marked 2027-01-01). Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: design review on Top Processes. Collapsed empty glance hover still said Show Top Processes.
+- Fuel latest tick: leftover after v0.1.3740. Collapsed Top Processes header aria still said Show Top Processes.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3725. Cargo.toml is v0.1.3740, fifteen patches ahead of Latest. CI stamp and release stamp stay 2027-01-01. Homebrew cask and tap still track v0.1.3725.
+- Release: GitHub Latest is v0.1.3725. Cargo.toml is v0.1.3741, sixteen patches ahead of Latest. CI stamp and release stamp stay 2027-01-01. Homebrew cask and tap still track v0.1.3725.
