@@ -9638,7 +9638,7 @@ pub fn format_vpn_status_report() -> String {
     let v = crate::metrics::get_vpn_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**VPN** — _no VPN reading on this Mac right now._".to_string();
+        return "**VPN**. _No VPN reading on this Mac right now._".to_string();
     }
     format!("**VPN** · `{v}`")
 }

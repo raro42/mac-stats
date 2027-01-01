@@ -1577,6 +1577,26 @@ mod tests {
             logs_src.contains("**GPU**. _No GPU name on this Mac right now._"),
             "GPU idle source must say No GPU name with a period"
         );
+        let vpn_idle = format_vpn_status_report();
+        assert!(
+            !vpn_idle.contains("no VPN reading —")
+                && !vpn_idle.contains("**VPN** — _no VPN reading"),
+            "VPN idle must not join no VPN reading with an em dash: {vpn_idle}"
+        );
+        if vpn_idle.contains("no VPN reading") || vpn_idle.contains("No VPN reading") {
+            assert!(
+                vpn_idle.contains("No VPN reading on this Mac right now."),
+                "VPN idle must say No VPN reading with a period: {vpn_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**VPN** — _no VPN reading"),
+            "VPN idle source must not join no VPN reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**VPN**. _No VPN reading on this Mac right now._"),
+            "VPN idle source must say No VPN reading with a period"
+        );
     }
 
     #[test]

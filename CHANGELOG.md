@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3738] - 2027-01-01
+
+### Changed
+- Discord VPN idle now says **VPN. No VPN reading on this Mac right now.** It used to join **no VPN reading** with an em dash. All themes. Discord GPU idle already says **GPU. No GPU name on this Mac right now.** Discord UUID idle still joins **no hardware UUID** with an em dash.
+
 ## [0.1.3737] - 2027-01-01
 
 ### Changed
