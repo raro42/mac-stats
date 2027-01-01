@@ -10705,7 +10705,7 @@ pub fn format_spotlight_report() -> String {
     let v = crate::metrics::get_spotlight_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Spotlight** — _no Spotlight indexing reading on this Mac right now._".to_string();
+        return "**Spotlight**. _No Spotlight indexing reading on this Mac right now._".to_string();
     }
     format!("**Spotlight** · `{v}`")
 }

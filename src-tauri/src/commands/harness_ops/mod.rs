@@ -1703,6 +1703,28 @@ mod tests {
             logs_src.contains("**Gatekeeper**. _No Gatekeeper reading on this Mac right now._"),
             "Gatekeeper idle source must say No Gatekeeper reading with a period"
         );
+        let spotlight_idle = format_spotlight_report();
+        assert!(
+            !spotlight_idle.contains("no Spotlight indexing reading —")
+                && !spotlight_idle.contains("**Spotlight** — _no Spotlight indexing reading"),
+            "Spotlight idle must not join no Spotlight indexing reading with an em dash: {spotlight_idle}"
+        );
+        if spotlight_idle.contains("no Spotlight indexing reading")
+            || spotlight_idle.contains("No Spotlight indexing reading")
+        {
+            assert!(
+                spotlight_idle.contains("No Spotlight indexing reading on this Mac right now."),
+                "Spotlight idle must say No Spotlight indexing reading with a period: {spotlight_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Spotlight** — _no Spotlight indexing reading"),
+            "Spotlight idle source must not join no Spotlight indexing reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Spotlight**. _No Spotlight indexing reading on this Mac right now._"),
+            "Spotlight idle source must say No Spotlight indexing reading with a period"
+        );
     }
 
     #[test]
