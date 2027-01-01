@@ -1002,7 +1002,7 @@ function applyProcessesTopGlanceState({ topPid, topName, topCpu, waiting }) {
       if (text) text.textContent = "None yet · processes";
       glance.setAttribute("role", "button");
       glance.tabIndex = 0;
-      glance.title = "Show Top Processes";
+      glance.title = "Open Top Processes.";
       glance.setAttribute(
         "aria-label",
         "Top Processes. Nothing here yet. Click to expand"
