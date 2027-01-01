@@ -11626,7 +11626,7 @@ pub fn format_firewall_allow_signed_report() -> String {
     let v = crate::metrics::get_firewall_allow_signed_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Allow signed** — _no Firewall allow-signed reading on this Mac right now._"
+        return "**Allow signed**. _No Firewall allow-signed reading on this Mac right now._"
             .to_string();
     }
     format!("**Allow signed** · `{v}`")

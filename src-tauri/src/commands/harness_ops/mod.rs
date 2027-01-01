@@ -1791,6 +1791,28 @@ mod tests {
             logs_src.contains("**Firewall logging**. _No Firewall logging reading on this Mac right now._"),
             "Firewall logging idle source must say No Firewall logging reading with a period"
         );
+        let allow_signed_idle = format_firewall_allow_signed_report();
+        assert!(
+            !allow_signed_idle.contains("no Firewall allow-signed reading —")
+                && !allow_signed_idle.contains("**Allow signed** — _no Firewall allow-signed reading"),
+            "Allow signed idle must not join no Firewall allow-signed reading with an em dash: {allow_signed_idle}"
+        );
+        if allow_signed_idle.contains("no Firewall allow-signed reading")
+            || allow_signed_idle.contains("No Firewall allow-signed reading")
+        {
+            assert!(
+                allow_signed_idle.contains("No Firewall allow-signed reading on this Mac right now."),
+                "Allow signed idle must say No Firewall allow-signed reading with a period: {allow_signed_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Allow signed** — _no Firewall allow-signed reading"),
+            "Allow signed idle source must not join no Firewall allow-signed reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Allow signed**. _No Firewall allow-signed reading on this Mac right now._"),
+            "Allow signed idle source must say No Firewall allow-signed reading with a period"
+        );
     }
 
     #[test]
