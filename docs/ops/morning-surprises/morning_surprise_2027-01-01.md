@@ -1,8 +1,8 @@
 # Morning surprise: 2027-01-01
 
-Overnight Track B (mac-stats product ratchet, window 2026-12-31 20:00 to 2027-01-01 06:00) is still running. Digester was empty. Design review came due on AI Chat. This night used the one design-review slot on AI Chat. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2027-01-01 layout slot went to Data Poster. This tick shipped Discord Battery time idle copy.
+Overnight Track B (mac-stats product ratchet, window 2026-12-31 20:00 to 2027-01-01 06:00) is still running. Digester was empty. Design review came due on AI Chat. This night used the one design-review slot on AI Chat. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2027-01-01 layout slot went to Data Poster. This tick shipped Discord Display idle copy.
 
-GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI run 53053437505 succeeded. Release run 53053447902 succeeded. Docs-push Release run 53053446702 succeeded. The v0.1.3725 release has `mac-stats_0.1.3725_aarch64.dmg`. SHA256 is `0ea2f365147b301670071cefba6ccc768ec00167ca81cdb5b92feafff075e6a1`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3725. Cargo.toml is v0.1.3734, nine patches ahead of Latest. CI stamp and release stamp are 2027-01-01.
+GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI run 53053437505 succeeded. Release run 53053447902 succeeded. Docs-push Release run 53053446702 succeeded. The v0.1.3725 release has `mac-stats_0.1.3725_aarch64.dmg`. SHA256 is `0ea2f365147b301670071cefba6ccc768ec00167ca81cdb5b92feafff075e6a1`. Homebrew cask in this checkout and the tap `raro42/homebrew-mac-stats` now track v0.1.3725. Cargo.toml is v0.1.3735, ten patches ahead of Latest. CI stamp and release stamp are 2027-01-01.
 
 ## Shipped (keep)
 
@@ -26,13 +26,14 @@ GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI run 53053437505 
 - **v0.1.3732**: Discord Cycles idle now says **Cycles. No battery cycle reading on this Mac right now.** It used to join **no battery cycle reading** with an em dash. All themes. Discord Link idle already says **Link. No link status right now.** Discord Charger idle still joins **no AC charger reading** with an em dash.
 - **v0.1.3733**: Discord Charger idle now says **Charger. No AC charger reading on this Mac right now.** It used to join **no AC charger reading** with an em dash. All themes. Discord Cycles idle already says **Cycles. No battery cycle reading on this Mac right now.** Discord Battery time idle still joins **no time-to-empty / time-to-full estimate** with an em dash.
 - **v0.1.3734**: Discord Battery time idle now says **Battery time. No time-to-empty / time-to-full estimate right now.** It used to join **no time-to-empty / time-to-full estimate** with an em dash. All themes. Discord Charger idle already says **Charger. No AC charger reading on this Mac right now.** Discord Display idle still joins **no display reading** with an em dash.
+- **v0.1.3735**: Discord Display idle now says **Display. No display reading on this Mac right now.** It used to join **no display reading** with an em dash. All themes. Discord Battery time idle already says **Battery time. No time-to-empty / time-to-full estimate right now.** Discord Wi-Fi idle still joins **no SSID** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
 - Design review: due=true at ~20:00 for feature-ai-chat (139d). This night used the one design-review slot. Later ticks this night should not take another design-review surface. Feature-ai-chat stays stale until a window-only shot lands. After the polish grace, design review recommends feature-processes.
 - Layout daily: due=false after the 2027-01-01 data-poster slot. Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after Discord Charger idle. Discord Battery time idle still joined no time-to-empty / time-to-full estimate with an em dash.
+- Fuel latest tick: leftover after Discord Battery time idle. Discord Display idle still joined no display reading with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3725. CI run 53053437505 succeeded. Release run 53053447902 succeeded. Docs-push Release run 53053446702 succeeded. DMG SHA 0ea2f365147b301670071cefba6ccc768ec00167ca81cdb5b92feafff075e6a1. Homebrew cask and tap now track v0.1.3725. Cargo.toml is v0.1.3734, nine patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp stay 2027-01-01.
+- Release: GitHub Latest is v0.1.3725. CI run 53053437505 succeeded. Release run 53053447902 succeeded. Docs-push Release run 53053446702 succeeded. DMG SHA 0ea2f365147b301670071cefba6ccc768ec00167ca81cdb5b92feafff075e6a1. Homebrew cask and tap now track v0.1.3725. Cargo.toml is v0.1.3735, ten patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp stay 2027-01-01.
