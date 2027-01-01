@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3744] - 2027-01-01
+
+### Changed
+- Discord SIP idle now says **SIP. No System Integrity Protection reading on this Mac right now.** It used to join **no System Integrity Protection reading** with an em dash. All themes. Discord FileVault idle already says **FileVault. No FileVault reading on this Mac right now.** Discord Gatekeeper idle still joins **no Gatekeeper reading** with an em dash.
+
 ## [0.1.3743] - 2027-01-01
 
 ### Changed

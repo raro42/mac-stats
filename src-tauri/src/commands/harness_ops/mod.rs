@@ -1659,6 +1659,28 @@ mod tests {
             logs_src.contains("**FileVault**. _No FileVault reading on this Mac right now._"),
             "FileVault idle source must say No FileVault reading with a period"
         );
+        let sip_idle = format_sip_report();
+        assert!(
+            !sip_idle.contains("no System Integrity Protection reading —")
+                && !sip_idle.contains("**SIP** — _no System Integrity Protection reading"),
+            "SIP idle must not join no System Integrity Protection reading with an em dash: {sip_idle}"
+        );
+        if sip_idle.contains("no System Integrity Protection reading")
+            || sip_idle.contains("No System Integrity Protection reading")
+        {
+            assert!(
+                sip_idle.contains("No System Integrity Protection reading on this Mac right now."),
+                "SIP idle must say No System Integrity Protection reading with a period: {sip_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**SIP** — _no System Integrity Protection reading"),
+            "SIP idle source must not join no System Integrity Protection reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**SIP**. _No System Integrity Protection reading on this Mac right now._"),
+            "SIP idle source must say No System Integrity Protection reading with a period"
+        );
     }
 
     #[test]

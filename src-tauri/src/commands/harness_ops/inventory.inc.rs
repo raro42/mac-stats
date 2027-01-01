@@ -10325,7 +10325,7 @@ pub fn format_sip_report() -> String {
     let v = crate::metrics::get_sip_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**SIP** — _no System Integrity Protection reading on this Mac right now._".to_string();
+        return "**SIP**. _No System Integrity Protection reading on this Mac right now._".to_string();
     }
     format!("**SIP** · `{v}`")
 }
