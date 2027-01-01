@@ -10152,7 +10152,7 @@ pub fn format_filevault_report() -> String {
     let v = crate::metrics::get_filevault_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**FileVault** — _no FileVault reading on this Mac right now._".to_string();
+        return "**FileVault**. _No FileVault reading on this Mac right now._".to_string();
     }
     format!("**FileVault** · `{v}`")
 }

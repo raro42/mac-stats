@@ -1637,6 +1637,28 @@ mod tests {
             logs_src.contains("**Boot volume**. _No boot volume name right now._"),
             "Boot volume idle source must say No boot volume name with a period"
         );
+        let filevault_idle = format_filevault_report();
+        assert!(
+            !filevault_idle.contains("no FileVault reading —")
+                && !filevault_idle.contains("**FileVault** — _no FileVault reading"),
+            "FileVault idle must not join no FileVault reading with an em dash: {filevault_idle}"
+        );
+        if filevault_idle.contains("no FileVault reading")
+            || filevault_idle.contains("No FileVault reading")
+        {
+            assert!(
+                filevault_idle.contains("No FileVault reading on this Mac right now."),
+                "FileVault idle must say No FileVault reading with a period: {filevault_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**FileVault** — _no FileVault reading"),
+            "FileVault idle source must not join no FileVault reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**FileVault**. _No FileVault reading on this Mac right now._"),
+            "FileVault idle source must say No FileVault reading with a period"
+        );
     }
 
     #[test]
