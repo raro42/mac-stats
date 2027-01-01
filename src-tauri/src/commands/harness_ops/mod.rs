@@ -1344,6 +1344,26 @@ mod tests {
             logs_src.contains("**MAC**. _No ethernet address right now._"),
             "MAC idle source must say No ethernet address with a period"
         );
+        let mtu_idle = format_mtu_report();
+        assert!(
+            !mtu_idle.contains("no interface MTU —")
+                && !mtu_idle.contains("**MTU** — _no interface MTU"),
+            "MTU idle must not join no interface MTU with an em dash: {mtu_idle}"
+        );
+        if mtu_idle.contains("no interface MTU") || mtu_idle.contains("No interface MTU") {
+            assert!(
+                mtu_idle.contains("No interface MTU right now."),
+                "MTU idle must say No interface MTU with a period: {mtu_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**MTU** — _no interface MTU"),
+            "MTU idle source must not join no interface MTU with an em dash"
+        );
+        assert!(
+            logs_src.contains("**MTU**. _No interface MTU right now._"),
+            "MTU idle source must say No interface MTU with a period"
+        );
     }
 
     #[test]

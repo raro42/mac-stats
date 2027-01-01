@@ -7792,7 +7792,7 @@ pub fn format_mtu_report() -> String {
     let v = crate::metrics::get_primary_mtu();
     let v = v.trim();
     if v.is_empty() {
-        return "**MTU** — _no interface MTU right now._".to_string();
+        return "**MTU**. _No interface MTU right now._".to_string();
     }
     format!("**MTU** · `{v}`")
 }

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3727] - 2027-01-01
+
+### Changed
+- Discord MTU idle now says **MTU. No interface MTU right now.** It used to join **no interface MTU** with an em dash. All themes. Discord MAC idle already says **MAC. No ethernet address right now.** Discord Netmask idle still joins **no subnet mask** with an em dash.
+
 ## [0.1.3726] - 2027-01-01
 
 ### Changed
