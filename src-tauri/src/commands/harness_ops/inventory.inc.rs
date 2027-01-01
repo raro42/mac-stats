@@ -11384,7 +11384,7 @@ pub fn format_firewall_logging_report() -> String {
     let v = crate::metrics::get_firewall_logging_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Firewall logging** — _no Firewall logging reading on this Mac right now._"
+        return "**Firewall logging**. _No Firewall logging reading on this Mac right now._"
             .to_string();
     }
     format!("**Firewall logging** · `{v}`")
