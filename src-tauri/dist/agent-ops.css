@@ -1929,7 +1929,15 @@ body.theme-dark .processes-hot-attention-glance.has-hot {
   background: color-mix(in srgb, #ff9f0a 12%, #0b0b10);
   color: color-mix(in srgb, #ff9f0a 55%, var(--text, currentColor));
 }
-body.theme-data-poster .processes-filter-chip,
+/* Resting Data Poster Top Processes chips sit on solid CRT #0b0b10 so they match
+ * AI Chat / Monitors / Perplexity chips. Dark Top Processes chips keep the 8%
+ * lift. Later Data Poster chip remaps still win for type / hover / status. */
+body.theme-data-poster .processes-filter-chip {
+  border-color: color-mix(in srgb, currentColor 18%, #0b0b10);
+  background: #0b0b10;
+  /* Opaque type fallback — was rgba(255,255,255,0.92) glass over the poster field (#14). */
+  color: var(--text, color-mix(in srgb, #ffffff 92%, #0b0b10));
+}
 body.theme-dark .processes-filter-chip {
   border-color: color-mix(in srgb, currentColor 18%, #0b0b10);
   background: color-mix(in srgb, currentColor 8%, #0b0b10);
@@ -18011,6 +18019,9 @@ body.theme-data-poster .processes-filter-miss-cta:focus-visible {
  * → wrong dark slab on the opaque shell #0b0b10. Catch up to filter-miss /
  * Top glances opaque remaps. Design-review fuel (feature-processes) +
  * standing P2 #14.
+ * Resting chips were an 8% currentColor lift while AI Chat / Monitors /
+ * Perplexity chips already sit on solid CRT #0b0b10. Hover still uses a
+ * soft currentColor lift. Active / Pinned / Hot status washes stay.
  */
 body.theme-data-poster .processes-filter-attention-glance,
 body.theme-data-poster .processes-hot-attention-glance {
@@ -18044,7 +18055,7 @@ body.theme-data-poster .processes-hot-attention-glance.has-hot {
 }
 body.theme-data-poster .processes-filter-chip {
   border-color: color-mix(in srgb, currentColor 18%, #0b0b10);
-  background: color-mix(in srgb, currentColor 8%, #0b0b10);
+  background: #0b0b10;
   color: color-mix(in srgb, #ffffff 92%, #0b0b10);
 }
 body.theme-data-poster .processes-filter-chip:hover {
