@@ -8485,7 +8485,7 @@ pub fn format_link_status_report() -> String {
     let v = crate::metrics::get_primary_link_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Link** — _no link status right now._".to_string();
+        return "**Link**. _No link status right now._".to_string();
     }
     format!("**Link** · `{v}`")
 }

@@ -1424,6 +1424,26 @@ mod tests {
             logs_src.contains("**Broadcast**. _No broadcast address right now._"),
             "Broadcast idle source must say No broadcast address with a period"
         );
+        let link_idle = format_link_status_report();
+        assert!(
+            !link_idle.contains("no link status —")
+                && !link_idle.contains("**Link** — _no link status"),
+            "Link idle must not join no link status with an em dash: {link_idle}"
+        );
+        if link_idle.contains("no link status") || link_idle.contains("No link status") {
+            assert!(
+                link_idle.contains("No link status right now."),
+                "Link idle must say No link status with a period: {link_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Link** — _no link status"),
+            "Link idle source must not join no link status with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Link**. _No link status right now._"),
+            "Link idle source must say No link status with a period"
+        );
     }
 
     #[test]

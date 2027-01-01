@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3731] - 2027-01-01
+
+### Changed
+- Discord Link idle now says **Link. No link status right now.** It used to join **no link status** with an em dash. All themes. Discord Broadcast idle already says **Broadcast. No broadcast address right now.** Discord Cycles idle still joins **no battery cycle reading** with an em dash.
+
 ## [0.1.3730] - 2027-01-01
 
 ### Changed
