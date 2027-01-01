@@ -1466,6 +1466,28 @@ mod tests {
             logs_src.contains("**Cycles**. _No battery cycle reading on this Mac right now._"),
             "Cycles idle source must say No battery cycle reading with a period"
         );
+        let charger_idle = format_ac_charger_report();
+        assert!(
+            !charger_idle.contains("no AC charger reading —")
+                && !charger_idle.contains("**Charger** — _no AC charger reading"),
+            "Charger idle must not join no AC charger reading with an em dash: {charger_idle}"
+        );
+        if charger_idle.contains("no AC charger reading")
+            || charger_idle.contains("No AC charger reading")
+        {
+            assert!(
+                charger_idle.contains("No AC charger reading on this Mac right now."),
+                "Charger idle must say No AC charger reading with a period: {charger_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Charger** — _no AC charger reading"),
+            "Charger idle source must not join no AC charger reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Charger**. _No AC charger reading on this Mac right now._"),
+            "Charger idle source must say No AC charger reading with a period"
+        );
     }
 
     #[test]

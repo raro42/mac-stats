@@ -8904,7 +8904,7 @@ pub fn format_ac_charger_report() -> String {
     let v = crate::metrics::get_ac_charger();
     let v = v.trim();
     if v.is_empty() {
-        return "**Charger** — _no AC charger reading on this Mac right now._".to_string();
+        return "**Charger**. _No AC charger reading on this Mac right now._".to_string();
     }
     format!("**Charger** · `{v}`")
 }
