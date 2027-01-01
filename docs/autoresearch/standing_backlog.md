@@ -1,3 +1,16 @@
+## 2027-01-02 ~00:06 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 117d). Night already used the design-review slot at ~20:00 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=true after midnight (today=2027-01-02). Recommended data-poster. Slot used on Data Poster Top Processes filter chips.
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: layout daily on data-poster after midnight. Data Poster Top Processes filter chips still sat on an 8% currentColor lift. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3750**: Data Poster Top Processes filter chips (All · Pinned · Hot) rest on solid CRT #0b0b10. They used to sit on an 8% currentColor lift. Hover still uses a soft currentColor lift. Active / Pinned / Hot status washes stay. Data Poster Debug Log filter chips still sit on an 8% currentColor lift.
+- Ratchet keep @ 00c1b32; push (UI; Linux rack no /Applications install/kickstart). Marked layout-daily data-poster 2027-01-02.
+- Morning surprise: refresh 2027-01-02 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (victorfria / papiyulenx / TheSaiAkash already logged; grouped Victor y 12 mas; Sami y 4 mas was post notifs not follows). skipped Lightning reply / PAPIYULEN reply / Victor connect like / Akash connect like / ASH reply / Aapakari connect like / Nico inference review reply / Prince_Nokia connect reply, no send. Following skim selected Siguiendo. skipped SimonHoiberg laptop agent / tahayvr AGENTS.md rant / jesperda03 Suleyman poll / TokenGremlin Grok 5 scare / ShaneMac Picnic promo / steffdoesthings kitchen poll / Maziyar 2026 models. saw dmitryrechkin agent test resources, 12lijonathan AGENTS.md graveyard, akfullstack hosted agent files. Hour like 3/5. Like controls not visible, no new like. No send this tick.
+- Next fuel: Discord Allow signed idle still joins no Firewall allow-signed reading with an em dash. Data Poster Debug Log filter chips still sit on an 8% currentColor lift. Data Poster Disk Cleanup filter chips still sit on a 4% currentColor lift. Dark / Neon / Futuristic Perplexity filter chips still sit on an 8% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3750 (cut from v0.1.3725 at delta 25). CI run 53213739176 in progress. Release run 53213749756 in progress. Docs-push Release run 53213748062 in progress. The v0.1.3750 release still has no DMG. CI stamp and release stamp are 2027-01-02. Homebrew cask and tap still track v0.1.3725 until the DMG SHA lands. Cargo.toml is v0.1.3750.
+
 ## 2027-01-01 ~23:40 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 117d). Night already used the design-review slot at ~20:00 on Top Processes. Mac 192.168.2.20 still unreachable.

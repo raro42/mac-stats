@@ -1,8 +1,8 @@
 # Morning surprise: 2027-01-02
 
-Overnight Track B (mac-stats product ratchet, window 2027-01-01 20:00 to 2027-01-02 06:00) is still running. Digester was empty. Design review came due on Top Processes. This night used the one design-review slot on Top Processes. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today (2027-01-01 data-poster slot already used). This tick shipped Discord Firewall logging idle copy.
+Overnight Track B (mac-stats product ratchet, window 2027-01-01 20:00 to 2027-01-02 06:00) is still running. Digester was empty. Design review came due on Top Processes. This night used the one design-review slot on Top Processes. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2027-01-02 layout slot went to Data Poster. This tick shipped Data Poster Top Processes filter chips on solid CRT.
 
-GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI stamp and release stamp are 2027-01-01. Cargo.toml is v0.1.3749, twenty-four patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so another cut waits until the next local day.
+GitHub Latest is v0.1.3750 (cut from v0.1.3725 at delta 25). CI run 53213739176 is in progress. Release run 53213749756 is in progress. Docs-push Release run 53213748062 is in progress. The v0.1.3750 release still has no DMG. CI stamp and release stamp are 2027-01-02. Homebrew cask and tap still track v0.1.3725 until the DMG SHA lands. Cargo.toml is v0.1.3750.
 
 ## Shipped (keep)
 
@@ -16,14 +16,15 @@ GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI stamp and releas
 - **v0.1.3747**: Discord Firewall idle now says **Firewall. No Application Firewall reading on this Mac right now.** It used to join **no Application Firewall reading** with an em dash. All themes. Discord Spotlight idle already says **Spotlight. No Spotlight indexing reading on this Mac right now.** Discord Stealth idle still joins **no Firewall stealth reading** with an em dash.
 - **v0.1.3748**: Discord Stealth idle now says **Stealth. No Firewall stealth reading on this Mac right now.** It used to join **no Firewall stealth reading** with an em dash. All themes. Discord Firewall idle already says **Firewall. No Application Firewall reading on this Mac right now.** Discord Firewall logging idle still joins **no Firewall logging reading** with an em dash.
 - **v0.1.3749**: Discord Firewall logging idle now says **Firewall logging. No Firewall logging reading on this Mac right now.** It used to join **no Firewall logging reading** with an em dash. All themes. Discord Stealth idle already says **Stealth. No Firewall stealth reading on this Mac right now.** Discord Allow signed idle still joins **no Firewall allow-signed reading** with an em dash.
+- **v0.1.3750**: Data Poster Top Processes filter chips (All · Pinned · Hot) now rest on solid CRT **#0b0b10**. They used to sit on an 8% currentColor lift while Data Poster AI Chat, Monitors, and Perplexity filter chips already sat on the solid CRT shell. Hover still uses a soft currentColor lift. Active / Pinned / Hot status washes stay. Dark / Neon / Futuristic keep their own chip washes. Data Poster Debug Log filter chips still sit on an 8% currentColor lift. Layout-daily `data-poster`.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~23:16 for feature-cpu-metrics (117d) after the feature-processes polish grace. This night already used the one design-review slot on Top Processes. Later ticks this night should not take another design-review surface. Feature-processes stays stale until a window-only shot lands.
-- Layout daily: due=false (data-poster marked 2027-01-01). Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after v0.1.3748. Discord Firewall logging idle still joined no Firewall logging reading with an em dash.
+- Design review: due=true at ~00:02 for feature-cpu-metrics (117d) after the feature-processes polish grace. This night already used the one design-review slot on Top Processes. Later ticks this night should not take another design-review surface. Feature-processes stays stale until a window-only shot lands.
+- Layout daily: due=true after midnight on 2027-01-02. This tick used the day slot on data-poster. Dark / Neon / Futuristic wait for a later layout day.
+- Fuel latest tick: layout daily on data-poster. Data Poster Top Processes filter chips still sat on an 8% currentColor lift.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3725. Cargo.toml is v0.1.3749, twenty-four patches ahead of Latest. CI stamp and release stamp stay 2027-01-01. Homebrew cask and tap still track v0.1.3725.
-- Flush stamp is 2027-01-01. The ~23:00 flush already ran. CI already triggered today. A release was already cut today.
+- Release: GitHub Latest is v0.1.3750. CI run 53213739176 in progress. Release run 53213749756 in progress. Docs-push Release run 53213748062 in progress. DMG assets still empty. Homebrew cask and tap still track v0.1.3725 until the DMG SHA lands. Cargo.toml is v0.1.3750. CI stamp and release stamp are 2027-01-02.
+- Flush stamp is 2027-01-01. The ~23:00 flush already ran yesterday. New local day dispatched CI and cut the release.
