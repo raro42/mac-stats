@@ -1617,6 +1617,26 @@ mod tests {
             logs_src.contains("**UUID**. _No hardware UUID on this Mac right now._"),
             "UUID idle source must say No hardware UUID with a period"
         );
+        let boot_volume_idle = format_boot_volume_report();
+        assert!(
+            !boot_volume_idle.contains("no boot volume name —")
+                && !boot_volume_idle.contains("**Boot volume** — _no boot volume name"),
+            "Boot volume idle must not join no boot volume name with an em dash: {boot_volume_idle}"
+        );
+        if boot_volume_idle.contains("no boot volume name") || boot_volume_idle.contains("No boot volume name") {
+            assert!(
+                boot_volume_idle.contains("No boot volume name right now."),
+                "Boot volume idle must say No boot volume name with a period: {boot_volume_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Boot volume** — _no boot volume name"),
+            "Boot volume idle source must not join no boot volume name with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Boot volume**. _No boot volume name right now._"),
+            "Boot volume idle source must say No boot volume name with a period"
+        );
     }
 
     #[test]

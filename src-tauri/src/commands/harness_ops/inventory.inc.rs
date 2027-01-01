@@ -9958,7 +9958,7 @@ pub fn format_boot_volume_report() -> String {
     let v = crate::metrics::get_boot_volume();
     let v = v.trim();
     if v.is_empty() {
-        return "**Boot volume** — _no boot volume name right now._".to_string();
+        return "**Boot volume**. _No boot volume name right now._".to_string();
     }
     format!("**Boot volume** · `{v}`")
 }
