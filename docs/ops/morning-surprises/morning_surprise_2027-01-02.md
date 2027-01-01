@@ -1,8 +1,8 @@
 # Morning surprise: 2027-01-02
 
-Overnight Track B (mac-stats product ratchet, window 2027-01-01 20:00 to 2027-01-02 06:00) is still running. Digester was empty. Design review came due on Top Processes. This night used the one design-review slot on Top Processes. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today (2027-01-01 data-poster slot already used). This tick shipped Discord SIP idle copy.
+Overnight Track B (mac-stats product ratchet, window 2027-01-01 20:00 to 2027-01-02 06:00) is still running. Digester was empty. Design review came due on Top Processes. This night used the one design-review slot on Top Processes. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. Layout daily is not due today (2027-01-01 data-poster slot already used). This tick shipped Discord Gatekeeper idle copy.
 
-GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI stamp and release stamp are 2027-01-01. Cargo.toml is v0.1.3744, nineteen patches ahead of Latest, so the 20-patch gate is not met. A release was already cut today, so another cut waits until the next local day.
+GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI stamp and release stamp are 2027-01-01. Cargo.toml is v0.1.3745, twenty patches ahead of Latest, so the 20-patch gate is met. A release was already cut today, so another cut waits until the next local day.
 
 ## Shipped (keep)
 
@@ -11,13 +11,14 @@ GitHub Latest is v0.1.3725 (cut from v0.1.3700 at delta 25). CI stamp and releas
 - **v0.1.3742**: Discord Boot volume idle now says **Boot volume. No boot volume name right now.** It used to join **no boot volume name** with an em dash. All themes. Discord UUID idle already says **UUID. No hardware UUID on this Mac right now.** Discord FileVault idle still joins **no FileVault reading** with an em dash.
 - **v0.1.3743**: Discord FileVault idle now says **FileVault. No FileVault reading on this Mac right now.** It used to join **no FileVault reading** with an em dash. All themes. Discord Boot volume idle already says **Boot volume. No boot volume name right now.** Discord SIP idle still joins **no System Integrity Protection reading** with an em dash.
 - **v0.1.3744**: Discord SIP idle now says **SIP. No System Integrity Protection reading on this Mac right now.** It used to join **no System Integrity Protection reading** with an em dash. All themes. Discord FileVault idle already says **FileVault. No FileVault reading on this Mac right now.** Discord Gatekeeper idle still joins **no Gatekeeper reading** with an em dash.
+- **v0.1.3745**: Discord Gatekeeper idle now says **Gatekeeper. No Gatekeeper reading on this Mac right now.** It used to join **no Gatekeeper reading** with an em dash. All themes. Discord SIP idle already says **SIP. No System Integrity Protection reading on this Mac right now.** Discord Spotlight idle still joins **no Spotlight indexing reading** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~21:44 for feature-cpu-metrics (117d) after the feature-processes polish grace. This night already used the one design-review slot on Top Processes. Later ticks this night should not take another design-review surface. Feature-processes stays stale until a window-only shot lands.
+- Design review: due=true at ~22:08 for feature-cpu-metrics (117d) after the feature-processes polish grace. This night already used the one design-review slot on Top Processes. Later ticks this night should not take another design-review surface. Feature-processes stays stale until a window-only shot lands.
 - Layout daily: due=false (data-poster marked 2027-01-01). Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after v0.1.3743. Discord SIP idle still joined no System Integrity Protection reading with an em dash.
+- Fuel latest tick: leftover after v0.1.3744. Discord Gatekeeper idle still joined no Gatekeeper reading with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3725. Cargo.toml is v0.1.3744, nineteen patches ahead of Latest. CI stamp and release stamp stay 2027-01-01. Homebrew cask and tap still track v0.1.3725.
+- Release: GitHub Latest is v0.1.3725. Cargo.toml is v0.1.3745, twenty patches ahead of Latest. CI stamp and release stamp stay 2027-01-01. Homebrew cask and tap still track v0.1.3725.
