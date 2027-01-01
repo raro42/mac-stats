@@ -9086,7 +9086,7 @@ pub fn format_battery_time_report() -> String {
     let v = crate::metrics::get_battery_time_remaining();
     let v = v.trim();
     if v.is_empty() {
-        return "**Battery time** — _no time-to-empty / time-to-full estimate right now._".to_string();
+        return "**Battery time**. _No time-to-empty / time-to-full estimate right now._".to_string();
     }
     format!("**Battery time** · `{v}`")
 }

@@ -1488,6 +1488,33 @@ mod tests {
             logs_src.contains("**Charger**. _No AC charger reading on this Mac right now._"),
             "Charger idle source must say No AC charger reading with a period"
         );
+        let battery_time_idle = format_battery_time_report();
+        assert!(
+            !battery_time_idle.contains("no time-to-empty / time-to-full estimate —")
+                && !battery_time_idle.contains(
+                    "**Battery time** — _no time-to-empty / time-to-full estimate"
+                ),
+            "Battery time idle must not join no time-to-empty / time-to-full estimate with an em dash: {battery_time_idle}"
+        );
+        if battery_time_idle.contains("no time-to-empty / time-to-full estimate")
+            || battery_time_idle.contains("No time-to-empty / time-to-full estimate")
+        {
+            assert!(
+                battery_time_idle
+                    .contains("No time-to-empty / time-to-full estimate right now."),
+                "Battery time idle must say No time-to-empty / time-to-full estimate with a period: {battery_time_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Battery time** — _no time-to-empty / time-to-full estimate"),
+            "Battery time idle source must not join no time-to-empty / time-to-full estimate with an em dash"
+        );
+        assert!(
+            logs_src.contains(
+                "**Battery time**. _No time-to-empty / time-to-full estimate right now._"
+            ),
+            "Battery time idle source must say No time-to-empty / time-to-full estimate with a period"
+        );
     }
 
     #[test]

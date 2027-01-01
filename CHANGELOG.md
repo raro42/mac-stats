@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3734] - 2027-01-01
+
+### Changed
+- Discord Battery time idle now says **Battery time. No time-to-empty / time-to-full estimate right now.** It used to join **no time-to-empty / time-to-full estimate** with an em dash. All themes. Discord Charger idle already says **Charger. No AC charger reading on this Mac right now.** Discord Display idle still joins **no display reading** with an em dash.
+
 ## [0.1.3733] - 2027-01-01
 
 ### Changed
