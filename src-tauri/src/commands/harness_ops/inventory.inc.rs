@@ -10923,7 +10923,7 @@ pub fn format_firewall_report() -> String {
     let v = crate::metrics::get_firewall_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Firewall** — _no Application Firewall reading on this Mac right now._".to_string();
+        return "**Firewall**. _No Application Firewall reading on this Mac right now._".to_string();
     }
     format!("**Firewall** · `{v}`")
 }

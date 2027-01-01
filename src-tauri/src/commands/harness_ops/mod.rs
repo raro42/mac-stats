@@ -1725,6 +1725,28 @@ mod tests {
             logs_src.contains("**Spotlight**. _No Spotlight indexing reading on this Mac right now._"),
             "Spotlight idle source must say No Spotlight indexing reading with a period"
         );
+        let firewall_idle = format_firewall_report();
+        assert!(
+            !firewall_idle.contains("no Application Firewall reading —")
+                && !firewall_idle.contains("**Firewall** — _no Application Firewall reading"),
+            "Firewall idle must not join no Application Firewall reading with an em dash: {firewall_idle}"
+        );
+        if firewall_idle.contains("no Application Firewall reading")
+            || firewall_idle.contains("No Application Firewall reading")
+        {
+            assert!(
+                firewall_idle.contains("No Application Firewall reading on this Mac right now."),
+                "Firewall idle must say No Application Firewall reading with a period: {firewall_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Firewall** — _no Application Firewall reading"),
+            "Firewall idle source must not join no Application Firewall reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Firewall**. _No Application Firewall reading on this Mac right now._"),
+            "Firewall idle source must say No Application Firewall reading with a period"
+        );
     }
 
     #[test]
