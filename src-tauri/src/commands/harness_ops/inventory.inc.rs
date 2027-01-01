@@ -8684,7 +8684,7 @@ pub fn format_battery_cycles_report() -> String {
     let v = crate::metrics::get_battery_cycles();
     let v = v.trim();
     if v.is_empty() {
-        return "**Cycles** — _no battery cycle reading on this Mac right now._".to_string();
+        return "**Cycles**. _No battery cycle reading on this Mac right now._".to_string();
     }
     format!("**Cycles** · `{v}`")
 }

@@ -1444,6 +1444,28 @@ mod tests {
             logs_src.contains("**Link**. _No link status right now._"),
             "Link idle source must say No link status with a period"
         );
+        let cycles_idle = format_battery_cycles_report();
+        assert!(
+            !cycles_idle.contains("no battery cycle reading —")
+                && !cycles_idle.contains("**Cycles** — _no battery cycle reading"),
+            "Cycles idle must not join no battery cycle reading with an em dash: {cycles_idle}"
+        );
+        if cycles_idle.contains("no battery cycle reading")
+            || cycles_idle.contains("No battery cycle reading")
+        {
+            assert!(
+                cycles_idle.contains("No battery cycle reading on this Mac right now."),
+                "Cycles idle must say No battery cycle reading with a period: {cycles_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Cycles** — _no battery cycle reading"),
+            "Cycles idle source must not join no battery cycle reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Cycles**. _No battery cycle reading on this Mac right now._"),
+            "Cycles idle source must say No battery cycle reading with a period"
+        );
     }
 
     #[test]

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3732] - 2027-01-01
+
+### Changed
+- Discord Cycles idle now says **Cycles. No battery cycle reading on this Mac right now.** It used to join **no battery cycle reading** with an em dash. All themes. Discord Link idle already says **Link. No link status right now.** Discord Charger idle still joins **no AC charger reading** with an em dash.
+
 ## [0.1.3731] - 2027-01-01
 
 ### Changed
