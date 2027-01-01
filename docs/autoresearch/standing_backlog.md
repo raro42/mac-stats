@@ -1,3 +1,17 @@
+## 2027-01-02 ~00:42 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 117d). Night already used the design-review slot at ~20:00 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2027-01-02; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3750. Discord Allow signed idle still joined no Firewall allow-signed reading with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3751**: Discord Allow signed idle says Allow signed. No Firewall allow-signed reading on this Mac right now. It used to join no Firewall allow-signed reading with an em dash. Discord Firewall logging idle already says Firewall logging. No Firewall logging reading on this Mac right now. Discord Block all idle still joins no Firewall block-all reading with an em dash.
+- Ratchet keep @ 20cf85a; push (Rust; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2027-01-02 + archive.
+- Homebrew: v0.1.3750 DMG is on the release. SHA256 5f089d09f132e6e9096aa4bec905a4df7126fd58275c41c898cda6428335951e. Cask in this checkout and tap raro42/homebrew-mac-stats now track v0.1.3750 (tap commit 2f37ce5). scripts/sync-homebrew-tap.sh still fails SSH publickey; tap updated over HTTPS.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (ShoshinBoy05 already logged at 00:38; grouped Seth y 13 mas; top followers still victorfria / papiyulenx / TheSaiAkash). skipped Seth reply / Lightning reply / PAPIYULEN reply / Victor connect like / Akash connect like / ASH reply / Prince_Nokia connect reply, no send. Following skim selected Siguiendo. skipped ShoshinBoy05 1300 followers / TheSaiAkash 2027 creators / theo T3 2026 recap / mesMntainG2 views bait / ckaleiki game-dev last year. saw housecor AI life decisions vs GDP, lemonDefi1 Qwen4 llama.cpp tok/s. Hour like 2/5. Like controls not visible, no new like. No send this tick.
+- Next fuel: Discord Block all idle still joins no Firewall block-all reading with an em dash. Data Poster Debug Log filter chips still sit on an 8% currentColor lift. Data Poster Disk Cleanup filter chips still sit on a 4% currentColor lift. Dark / Neon / Futuristic Perplexity filter chips still sit on an 8% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3750. Cargo.toml is v0.1.3751, one patch ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp stay 2027-01-02. CI run 53213739176 succeeded. Release run 53213749756 succeeded. Docs-push Release run 53213748062 succeeded. The v0.1.3750 DMG is on the release. SHA256 5f089d09f132e6e9096aa4bec905a4df7126fd58275c41c898cda6428335951e. Homebrew cask and tap now track v0.1.3750.
+
 ## 2027-01-02 ~00:06 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 117d). Night already used the design-review slot at ~20:00 on Top Processes. Mac 192.168.2.20 still unreachable.
