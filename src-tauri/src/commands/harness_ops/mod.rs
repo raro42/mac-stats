@@ -1747,6 +1747,28 @@ mod tests {
             logs_src.contains("**Firewall**. _No Application Firewall reading on this Mac right now._"),
             "Firewall idle source must say No Application Firewall reading with a period"
         );
+        let stealth_idle = format_firewall_stealth_report();
+        assert!(
+            !stealth_idle.contains("no Firewall stealth reading —")
+                && !stealth_idle.contains("**Stealth** — _no Firewall stealth reading"),
+            "Stealth idle must not join no Firewall stealth reading with an em dash: {stealth_idle}"
+        );
+        if stealth_idle.contains("no Firewall stealth reading")
+            || stealth_idle.contains("No Firewall stealth reading")
+        {
+            assert!(
+                stealth_idle.contains("No Firewall stealth reading on this Mac right now."),
+                "Stealth idle must say No Firewall stealth reading with a period: {stealth_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Stealth** — _no Firewall stealth reading"),
+            "Stealth idle source must not join no Firewall stealth reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Stealth**. _No Firewall stealth reading on this Mac right now._"),
+            "Stealth idle source must say No Firewall stealth reading with a period"
+        );
     }
 
     #[test]

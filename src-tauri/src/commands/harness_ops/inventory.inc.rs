@@ -11142,7 +11142,7 @@ pub fn format_firewall_stealth_report() -> String {
     let v = crate::metrics::get_firewall_stealth_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Stealth** — _no Firewall stealth reading on this Mac right now._".to_string();
+        return "**Stealth**. _No Firewall stealth reading on this Mac right now._".to_string();
     }
     format!("**Stealth** · `{v}`")
 }
