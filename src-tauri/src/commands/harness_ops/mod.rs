@@ -1597,6 +1597,26 @@ mod tests {
             logs_src.contains("**VPN**. _No VPN reading on this Mac right now._"),
             "VPN idle source must say No VPN reading with a period"
         );
+        let uuid_idle = format_hardware_uuid_report();
+        assert!(
+            !uuid_idle.contains("no hardware UUID —")
+                && !uuid_idle.contains("**UUID** — _no hardware UUID"),
+            "UUID idle must not join no hardware UUID with an em dash: {uuid_idle}"
+        );
+        if uuid_idle.contains("no hardware UUID") || uuid_idle.contains("No hardware UUID") {
+            assert!(
+                uuid_idle.contains("No hardware UUID on this Mac right now."),
+                "UUID idle must say No hardware UUID with a period: {uuid_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**UUID** — _no hardware UUID"),
+            "UUID idle source must not join no hardware UUID with an em dash"
+        );
+        assert!(
+            logs_src.contains("**UUID**. _No hardware UUID on this Mac right now._"),
+            "UUID idle source must say No hardware UUID with a period"
+        );
     }
 
     #[test]

@@ -9778,7 +9778,7 @@ pub fn format_hardware_uuid_report() -> String {
     let v = crate::metrics::get_hardware_uuid();
     let v = v.trim();
     if v.is_empty() {
-        return "**UUID** — _no hardware UUID on this Mac right now._".to_string();
+        return "**UUID**. _No hardware UUID on this Mac right now._".to_string();
     }
     format!("**UUID** · `{v}`")
 }
