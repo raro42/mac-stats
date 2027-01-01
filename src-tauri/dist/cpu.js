@@ -14280,7 +14280,7 @@ function initCollapsibleSections() {
     processesHeader.setAttribute('aria-expanded', String(!collapsed));
     processesHeader.setAttribute(
       'aria-label',
-      collapsed ? 'Show Top Processes' : 'Hide Top Processes list'
+      collapsed ? 'Open Top Processes' : 'Hide Top Processes list'
     );
   }
 

@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3741] - 2027-01-01
+
+### Changed
+- Collapsed Top Processes header aria now says **Open Top Processes**. It used to say **Show Top Processes**. The collapsed empty glance hover already says **Open Top Processes.** The collapsed glance aria already says **Top Processes. Nothing here yet. Click to expand**. All themes. Discord Boot volume idle still joins **no boot volume name** with an em dash.
+
 ## [0.1.3740] - 2027-01-01
 
 ### Changed
