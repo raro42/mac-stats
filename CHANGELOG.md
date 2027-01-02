@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3758] - 2027-01-02
+
+### Changed
+- Discord Printer Sharing idle now says **Printer Sharing. No Printer Sharing reading on this Mac right now.** It used to join **no Printer Sharing reading** with an em dash. All themes. Discord File Sharing idle already says **File Sharing. No File Sharing reading on this Mac right now.** Discord Remote Management idle still joins **no Remote Management reading** with an em dash.
+
 ## [0.1.3757] - 2027-01-02
 
 ### Changed

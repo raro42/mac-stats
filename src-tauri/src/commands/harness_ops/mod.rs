@@ -1945,6 +1945,28 @@ mod tests {
             logs_src.contains("**File Sharing**. _No File Sharing reading on this Mac right now._"),
             "File Sharing idle source must say No File Sharing reading with a period"
         );
+        let printer_sharing_idle = format_printer_sharing_report();
+        assert!(
+            !printer_sharing_idle.contains("no Printer Sharing reading —")
+                && !printer_sharing_idle.contains("**Printer Sharing** — _no Printer Sharing reading"),
+            "Printer Sharing idle must not join no Printer Sharing reading with an em dash: {printer_sharing_idle}"
+        );
+        if printer_sharing_idle.contains("no Printer Sharing reading")
+            || printer_sharing_idle.contains("No Printer Sharing reading")
+        {
+            assert!(
+                printer_sharing_idle.contains("No Printer Sharing reading on this Mac right now."),
+                "Printer Sharing idle must say No Printer Sharing reading with a period: {printer_sharing_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Printer Sharing** — _no Printer Sharing reading"),
+            "Printer Sharing idle source must not join no Printer Sharing reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Printer Sharing**. _No Printer Sharing reading on this Mac right now._"),
+            "Printer Sharing idle source must say No Printer Sharing reading with a period"
+        );
     }
 
     #[test]

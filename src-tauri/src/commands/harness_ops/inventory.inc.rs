@@ -13333,7 +13333,7 @@ pub fn format_printer_sharing_report() -> String {
     let v = crate::metrics::get_printer_sharing_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Printer Sharing** — _no Printer Sharing reading on this Mac right now._".to_string();
+        return "**Printer Sharing**. _No Printer Sharing reading on this Mac right now._".to_string();
     }
     format!("**Printer Sharing** · `{v}`")
 }
