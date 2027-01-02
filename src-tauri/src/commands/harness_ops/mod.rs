@@ -2077,6 +2077,32 @@ mod tests {
             logs_src.contains("**Media Sharing**. _No Media Sharing reading on this Mac right now._"),
             "Media Sharing idle source must say No Media Sharing reading with a period"
         );
+        let remote_apple_events_idle = format_remote_apple_events_report();
+        assert!(
+            !remote_apple_events_idle.contains("no Remote Apple Events reading —")
+                && !remote_apple_events_idle
+                    .contains("**Remote Apple Events** — _no Remote Apple Events reading"),
+            "Remote Apple Events idle must not join no Remote Apple Events reading with an em dash: {remote_apple_events_idle}"
+        );
+        if remote_apple_events_idle.contains("no Remote Apple Events reading")
+            || remote_apple_events_idle.contains("No Remote Apple Events reading")
+        {
+            assert!(
+                remote_apple_events_idle
+                    .contains("No Remote Apple Events reading on this Mac right now."),
+                "Remote Apple Events idle must say No Remote Apple Events reading with a period: {remote_apple_events_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Remote Apple Events** — _no Remote Apple Events reading"),
+            "Remote Apple Events idle source must not join no Remote Apple Events reading with an em dash"
+        );
+        assert!(
+            logs_src.contains(
+                "**Remote Apple Events**. _No Remote Apple Events reading on this Mac right now._"
+            ),
+            "Remote Apple Events idle source must say No Remote Apple Events reading with a period"
+        );
     }
 
     #[test]

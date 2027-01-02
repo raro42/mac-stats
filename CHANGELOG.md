@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3764] - 2027-01-02
+
+### Changed
+- Discord Remote Apple Events idle now says **Remote Apple Events. No Remote Apple Events reading on this Mac right now.** It used to join **no Remote Apple Events reading** with an em dash. All themes. Discord Media Sharing idle already says **Media Sharing. No Media Sharing reading on this Mac right now.** Discord AirPlay Receiver idle still joins **no AirPlay Receiver reading** with an em dash.
+
 ## [0.1.3763] - 2027-01-02
 
 ### Changed

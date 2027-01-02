@@ -15438,7 +15438,7 @@ pub fn format_remote_apple_events_report() -> String {
     let v = crate::metrics::get_remote_apple_events_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Remote Apple Events** — _no Remote Apple Events reading on this Mac right now._"
+        return "**Remote Apple Events**. _No Remote Apple Events reading on this Mac right now._"
             .to_string();
     }
     format!("**Remote Apple Events** · `{v}`")
