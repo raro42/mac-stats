@@ -15036,7 +15036,7 @@ pub fn format_media_sharing_report() -> String {
     let v = crate::metrics::get_media_sharing_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Media Sharing** — _no Media Sharing reading on this Mac right now._".to_string();
+        return "**Media Sharing**. _No Media Sharing reading on this Mac right now._".to_string();
     }
     format!("**Media Sharing** · `{v}`")
 }

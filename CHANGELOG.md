@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3763] - 2027-01-02
+
+### Changed
+- Discord Media Sharing idle now says **Media Sharing. No Media Sharing reading on this Mac right now.** It used to join **no Media Sharing reading** with an em dash. All themes. Discord Bluetooth Sharing idle already says **Bluetooth Sharing. No Bluetooth Sharing reading on this Mac right now.** Discord Remote Apple Events idle still joins **no Remote Apple Events reading** with an em dash.
+
 ## [0.1.3762] - 2027-01-02
 
 ### Changed

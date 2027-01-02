@@ -2055,6 +2055,28 @@ mod tests {
             logs_src.contains("**Bluetooth Sharing**. _No Bluetooth Sharing reading on this Mac right now._"),
             "Bluetooth Sharing idle source must say No Bluetooth Sharing reading with a period"
         );
+        let media_sharing_idle = format_media_sharing_report();
+        assert!(
+            !media_sharing_idle.contains("no Media Sharing reading —")
+                && !media_sharing_idle.contains("**Media Sharing** — _no Media Sharing reading"),
+            "Media Sharing idle must not join no Media Sharing reading with an em dash: {media_sharing_idle}"
+        );
+        if media_sharing_idle.contains("no Media Sharing reading")
+            || media_sharing_idle.contains("No Media Sharing reading")
+        {
+            assert!(
+                media_sharing_idle.contains("No Media Sharing reading on this Mac right now."),
+                "Media Sharing idle must say No Media Sharing reading with a period: {media_sharing_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Media Sharing** — _no Media Sharing reading"),
+            "Media Sharing idle source must not join no Media Sharing reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Media Sharing**. _No Media Sharing reading on this Mac right now._"),
+            "Media Sharing idle source must say No Media Sharing reading with a period"
+        );
     }
 
     #[test]
