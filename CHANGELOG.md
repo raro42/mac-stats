@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3752] - 2027-01-02
+
+### Changed
+- Discord Block all idle now says **Block all. No Firewall block-all reading on this Mac right now.** It used to join **no Firewall block-all reading** with an em dash. All themes. Discord Allow signed idle already says **Allow signed. No Firewall allow-signed reading on this Mac right now.** Discord Firewall apps idle still joins **no Application Firewall app list** with an em dash.
+
 ## [0.1.3751] - 2027-01-02
 
 ### Changed

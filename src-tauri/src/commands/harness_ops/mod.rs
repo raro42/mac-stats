@@ -1813,6 +1813,28 @@ mod tests {
             logs_src.contains("**Allow signed**. _No Firewall allow-signed reading on this Mac right now._"),
             "Allow signed idle source must say No Firewall allow-signed reading with a period"
         );
+        let block_all_idle = format_firewall_block_all_report();
+        assert!(
+            !block_all_idle.contains("no Firewall block-all reading —")
+                && !block_all_idle.contains("**Block all** — _no Firewall block-all reading"),
+            "Block all idle must not join no Firewall block-all reading with an em dash: {block_all_idle}"
+        );
+        if block_all_idle.contains("no Firewall block-all reading")
+            || block_all_idle.contains("No Firewall block-all reading")
+        {
+            assert!(
+                block_all_idle.contains("No Firewall block-all reading on this Mac right now."),
+                "Block all idle must say No Firewall block-all reading with a period: {block_all_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Block all** — _no Firewall block-all reading"),
+            "Block all idle source must not join no Firewall block-all reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Block all**. _No Firewall block-all reading on this Mac right now._"),
+            "Block all idle source must say No Firewall block-all reading with a period"
+        );
     }
 
     #[test]

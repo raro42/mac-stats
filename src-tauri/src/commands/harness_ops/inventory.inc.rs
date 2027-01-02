@@ -11857,7 +11857,7 @@ pub fn format_firewall_block_all_report() -> String {
     let v = crate::metrics::get_firewall_block_all_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Block all** — _no Firewall block-all reading on this Mac right now._".to_string();
+        return "**Block all**. _No Firewall block-all reading on this Mac right now._".to_string();
     }
     format!("**Block all** · `{v}`")
 }
