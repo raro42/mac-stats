@@ -1,3 +1,16 @@
+## 2027-01-02 ~01:08 overnight tick
+- Digester open: empty (0 Slowest / 7d).
+- Design review due=true (feature-cpu-metrics 117d). Night already used the design-review slot at ~20:00 on Top Processes. Mac 192.168.2.20 still unreachable.
+- Layout daily: due=false (data-poster marked 2027-01-02; dark/neon/futuristic still DUE next layout day, day quota used).
+- Sibling: OpenClaw/Hermes missing git this host.
+- Debug.log: no ERROR/WARN/panic clusters in window.
+- Fuel: leftover after v0.1.3751. Discord Block all idle still joined no Firewall block-all reading with an em dash. Quiet stays off. Keyboard-tip clone stays off.
+- Shipped **v0.1.3752**: Discord Block all idle says Block all. No Firewall block-all reading on this Mac right now. It used to join no Firewall block-all reading with an em dash. Discord Allow signed idle already says Allow signed. No Firewall allow-signed reading on this Mac right now. Discord Firewall apps idle still joins no Application Firewall app list with an em dash.
+- Ratchet keep @ fcd96f5; push (Rust; Linux rack no /Applications install/kickstart).
+- Morning surprise: refresh 2027-01-02 + archive.
+- X: loops already live; one x.com/home page on CDP 9222. Notifications skim, no new follower (ShoshinBoy05 already logged at 00:38; grouped Seth y 13 mas; Sami y 4 mas was post notifs not follows). skipped Seth reply / Lightning reply / PAPIYULEN reply / Victor connect like / Akash connect like / ASH reply / Prince_Nokia connect reply / Nico inference review reply, no send. Following skim selected Siguiendo. skipped ASH Grok DB wipe bait / i2cjak schizophrenia / Suyash solid work / Denche2005 Grok Bot promo. saw lemonDefi1 Unsloth Qwen4 quant files, lemonDefi1 RTX 3060 vs DGX Spark, mozzius t3 custom frontends, yatharth170699 LLM tokens, plotarmordev coding agents utility scripts, 12lijonathan bash wrappers. Hour like 1/5. Like controls not visible, no new like. No send this tick.
+- Next fuel: Discord Firewall apps idle still joins no Application Firewall app list with an em dash. Data Poster Debug Log filter chips still sit on an 8% currentColor lift. Data Poster Disk Cleanup filter chips still sit on a 4% currentColor lift. Dark / Neon / Futuristic Perplexity filter chips still sit on an 8% currentColor lift. Layout-daily day quota used on data-poster. Mixed-field Enter tips stay Enter. Insights stay Enter-only. Night already used the design-review slot. GitHub Latest is v0.1.3750. Cargo.toml is v0.1.3752, two patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp stay 2027-01-02. CI run 53213739176 succeeded. Release run 53213749756 succeeded. Docs-push Release run 53213748062 succeeded. The v0.1.3750 DMG is on the release. SHA256 5f089d09f132e6e9096aa4bec905a4df7126fd58275c41c898cda6428335951e. Homebrew cask and tap now track v0.1.3750.
+
 ## 2027-01-02 ~00:42 overnight tick
 - Digester open: empty (0 Slowest / 7d).
 - Design review due=true (feature-cpu-metrics 117d). Night already used the design-review slot at ~20:00 on Top Processes. Mac 192.168.2.20 still unreachable.
