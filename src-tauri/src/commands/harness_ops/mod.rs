@@ -1857,6 +1857,28 @@ mod tests {
             logs_src.contains("**Firewall apps**. _No Application Firewall app list on this Mac right now._"),
             "Firewall apps idle source must say No Application Firewall app list with a period"
         );
+        let time_machine_idle = format_time_machine_report();
+        assert!(
+            !time_machine_idle.contains("no Time Machine reading —")
+                && !time_machine_idle.contains("**Time Machine** — _no Time Machine reading"),
+            "Time Machine idle must not join no Time Machine reading with an em dash: {time_machine_idle}"
+        );
+        if time_machine_idle.contains("no Time Machine reading")
+            || time_machine_idle.contains("No Time Machine reading")
+        {
+            assert!(
+                time_machine_idle.contains("No Time Machine reading on this Mac right now."),
+                "Time Machine idle must say No Time Machine reading with a period: {time_machine_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Time Machine** — _no Time Machine reading"),
+            "Time Machine idle source must not join no Time Machine reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Time Machine**. _No Time Machine reading on this Mac right now._"),
+            "Time Machine idle source must say No Time Machine reading with a period"
+        );
     }
 
     #[test]

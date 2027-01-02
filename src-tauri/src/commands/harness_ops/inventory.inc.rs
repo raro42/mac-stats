@@ -12270,7 +12270,7 @@ pub fn format_time_machine_report() -> String {
     let v = crate::metrics::get_time_machine_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Time Machine** — _no Time Machine reading on this Mac right now._".to_string();
+        return "**Time Machine**. _No Time Machine reading on this Mac right now._".to_string();
     }
     format!("**Time Machine** · `{v}`")
 }
