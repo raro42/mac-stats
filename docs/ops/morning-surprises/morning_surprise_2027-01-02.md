@@ -1,8 +1,8 @@
 # Morning surprise: 2027-01-02
 
-Overnight Track B (mac-stats product ratchet, window 2027-01-01 20:00 to 2027-01-02 06:00) is still running. Digester was empty. Design review came due on Top Processes. This night used the one design-review slot on Top Processes. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2027-01-02 layout slot went to Data Poster. This tick shipped Discord Media Sharing idle copy on a period.
+Overnight Track B (mac-stats product ratchet, window 2027-01-01 20:00 to 2027-01-02 06:00) is still running. Digester was empty. Design review came due on Top Processes. This night used the one design-review slot on Top Processes. The Mac at 192.168.2.20 was still unreachable, so this was polish without a new capture. After midnight, layout daily came due again. The 2027-01-02 layout slot went to Data Poster. This tick shipped Discord Remote Apple Events idle copy on a period.
 
-GitHub Latest is v0.1.3750 (cut from v0.1.3725 at delta 25). CI run 53213739176 succeeded. Release run 53213749756 succeeded. Docs-push Release run 53213748062 succeeded. The v0.1.3750 DMG is on the release. SHA256 5f089d09f132e6e9096aa4bec905a4df7126fd58275c41c898cda6428335951e. CI stamp and release stamp are 2027-01-02. Homebrew cask and tap now track v0.1.3750. Cargo.toml is v0.1.3763.
+GitHub Latest is v0.1.3750 (cut from v0.1.3725 at delta 25). CI run 53213739176 succeeded. Release run 53213749756 succeeded. Docs-push Release run 53213748062 succeeded. The v0.1.3750 DMG is on the release. SHA256 5f089d09f132e6e9096aa4bec905a4df7126fd58275c41c898cda6428335951e. CI stamp and release stamp are 2027-01-02. Homebrew cask and tap now track v0.1.3750. Cargo.toml is v0.1.3764.
 
 ## Shipped (keep)
 
@@ -30,14 +30,15 @@ GitHub Latest is v0.1.3750 (cut from v0.1.3725 at delta 25). CI run 53213739176 
 - **v0.1.3761**: Discord Internet Sharing idle now says **Internet Sharing. No Internet Sharing reading on this Mac right now.** It used to join **no Internet Sharing reading** with an em dash. All themes. Discord Content Caching idle already says **Content Caching. No Content Caching reading on this Mac right now.** Discord Bluetooth Sharing idle still joins **no Bluetooth Sharing reading** with an em dash.
 - **v0.1.3762**: Discord Bluetooth Sharing idle now says **Bluetooth Sharing. No Bluetooth Sharing reading on this Mac right now.** It used to join **no Bluetooth Sharing reading** with an em dash. All themes. Discord Internet Sharing idle already says **Internet Sharing. No Internet Sharing reading on this Mac right now.** Discord Media Sharing idle still joins **no Media Sharing reading** with an em dash.
 - **v0.1.3763**: Discord Media Sharing idle now says **Media Sharing. No Media Sharing reading on this Mac right now.** It used to join **no Media Sharing reading** with an em dash. All themes. Discord Bluetooth Sharing idle already says **Bluetooth Sharing. No Bluetooth Sharing reading on this Mac right now.** Discord Remote Apple Events idle still joins **no Remote Apple Events reading** with an em dash.
+- **v0.1.3764**: Discord Remote Apple Events idle now says **Remote Apple Events. No Remote Apple Events reading on this Mac right now.** It used to join **no Remote Apple Events reading** with an em dash. All themes. Discord Media Sharing idle already says **Media Sharing. No Media Sharing reading on this Mac right now.** Discord AirPlay Receiver idle still joins **no AirPlay Receiver reading** with an em dash.
 
 ## Tried / context
 
 - Digester open: empty (0 Slowest / 7d).
-- Design review: due=true at ~05:02 for feature-cpu-metrics (117d) after the feature-processes polish grace. This night already used the one design-review slot on Top Processes. Later ticks this night should not take another design-review surface. Feature-processes stays stale until a window-only shot lands.
+- Design review: due=true at ~05:50 for feature-cpu-metrics (117d) after the feature-processes polish grace. This night already used the one design-review slot on Top Processes. Later ticks this night should not take another design-review surface. Feature-processes stays stale until a window-only shot lands.
 - Layout daily: due=false after the 2027-01-02 data-poster slot. Dark / Neon / Futuristic wait for a later layout day.
-- Fuel latest tick: leftover after v0.1.3762. Discord Media Sharing idle still joined no Media Sharing reading with an em dash.
+- Fuel latest tick: leftover after v0.1.3763. Discord Remote Apple Events idle still joined no Remote Apple Events reading with an em dash.
 - Sibling: OpenClaw/Hermes missing git this host.
 - Debug.log: no ERROR/WARN/panic clusters in window.
-- Release: GitHub Latest is v0.1.3750. CI run 53213739176 succeeded. Release run 53213749756 succeeded. Docs-push Release run 53213748062 succeeded. The v0.1.3750 DMG is on the release. SHA256 5f089d09f132e6e9096aa4bec905a4df7126fd58275c41c898cda6428335951e. Homebrew cask in this checkout and tap now track v0.1.3750. Cargo.toml is v0.1.3763, thirteen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2027-01-02.
+- Release: GitHub Latest is v0.1.3750. CI run 53213739176 succeeded. Release run 53213749756 succeeded. Docs-push Release run 53213748062 succeeded. The v0.1.3750 DMG is on the release. SHA256 5f089d09f132e6e9096aa4bec905a4df7126fd58275c41c898cda6428335951e. Homebrew cask in this checkout and tap now track v0.1.3750. Cargo.toml is v0.1.3764, fourteen patches ahead of Latest, so the 20-patch gate is not met. CI stamp and release stamp are 2027-01-02.
 - Flush stamp is 2027-01-01. The ~23:00 flush already ran yesterday. New local day dispatched CI and cut the release.
