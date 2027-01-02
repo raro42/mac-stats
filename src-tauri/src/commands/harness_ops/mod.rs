@@ -1923,6 +1923,28 @@ mod tests {
             logs_src.contains("**Screen Sharing**. _No Screen Sharing reading on this Mac right now._"),
             "Screen Sharing idle source must say No Screen Sharing reading with a period"
         );
+        let file_sharing_idle = format_file_sharing_report();
+        assert!(
+            !file_sharing_idle.contains("no File Sharing reading —")
+                && !file_sharing_idle.contains("**File Sharing** — _no File Sharing reading"),
+            "File Sharing idle must not join no File Sharing reading with an em dash: {file_sharing_idle}"
+        );
+        if file_sharing_idle.contains("no File Sharing reading")
+            || file_sharing_idle.contains("No File Sharing reading")
+        {
+            assert!(
+                file_sharing_idle.contains("No File Sharing reading on this Mac right now."),
+                "File Sharing idle must say No File Sharing reading with a period: {file_sharing_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**File Sharing** — _no File Sharing reading"),
+            "File Sharing idle source must not join no File Sharing reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**File Sharing**. _No File Sharing reading on this Mac right now._"),
+            "File Sharing idle source must say No File Sharing reading with a period"
+        );
     }
 
     #[test]

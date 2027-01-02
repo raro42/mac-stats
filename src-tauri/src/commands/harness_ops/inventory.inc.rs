@@ -13042,7 +13042,7 @@ pub fn format_file_sharing_report() -> String {
     let v = crate::metrics::get_file_sharing_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**File Sharing** — _no File Sharing reading on this Mac right now._".to_string();
+        return "**File Sharing**. _No File Sharing reading on this Mac right now._".to_string();
     }
     format!("**File Sharing** · `{v}`")
 }
