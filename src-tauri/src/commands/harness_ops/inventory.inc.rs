@@ -12521,7 +12521,7 @@ pub fn format_remote_login_report() -> String {
     let v = crate::metrics::get_remote_login_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Remote Login** — _no Remote Login reading on this Mac right now._".to_string();
+        return "**Remote Login**. _No Remote Login reading on this Mac right now._".to_string();
     }
     format!("**Remote Login** · `{v}`")
 }

@@ -1879,6 +1879,28 @@ mod tests {
             logs_src.contains("**Time Machine**. _No Time Machine reading on this Mac right now._"),
             "Time Machine idle source must say No Time Machine reading with a period"
         );
+        let remote_login_idle = format_remote_login_report();
+        assert!(
+            !remote_login_idle.contains("no Remote Login reading —")
+                && !remote_login_idle.contains("**Remote Login** — _no Remote Login reading"),
+            "Remote Login idle must not join no Remote Login reading with an em dash: {remote_login_idle}"
+        );
+        if remote_login_idle.contains("no Remote Login reading")
+            || remote_login_idle.contains("No Remote Login reading")
+        {
+            assert!(
+                remote_login_idle.contains("No Remote Login reading on this Mac right now."),
+                "Remote Login idle must say No Remote Login reading with a period: {remote_login_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Remote Login** — _no Remote Login reading"),
+            "Remote Login idle source must not join no Remote Login reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Remote Login**. _No Remote Login reading on this Mac right now._"),
+            "Remote Login idle source must say No Remote Login reading with a period"
+        );
     }
 
     #[test]
