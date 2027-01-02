@@ -13645,7 +13645,7 @@ pub fn format_remote_management_report() -> String {
     let v = crate::metrics::get_remote_management_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Remote Management** — _no Remote Management reading on this Mac right now._".to_string();
+        return "**Remote Management**. _No Remote Management reading on this Mac right now._".to_string();
     }
     format!("**Remote Management** · `{v}`")
 }

@@ -1967,6 +1967,28 @@ mod tests {
             logs_src.contains("**Printer Sharing**. _No Printer Sharing reading on this Mac right now._"),
             "Printer Sharing idle source must say No Printer Sharing reading with a period"
         );
+        let remote_management_idle = format_remote_management_report();
+        assert!(
+            !remote_management_idle.contains("no Remote Management reading —")
+                && !remote_management_idle.contains("**Remote Management** — _no Remote Management reading"),
+            "Remote Management idle must not join no Remote Management reading with an em dash: {remote_management_idle}"
+        );
+        if remote_management_idle.contains("no Remote Management reading")
+            || remote_management_idle.contains("No Remote Management reading")
+        {
+            assert!(
+                remote_management_idle.contains("No Remote Management reading on this Mac right now."),
+                "Remote Management idle must say No Remote Management reading with a period: {remote_management_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Remote Management** — _no Remote Management reading"),
+            "Remote Management idle source must not join no Remote Management reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Remote Management**. _No Remote Management reading on this Mac right now._"),
+            "Remote Management idle source must say No Remote Management reading with a period"
+        );
     }
 
     #[test]
