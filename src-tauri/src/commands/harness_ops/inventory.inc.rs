@@ -14707,7 +14707,7 @@ pub fn format_bluetooth_sharing_report() -> String {
     let v = crate::metrics::get_bluetooth_sharing_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Bluetooth Sharing** — _no Bluetooth Sharing reading on this Mac right now._".to_string();
+        return "**Bluetooth Sharing**. _No Bluetooth Sharing reading on this Mac right now._".to_string();
     }
     format!("**Bluetooth Sharing** · `{v}`")
 }
