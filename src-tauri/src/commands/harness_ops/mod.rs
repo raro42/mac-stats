@@ -1835,6 +1835,28 @@ mod tests {
             logs_src.contains("**Block all**. _No Firewall block-all reading on this Mac right now._"),
             "Block all idle source must say No Firewall block-all reading with a period"
         );
+        let firewall_apps_idle = format_firewall_listapps_report();
+        assert!(
+            !firewall_apps_idle.contains("no Application Firewall app list —")
+                && !firewall_apps_idle.contains("**Firewall apps** — _no Application Firewall app list"),
+            "Firewall apps idle must not join no Application Firewall app list with an em dash: {firewall_apps_idle}"
+        );
+        if firewall_apps_idle.contains("no Application Firewall app list")
+            || firewall_apps_idle.contains("No Application Firewall app list")
+        {
+            assert!(
+                firewall_apps_idle.contains("No Application Firewall app list on this Mac right now."),
+                "Firewall apps idle must say No Application Firewall app list with a period: {firewall_apps_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Firewall apps** — _no Application Firewall app list"),
+            "Firewall apps idle source must not join no Application Firewall app list with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Firewall apps**. _No Application Firewall app list on this Mac right now._"),
+            "Firewall apps idle source must say No Application Firewall app list with a period"
+        );
     }
 
     #[test]

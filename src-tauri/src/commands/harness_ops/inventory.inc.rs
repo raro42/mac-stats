@@ -12085,7 +12085,7 @@ pub fn format_firewall_listapps_report() -> String {
     let v = crate::metrics::get_firewall_listapps_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Firewall apps** — _no Application Firewall app list on this Mac right now._"
+        return "**Firewall apps**. _No Application Firewall app list on this Mac right now._"
             .to_string();
     }
     format!("**Firewall apps** · {v}")
