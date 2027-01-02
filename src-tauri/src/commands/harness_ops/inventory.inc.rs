@@ -12763,7 +12763,7 @@ pub fn format_screen_sharing_report() -> String {
     let v = crate::metrics::get_screen_sharing_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Screen Sharing** — _no Screen Sharing reading on this Mac right now._".to_string();
+        return "**Screen Sharing**. _No Screen Sharing reading on this Mac right now._".to_string();
     }
     format!("**Screen Sharing** · `{v}`")
 }

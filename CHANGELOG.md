@@ -5,6 +5,11 @@
 - Scheduler refuses a post-visit guest SMS or email campaign. This app does not send those.
 - Scheduler refuses kitchen SLA / station board ops. This app does not run those.
 
+## [0.1.3756] - 2027-01-02
+
+### Changed
+- Discord Screen Sharing idle now says **Screen Sharing. No Screen Sharing reading on this Mac right now.** It used to join **no Screen Sharing reading** with an em dash. All themes. Discord Remote Login idle already says **Remote Login. No Remote Login reading on this Mac right now.** Discord File Sharing idle still joins **no File Sharing reading** with an em dash.
+
 ## [0.1.3755] - 2027-01-02
 
 ### Changed

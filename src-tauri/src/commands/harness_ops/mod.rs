@@ -1901,6 +1901,28 @@ mod tests {
             logs_src.contains("**Remote Login**. _No Remote Login reading on this Mac right now._"),
             "Remote Login idle source must say No Remote Login reading with a period"
         );
+        let screen_sharing_idle = format_screen_sharing_report();
+        assert!(
+            !screen_sharing_idle.contains("no Screen Sharing reading —")
+                && !screen_sharing_idle.contains("**Screen Sharing** — _no Screen Sharing reading"),
+            "Screen Sharing idle must not join no Screen Sharing reading with an em dash: {screen_sharing_idle}"
+        );
+        if screen_sharing_idle.contains("no Screen Sharing reading")
+            || screen_sharing_idle.contains("No Screen Sharing reading")
+        {
+            assert!(
+                screen_sharing_idle.contains("No Screen Sharing reading on this Mac right now."),
+                "Screen Sharing idle must say No Screen Sharing reading with a period: {screen_sharing_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Screen Sharing** — _no Screen Sharing reading"),
+            "Screen Sharing idle source must not join no Screen Sharing reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Screen Sharing**. _No Screen Sharing reading on this Mac right now._"),
+            "Screen Sharing idle source must say No Screen Sharing reading with a period"
+        );
     }
 
     #[test]
