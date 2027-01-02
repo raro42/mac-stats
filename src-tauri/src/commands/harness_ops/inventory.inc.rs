@@ -13991,7 +13991,7 @@ pub fn format_content_caching_report() -> String {
     let v = crate::metrics::get_content_caching_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Content Caching** — _no Content Caching reading on this Mac right now._".to_string();
+        return "**Content Caching**. _No Content Caching reading on this Mac right now._".to_string();
     }
     format!("**Content Caching** · `{v}`")
 }

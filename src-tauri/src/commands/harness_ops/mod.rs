@@ -1989,6 +1989,28 @@ mod tests {
             logs_src.contains("**Remote Management**. _No Remote Management reading on this Mac right now._"),
             "Remote Management idle source must say No Remote Management reading with a period"
         );
+        let content_caching_idle = format_content_caching_report();
+        assert!(
+            !content_caching_idle.contains("no Content Caching reading —")
+                && !content_caching_idle.contains("**Content Caching** — _no Content Caching reading"),
+            "Content Caching idle must not join no Content Caching reading with an em dash: {content_caching_idle}"
+        );
+        if content_caching_idle.contains("no Content Caching reading")
+            || content_caching_idle.contains("No Content Caching reading")
+        {
+            assert!(
+                content_caching_idle.contains("No Content Caching reading on this Mac right now."),
+                "Content Caching idle must say No Content Caching reading with a period: {content_caching_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Content Caching** — _no Content Caching reading"),
+            "Content Caching idle source must not join no Content Caching reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Content Caching**. _No Content Caching reading on this Mac right now._"),
+            "Content Caching idle source must say No Content Caching reading with a period"
+        );
     }
 
     #[test]
