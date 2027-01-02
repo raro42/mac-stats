@@ -2011,6 +2011,28 @@ mod tests {
             logs_src.contains("**Content Caching**. _No Content Caching reading on this Mac right now._"),
             "Content Caching idle source must say No Content Caching reading with a period"
         );
+        let internet_sharing_idle = format_internet_sharing_report();
+        assert!(
+            !internet_sharing_idle.contains("no Internet Sharing reading —")
+                && !internet_sharing_idle.contains("**Internet Sharing** — _no Internet Sharing reading"),
+            "Internet Sharing idle must not join no Internet Sharing reading with an em dash: {internet_sharing_idle}"
+        );
+        if internet_sharing_idle.contains("no Internet Sharing reading")
+            || internet_sharing_idle.contains("No Internet Sharing reading")
+        {
+            assert!(
+                internet_sharing_idle.contains("No Internet Sharing reading on this Mac right now."),
+                "Internet Sharing idle must say No Internet Sharing reading with a period: {internet_sharing_idle}"
+            );
+        }
+        assert!(
+            !logs_src.contains("**Internet Sharing** — _no Internet Sharing reading"),
+            "Internet Sharing idle source must not join no Internet Sharing reading with an em dash"
+        );
+        assert!(
+            logs_src.contains("**Internet Sharing**. _No Internet Sharing reading on this Mac right now._"),
+            "Internet Sharing idle source must say No Internet Sharing reading with a period"
+        );
     }
 
     #[test]

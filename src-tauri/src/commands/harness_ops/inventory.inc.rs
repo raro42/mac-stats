@@ -14317,7 +14317,7 @@ pub fn format_internet_sharing_report() -> String {
     let v = crate::metrics::get_internet_sharing_status();
     let v = v.trim();
     if v.is_empty() {
-        return "**Internet Sharing** — _no Internet Sharing reading on this Mac right now._".to_string();
+        return "**Internet Sharing**. _No Internet Sharing reading on this Mac right now._".to_string();
     }
     format!("**Internet Sharing** · `{v}`")
 }
